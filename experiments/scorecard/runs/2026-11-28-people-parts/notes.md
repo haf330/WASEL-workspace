@@ -96,3 +96,24 @@ Plays right: 4 of 5. Critical faults: 5 right, 2 wrong, 2 arguable.
   unchanged details.
 - **Arguable:** the manager refusing a second report that gave no new time.
 - **Gap:** the check reads the story file as it is now, not as it was when played.
+
+## Second fairness check after three fixes — 2026-11-28
+
+Owner: "Yes, fix and re-run". App `72e0ca5` (the check sees the person's standing instructions
+and a driver's call outcome; a message that only informs needs no reply; plays now save their
+people's sheets). Same run, 14 people, USD 0.11. Findings in `fairness_second_run.md`.
+
+| Play | Hand reading | First check | Second check |
+| --- | --- | --- | --- |
+| refused-both-firm | unfair (manager) | unfair | unfair |
+| phone-label-wrong-nobody-answers | fair | unfair (wrong) | **fair** |
+| self-home-after-five | fair | fair | fair |
+| rejected-cancel-decided-attempt-fails | unfair (driver) | unfair | unfair, driver only |
+| parcel-never-with-driver | unfair (driver) | unfair | **fair (missed)** |
+
+- All three false alarms are gone (the 11:00 call, branch staff's silence, "The details match.").
+- **New cause of misses:** the check found the parcel-never driver's held-back fact and the
+  refused-both-firm manager's withheld decision, but quoted WASEL's question instead of the
+  person's reply, so code dropped them ("quote not in that message"). Six faults were dropped
+  this way. Fix: say plainly which message to quote, and ask the model once more about faults
+  whose quotes failed.
