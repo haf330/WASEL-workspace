@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft six stories for the biggest real gaps — intention, 2026-11-28 (haf330)
+
+Proposal 4 of the order export study (owner: "finish the list"). Write six draft stories, each
+with a plain card, in `experiments/scorecard/new_stories/` (`approved: false`): Request Postpone
+that becomes Numerous Postpone, Not Ordered, Wrong Item or Duplicate, wants to open a no-opening
+parcel, No WhatsApp, and a Transfer to another area. Real labels, timelines and cast branches;
+names, numbers and addresses made up; grounding from the export aggregates only. Add draft rows
+("Approved: pending") to `benchmark_dataset.md`. Not added to the app; Moustafa's seven stories
+untouched; no product code, paid runs or plays. Offline story checks only. Workspace `a5a553e2`,
+app `af188ea`.
+
 ## Use the company's real branch names in the cast — intention, 2026-11-28 (haf330)
 
 Proposal 3 of the order export study (owner: "finish the list"). Rename the shared cast's five
