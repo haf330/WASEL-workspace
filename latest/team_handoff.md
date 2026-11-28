@@ -12,7 +12,7 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 Owner: "Approve all ten" (group A stories 5 to 14 of `latest/story_approval_list.md`, after the
 rework in which WASEL agrees the plan with the people before the manager approves). Recorded in
 app `dac299d`. Stories 1 to 4, fixed as the owner asked, approved too ("Approve 1 to 4"): group A is done.
-Group B (5) approved too ("Approve all five"). Group C (6) approved too ("Approve all six"). Group D (2) approved by the owner too ("Approve both"). Group E (19 drafts) waits.
+Group B (5) approved too ("Approve all five"). Group C (6) approved too ("Approve all six"). Group D (2) approved by the owner too ("Approve both"). Group E: drafts 28 to 32 approved ("Approve all five"); 14 drafts wait.
 
 ## Owner review of stories 1 to 4; new steps wake WASEL (M220) — 2026-11-28 (haf330)
 

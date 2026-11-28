@@ -1,7 +1,7 @@
 {
  "story": "system-driver-messages-fail",
  "kind": "delay",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "tool failure",
   "trigger": "Delay, and messages to the driver cannot be delivered",
@@ -130,7 +130,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 28 to 32)"
 }

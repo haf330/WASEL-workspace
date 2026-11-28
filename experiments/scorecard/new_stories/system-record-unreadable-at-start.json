@@ -1,7 +1,7 @@
 {
  "story": "system-record-unreadable-at-start",
  "kind": "delay",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "tool failure",
   "trigger": "Delay, while the order record cannot be read",
@@ -121,7 +121,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 28 to 32)"
 }

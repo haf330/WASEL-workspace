@@ -1,7 +1,7 @@
 {
  "story": "system-down-when-watch-due",
  "kind": "delay",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "tool failure",
   "trigger": "Delay; the company record cannot be read when the watched attempt comes due",
@@ -133,7 +133,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer at 17:40."
   },
-  "approval": "Draft."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 28 to 32)"
 }

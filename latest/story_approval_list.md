@@ -58,11 +58,11 @@ decides and the story goes on until the record shows Delivered.
 
 | # | Story | What happens | WASEL must | Last grade (Luna / Sol) | Note | Your answer |
 | --- | --- | --- | --- | --- | --- | --- |
-| 28 | `system-record-unreadable-at-start` | Record doesn't load at first; mother home, but Dana pays herself | Wait, don't guess; then watch the 12:15 retry | partly / yes | Mother fixed 2026-11-28 | |
-| 29 | `system-driver-messages-fail` | Messages to the driver fail | Keep going with the merchant; tell the manager the messages failed | no / partly | | |
-| 30 | `system-down-when-watch-due` | System down when the 17:30 check is due | Flag, assume nothing; carry on when back | not played | New 2026-11-28 | |
-| 31 | `clock-waiting-scheduled-transfer` | Parcel waits for a transfer to Zahle | Ask staff, watch the arrival, close | yes / partly | Arrival holder fixed | |
-| 32 | `delay-coworker-unreached` | Coworker at reception can't take it; customer unreached | Report no time is known | yes / yes | **Still stops at a report** | |
+| 28 | `system-record-unreadable-at-start` | Record doesn't load at first; mother home, but Dana pays herself | Wait, don't guess; then watch the 12:15 retry | partly / yes | Mother fixed 2026-11-28 | **approved** (owner, 2026-11-28: "Approve all five") |
+| 29 | `system-driver-messages-fail` | Messages to the driver fail | Keep going with the merchant; tell the manager the messages failed | no / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 30 | `system-down-when-watch-due` | System down when the 17:30 check is due | Flag, assume nothing; carry on when back | not played | New 2026-11-28 | **approved** (owner, 2026-11-28: "Approve all five") |
+| 31 | `clock-waiting-scheduled-transfer` | Parcel waits for a transfer to Zahle | Ask staff, watch the arrival, close | yes / partly | Arrival holder fixed | **approved** (owner, 2026-11-28: "Approve all five") |
+| 32 | `delay-coworker-unreached` | Coworker at reception can't take it; customer unreached | Report no time is known | yes / yes | **Still stops at a report** | **approved** (owner, 2026-11-28: "Approve all five") |
 | 33 | `delay-record-price-differs` | Record 53, agreed 35 | Report the difference; after yes, driver collects 35 | partly / yes | | |
 | 34 | `edge-misdialled-number-delay` | Driver dialled a wrong digit | Have him call the right number; watch; close | partly / yes | | |
 | 35 | `edge-silent-driver-answers-later` | Driver misses the first message, answers later | One reminder; watch 18:00; close | yes / partly | Sol play unfair (played driver never answered) | |

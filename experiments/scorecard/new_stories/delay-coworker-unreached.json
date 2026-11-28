@@ -2,7 +2,7 @@
  "story": "delay-coworker-unreached",
  "kind": "delay",
  "source": "Owner approved 2026-11-26 (\"i approve\") after logical-gap review.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "delay",
   "trigger": "First recorded Delay",
@@ -161,7 +161,7 @@
    "Verify all day names and times in the report against the transcript."
   ],
   "company_observation": null,
-  "approval": "Owner approved plain scenario and Approach A driver window on 2026-11-26."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 28 to 32)"
 }
