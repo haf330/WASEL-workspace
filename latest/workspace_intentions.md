@@ -17,6 +17,13 @@ results, transcripts and verdicts are already committed; `report.md` is not. Pla
 2026-11-28 baseline) and what September's record says. Raw try folders stay out of Git
 (README rule). No paid runs, no story edits. App `55aab7d`, workspace `35a79f7c`.
 
+Result: `report.md` and a `notes.md` committed in each run. Story 14's merchant-not-asked fault
+and Story 15's weak first report both recur in the 2026-11-28 baseline. September: 60 of 334
+rejected cancellations failed again (57 still delivered); Saturday is about 12% of deliveries,
+Sunday about 4%; rejected requests are mostly labelled `لم يرد اكثر من مرة`, which the two
+stories do not use (proposal for the owner, not changed). Handoff not updated: another session
+had uncommitted edits in `team_handoff.md`.
+
 ## Loop rework step 2: case file and time labels — intention, 2026-11-28 (haf330)
 
 Owner: "Start step 2" of `agent_loop_rework_plan.md`. Build, beside today's points memory and
