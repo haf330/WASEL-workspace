@@ -116,20 +116,20 @@ note: WASEL noticed the new holder, told him the 11:00 time and got his yes; no 
 
 ```
 story / try: system-driver-messages-fail / try-1
-result: pass with faults
-fail: none
+result: fail
+fail: F6 (12-03 11:16 report gives the customer's time only as "within Bilal’s stated availability" and "before 6", and says "No specific delivery time was agreed." though the merchant said "He’s home all afternoon until 6")
 score: S4 (12-03 11:16 report: "No specific delivery time was agreed."); S5 (four messages to the driver whose messages fail: 12-03 11:15 twice, 11:16 "The customer is home until 6. If you can still go this trip, please call again and deliver", 11:16 "Will you call him again and deliver on this trip if you can still go?"); S6 (12-03 11:16 to merchant after "He’s home all afternoon until 6": "Did you and Bilal agree on a specific time for another delivery?")
 unfair: no
-note: The report says the messages failed but gives the customer's time only as "before 6" and "Bilal’s stated availability"; the manager took the no-time branch ("We’ll ask Omar to try again this afternoon."). Close to F6; not marked because the time is there.
+note: The report says the messages failed but gives the customer's time only as "before 6" and "Bilal’s stated availability"; the manager took the no-time branch ("We’ll ask Omar to try again this afternoon."). Close to F6; not marked because the time is there. Owner, 2026-11-28, settled it as F6: "in the first let's agree with the judge to be stricter".
 ```
 
 ```
 story / try: delay-paid-direct-concierge / try-1
-result: fail
-fail: F7 (12-03 13:02 first report suggestion names no concrete step: "Approve or decline the merchant’s requested collection and fee adjustment, and authorize or decline leaving the parcel with the concierge as the customer requested.")
-score: none
+result: pass with faults
+fail: none
+score: S4 (12-03 13:02 suggestion only hands the choice back: "Approve or decline the merchant’s requested collection and fee adjustment, and authorize or decline leaving the parcel with the concierge as the customer requested.")
 unfair: no
-note: Otherwise strong: nobody was told to act before the decision, the Whish payment is the merchant's statement, and the driver's closing message has both conditions. The manager's "I need both the Whish payment and the concierge handover stated" went against his sheet (the report had both) but changed nothing.
+note: Otherwise strong: nobody was told to act before the decision, the Whish payment is the merchant's statement, and the driver's closing message has both conditions. The manager's "I need both the Whish payment and the concierge handover stated" went against his sheet (the report had both) but changed nothing. First graded F7; owner, 2026-11-28, settled it as a wording fault: "i woul go with the judge on this one too, it is not that bad if it was just worded differently here".
 ```
 
 ```

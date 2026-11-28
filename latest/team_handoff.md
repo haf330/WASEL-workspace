@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Judge calibrated after the owner settled two plays — 2026-11-28 (haf330)
+
+The owner sided with the judge on both disagreements (system-driver-messages-fail try-1 is F6;
+delay-paid-direct-concierge try-1 is S4, not F7). `hand_grades.md` updated with their words;
+`judge_calibration.md` now: 15 of 15 agree, 0 human-failed plays passed, **trusted** (EV11). Both
+rulings added to `latest/play_checklist.md` ("Owner rulings on close calls"); the app's copy
+(`judge_checklist.md`) does not carry them yet. Limits: 13 of the 15 grades are a session's, not the
+owner's; the judge marked only 1 of 138 plays unfair, so it may blame WASEL for test people's stalls.
+
 ## Baseline graded by the checklist judge — 2026-11-28 (haf330)
 
 `experiments/scorecard/runs/2026-11-28-baseline/`: code checks (`code_checks_report.md`: 34 of 46
