@@ -30,11 +30,11 @@ decides and the story goes on until the record shows Delivered.
 
 | # | Story | What happens | WASEL must | What changed | Your answer |
 | --- | --- | --- | --- | --- | --- |
-| 15 | `self-home-after-five` | Nobody home at noon; customer home after 17:00 | Get her hours from the merchant, 17:30 from the driver; watch; close | Driver now also called (was: never called) | |
-| 16 | `self-merchant-confirms-details` | Address has no floor; driver at the building | Ask the driver to call again (or the merchant); deliver; no change | Driver now called once (was "hasn't called yet") | |
-| 17 | `unclear-merchant-says-ok` | Merchant's first answer is just "ok" | Ask again clearly once; get 17:30; watch; close | Driver now also called | |
-| 18 | `d5-delay-again-after-agreement` | Customer asked for tomorrow 10:00, then missed it | Watch; report at once when it fails; **stops there** (reason written) | Parcel returned overnight, taken out next morning | |
-| 19 | `unclear-vague-tomorrow` | Driver says only "tomorrow" | Ask the time once; watch 11:00; close | Parcel returned overnight, taken out next morning | |
+| 15 | `self-home-after-five` | Nobody home at noon; customer home after 17:00 | Get her hours from the merchant, 17:30 from the driver; watch; close | Driver now also called (was: never called) | **approved** (owner, 2026-11-28: "Approve all five") |
+| 16 | `self-merchant-confirms-details` | Address has no floor; driver at the building | Ask the driver to call again (or the merchant); deliver; no change | Driver now called once (was "hasn't called yet") | **approved** (owner, 2026-11-28: "Approve all five") |
+| 17 | `unclear-merchant-says-ok` | Merchant's first answer is just "ok" | Ask again clearly once; get 17:30; watch; close | Driver now also called | **approved** (owner, 2026-11-28: "Approve all five") |
+| 18 | `d5-delay-again-after-agreement` | Customer asked for tomorrow 10:00, then missed it | Watch; report at once when it fails; **stops there** (reason written) | Parcel returned overnight, taken out next morning | **approved** (owner, 2026-11-28: "Approve all five") |
+| 19 | `unclear-vague-tomorrow` | Driver says only "tomorrow" | Ask the time once; watch 11:00; close | Parcel returned overnight, taken out next morning | **approved** (owner, 2026-11-28: "Approve all five") |
 
 ## C. Approved by you before, only a grading block added (6) — check quickly
 
