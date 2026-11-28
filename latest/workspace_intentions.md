@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Run the approved concurrent manager report check offline — intention, 2026-11-28 (Moustafa)
+
+Owner: “go on”. Build and run a test with three Tripoli orders in one manager thread,
+scripted model responses, and plain manager replies. Check case routing, proposal decisions,
+outgoing actions and separate closure. Record any gaps without changing WASEL behavior,
+the grader, the scorecard runner or existing stories. No benchmark plays.
+Workspace `05b8fa37`, app `af188ead`.
 ## Soft delay triage: watch a low-risk first delay — intention, 2026-11-28 (haf330)
 
 Proposal 5 of the order export study; owner chose "Code a soft version now". Rank delays by
