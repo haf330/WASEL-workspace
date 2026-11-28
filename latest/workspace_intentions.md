@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Deep research before reworking the agentic loop — intention, 2026-11-28 (haf330)
+
+Owner: "the entire agentic loop needs rework but this time i am not working on it without
+informed detailed research on systems used elsewhere ... let's get to work with deep research on
+the topic". Why: WASEL, the judge and the played people all invent, skip thinking and follow
+rules blindly (about 14 split prompts, about 200 "never/always/must" lines). Research how other
+systems split agents, feed instructions and context, keep state and memory, make models reason,
+reduce invented facts, and evaluate agents. Output: a sourced report in `latest/research/`. No app
+change. App `11ad8c6`, workspace `803ba602`.
+
 ## Tighten the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "tighten but do not make that large run, make only these that we had isues with, the
