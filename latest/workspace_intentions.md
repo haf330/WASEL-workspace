@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Rework approval-list stories 5 to 14 — intention, 2026-11-28 (haf330)
+
+Owner: "Yes, rework them". Apply the owner's point on story 1 (M190: WASEL agrees the next attempt
+with the people before reporting; the manager only approves the plan) to group A stories 5 to 14.
+Where no plan can be agreed with the people (the holder is silent or cannot act), the manager still
+decides, with the reason written. Story files only, then show them to the owner. Workspace
+`6d4af920`, app `941543c`.
+
 ## Draft fixes, M218 and the last two stories — intention, 2026-11-27 (haf330)
 
 Owner: "do 1 and 3 using subagent for each now". (1) Fix the known draft story faults: Story 1
