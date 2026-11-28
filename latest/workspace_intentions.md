@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Plan the played-people rework (first part of the loop rework) — intention, 2026-11-28 (haf330)
+
+Owner: "luna is not the problem, yes we start with the played people as they should also be the
+simplest to deal with". The rework covers the agent, the judge and the played people; plan and
+discuss first, no product code change until the owner approves the plan. This step: plan the
+played people from the research (People 1 to 3): a short sheet, a state block code keeps, timed
+facts hidden until due, a set reply for anything off the sheet, and a fairness check. No paid run.
+App `11ad8c6`, workspace `631aceff`.
+
 ## Deep research before reworking the agentic loop — intention, 2026-11-28 (haf330)
 
 Owner: "the entire agentic loop needs rework but this time i am not working on it without
