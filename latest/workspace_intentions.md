@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Calibrate the playground to September's real mechanics — intention, 2026-11-28 (Moustafa)
+
+Presentation readiness (5 December). Change the one-click "late" story to a real delay label
+the playbooks know (`No Answer لم يرد`); change "cancel" to the company record pattern
+(`ac3d30f`): a `No Answer` attempt by the route driver, parcel back `In Warehouse`, a
+`Request Cancel` (`لم يرد اكثر من مرة`) under the office system holder, then a merchant
+rejection. Calibrate the background `DELAY_REASONS`, `MOVES` and COD prices to September
+aggregates computed locally in ignored `scratch/` (people, shops, addresses stay invented,
+GA5). Regenerate `deploy/playground*`, run the offline playground tests, update the README.
+No paid calls, no workbook rows in either repository, no story or coordination-rule edits;
+keep the `uv.lock` deletion and the untracked 2026-11-27 run folders. Workspace `8bfa8e89`,
+app `d89e96a`.
+
 ## Bind approvals to their plans and keep authorized timing changes — intention, 2026-11-28 (Moustafa)
 
 Owner approved fixing approval attribution and independent changes within existing
