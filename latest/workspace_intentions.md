@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Review authority for a revised dispatch — intention, 2026-11-28 (Moustafa)
+
+Check the accepted coordination decisions and code against the owner's question about
+coordinating a revised delivery after initial approval. Distinguish ordinary scheduling
+from a new branch assignment and distinguish approval records from operating authority.
+Review only. Workspace `52eb138e`, app `96445528`.
+
 ## Run the approved concurrent manager report check offline — intention, 2026-11-28 (Moustafa)
 
 Owner: “go on”. Build and run a test with three Tripoli orders in one manager thread,
