@@ -18,6 +18,11 @@ triggers for volume, precision, recall and lead time against the manual baseline
 aggregates only in `latest/research/`. Study only: no app or rule change, no paid calls.
 Workspace `b806ae61`, app `ce3f315`.
 
+Result: `postponed_deliveries_2026-11-28.md`. A postpone clock is not justified (no agreed
+date in the export; 15–23 fires per catch; precision near the base rate). Recommended to the
+owner: add `لم يرد اكثر من مرة` to the risky list, and ask Talabetak whether the agreed date
+can be recorded. Also corrected the ROI brief's "most misses are postpones" to 39–40%.
+
 ## Presentation impact, unit economics and triage backtest — intention, 2026-11-28 (Moustafa)
 
 Join `orders`, `order_events` and `merchant_payment_lines` from the September workbook

@@ -111,11 +111,12 @@ Replay assumptions:
 
 - **Open cases are WASEL's load, not the manager's.** The export has no manager reports,
   so the number of cases needing a Branch Manager decision is not measured.
-- **Triage cuts about 40% of cases** and still reaches 87% of soft failures in time. Most of
-  what it misses are single-attempt cancels after `Request Postpone طلب تأجيل`. That is the
-  second most common soft failure reason (427 of 1,742), and Proposal 5 calls it low risk.
-  Adding a postpone-specific check (for example, when the postponed time passes) would close
-  most of the gap. That is a design question for the owner, not tested here.
+- **Triage cuts about 40% of cases** and still reaches 87% of soft failures in time. It
+  misses 284 soft failures. 111 start with `Request Postpone طلب تأجيل` and 66 with
+  `لم يرد اكثر من مرة`, a label not on Proposal 5's list. (Corrected the same day: an earlier
+  version said "most" were postpones.) The postpone study,
+  [postponed_deliveries_2026-11-28.md](postponed_deliveries_2026-11-28.md), finds that a
+  postpone clock is not justified, and that adding that label is.
 - **Most cases duplicate work that already succeeds.** More than half of the cases under
   either rule are on orders Talabetak delivered with no cancel request. On those, WASEL's
   value can only be the follow-up workload or speed, not the outcome.

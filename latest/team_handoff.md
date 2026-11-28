@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Postponed deliveries studied — 2026-11-28 (Moustafa)
+
+[postponed_deliveries_2026-11-28.md](research/postponed_deliveries_2026-11-28.md): no
+postpone trigger is justified. The export has no agreed date, and the next attempt normally
+takes a median of 42 h. A "no attempt after 48 h" clock fires on 40% of postpones at 26%
+precision (base 21%): 18 alerts per missed failure, at most 31 non-refusal catches a month.
+The second delay already catches 317 of 430 postpone failures.
+
+Justified instead, pending the owner: add the Arabic-only label `لم يرد اكثر من مرة` to the
+first-delay risky list (90 cases a month, 64 new catches, 1.4 cases per catch). The question
+for Talabetak (is the agreed postpone date recorded?) is now in `questions_for_talabetak.md`.
+Study only; no app change.
+
 ## Presentation impact and triage backtest — 2026-11-28 (Moustafa)
 
 [presentation_impact_and_roi_2026-11-28.md](research/presentation_impact_and_roi_2026-11-28.md),
@@ -24,8 +37,8 @@ Findings:
   70%. Calls, messages and minutes are not recorded.
 - Triage (Proposal 5) cuts cases from 268 to 163 a day and still reaches 87% of soft
   failures before the cancel request.
-- Triage misses 31% of single-attempt soft cancels, mostly after `Request Postpone`. That
-  is a design question for the owner.
+- Triage misses 31% of single-attempt soft cancels. 40% of them start with `Request
+  Postpone` (corrected from "mostly"; see the postpone study below).
 - Model spend is about USD 73 a month at USD 0.015 a case. Break-even is 34 extra
   deliveries a month.
 - The brief also has a 10-point Loop 2 schema note.

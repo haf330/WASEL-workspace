@@ -549,3 +549,13 @@ customer's own reason and a time they can receive, and how often only the shop's
 text reach the order record or only the CRM chat? WASEL may report to the Branch Manager faster
 when a rejection already gives the customer's own reason and time; this answer decides whether
 that is common enough to build.
+
+### Is the agreed date of a postponed delivery recorded? — 2026-11-28
+
+In September 2026, `Request Postpone` was the most common delay reason. The export shows
+only the label, with no agreed day or time. When a customer postpones, does the driver or
+the office write down the new date anywhere (the system, a note, the driver's app, a sheet)?
+If not, could they? WASEL could then follow up only when an agreed date passes with no
+attempt. Without the date, a timer after the postpone would mostly flag orders that are on
+schedule: about 18 alerts for each missed failure
+(`research/postponed_deliveries_2026-11-28.md`).
