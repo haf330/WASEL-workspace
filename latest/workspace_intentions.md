@@ -7,6 +7,10 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## September operational evaluation, task 1 of 6 — intention, 2026-11-28 (Moustafa)
+
+Workspace `2f239020`, app `ce3f315`. Read the previous studies and independently reconstruct failed attempts, delays and cancellation workflows from the September workbook. Check the population, timestamp order, outcome definitions and example histories. Publish aggregate counts and anonymized relative-time examples only. The six tasks are research only.
+
 ## Study postponed deliveries before any triage change — intention, 2026-11-28 (Moustafa)
 
 The owner asked to study the postponed-delivery cases first. The question is whether a
