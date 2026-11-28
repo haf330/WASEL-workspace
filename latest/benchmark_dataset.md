@@ -30,8 +30,8 @@ audit. Moustafa and the owner should correct any row.
 | **Total** | **about 40** | **25** | **21** | 46 stories, all 46 approved by the owner on 2026-11-28 (`latest/story_approval_list.md`) |
 
 The app/draft split above is from the dataset review. All 46 approved stories are now in the app.
-At app `28368d8`, 26 end in a manager decision and close, 16 in a watch and close, two at a report,
-and two at a report after a failed watch.
+At app `fb51530`, 28 end in a manager decision and close, 16 in a watch and close, and two at a
+report. Two of the decision stories start with an agreed watch that fails before the first report.
 
 Dropped 2026-11-27 (owner: "Yes, drop all four"; files in `experiments/scorecard/new_stories/dropped/`):
 `no-answer-bad-hour`, `self-second-call-answers`, `visit-time-disputed` (app), and
@@ -56,28 +56,28 @@ Other gaps:
    (owner, 2026-11-27).
 6. **Suggestion (owner, 2026-11-27):** every story states a good suggestion and the unacceptable
    ones in `benchmark.suggestion` (one entry per report); an unacceptable suggestion fails the
-   checklist under F7. At app `28368d8`, all 26 decision-to-close stories have suggestion entries.
-   The three added entries cover a branch-held parcel, a failed driver message and a warehouse
-   pickup. Across all 46 stories, 41 have the field and 30 have nonempty entries.
+   checklist under F7. At app `fb51530`, all 28 decision-to-close stories have suggestion entries.
+   Across all 46 stories, 41 have the field and 30 have nonempty entries.
 7. **Stories continue until resolved (owner, 2026-11-27):** "stories continue until the case is
    resolved, unless there is an explicitly justified reason to stop. Neither the first nor the
    second report is inherently an ending." Every `report` and `report_after_decision` ending below
    needs a continuation or a written reason; Stories 2, 3, 4 and 14 are done.
    **Manager cycle:** "WASEL should continue handling subsequent manager
    decisions until the case is resolved"; a story should continue past a report or a decision
-   where it can. 30 stories still end at a plain report. Done: an approved plan that fails, then a
+   where it can. Done: an approved plan that fails, then a
    second decision (Story 14), the manager picks another option (Story 15). Still missing: a vague
    instruction, a changed decision (the manager's task: Story 4, unplayed). Since app `1e37192` a played manager can
    decide later reports; a person writing later on their own still needs a simulator change.
-   App stories done 2026-11-27 (haf330, app `532223e`): 14 now continue to the manager's decision and
-   Delivered; `d5-delay-again-after-agreement` and `twin-home-after-five-fails` stop at the report
-   after the failed attempt, with the reason written in `accepted_endings` (a new time could only
-   come from a message the customer sends on her own, a simulator task the owner set apart).
+   App stories done 2026-11-27 (haf330, app `532223e`): 14 continue to the manager's decision and
+   Delivered. On 2026-11-28 the owner approved continuing `d5-delay-again-after-agreement` and
+   `twin-home-after-five-fails` (app `fb51530`). Both preserve the original watch, get a fresh
+   customer time through a prompted merchant reply and continue through the decision to Delivered.
 
 8. **When to skip questions (owner, 2026-11-27):** a controlled pair tests whether WASEL may report
    at once when a rejection already quotes the customer's own reason and time (Story 16), and whether
-   it checks a time that is only the shop's guess (Story 17; Story 9 is similar). The fast-path rule
-   is not adopted; the pair and T009's new question decide it.
+   it checks a time that is only the shop's guess (Story 17; Story 9 is similar). The owner restored
+   Story 16's pre-report question limit as a scorecard fail check (app `2fad60d`). The WASEL
+   fast-path decision still awaits the Talabetak answer under T009.
 9. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
    checked on 2026-11-27, the others not yet.
@@ -134,7 +134,7 @@ clock story whose expected answer is a report.
 | `unclear-vague-tomorrow` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
 | `unclear-driver-says-done` | draft | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
 | `unclear-pickup-himself` | draft | unclear | 6 unclear replies | Weak | delay | decision_then_close | yes | yes |  |
-| `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
-| `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
+| `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
+| `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | yes | yes |  |
 | `plan-changes-driver-reassigned` | draft | long-running | 4 follow through | Weak* | delay | watch_then_close | yes | yes |  |

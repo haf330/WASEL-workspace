@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 16 gate restored and two failed watches continued — 2026-11-28 (Moustafa)
+
+Owner: "i approve" to the three recommendations. App `2fad60d` gates Story 16 on its existing
+question limit up to the first report. App `fb51530` continues `d5-delay-again-after-agreement`
+and `twin-home-after-five-fails` after the failed watch through fresh availability from the
+merchant, the first manager decision and recorded delivery. Dataset now has 28 decision-to-close,
+16 watch-to-close and two report endings. The 19 selected tests and fixture checks were offline.
+No plays. Haf330's five story files were outside the edit. Next is the plain card for approval.
+
 ## Three decision-story suggestion gaps filled — 2026-11-28 (Moustafa)
 
 App `28368d8` adds first-report suggestion entries to `rejected-cancel-held-at-customer-request`,

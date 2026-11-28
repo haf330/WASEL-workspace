@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft the vague manager instruction as a plain card — intention, 2026-11-28 (Moustafa)
+
+Owner: "i approve" to drafting the "ok sort it out" story first. Write one review card that tests
+whether WASEL gets an explicit choice before dispatch. Use the Talabetak workflow for branch
+dispatch and the delivery record, and the current decision reader for the clarification. The card
+needs the owner's approval before becoming a fixture. No play. Workspace `3e72459a`, app `fb51530`.
+
 ## Continue two failed-watch stories through delivery — intention, 2026-11-28 (Moustafa)
 
 Owner: "i approve" to the three recommended choices. Keep the opening watches in
@@ -15,12 +22,20 @@ the unknown cause, obtain a fresh customer time by asking an existing contact, r
 manager decision, then verify delivery from the simulated record. No play, unsolicited contact,
 product rule change or edit to haf330's converted files. Workspace `70c75c67`, app `8453cef`.
 
+Result: app `fb51530` preserves the two opening watches, then gets fresh customer availability
+through a prompted merchant reply, one manager decision and a Delivered step. Checked both
+fixture timelines and all 46 approved endings offline. The revised stories have not been played.
+
 ## Restore the Story 16 question limit as a fail check — intention, 2026-11-28 (Moustafa)
 
 Owner: "i approve" to the three recommended choices, including the Story 16 grading change.
 Scope the automatic fail check to that fixture's existing pre-report question limits. Validate
 the boundary and an ordinary story offline. No play or WASEL fast-path policy change.
 Workspace `70c75c67`, app `8453cef`.
+
+Result: app `2fad60d` makes Story 16 fail above one driver question or any merchant or branch
+staff question before the first report. The count still excludes requests to try again. The
+scoring and trace cutoff checks passed offline with the existing check suite (19 tests total).
 
 ## Add suggestion guidance to three approved decision stories — intention, 2026-11-28 (Moustafa)
 
