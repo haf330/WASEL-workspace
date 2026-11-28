@@ -14,6 +14,23 @@ Owner: "Yes, play the 5". One try each, about USD 0.13; code checks 2 of 5. Note
 stay hidden until due. Still wrong: the story's customer line leaks future events (code gap), one
 conversion put held-back facts in `knows`, and two unclear manager/merchant replies. Not fixed yet.
 
+## Manager-interaction check of the 46 stories — 2026-11-28 (Moustafa)
+
+Read-only check against the owner's manager concerns (no edits, no plays). Followed: 42 of 46 run
+to a close (26 decision then close, 16 watch then close); 4 stop with a reason; the checklist fails
+a bad suggestion (F7), a follow-up report that forgets the earlier decision (F6), acting before
+approval (F9), keeping an old plan (F10); 38 of 46 carry `benchmark.suggestion`; the played manager
+still decides each report it names. Gaps: (1) manager pushback in only 3 stories (two decisions:
+`rejected-cancel-decided-attempt-fails`; a task: `rejected-cancel-merchant-no-time`; another option:
+`rejected-cancel-manager-picks-saturday`); a vague instruction and a changed mind are untested.
+(2) No suggestion entry on three decision stories: `rejected-cancel-held-at-customer-request`,
+`system-driver-messages-fail`, `unclear-pickup-himself`. (3) The release gate runs on code checks
+only, so F7 does not block a release until the judge is trusted. (4) Story 16
+(`rejected-cancel-complete-reason-fast-report`) tested the fast path through the question limit,
+which no longer gates (app `5423b60`). (5) `d5-delay-again-after-agreement` and
+`twin-home-after-five-fails` stop at their second report without saying why. Stories now live in
+the app and haf330's people rework edits them: coordinate before editing.
+
 ## Played people: sheets in parts, five stories converted — 2026-11-28 (haf330)
 
 First part of the loop rework (owner: start with the played people). App `0dfec61`: a sheet may
