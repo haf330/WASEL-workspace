@@ -18,6 +18,10 @@ owner policy). (b) Check whether a driver-held parcel silent 72 hours already op
 assumption (T009 unanswered); stop if it needs design. Moustafa's seven stories untouched; no
 paid runs. Workspace `fc266712`, app `cfb4132`.
 
+**Result.** App `55aab7d`: speed measure built (reported only) and shown in the report, command
+and Test results page; the silent driver-held parcel was already a no-action clock case, now
+tested. Offline tests 3,293 pass plus the known "Other" failure. No paid run.
+
 ## September operational evaluation, task 5 of 6 — record, 2026-11-28 (Moustafa)
 
 Ranked eight benchmark families and paired historical continuations, including warehouse re-entry, progressing 48-hour watches and separate forward/reverse outcomes. Specified evidence, withheld suffixes and pass criteria without changing any story.

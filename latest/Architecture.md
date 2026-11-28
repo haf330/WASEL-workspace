@@ -7,6 +7,14 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Scorecard speed and the silent driver-held clock (2026-11-28, proposal 6).** App `55aab7d`:
+`runner.speed` reads each try's record for story-clock hours from the case opening to the first
+agreed plan, first report, first decision and close; `scoring.speed_result`/`speed_totals` show it
+per story and across stories in `report.md`, the command output and the Test results run page.
+Reported only, never gating. The existing no-action clock already opens a case for a parcel silent
+72 hours with a driver (status-blind, from the last step); now covered by a test. 72 hours is
+WASEL's working assumption (T009).
+
 **Delay triage (2026-11-28, owner option A).** App `cfb4132`: `investigation/triage.py` reads the
 low-risk table `investigation/delay_risk.json` in code. A first delay labelled Request Postpone,
 سيتم توصيله في المرة الثانية or Transfer gets a quiet `DelayWatch` (`quiet: true`, no sources)

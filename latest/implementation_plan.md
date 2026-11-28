@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Speed measure and silent driver-held parcels (2026-11-28, proposal 6).** App `55aab7d`. The
+scorecard now reports story-clock hours to an agreed plan, the first manager report, a decision
+and the close, per story and across stories; no threshold (not an owner policy). A parcel silent
+72 hours with a driver already opens a no-action clock case; a test now proves it. Offline tests
+only (3,293 pass, the known "Other" failure); no paid run, so no speed figures for agent 0.1 yet.
+
 **Delay triage (2026-11-28, owner "Yes, build it", option A).** App `cfb4132`. A low-risk
 first delay (Request Postpone, سيتم توصيله في المرة الثانية, Transfer) is watched quietly for 48
 hours with no questions; everything else, unknown labels and second delays are investigated at

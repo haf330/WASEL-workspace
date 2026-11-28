@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Scorecard speed measure; silent driver-held parcel clock — 2026-11-28 (haf330)
+
+Proposal 6 (owner "finish the list"). App `55aab7d`. Each scorecard try now records `speed`:
+story-clock hours from the case opening to the first agreed plan, first report, first decision
+and close (None if not reached). `report.md` gets a Speed table and an across-stories line
+(median and total); the command prints it; the Test results run page shows it per try.
+Reported only, never pass/fail; old saved runs show no speed. A 72-hour silent parcel with a
+driver was already a no-action clock case (the clock ignores status and holder); a test now
+covers it. No rule change. Offline tests: 3,293 pass, the known "Other" failure. Moustafa's
+stories untouched. Suggested later threshold for the owner: first report within 24 story hours.
+
 ## Delay triage: quiet 48-hour watch for a low-risk first delay — 2026-11-28 (haf330)
 
 Owner: "Yes, build it" (option A, 48 hours). App `cfb4132`. A first delay recorded as Request
