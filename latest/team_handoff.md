@@ -7,6 +7,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground calibrated to September's record — 2026-11-28 (Moustafa)
+
+App `ce3f315`. "Late parcel" now records `No Answer لم يرد` (a playbook key). "Refused cancel"
+follows the record. The route driver's `No Answer` attempt comes 23.5 h before, and the parcel
+goes back `In Warehouse`. `Request Cancel` (`لم يرد اكثر من مرة`) is entered under the office
+system holder 0.5 h before the merchant's rejection. Rejections are polled before delays, so
+the code should open one rejection case and attach the old delay to it. I read this in the
+code; it was not run with a coordinator. Earlier story steps and the driver chat stay visible
+after the lease, and busy drivers are found past the system holder. Background `MOVES` use
+September step shares (Transfer and Canceled added; hours compressed). `DELAY_REASONS` and
+`CANCEL_REASONS` are weighted company labels. COD prices use USD percentiles. All
+aggregates; people stay invented (GA5). The local demo keeps its single-step cancel.
+`deploy/playground*` regenerated unchanged. 44 offline tests pass (sign-in/playground,
+deployment, test chat); no paid calls. Not yet checked with a paid play through the
+playground.
+
 ## Approval scope and authorized timing changes verified offline — 2026-11-28 (Moustafa)
 
 App `d89e96a` (M221): `_after_report` now rejects manager replies referencing a superseded

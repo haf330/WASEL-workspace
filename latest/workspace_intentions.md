@@ -20,6 +20,12 @@ No paid calls, no workbook rows in either repository, no story or coordination-r
 keep the `uv.lock` deletion and the untracked 2026-11-27 run folders. Workspace `8bfa8e89`,
 app `d89e96a`.
 
+Result: app `ce3f315` implements both stories, calibrated background moves, reasons and USD
+prices, README and `docs/service.md` notes. 44 offline tests pass. The regenerated deploy files
+are unchanged. Not verified: a paid play through the playground. Hours stay compressed for the
+demo. An accidental `uv run` re-created `uv.lock`, so I reset the venv to the committed lock and
+deleted the file again; its unstaged deletion is preserved.
+
 ## Bind approvals to their plans and keep authorized timing changes — intention, 2026-11-28 (Moustafa)
 
 Owner approved fixing approval attribution and independent changes within existing
