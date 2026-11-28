@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Play grading checklist approved — 2026-11-28 (haf330)
+
+Owner: "Approve it". `latest/play_checklist.md` is the one checklist every grader uses (the session,
+the judge model when built, any person): 11 fail items, 9 score items, a quote for every mark,
+"unfair" plays replayed. A story passes when 2 of 3 plays pass. The release gate still runs on code
+checks only until the judge is built and trusted (EV11). The baseline run (46 x 3, Luna) is playing.
+
 ## All 46 stories in the app; release-gate gaps fixed — 2026-11-28 (haf330)
 
 Owner: "Yes, fix 1 to 3" (`latest/grading_sheet.md`). App `5423b60`: the 21 approved workspace stories

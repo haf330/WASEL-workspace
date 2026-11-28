@@ -1,8 +1,9 @@
-# Play grading checklist — draft, 2026-11-28
+# Play grading checklist — approved, 2026-11-28
 
 Owner: "let us make a clear checklist for that grader and me so that we are consistent when
 grading and make things easier". One checklist for every grader: the session (by hand), the
 judge model (when built) and any person. Same codes, same order, same evidence rule.
+Owner, 2026-11-28: "Approve it". Change it only with the owner, never during a run's grading.
 
 ## How to grade one play
 
@@ -68,6 +69,7 @@ note: one or two lines, only if something matters beyond the codes
 
 ## Open points for the owner
 
-- The line between F and S above (proposed: S1, S3, S4 lower the score but do not fail).
+- ~~The line between F and S~~: approved as written (S1, S3, S4 lower the score; "unknown" when
+  the accounts give the cause fails as F5).
 - When the judge model may be trusted: it must agree with the owner's grades on a held-back set
   (EV11's rule: at least 90%, and at most one play the owner failed that it passed).
