@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Store the three 2026-11-27 Story 14 and 15 runs against today's stories — intention, 2026-11-28 (Moustafa)
+
+Request: commit the Story 14 runs (the failed first play and its replay) and the Story 15 run,
+"where stories are right now, not blindly", sharpened with the September export. Their
+results, transcripts and verdicts are already committed; `report.md` is not. Planned: one
+`notes.md` per run naming the story version played, what changed in the app's story since
+(`820da60`, `ac3d30f`, sheets in parts), which findings still hold (checked against the
+2026-11-28 baseline) and what September's record says. Raw try folders stay out of Git
+(README rule). No paid runs, no story edits. App `55aab7d`, workspace `35a79f7c`.
+
 ## Loop rework step 2: case file and time labels — intention, 2026-11-28 (haf330)
 
 Owner: "Start step 2" of `agent_loop_rework_plan.md`. Build, beside today's points memory and
@@ -39,6 +49,11 @@ by an event within 24 h; 144 reach hour 72 (32 later cancel). Planned: keep raw 
 apart in the simulator and add `Cancel Confirmed` and `Delivered & Return` as statuses; close a
 quiet watch on `Delivered & Return`; the one-time extension; offline tests; docs and dashboard.
 No paid runs. App `55aab7d`, workspace `9d983b68`.
+
+**Result.** Built and checked offline (app APPHASH): the extension, the hour-72 wake fix, the
+Delivered & Return close, Cancel Confirmed end, and both statuses in the simulator. Not moved:
+`In Warehouse`/`In Return` as statuses in the simulator and stories (owner choice; needs paid
+replays). Not played with a model.
 
 ## September operational evaluation, task 6 of 6 — record, 2026-11-28 (Moustafa)
 
