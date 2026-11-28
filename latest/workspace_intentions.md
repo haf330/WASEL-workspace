@@ -18,6 +18,12 @@ owner policy). (b) Check whether a driver-held parcel silent 72 hours already op
 assumption (T009 unanswered); stop if it needs design. Moustafa's seven stories untouched; no
 paid runs. Workspace `fc266712`, app `cfb4132`.
 
+## September operational evaluation, task 5 of 6 — record, 2026-11-28 (Moustafa)
+
+Ranked eight benchmark families and paired historical continuations, including warehouse re-entry, progressing 48-hour watches and separate forward/reverse outcomes. Specified evidence, withheld suffixes and pass criteria without changing any story.
+
+**Task 6 of 6 — intention.** Quantify recorded work and calendar exposure, identify bounded opportunities for operational independence, design a net staff-work comparison, and verify and publish the completed research report. Application `cfb4132`, workspace parent `148ccf7d`.
+
 ## September operational evaluation, task 4 of 6 — record, 2026-11-28 (Moustafa)
 
 Replayed 7,057 eligible first delays and the newly published three-label quiet-watch policy (app cfb4132). Reconciled prior cohort discrepancies, compared 24/48/72-hour horizons, and measured usable lead time without assigning recoveries.
