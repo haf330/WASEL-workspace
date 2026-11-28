@@ -7,6 +7,23 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Cast uses the company's real branch names — 2026-11-28 (haf330)
+
+Proposal 3 of the order export study is done (owner: "finish the list"). Cast branches are now
+named for the real branch that serves each area: `beirut` → Beirut Main, `jounieh` → Zouk (next
+to Jounieh, in Keserwan), `zahle` → Riyaq (the Bekaa branch, near Zahle), `saida` → Ghaziyeh
+(just south of Saida; Jiyeh is further north on the coast), `tripoli` → Tripoli. Branch ids
+follow (`branch-beirut-main`, `branch-zouk`, `branch-riyaq`, `branch-ghaziyeh`); the line and
+system holder references now use the id. Sheet keys, people and `synthetic:` references are
+unchanged, so every story still loads. Ein Remene and the warehouse names (Keserwan, Chouf,
+El Nabatieh, Sour) are not in the cast yet; add one when a story needs it. Not played. App
+`af188ea`: 3,230 offline tests pass, 1 known failure; all 60 stories pass `check_story.py`.
+
+For Moustafa: nothing breaks. `unclear-pickup-himself` says "the Beirut warehouse" as the
+collection place while the record now says "Beirut Main branch"; Beirut is a real warehouse
+name, so it reads fine, but you may want "the Beirut Main branch". Your other six stories name
+no branch in their text.
+
 ## Story timelines match the company record — 2026-11-28 (haf330)
 
 Proposal 2 of the order export study is done (owner: "finish the list"). In every rejected-

@@ -88,7 +88,8 @@ Other gaps:
    rejected-cancellation story puts the cancel request about a day after the attempt, under the
    office's `system` holder, after the parcel is back in the warehouse, except Moustafa's
    `rejected-cancel-held-at-customer-request` and `rejected-cancel-complete-reason-fast-report`
-   (his to convert) and `parcel-never-with-driver` (open product question in the handoff).
+   (his to convert) and `parcel-never-with-driver` (open product question in the handoff). **Branches (2026-11-28, app `af188ea`):** the cast uses
+   Talabetak's real branch names (Beirut Main, Zouk, Riyaq, Ghaziyeh, Tripoli).
 
 ## Every story
 

@@ -17,6 +17,11 @@ stay. Fix story text that names a branch, and any town that does not fit its bra
 seven stories are left to him. Offline tests only; no paid runs or plays. Workspace `b9d79e57`,
 app `ac3d30f`.
 
+Result: the cast now names Beirut Main, Zouk, Riyaq, Ghaziyeh and Tripoli branches (ids follow;
+keys and people unchanged). Only one story named a branch (clock-waiting-scheduled-transfer,
+now the Riyaq branch); every story's towns already fit its branch. All 60 stories pass the
+offline cast check; 3,230 tests pass, 1 fails, the known "Other" coverage test. App `af188ea`.
+
 ## Make story timelines match the company record — intention, 2026-11-28 (haf330)
 
 Proposal 2 of the order export study (owner: "finish the list"). In stories that start from a

@@ -22,8 +22,10 @@ steps exactly.
 
 Read `WASEL/src/wasel_runtime/evaluation/cast.json`. It holds:
 
-- **branches** `beirut` (Beirut warehouse), `jounieh`, `zahle`, `saida`, `tripoli`, each with a
-  manager and a staff contact;
+- **branches**, keyed by the area they serve and named after Talabetak's real branches
+  (2026-11-28): `beirut` (Beirut Main branch), `jounieh` (Zouk branch), `zahle` (Riyaq branch),
+  `saida` (Ghaziyeh branch), `tripoli` (Tripoli branch), each with a made-up manager and staff
+  contact. In story text call a branch by its real name; towns stay as delivery places;
 - **drivers** `rami` and `walid` (Beirut), `elie` (Jounieh), `hadi` (Zahle), `hassan` (Saida),
   `omar` (Tripoli);
 - **merchants** `lina`, `beit`, `techcorner`;
