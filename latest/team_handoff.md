@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## First play of the five sheets in parts — 2026-11-28 (haf330)
+
+Owner: "Yes, play the 5". One try each, about USD 0.13; code checks 2 of 5. Notes in
+`experiments/scorecard/runs/2026-11-28-people-parts/notes.md`. Stalls are gone and later events
+stay hidden until due. Still wrong: the story's customer line leaks future events (code gap), one
+conversion put held-back facts in `knows`, and two unclear manager/merchant replies. Not fixed yet.
+
 ## Played people: sheets in parts, five stories converted — 2026-11-28 (haf330)
 
 First part of the loop rework (owner: start with the played people). App `0dfec61`: a sheet may
