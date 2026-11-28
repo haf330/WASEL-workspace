@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Three decision-story suggestion gaps filled — 2026-11-28 (Moustafa)
+
+App `28368d8` adds first-report suggestion entries to `rejected-cancel-held-at-customer-request`,
+`system-driver-messages-fail` and `unclear-pickup-himself`. They cover a branch dispatch from noon,
+a branch call to the driver before the customer's cutoff, and approval for a named warehouse
+pickup. Offline checks verified the delta and complete suggestion coverage for the 26
+decision-to-close stories. No plays. The owner still has the three manager-story choices.
+
 ## Played-people fixes after two replays — 2026-11-28 (haf330)
 
 App `9bacc83` and `399fa43`: a story's customer part may have timed events (a call never tells the

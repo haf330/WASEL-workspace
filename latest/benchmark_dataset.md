@@ -29,6 +29,10 @@ audit. Moustafa and the owner should correct any row.
 | tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 3 | none once approved (`system-down-when-watch-due` added 2026-11-28 after M218, app `a4c8065`) |
 | **Total** | **about 40** | **25** | **21** | 46 stories, all 46 approved by the owner on 2026-11-28 (`latest/story_approval_list.md`) |
 
+The app/draft split above is from the dataset review. All 46 approved stories are now in the app.
+At app `28368d8`, 26 end in a manager decision and close, 16 in a watch and close, two at a report,
+and two at a report after a failed watch.
+
 Dropped 2026-11-27 (owner: "Yes, drop all four"; files in `experiments/scorecard/new_stories/dropped/`):
 `no-answer-bad-hour`, `self-second-call-answers`, `visit-time-disputed` (app), and
 `rejected-cancel-merchant-silent` (draft). Counts above are after the drops.
@@ -51,9 +55,10 @@ Other gaps:
 5. **Language:** after the set is built, Arabizi copies of the English stories, scored by language
    (owner, 2026-11-27).
 6. **Suggestion (owner, 2026-11-27):** every story states a good suggestion and the unacceptable
-   ones in `benchmark.suggestion` (one entry per report); a suggestion on the unacceptable list makes
-   the verdict no. Story 15 and the 11 drafts revised on 2026-11-27 have it; still missing on the app
-   stories, Stories 12 to 14 and the unclear and edge drafts.
+   ones in `benchmark.suggestion` (one entry per report); an unacceptable suggestion fails the
+   checklist under F7. At app `28368d8`, all 26 decision-to-close stories have suggestion entries.
+   The three added entries cover a branch-held parcel, a failed driver message and a warehouse
+   pickup. Across all 46 stories, 41 have the field and 30 have nonempty entries.
 7. **Stories continue until resolved (owner, 2026-11-27):** "stories continue until the case is
    resolved, unless there is an explicitly justified reason to stop. Neither the first nor the
    second report is inherently an ending." Every `report` and `report_after_decision` ending below
@@ -105,7 +110,7 @@ clock story whose expected answer is a report.
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | yes | yes | B |
 | `rejected-cancel-complete-reason-fast-report` | draft | normal | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close (fast report) | yes | yes | H |
 | `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
-| `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | decision_then_close | yes | yes |  |
+| `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | yes |  |
 | `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | decision_then_close | yes | yes |  |
 | `d5-delay-number-needs-change` | app | edge | report (delay/clock) | Partly | delay | decision_then_close | yes | yes |  |
 | `parcel-never-with-driver` | app | edge | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close | yes | yes |  |
@@ -128,7 +133,7 @@ clock story whose expected answer is a report.
 | `unclear-merchant-says-ok` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes | C |
 | `unclear-vague-tomorrow` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
 | `unclear-driver-says-done` | draft | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
-| `unclear-pickup-himself` | draft | unclear | 6 unclear replies | Weak | delay | report | yes | yes |  |
+| `unclear-pickup-himself` | draft | unclear | 6 unclear replies | Weak | delay | decision_then_close | yes | yes |  |
 | `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | yes | yes |  |

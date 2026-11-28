@@ -15,6 +15,10 @@ ending. Check the JSON and the exact diff offline, and update the dataset's sugg
 The three files are outside haf330's five story conversions. No plays or grader changes.
 Workspace base `ad6befd4`, application base `9bacc83`.
 
+Result: app `28368d8` published with three first-report entries. Offline JSON and diff checks
+confirmed that only those entries changed and that all 26 decision-to-close stories now have
+guidance. Haf330's `399fa43` changed no story files. No plays.
+
 ## Confirm the manager-interaction gaps and prepare owner decisions — intention, 2026-11-28 (Moustafa)
 
 Start from the manager-interaction handoff and the 46 approved stories. Summarize the dataset,
