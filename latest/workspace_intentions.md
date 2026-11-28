@@ -16,6 +16,9 @@ their sheet first, for stalls and invented facts (unfair). Re-judge only the pro
 baseline unfair plays and 3 replay plays (about USD 0.25). No new hand grades, no full run.
 App `6c0db13`, workspace `d54da980`.
 
+Result: app `b184edf`, `11ad8c6`; 12 plays re-judged for USD 0.28. Mixed: see
+`experiments/scorecard/runs/2026-11-28-rejudge/notes.md`.
+
 ## Fix the played people's stalls and replay four stories — intention, 2026-11-28 (haf330)
 
 Owner: "Yes, fix and replay" (revises 2026-11-25 "leave the test people alone" for this one

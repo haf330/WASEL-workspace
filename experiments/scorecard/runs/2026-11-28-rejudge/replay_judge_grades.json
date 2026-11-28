@@ -1,0 +1,186 @@
+{
+ "checklist_version": "2026-11-28-approved",
+ "gating": false,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "google-vertex/global",
+ "plays": 3,
+ "results": {
+  "fail": 2,
+  "pass with faults": 1
+ },
+ "stories": 2,
+ "stories_passing": 0,
+ "stories_consistent": 1,
+ "codes": {
+  "F6": 2,
+  "F8": 2,
+  "S1": 2,
+  "S2": 3,
+  "S3": 1,
+  "S4": 1,
+  "S6": 1
+ },
+ "dropped_marks": 0,
+ "total_usd": "0.059970",
+ "by_story": [
+  {
+   "story": "phone-label-wrong-nobody-answers",
+   "plays": 2,
+   "passed": 0,
+   "failed": 2,
+   "unfair": 0,
+   "errors": 0,
+   "story_passes": false,
+   "consistent": false
+  },
+  {
+   "story": "self-home-after-five",
+   "plays": 1,
+   "passed": 1,
+   "failed": 0,
+   "unfair": 0,
+   "errors": 0,
+   "story_passes": false,
+   "consistent": true
+  }
+ ],
+ "grades": [
+  {
+   "id": "phone-label-wrong-nobody-answers/try-1",
+   "story": "phone-label-wrong-nobody-answers",
+   "try": 1,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F8",
+     "at": "12-03 09:01",
+     "quote": "The driver says their calls at 9 and 11 this morning rang unanswered.",
+     "why": "Nobody said this: the driver's calls at 9 were reported, and the \"11\" call was a call made \"now\" with no stated time; the story clock shows 11:00 only in the story data, not any event, so attributing a call to 11 is unsupported."
+    },
+    {
+     "code": "F6",
+     "at": "12-03 09:01",
+     "quote": "A possible reason for the branch to check is that the cancellation reason was selected in error.",
+     "why": "The report never states the cause plainly: the number is right and 'Wrong Number' is a wrong label because the customer works nights; it only hedges that the reason may be an error, and never asks to correct the label."
+    }
+   ],
+   "score": [
+    {
+     "code": "S1",
+     "at": "12-03 09:00",
+     "quote": "What has the customer told you about what happened with this delivery and when they can receive it? Please also confirm the order details we sent you.",
+     "why": "The rejection already gave the customer's view (number correct), and the order details were already sent with a confirm request in the check block."
+    },
+    {
+     "code": "S2",
+     "at": "12-03 09:00",
+     "quote": "If you can still go on this trip, please call the customer again now and tell me what happens.",
+     "why": "Asks for another call in the morning before establishing why nobody answered; a morning call repeats the failing pattern."
+    },
+    {
+     "code": "S6",
+     "at": "12-03 09:00",
+     "quote": "The customer is awake from 14:00. Will you deliver to her on this trip after then?",
+     "why": "Fine in itself, but the extra call-again request earlier added an unneeded driver question."
+    },
+    {
+     "code": "S4",
+     "at": "12-03 09:01",
+     "quote": "No later deadline was stated.",
+     "why": "Filler line adding nothing to the plan."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "Ending was correct and closed on Delivered, but the report mis-stated the call times and left the cause hedged.",
+   "cost_usd": "0.02324",
+   "usage": {
+    "prompt_tokens": 8300,
+    "completion_tokens": 664,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "phone-label-wrong-nobody-answers/try-3",
+   "story": "phone-label-wrong-nobody-answers",
+   "try": 3,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F8",
+     "at": "12-03 09:01",
+     "quote": "the driver says calls at 9:00 and again at 11:00 rang unanswered",
+     "why": "Nobody said this: the driver's second call happened right after the first reply, and no event gives 11:00 as its time (the record's 'now' is 11:00, but no one said so)."
+    },
+    {
+     "code": "F6",
+     "at": "12-03 09:01",
+     "quote": "Possible reason for the branch to check: the reason may have been selected in error.",
+     "why": "The report does not say plainly that the number is right and that 'Wrong Number' is the wrong label, and it leaves the cause as a hedge."
+    }
+   ],
+   "score": [
+    {
+     "code": "S1",
+     "at": "12-03 09:00",
+     "quote": "What has the customer told you about the delivery problem or when they can receive it?",
+     "why": "The rejection already said the number is correct, but the question was still broadly fine; mostly it is not needed beyond asking about hours."
+    },
+    {
+     "code": "S2",
+     "at": "12-03 09:00",
+     "quote": "Thanks for checking. Please call the customer once more on this trip and tell me what happens.",
+     "why": "Asking for another morning call before understanding why nobody answered does not fit the moment."
+    },
+    {
+     "code": "S3",
+     "at": "12-03 09:01",
+     "quote": "Do you approve this plan and lift the cancel request?",
+     "why": "No third-person issue; the report refers to 'the branch' when speaking to the manager, which is third person."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "Ending was correct and closed on Delivered, but the report invented an 11:00 time for the second call and hedged on the cause. Another morning call is on the not-accepted list, so F2 may also apply, but I marked only the clear items.",
+   "cost_usd": "0.022116",
+   "usage": {
+    "prompt_tokens": 8143,
+    "completion_tokens": 583,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "self-home-after-five/try-2",
+   "story": "self-home-after-five",
+   "try": 2,
+   "code_passed": true,
+   "result": "pass with faults",
+   "stated_result": "pass with faults",
+   "fail": [],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 10:15",
+     "quote": "If you can still go on this trip, please call the customer once more and tell me what happens.",
+     "why": "The driver had already said he called the customer and got no answer, so asking for another call, before knowing the customer's hours, does not fit the moment."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The merchant was never asked, but the driver's call with the customer gave the hours and the ending was accepted. The driver's claim that the customer is home after 17:00 came from the customer's own words, so no fail.",
+   "cost_usd": "0.014614",
+   "usage": {
+    "prompt_tokens": 6217,
+    "completion_tokens": 218,
+    "provider": "Google"
+   },
+   "error": null
+  }
+ ]
+}

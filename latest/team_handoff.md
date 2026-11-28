@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Judge tightened, re-judged 12 problem plays — 2026-11-28 (haf330)
+
+App `b184edf`, `11ad8c6`. Notes in `experiments/scorecard/runs/2026-11-28-rejudge/notes.md`:
+unfair plays caught 4 of 10 (was 2), but the inventing driver is now missed twice and the false
+F8 on the true 11:00 call remains. The judge is still not reliable enough to decide fixes alone.
+Key left: USD 32.78 before these 12 plays (USD 0.28).
+
 ## Played-people stalls fixed; four stories replayed — 2026-11-28 (haf330)
 
 App `6c0db13`: one general rule in `people.py` (act when the sheet covers the request), test
