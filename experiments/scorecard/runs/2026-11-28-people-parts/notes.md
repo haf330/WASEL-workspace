@@ -30,3 +30,20 @@ read against their sheet; no judge run.
 - refused-both-firm: asked the merchant twice to "agree" after she gave the customer's time.
 - rejected-cancel-decided-attempt-fails: sent the Branch Manager the order-details check; asked the driver to go back right away.
 - parcel-never-with-driver: told the driver and merchant "No delivery attempt has been specified".
+
+## Replay after the two fixes — 2026-11-28
+
+Owner: "Yes, fix and replay". App `9bacc83`, one try each, about USD 0.05 (agent USD 0.044).
+Plays in `scratch/people-parts-fix-20261128/`. Code checks: rejected-cancel-decided-attempt-fails
+passes, parcel-never-with-driver fails (ending).
+
+- **Customer's future hidden on the call:** Thursday's call now gives only Jad's hours.
+- **Held-back facts work:** the evasive driver admitted the parcel never left the warehouse only
+  when asked "Did the parcel physically leave the warehouse with you?".
+- **Manager decisions right:** Friday, then Saturday after the failed attempt; no "already approved".
+- **New leak (code gap):** on Friday at 18:39 the driver, not asked to call, said "Jad came back
+  around 18:35 and messaged the shop; he wants delivery Saturday after 17:00". Cause: once a call
+  is done, its "already done" line shows the customer's side as it is *now*, not as it was when
+  he called. Fix: keep what each done item gave at the time, and let a call be made again.
+- **parcel-never-with-driver ends stuck:** after WASEL told the manager the driver's confirmation,
+  the manager sent nothing (likely a null reply), so the case never reached a decision.
