@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Review concurrent manager reply attribution — intention, 2026-11-28 (Moustafa)
+
+Review linked, ambiguous unlinked, and superseded-plan approvals against M117, code, and
+existing offline tests. Check WhatsApp reply-to and benchmark coverage, then draft one plain
+card for owner approval. No plays, WASEL or grader changes, or edits to haf330's stories.
+Workspace `87fc6ecf`, app `cf61495e`.
+
 ## Convert the approved “Ok, sort it out” card — intention, 2026-11-28 (Moustafa)
 
 Owner approved the card. Add one approved story covering a single report, a concrete Friday
