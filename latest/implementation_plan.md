@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Loop rework step 2: case file and time labels (2026-11-28).** Built beside today's agent and
+not used by it yet (see Architecture). Offline tests rebuild the file from a recorded
+points-design case. Next: step 3, tools and gates.
+
 **Coordination agent loop rework (2026-11-28, owner approved).** Plan:
 [agent_loop_rework_plan.md](agent_loop_rework_plan.md). One case agent per order with built-in
 tool calling, a code-kept case file, about 11 goals with reasons instead of about 190 rules,

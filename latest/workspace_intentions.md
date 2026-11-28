@@ -34,6 +34,10 @@ code). New module only; no edits to `investigation/agent.py`, `triage.py` or the
 which Moustafa's quiet-watch work is changing. Offline tests rebuild the file from recorded
 cases. No paid runs. App `55aab7d`, workspace `d71d9998`.
 
+Result: app `d811f50`. `coordination/case_file.py`, `time_labels.py`, `usual_times.json`;
+15 new offline tests pass; full suite 3,308 pass, 1 known failure (the "Other" story label).
+Not used by any agent yet. Next: step 3, tools and gates.
+
 ## Loop rework step 1: rule table and goals — intention, 2026-11-28 (haf330)
 
 Owner: "start step 1". List every instruction the current points-design agent receives

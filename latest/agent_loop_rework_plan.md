@@ -166,7 +166,8 @@ paid run with its cost stated first, single runs read one by one.
    [agent_loop_rules_and_goals.md](agent_loop_rules_and_goals.md). The 190-rule table and the full goal list, reviewed
    by the owner. Done = owner approves both.
 2. **Case file and time labels.** Built beside today's points memory, from the same records.
-   Done = offline tests rebuild the file from recorded cases.
+   Done = offline tests rebuild the file from recorded cases. Done 2026-11-28: `coordination/case_file.py`,
+   `time_labels.py`, 15 offline tests.
 3. **Tools and gates.** Send-message, plans, decisions, watches, pace limits, resumable wakes,
    mid-wake events. Done = offline tests with a scripted model cover each gate and failure.
 4. **Instructions and skills.** Charter, reason and stage guides, examples. Done = owner reads

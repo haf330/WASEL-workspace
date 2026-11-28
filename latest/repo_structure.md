@@ -6,6 +6,11 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Loop rework step 2 (2026-11-28): `wasel_core/coordination/case_file.py` (the case file),
+`time_labels.py` and `usual_times.json` (time labels); `tests/integration/test_case_file.py`,
+`tests/unit/test_time_labels.py`. Workspace: `latest/agent_loop_rework_plan.md`,
+`latest/agent_loop_rules_and_goals.md`.
+
 Delay triage (2026-11-28): `wasel_core/coordination/investigation/triage.py` (risk rule, quiet
 watch, `OLD_LABELS`) and `delay_risk.json` (the low-risk labels, 48 hours);
 `tests/unit/test_delay_triage.py`, `tests/integration/test_delay_triage_paths.py`.

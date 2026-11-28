@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Loop rework step 2: case file and time labels — 2026-11-28 (haf330)
+
+App `d811f50`: `coordination/case_file.py` builds the new agent's working memory from saved
+records (rebuildable, writes nothing); `time_labels.py` with `usual_times.json` gives plain time
+words and "within / longer than usual" labels without showing the numbers. Not used by any agent
+yet; today's investigator, triage and simulator untouched. 15 new offline tests; full suite 3,308
+pass, 1 known failure ("Other" story label). No paid runs. Next: step 3, tools and gates.
+
 ## Loop rework step 1 done: goals and rule table — 2026-11-28 (haf330)
 
 Owner approved [agent_loop_rules_and_goals.md](agent_loop_rules_and_goals.md): 11 goals with

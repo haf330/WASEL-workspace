@@ -7,6 +7,17 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case file and time labels (2026-11-28, loop rework step 2).** `coordination/case_file.py`
+builds the new case agent's working memory from saved records on every read (rebuildable, no
+writes): company steps with Beirut time and "how long ago", each person's whole conversation
+(only long cases drop the oldest uncited lines), their state, silence and message-pace counts,
+facts with their source message, a question log with the reply each message expects, numbered
+plans that go out of date when the record moves, pending timers, the agent's latest note, earlier
+cases on the order, and what changed since the last wake. Older cases contribute settled points
+as facts. `coordination/time_labels.py` turns September aggregates in `usual_times.json` into
+plain "within / longer than usual" labels; the agent never sees the numbers. Not used by any
+agent yet; today's investigator is unchanged. Plan: `agent_loop_rework_plan.md`.
+
 **Scorecard speed and the silent driver-held clock (2026-11-28, proposal 6).** App `55aab7d`:
 `runner.speed` reads each try's record for story-clock hours from the case opening to the first
 agreed plan, first report, first decision and close; `scoring.speed_result`/`speed_totals` show it
