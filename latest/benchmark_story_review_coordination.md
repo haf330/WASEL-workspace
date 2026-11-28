@@ -981,6 +981,22 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    and send you her exact reply" and never wrote again; the play ended at the first report. This
    looks like the known simulator gap (a person writing later on their own), not a WASEL fault.
 
+## Owner review of approval list group A, stories 1 to 4 — 2026-11-28 (haf330)
+
+Owner, on the list: (1) `address-vague`: "shouldn't this one be resolved by wasel before reporting?"
+— yes, under M190 WASEL agrees the next attempt with the people first and the manager only approves
+the plan; the manager sheet now asks for an agreed plan. (2) `twin-wrong-entrance-address-change`:
+"if the address was obtained by the driver he would go and deliver it on his own" — now the
+customer's phone is off and only the merchant knows the new address. (3)
+`d5-delay-accounts-conflict`: "reporting on such conflict is good, what the manager does then to
+resolve is not of interest to us" — back to a report ending, reason written. (4)
+`d5-delay-holder-silent`: "it being back at the branch and then reporting back after 24 hrs does not
+make sense, so here wasel should do something when a new action appeared on the system that he did
+not expect" — the story now expects WASEL to check with branch staff and report that evening.
+Gap: in the simulator a scripted step "wakes nobody by itself" (`session.company_step`), so WASEL
+only sees it at its next planned check; the product does wake an open case on an `order.changed`
+company event. Asked the owner whether scripted steps should send that event. App `19da4b2`.
+
 ## Draft fixes and the last two stories — 2026-11-28 (haf330)
 
 Owner: "do 1 and 3 using subagent for each now". Not played.
