@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Loop rework step 1: rule table and goals — intention, 2026-11-28 (haf330)
+
+Owner: "start step 1". List every instruction the current points-design agent receives
+(prompts, cards, playbooks, role limits), sort each into one bin (code gate, case file,
+tool not offered, folds into a goal, dropped with reason) and draft the full goal list with
+reasons, for owner review one by one. Output under `latest/`. Planning only: no app code
+change, no paid runs. Workspace `bd8039fc`, app `55aab7d`.
+
 ## Status/detail separation and one 24 h quiet-watch extension — intention, 2026-11-28 (Moustafa)
 
 From the September evaluation §7 items 1–2. Owner: "I support the proposal"; re-check timing
