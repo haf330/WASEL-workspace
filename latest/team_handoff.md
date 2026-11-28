@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## 15 baseline plays hand-graded for judge calibration — 2026-11-28 (haf330)
+
+`experiments/scorecard/runs/2026-11-28-baseline/hand_grades.md`: 15 plays graded by hand with
+`latest/play_checklist.md`, blind to the judge, a time and quote for every mark. 7 fail, 5 pass
+with faults, 1 clean pass, 2 unfair (refused-both-firm try-1: the merchant stalled instead of giving
+Friday after 18:00; self-home-after-five try-2: the driver never answered). Most common: F2 and F9
+(reporting or sending the driver before the plan is agreed and approved), S6 (repeat questions).
+`judge compare --human` reads the file. **Gap:** compare leaves unfair plays out, so only 13 count;
+EV11 needs 15, so two more fair plays need hand grades. No paid call; app unchanged at `cdae1ba`.
+
 ## Checklist judge built, not run — 2026-11-28 (haf330)
 
 App `cdae1ba` (new files only; stories, checks, agent and runner unchanged from `5423b60`):

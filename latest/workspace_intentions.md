@@ -24,6 +24,9 @@ look at the judge's grades. Output `experiments/scorecard/runs/2026-11-28-baseli
 readable by `judge compare --human`. No paid calls, no app or story change (app frozen at
 `5423b60`). Workspace `8e00e171`, app `cdae1ba`.
 
+Result: done, 7 fail, 5 pass with faults, 1 clean, 2 unfair; only 13 comparable, so two more
+fair plays are needed for EV11. See the handoff.
+
 ## Build the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "let's build it your strategy is good but in a new session". Build, in the app next to the
