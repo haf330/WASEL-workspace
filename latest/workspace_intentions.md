@@ -18,6 +18,12 @@ choices one question at a time, then write a short plan under `latest/` linked f
 edits in `coordination/agent.py`, `investigation/agent.py`, `memory/coordination.py`); this
 task does not touch them. No paid runs. Workspace `94e77296`, app `ce3f315`.
 
+## September operational evaluation, task 3 of 6 — record, 2026-11-28 (Moustafa)
+
+Checked the four triggers, rejection contract, actual playbook selector, simulator status vocabulary, 47 approved story files and six drafts. Documented missing source fields and distinguished the concurrent quiet-watch reservation from released behavior.
+
+**Task 4 of 6 — intention.** Challenge the previous studies' assumptions about intervention timing, mapped reasons, correction tags and triage, using decision-time prefixes and sensitivity checks. Application `ce3f315`, workspace parent `94e77296`.
+
 ## September operational evaluation, task 2 of 6 — record, 2026-11-28 (Moustafa)
 
 Scanned all orders for adjacent transitions and exceptions. Added evidence for custody ambiguity, changing reasons, normal transfers, early payment, duplicate delivery marks and rare access and channel constraints.
