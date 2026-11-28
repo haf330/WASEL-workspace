@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix the played people's stalls and replay four stories — intention, 2026-11-28 (haf330)
+
+Owner: "Yes, fix and replay" (revises 2026-11-25 "leave the test people alone" for this one
+fault). Add one general line to the played people's instructions: when asked to do something the
+sheet says they can do, do it and answer with what they learned, not "I haven't yet". No
+story-specific wording. Replay refused-both-firm, phone-label-wrong-nobody-answers,
+self-home-after-five and rejected-cancel-decided-attempt-fails (3 Luna tries each, about USD 0.15),
+judge them (about USD 0.15) and re-check stalls. App `8fe6ce8`, workspace `ad6bbf66`.
+
 ## Grade the baseline with the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "yes run the judge and start a new session for the 15 hand grades". Baseline (app `5423b60`,
