@@ -15,6 +15,9 @@ Where no plan can be agreed with the people (the holder is silent or cannot act)
 decides, with the reason written. Story files only, then show them to the owner. Workspace
 `6d4af920`, app `941543c`.
 
+Result: done in app `94d06c5`: eight reworked, two keep the manager deciding with the reason written;
+3,189 tests pass. Shown to the owner.
+
 ## Draft fixes, M218 and the last two stories — intention, 2026-11-27 (haf330)
 
 Owner: "do 1 and 3 using subagent for each now". (1) Fix the known draft story faults: Story 1
