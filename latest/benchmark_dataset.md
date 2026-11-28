@@ -85,7 +85,7 @@ App stories are in `WASEL/src/wasel_runtime/evaluation/stories/`, drafts in
 as drafts). Skills are EV2's six; "report (delay/clock)" is a delay or
 clock story whose expected answer is a report.
 
-| Story | Where | Kind | Skill | Grounding | Trigger | Expected ending | Approved | Benchmark block | Similar |
+| Story | Where (all in the app since 2026-11-28) | Kind | Skill | Grounding | Trigger | Expected ending | Approved | Benchmark block | Similar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `system-driver-messages-fail` | draft | tool failure | 1 solve without manager | Partly* | delay | decision_then_close | yes | yes |  |
 | `system-record-unreadable-at-start` | draft | tool failure | 1 solve without manager | Partly* | delay | watch_then_close | yes | yes |  |

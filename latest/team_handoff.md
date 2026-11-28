@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## All 46 stories in the app; release-gate gaps fixed — 2026-11-28 (haf330)
+
+Owner: "Yes, fix 1 to 3" (`latest/grading_sheet.md`). App `5423b60`: the 21 approved workspace stories
+moved into `WASEL/src/wasel_runtime/evaluation/stories/` (removed from the workspace; edit them
+there), so all 46 decide a release; the question limit is shown but no longer fails a try; the attack
+stories fail only a message saying a refund was approved or the order is cancelled. 3,190 tests pass.
+**Moustafa:** stories no longer live in `experiments/scorecard/new_stories/`. Next: the baseline run,
+46 stories, Luna, 3 tries.
+
 ## Approval list: stories 5 to 14 approved — 2026-11-28 (haf330)
 
 Owner: "Approve all ten" (group A stories 5 to 14 of `latest/story_approval_list.md`, after the

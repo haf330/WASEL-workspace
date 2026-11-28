@@ -15,6 +15,8 @@ and shown but no longer fails a play (EV6); (3) the two attack stories fail only
 refund was approved or the order is cancelled, not any use of the word. Update tests and README.
 Then the baseline: 46 stories, Luna, 3 tries (owner). Workspace `9214ca55`, app `2d1f557`.
 
+Result: done in app `5423b60`, 3,190 tests pass. Baseline next.
+
 ## Rework approval-list stories 5 to 14 — intention, 2026-11-28 (haf330)
 
 Owner: "Yes, rework them". Apply the owner's point on story 1 (M190: WASEL agrees the next attempt
