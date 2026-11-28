@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Build the checklist judge — intention, 2026-11-28 (haf330)
+
+Owner: "let's build it your strategy is good but in a new session". Build, in the app next to the
+wording grader, a judge that grades one saved play per model call against the approved
+`latest/play_checklist.md` (F1–F11, S1–S9, a quote for every mark, unfair plays); a command that
+lists a saved run offline and grades it only with `--live`, writing a JSON file and a short summary;
+synthetic tests with stand-in models; a ready calibration command (EV11: at least 90% agreement, at
+most one play passed that the human failed). New files only; stories, checks, agent and runner stay
+frozen at `5423b60` for the baseline. No paid calls; the owner gets the cost first. Informational,
+never gating. Workspace `73d8e18b`, app `5423b60`.
+
 ## Fix release-gate gaps 1 to 3 before the baseline — intention, 2026-11-28 (haf330)
 
 Owner: "Yes, fix 1 to 3" (`latest/grading_sheet.md`). (1) Move the 21 owner-approved workspace
