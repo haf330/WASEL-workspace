@@ -20,8 +20,9 @@ Offline tests only; no paid runs or plays. Workspace `eb71609b`, app `820da60`.
 
 Result: 14 app stories and 6 extra stories now follow the record: the parcel is booked back into
 the warehouse, then the office enters the cancel request under the new `system` holder, usually
-the next morning; earlier attempts are two days apart. Eight stories had a driver still holding
-the parcel or a "today" plan; their plans move to tomorrow's round (scripts follow). Left as they
+the next morning; earlier attempts are two days apart. Four stories with a "today" plan from a driver
+who still held the parcel now plan tomorrow's round (scripts follow); others needed only
+"yesterday" wording or a script step moved into the record (list in the handoff). Left as they
 were: Moustafa's two rejection stories, and `parcel-never-with-driver` (open product question,
 see the handoff). Offline: 3,230 pass; 1 fails, the known "Other" coverage test. App `ac3d30f`.
 
