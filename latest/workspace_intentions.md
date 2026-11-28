@@ -61,7 +61,7 @@ apart in the simulator and add `Cancel Confirmed` and `Delivered & Return` as st
 quiet watch on `Delivered & Return`; the one-time extension; offline tests; docs and dashboard.
 No paid runs. App `55aab7d`, workspace `9d983b68`.
 
-**Result.** Built and checked offline (app APPHASH): the extension, the hour-72 wake fix, the
+**Result.** Built and checked offline (app `a1eeaee`): the extension, the hour-72 wake fix, the
 Delivered & Return close, Cancel Confirmed end, and both statuses in the simulator. Not moved:
 `In Warehouse`/`In Return` as statuses in the simulator and stories (owner choice; needs paid
 replays). Not played with a model.

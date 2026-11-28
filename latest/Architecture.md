@@ -32,6 +32,12 @@ low-risk table `investigation/delay_risk.json` in code. A first delay labelled R
 before any model call: Delivered closes it in code; a new delay, a cancel request or 48 hours
 ends it and the same wake investigates, with no forced manager report. Every other delay is
 investigated at once. Competing wakes go high risk first (`case_rank`). Offline tests only.
+Revised 2026-11-28 (owner "Yes, 24 h once", app `a1eeaee`): Delivered & Return also
+closes and Cancel Confirmed also ends the watch; a new attempt (raw `Picked Up` with detail
+`To Be Delivered`) recorded at hour 48 extends the watch once by 24 h (trace
+`quiet_watch_extended`; `_followed_up` treats it as a new check time so hour 72 still wakes).
+Status and detail stay separate; the simulator also accepts `Cancel Confirmed` and
+`Delivered & Return`. Older stories still use `In Warehouse`/`In Return` as statuses.
 
 **Approval scope and authorized timing changes (2026-11-28, M221).** App `d89e96a`:
 `investigation/plan_authority.py` checks `earlier_plan_reply` in `_after_report` so a reply

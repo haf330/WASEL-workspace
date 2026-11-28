@@ -12,7 +12,8 @@ Loop rework step 2 (2026-11-28): `wasel_core/coordination/case_file.py` (the cas
 `latest/agent_loop_rules_and_goals.md`.
 
 Delay triage (2026-11-28): `wasel_core/coordination/investigation/triage.py` (risk rule, quiet
-watch, `OLD_LABELS`) and `delay_risk.json` (the low-risk labels, 48 hours);
+watch and its one 24 h extension, `OLD_LABELS`) and `delay_risk.json` (the low-risk labels,
+48 hours, the extension and the new-attempt step);
 `tests/unit/test_delay_triage.py`, `tests/integration/test_delay_triage_paths.py`.
 
 Grader access (2026-11-25, GA1–GA4): `wasel_runtime/access.py` (sessions, roles, grader

@@ -7,6 +7,24 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Quiet watch: one 24 h extension on a new attempt; status kept apart from detail — 2026-11-28 (Moustafa)
+
+Owner: "Yes, 24 h once" (September evaluation §7 items 1–2). App `a1eeaee`. When the 48 h quiet
+watch ends and a new attempt is recorded (raw `Picked Up` with detail `To Be Delivered`, note
+removed), the watch runs 24 h more, once per case, then investigates at hour 72. Delivered &
+Return now closes the watch; Cancel Confirmed ends it; a `Picked Up` step with detail `Delayed`
+is not a delay. Fixed on the way: without it, the timer counted the hour-48 wake as the
+follow-up and never woke the extended watch again (`_followed_up` now treats
+`quiet_watch_extended` as a new check time). The simulator accepts `Cancel Confirmed` and
+`Delivered & Return`. `delay_risk.json` is read as UTF-8. Evidence (one month, instant-feed
+replay): of 386 orders with a redispatch at hour 48, 242 settle by an event within 24 h and 144
+reach hour 72 (32 later cancel). Offline: 353 tests in the 16 affected files pass; no story
+changed; no paid runs; not played with a model.
+
+Open for the owner: the simulator and about 30 approved stories still record warehouse and
+return custody as statuses (`In Warehouse`, `In Return`), while the real export puts them in
+`Picked Up` detail. Moving them would change model inputs and needs paid replays.
+
 ## Loop rework step 2: case file and time labels — 2026-11-28 (haf330)
 
 App `d811f50`: `coordination/case_file.py` builds the new agent's working memory from saved

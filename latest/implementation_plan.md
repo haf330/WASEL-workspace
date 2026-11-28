@@ -34,6 +34,9 @@ hours with no questions; everything else, unknown labels and second delays are i
 once. Verified offline (unit risk table and a test per path: Delivered, new delay, cancel request,
 timeout); no approved story opens on a low-risk first delay, so none changes. Two drafts updated.
 Not played with a model; the downstream investigation is unchanged.
+Revised 2026-11-28 (owner "Yes, 24 h once"): one 24 h extension (app `a1eeaee`) when a new attempt is recorded
+at hour 48, Delivered & Return closes, Cancel Confirmed ends; offline path tests only. Open:
+moving the simulator and stories to the real `Picked Up` + detail shape for warehouse and return.
 
 **Approval scope and authorized timing changes (2026-11-28, M221).** App `d89e96a` binds
 manager approvals to the pending plan (`_after_report` rejects replies pointing to an
