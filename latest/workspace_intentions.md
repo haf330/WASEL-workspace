@@ -14,6 +14,12 @@ coordinating a revised delivery after initial approval. Distinguish ordinary sch
 from a new branch assignment and distinguish approval records from operating authority.
 Review only. Workspace `52eb138e`, app `96445528`.
 
+Result: existing WASEL policy requires renewed acceptance for post-decision changes.
+The evidence supports keeping branch reassignment separate from scheduling within an
+authorized attempt. The staged Tripoli failure shows a false approval record and does
+not establish a need for a second approval of every timing change. Four offline checks
+passed. No decision revision or implementation agreed in this review.
+
 ## Run the approved concurrent manager report check offline — intention, 2026-11-28 (Moustafa)
 
 Owner: “go on”. Build and run a test with three Tripoli orders in one manager thread,

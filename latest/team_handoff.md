@@ -7,6 +7,21 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Revised dispatch authority reviewed — 2026-11-28 (Moustafa)
+
+M142 and the early replacement-time decision currently send changes after a manager
+decision back for acceptance. M130/M180 already allow watching a customer-agreed later
+attempt in an ordinary delay when no branch action or report is due. The Tripoli card
+changes the named driver as well as the time while the parcel is at the warehouse.
+The agreement establishes feasibility; branch assignment remains with the manager under
+current policy. T009 leaves the real delegation limits open. The offline failure
+establishes that an old reply can be recorded against the wrong proposal.
+
+Recommendation for review: allow coordination within the scope already authorized,
+and ask for a new decision only when the revised action is outside that scope. Keep
+accurate decision attribution even when an authorized change can proceed independently.
+App `96445528`. Four existing offline checks passed. No policy or app edit.
+
 ## Concurrent manager report check run offline — 2026-11-28 (Moustafa)
 
 App `9644552` adds the test for [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md).
