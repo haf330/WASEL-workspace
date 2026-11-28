@@ -17,6 +17,10 @@ systems split agents, feed instructions and context, keep state and memory, make
 reduce invented facts, and evaluate agents. Output: a sourced report in `latest/research/`. No app
 change. App `11ad8c6`, workspace `803ba602`.
 
+Result: `latest/research/agent_loop_design_research_2026-11-28.md` (six sourced note files beside it).
+Main answer: one case agent per order that decides and writes in one turn, a code-kept case file,
+goals with reasons instead of about 200 rules, hard rules and approvals enforced in code. No app change.
+
 ## Tighten the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "tighten but do not make that large run, make only these that we had isues with, the

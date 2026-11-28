@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Research for the agentic-loop rework — 2026-11-28 (haf330)
+
+Owner: the whole loop needs rework, but only after detailed research. Report:
+`latest/research/agent_loop_design_research_2026-11-28.md` (notes in
+`agent_loop_design_notes_2026-11-28/`). It recommends one case agent per order (decide and write
+in the same turn), a case file kept by code (facts with sources, questions asked, plan versions and
+approval, what changed), 10-20 goals with reasons plus a few examples instead of about 200 rules,
+approval and other hard limits enforced in code, time worked out in code, per-failure yes/no judges
+that quote evidence, and simpler played people with a fairness check. Most fixes rest on vendor
+guidance, not trials; nothing published covers a multi-party, multi-day agent. No app change yet.
+
 ## Judge tightened, re-judged 12 problem plays — 2026-11-28 (haf330)
 
 App `b184edf`, `11ad8c6`. Notes in `experiments/scorecard/runs/2026-11-28-rejudge/notes.md`:
