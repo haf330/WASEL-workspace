@@ -15,6 +15,15 @@ Owner: "yes run the judge and start a new session for the 15 hand grades". Basel
 session hand-grades 15 plays blind for EV11 calibration. No app or story change until graded.
 Workspace `8e00e171`, app `cdae1ba`.
 
+## Hand-grade 15 baseline plays for judge calibration — intention, 2026-11-28 (haf330)
+
+Task from the judge session: hand-grade 15 saved plays of the 2026-11-28 baseline with the approved
+`latest/play_checklist.md` (benchmark block first, every message in order, F1–F11 then S1–S9, a time
+and exact quote for every mark, "unfair" when a played person broke their sheet). Grade blind: no
+look at the judge's grades. Output `experiments/scorecard/runs/2026-11-28-baseline/hand_grades.md`
+readable by `judge compare --human`. No paid calls, no app or story change (app frozen at
+`5423b60`). Workspace `8e00e171`, app `cdae1ba`.
+
 ## Build the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "let's build it your strategy is good but in a new session". Build, in the app next to the
