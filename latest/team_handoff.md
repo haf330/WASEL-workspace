@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Checklist judge built, not run — 2026-11-28 (haf330)
+
+App `cdae1ba` (new files only; stories, checks, agent and runner unchanged from `5423b60`):
+`python -m wasel_runtime.evaluation.judge` grades one saved play per Claude Sonnet 5.5 call
+against `latest/play_checklist.md` (copy in the app). `list` and `grade` without `--live` are free;
+`compare` checks it against a person's grades (EV11). 3,204 tests pass. No paid call made. Cost for
+the 138 baseline plays: about USD 4-6, at most about 10.5. Next, with the owner's word: grade the
+baseline once it has written `results.json`, then calibrate (`latest/judge_calibration_plan.md`).
+Informational; the gate still runs on code checks only.
+
 ## Play grading checklist approved — 2026-11-28 (haf330)
 
 Owner: "Approve it". `latest/play_checklist.md` is the one checklist every grader uses (the session,

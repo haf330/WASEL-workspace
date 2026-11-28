@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Checklist judge (2026-11-28).** Built offline in the app (`evaluation/judge.py`): one Claude
+Sonnet 5.5 call grades one saved play against the approved `play_checklist.md`, with a time and an
+exact quote for every mark (marks whose quote is not in the play are dropped). `list` is free,
+`grade --live` is paid (138 baseline plays: about USD 4-6), `compare` checks it against a
+person's grades (EV11). Informational; not yet run or calibrated (`judge_calibration_plan.md`).
+
 **Saved-order experiment (2026-11-25).** An evaluation-only switch (`--saved-order`, off by
 default) lets the agent's order-details read show WASEL's saved order from a story sheet. In 16
 paid tries it was rarely seen and changed nothing. The `at-start` variant (4 tries) did not

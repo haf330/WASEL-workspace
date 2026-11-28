@@ -18,6 +18,10 @@ most one play passed that the human failed). New files only; stories, checks, ag
 frozen at `5423b60` for the baseline. No paid calls; the owner gets the cost first. Informational,
 never gating. Workspace `73d8e18b`, app `5423b60`.
 
+Result: built in app `cdae1ba`, 14 new offline tests, 3,204 pass. No paid call. Calibration plan
+in `latest/judge_calibration_plan.md`. Dashboard source has a new white item (export not
+regenerated: renderer not available here).
+
 ## Fix release-gate gaps 1 to 3 before the baseline — intention, 2026-11-28 (haf330)
 
 Owner: "Yes, fix 1 to 3" (`latest/grading_sheet.md`). (1) Move the 21 owner-approved workspace
