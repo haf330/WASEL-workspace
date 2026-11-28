@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Convert the approved “Ok, sort it out” card — intention, 2026-11-28 (Moustafa)
+
+Owner approved the card. Add one approved story covering a single report, a concrete Friday
+recommendation, a vague reply, and a contextual yes before dispatch. Update the dataset and
+record the same-manager concurrent-report concern for separate work. No plays, grader or product
+changes, or edits to haf330's story files. Workspace `621afb0b`, app `fc163d7`.
+
 ## Add the approved vague manager benchmark story — intention, 2026-11-28 (Moustafa)
 
 Owner: "approve" on the final plain card. Add one approved fixture for the Friday recommendation,
