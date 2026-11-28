@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Record approval of the concurrent manager report card — intention, 2026-11-28 (Moustafa)
+
+Record the owner's approval of the Tripoli card and identify the first offline check.
+Approval covers the card. Workspace `e6db2899`, app `af188ead`.
+
 ## Draft a benchmark for three overlapping manager reports — intention, 2026-11-28 (Moustafa)
 
 Draft one plain Tripoli card grounded in the observed cancellation-recovery clusters.
