@@ -56,7 +56,8 @@ Each cell can say “allowed”, “not allowed”, or “approval needed”, wi
 | How is a conversation handed back? Is timed return suitable? | |
 | May WASEL send anything while staff handle the conversation? | |
 
-A status/reason list with meanings and effects on clocks would also help.
+We have the status and reason labels seen in your September 2026 export (2026-11-28).
+Their meanings and effects on clocks, and any labels not seen that month, would also help.
 
 ## Decisions and completion
 
@@ -73,8 +74,9 @@ identified, including a replacement manager?
 
 ## Example cases
 
-A few anonymized cases would help: a rejected driver cancellation, a delay and a
-branch/transfer case. Existing exports or transcripts are fine. Useful parts are:
+Your September 2026 export already gives us order steps for these cases (2026-11-28). What
+it lacks is the messages: a few merchant rejection texts and CS/merchant conversations for a
+rejected driver cancellation, a delay and a branch/transfer case. Useful parts are:
 
 - Consistent order/person references, roles and branches.
 - Current order details and original values if available.

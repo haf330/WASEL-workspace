@@ -35,6 +35,14 @@ Also request technical/operations contacts, documentation, test access and a few
 anonymized cases. Proposed interfaces are review material, not implemented capabilities.
 Detailed T001–T009 and the broader bank below remain the record for later rounds.
 
+**Answered by the September 2026 export, 2026-11-28.** Talabetak sent every order created in
+September 2026 with its full step history ([findings, aggregates only](research/talabetak_order_export_findings_2026-11-28.md)).
+A month of order history, the observed status and reason labels and the volume figures are no
+longer needed. Item 2 still asks for live read access (the export is a one-off file), and items
+1 and 3–6 are unchanged. The anonymized cases we still want are rejection texts and CS/merchant
+conversations, which the export does not hold. Questions the export answers or narrows are
+marked below; T009 holds the details.
+
 ## Full question bank — retained for later review, 2026-11-17
 
 We are building WASEL to help with order entry, pickup requests, and follow-up on
@@ -80,6 +88,10 @@ below do not treat those assumptions as confirmed company rules.
    branch staff? Which channels may it use, and are there limits on when or how
    often it may contact them? We need to reach the right person for each order.
 
+   *Answered by the September 2026 export, 2026-11-28:* partly answered: cancel steps are recorded under a system holder
+   called "Virtual Driver" by about 20 staff accounts. Still ask what those accounts are and who
+   receives work for a virtual holder; contact details are not in the export. See T009.
+
 5. **Which data may WASEL send to outside AI and map services? (T001/T006/T009)**
    May it send messages, addresses, phone numbers, and company area information?
    Are any providers or countries required or prohibited? Must the provider
@@ -95,10 +107,21 @@ below do not treat those assumptions as confirmed company rules.
    merchant requested it? We need to identify the driver-requested cancellations
    that WASEL should follow up on.
 
+   *Answered by the September 2026 export, 2026-11-28:* partly answered: a request can come before any attempt (15.5% of
+   requests had no earlier attempt); no merchant account recorded a cancel step. The record has
+   no "requested by" field. Still ask: please confirm our proxy (a cancel request after a
+   driver's delay with the same or an escalated reason is a driver request), and what the
+   "Cancellation" creator type means. See T009.
+
 7. **What happens when a merchant rejects a cancellation? (T009)**
    Where are the rejection and the merchant's reason saved? How can WASEL receive
    them? Who puts the order back into the delivery process? We need to start
    follow-up from the actual rejection and understand what remains to be done.
+
+   *Answered by the September 2026 export, 2026-11-28:* partly answered: a rejection is not a status. It shows as a cancel
+   request with no Cancel Confirmed, then the parcel back "In Warehouse" and dispatched again
+   (about 11 a day). No rejection text is in the export. Still ask: where the merchant's text is
+   kept, and who lifts the request and with which status. See T009.
 
 8. **What order history can WASEL read? (T009)**
    Can it read every step, including status, time, reason, notes, who assigned the
@@ -107,11 +130,20 @@ below do not treat those assumptions as confirmed company rules.
    Date” mean, and does the recorded holder show the parcel's actual location?
    We need to understand what happened and whom to ask next.
 
+   *Answered by the September 2026 export, 2026-11-28:* answered for the content: every step has status, detail, holder role,
+   assigner, time and reason, plus delay, dispatch and cancel-request counts. Still ask: live
+   read access, the merchant's contact for a delayed order, `Dispatch Date`, and whether the
+   holder is the physical location. See T009.
+
 9. **How will WASEL learn that an order has changed? (T009)**
    Can your system send an update automatically, or must WASEL check for changes?
    If it must check, how often is allowed? Please also provide the full list of
    statuses and delay/cancellation reasons, with their meanings. We need to react
    to real changes and avoid treating an unfamiliar status as something else.
+
+   *Answered by the September 2026 export, 2026-11-28:* the observed status and reason labels are known (findings, sections
+   2 and 4). Still ask: how WASEL learns of changes, the meanings of the labels, any label not
+   seen in September, and what the "Resend" and "Cancel Order" tags mean and who sets them.
 
 10. **Who is responsible when a parcel is at a branch or moving between branches? (T009)**
     Is there a staff member who can confirm where it is and why it has not moved?
@@ -119,12 +151,18 @@ below do not treat those assumptions as confirmed company rules.
     manager or the delivery branch's manager decide what happens next? We need to
     ask the right person for facts and send decisions to the right manager.
 
+    *Answered by the September 2026 export, 2026-11-28:* the real branch and warehouse names are known (findings, section 6).
+    Who decides at a branch is still open.
+
 11. **How do your 72-hour follow-up rules work? (T009)**
     What starts each clock, and what action resets or stops it? Do weekends and
     transfer schedules count? Do rules differ by branch, and does your system
     already flag these orders? Are a reminder after 2 hours and escalation after
     24 hours without a reply suitable? We need to avoid chasing people too early
     or leaving orders unattended for too long.
+
+    *Answered by the September 2026 export, 2026-11-28:* no rule is in the data. It shows 4,343 orders with a gap over 72
+    hours while still open, most often with a driver or "In Return". The question stands.
 
 12. **What may each person decide or arrange? (T009)**
     Our draft approach is that merchants speak for the customer, drivers and
@@ -139,12 +177,18 @@ below do not treat those assumptions as confirmed company rules.
     branch? Who approves each option? We need to avoid offering an arrangement
     your team cannot provide.
 
+    *Answered by the September 2026 export, 2026-11-28:* customers do ask for a specific time and an address change (the
+    reasons "Specific Time" and "Change Address" exist). Who may agree each option is still open.
+
 14. **How are decisions and corrections carried out? (T003/T009)**
     After a manager decides on another delivery attempt, a return, or another
     action, who records and carries it out? Who corrects wrong information such
     as a phone number? Can WASEL read proof that the action happened, and would
     it ever be allowed to make a change itself? We need to distinguish an agreed
     action from a completed one.
+
+    *Answered by the September 2026 export, 2026-11-28:* phone corrections happen (a "Number Correct" tag on 368 orders).
+    Who corrects and how is still open.
 
 15. **Can you share examples of real follow-up work? (T009)**
     Please provide about a month of order histories with delay and cancellation
@@ -153,6 +197,10 @@ below do not treat those assumptions as confirmed company rules.
     Roughly how many orders does customer service follow up on each day, and
     which cases take most effort? We need to test on real patterns and focus on
     work that would help your team.
+
+    *Answered by the September 2026 export, 2026-11-28:* the month of histories and the volume are answered (about 1,280
+    orders, 236 delays, 132 cancel requests and 11 rejected cancellations a day). Still ask for
+    a few rejection texts and CS/merchant conversations, and which cases take most effort.
 
 ### Order entry and connection to your system
 
@@ -206,6 +254,9 @@ below do not treat those assumptions as confirmed company rules.
     store each amount and the final amount to collect? Who calculates the charge,
     and how do merchant rates, currencies, conversion, rounding, and reprints
     work? We need to preserve the merchant's price and avoid adding delivery twice.
+
+    *Answered by the September 2026 export, 2026-11-28:* partly answered for currency: the amount to collect has separate
+    USD and LBP columns. The rest stands. See T004.
 
 23. **Can you provide the current approved area and route list? (T006)**
     Please include the system identifiers for areas, routes, branches, and
@@ -340,6 +391,10 @@ Status: Product behavior clarified by the user; integration details open.
 
 The merchant enters the order price excluding delivery charge. Delivery charge is added automatically when printing the receipt. Provide the API fields representing order price, delivery charge, and final receipt collection total. Confirm which system calculates the charge and prints the receipt, how the rate is supplied, and whether it varies by route, merchant, or other policy. Define currencies, conversion if needed, rounding, zero-price behavior, maximum amounts, and supported precision. Explain how reprinting avoids adding the charge a second time. WASEL must preserve the entered price separately and must not add the fee twice.
 
+*Answered in part by the September 2026 export, 2026-11-28:* the amount to collect has separate
+USD and LBP columns (see T009, "Currency on the collection amount"). Fields for the delivery
+charge and the final total, and the calculation questions, are still open.
+
 ## T005 — Entry-based confirmation permissions
 
 Status: Product authority clarified by the user; external permission contract open.
@@ -443,6 +498,19 @@ The owner says branch- and merchant-requested cancellations are handled directly
 need WASEL (M97, 2026-11-14). Does the order record show who requested a cancellation (driver,
 branch or merchant), so WASEL can take only driver requests?
 
+*Answered by the September 2026 export, 2026-11-28 (partly).* Request Cancel, Cancel Confirmed and Canceled are recorded under a
+system holder ("Virtual Driver") by about 20 staff accounts; no merchant account made any step.
+A request can come before any attempt: 15.5% had no earlier attempt (likely merchant- or
+office-started, which M97 skips). A rejection is not a status: it shows as a Request Cancel with
+no Cancel Confirmed, then the parcel back "In Warehouse" and dispatched again; 335 orders (8.5%
+of requests) went this way and 334 were delivered. The record has no "requested by" field.
+Timing: the request comes about 20 hours after a delay with the same reason, confirmation about
+45 hours after the request, and a rejected cancellation's next dispatch about 60 hours after it.
+**Still open:** (a) who enters a request and asks the merchant today (driver, CRM or Branch
+Manager); (b) please confirm our proxy: a cancel request after a driver's delay with the same or
+an escalated reason (for example "No Answer" then "no answer several times") is a driver
+request; (c) who lifts a request and which status follows (see "Who can lift" below).
+
 **WhatsApp CRM — partly clarified, 2026-11-17.** The owner remembers the product
 as "Frinzo"; Talabetak's account/configuration has not been inspected. Frinzo's
 [official site](https://frinzo.com/) advertises a message-sending API, and its
@@ -465,6 +533,11 @@ Branch Managers. Through which channels and numbers, and with what limits? Is th
 record of each driver's WhatsApp number? Who receives work when the holder is a virtual
 driver such as a warehouse or transfer line?
 
+*Answered by the September 2026 export, 2026-11-28 (partly).* Virtual holders exist: cancel steps sit under "Virtual Driver".
+Contact details are not in the export. **Still open:** channels, numbers and limits; what the
+"Virtual Driver" accounts are and who receives their work; what the "Cancellation" creator type
+means.
+
 **Order history.** Can WASEL read each order's full step history (status, detail, holder,
 assigner, time, reason), `Delay Count` and `Request Cancel Count`? Are events pushed, or
 must WASEL check regularly, and how often is allowed? What is the full status and reason
@@ -472,19 +545,43 @@ list? Does the system's holder reflect where the parcel physically is? What does
 `Dispatch Date` mean? Does a transfer step before the first warehouse step mean the parcel
 was already at a branch?
 
+*Answered by the September 2026 export, 2026-11-28.* Each step has status, detail, holder role, assigner, time and reason, and
+each order has delay, dispatch and cancel-request counts. The statuses and reasons seen in the
+month are listed in the findings (sections 2 and 4), with real bilingual labels.
+**Still open:** live access (the export is a one-off file), pushed events or polling and how
+often, the meaning of each label and any not seen in September, whether the holder is the
+physical location, `Dispatch Date`, transfer before the first warehouse step, and what the
+"Resend" and "Cancel Order" tags mean and who sets them.
+
 **The 72-hour rules.** What starts each clock? What counts as an action? Do weekends and
 branch transfer schedules count? Do limits differ per branch? Who owns a flagged order
 today, and does the system already flag them?
+
+*September 2026 export, 2026-11-28 (context only, not answered).* 4,343 orders had a gap over
+72 hours between steps while still open, most often "To Be Delivered" with a driver (937 gaps),
+"In Return" (889), in a warehouse, or at Request Cancel (299). Sunday is quiet. WASEL's 72-hour
+no-action clock remains our working assumption. **Still open:** all questions above.
 
 **Volume and workload.** Please supply an anonymized export of about a month, with step
 history, delay and cancel counts and reasons, plus a few confirmed rejected-cancellation
 cases and anonymized CS and merchant conversations. How many orders does CS follow up on a
 day, and which cases take the most effort?
 
+*Answered by the September 2026 export, 2026-11-28 (partly).* The month export arrived: about 1,280 orders, 236 delayed orders,
+132 cancel requests and 11 rejected cancellations a day. **Still open:** confirmed rejection
+texts (see "What does a merchant's rejection say?"), CS and merchant conversations, CS follow-up
+volume and the cases that take most effort.
+
 **Reaching people.** Is one manager responsible per branch, and for an order in transfer, is that the
 delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable? When a
 parcel is stuck at a branch, warehouse or transfer line, is there a staff member per branch (other than
 the manager) who can say where it is and why it has not moved, and how are they reached?
+
+*Answered by the September 2026 export, 2026-11-28 (names only).* Current branches: Beirut Main, Ein Remene, Tripoli, Riyaq,
+Ghaziyeh, Zouk, Jiyeh; delivering warehouses include Ein Remene, Beirut, Tripoli, Riyaq,
+El Nabatieh, Keserwan, Chouf and Sour. Delays are recorded by drivers (99.6%), only 27 by a
+Branch Manager. **Still open:** who decides at a branch and during a transfer, the silence
+timings, and branch staff contacts.
 
 **What each role may do.** The test copy assumes a draft of role limits
 (`experiments/coordination-chain/split/roles.json`, 2026-11-07): merchants speak for and contact the customer and accept or refuse
@@ -496,13 +593,22 @@ deal with the warehouse directly? May a merchant agree a new delivery time with 
 test copy never asks for a customer's preferred time; a date the customer gives, such as being away until a day, is passed to the
 manager, who may accommodate it. Is that how Talabetak works? Are there cases where a time window is agreed?
 
+*Answered by the September 2026 export, 2026-11-28 (partly).* Customers do ask: the reason "Specific Time طلب توصيل بوقت محدد" was
+the first delay on 91 orders. **Still open:** who, if anyone, may agree a time.
+
 **Correcting a wrong record value.** When a value on the order record is wrong, such as a customer phone number that differs
 from what the merchant submitted (seen in a simulated play on 2026-11-09), who corrects it, and how? In the test copy no role
 may change company records, so the report does not suggest a correction.
 
+*Answered by the September 2026 export, 2026-11-28 (partly).* Corrections happen: 368 orders carry the tag "Number Correct
+تم تصحيح الرقم". **Still open:** who corrects, how, and whether WASEL could read the change.
+
 **Other ways to deliver.** When the customer cannot receive at the usual place or time, which alternatives does Talabetak accept:
 another person receiving for the customer, another address, collection from a branch, or others? The test copy (2026-11-10) only
 asks whether such a way exists and passes the answer to the Branch Manager; it never offers one as possible.
+
+*Answered by the September 2026 export, 2026-11-28 (partly).* Address changes are requested: "Change Address تغيير عنوان" was the
+first delay on 24 orders. **Still open:** which alternatives are accepted and who approves.
 
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?
@@ -520,6 +626,11 @@ give the currency of the amount to collect (USD, LBP, or both for one order)? WA
 "30 USD" when the record has a currency and "30 (currency not given)" when it does not; it never
 guesses. Our simulator takes the currency from the order WASEL submitted.
 
+*Answered by the September 2026 export, 2026-11-28.* The record has separate USD and LBP columns: USD on 95% of orders, LBP
+only on 0.1%, both on 10 orders, neither on 4.6%. WASEL's "currency not given" wording covers the
+blank case. **Still open:** what a blank amount means (none to collect, or not entered), and
+whether the live read will carry both columns.
+
 ### Does the driver have the customer's contact? — 2026-11-25
 
 The owner expects drivers to have the customer's phone and to get the location (often a WhatsApp
@@ -532,6 +643,9 @@ and attempts delivery." So the driver arranges delivery with the customer. This 
 not a blocker; check the exact limits when Talabetak answers. Still open: the number in the driver
 app, and sharing a customer's location.
 
+*September 2026 export, 2026-11-28:* not answered; the export does not show what the driver app
+displays. Still open as above.
+
 ### Who can lift a cancel request? — 2026-11-25
 
 Owner decision M190: when the people involved can settle a rejected cancellation, WASEL hands the
@@ -539,6 +653,11 @@ Branch Manager what happened and the agreed plan, and the manager approves or no
 cancellation or not. Who can lift a "Request Cancel" in Talabetak's system: only the Branch
 Manager, or also branch staff or customer service? Once lifted, which status does the order show,
 so WASEL can see that the agreed delivery is back on route?
+
+*Answered by the September 2026 export, 2026-11-28 (partly).* For a rejected cancellation the record shows the parcel back "In
+Warehouse" and dispatched again (next dispatch about 60 hours after the request), with no
+step that names a lift. **Still open:** who lifts it, and whether "In Warehouse" is the status
+that follows or only the parcel's return.
 
 ### What does a merchant's rejection say? — 2026-11-27
 
@@ -550,6 +669,10 @@ text reach the order record or only the CRM chat? WASEL may report to the Branch
 when a rejection already gives the customer's own reason and time; this answer decides whether
 that is common enough to build.
 
+*September 2026 export, 2026-11-28:* not answered. The export holds no rejection text, and no
+merchant account recorded any step, so the text likely lives only in the CRM chat. Still open
+as above.
+
 ### Is the agreed date of a postponed delivery recorded? — 2026-11-28
 
 In September 2026, `Request Postpone` was the most common delay reason. The export shows
@@ -559,3 +682,18 @@ If not, could they? WASEL could then follow up only when an agreed date passes w
 attempt. Without the date, a timer after the postpone would mostly flag orders that are on
 schedule: about 18 alerts for each missed failure
 (`research/postponed_deliveries_2026-11-28.md`).
+
+### New questions from the September 2026 export — 2026-11-28
+
+The export raised four points we cannot read with confidence
+([findings](research/talabetak_order_export_findings_2026-11-28.md)):
+
+- **"Virtual Driver" holder.** Cancel steps are recorded under this holder by about 20 staff
+  accounts. Who are these accounts (CS, branch staff, the CRM), and is a Virtual Driver ever a
+  real place where a parcel sits?
+- **"Cancellation" creator type.** What does it mean, and does it tell who asked for the
+  cancellation?
+- **"Resend" and "Cancel Order" tags.** What does each mean, who sets them, and when?
+- **Who requested a cancellation.** There is no direct field. Is our proxy right: a cancel
+  request after a driver's delay with the same or an escalated reason is a driver request, and
+  one with no earlier attempt is a merchant or office request?

@@ -16,6 +16,10 @@ and narrow each to what is still open. Touch the first-round request and the two
 where a request is now unnecessary. Workspace only; no export file opened, no paid runs.
 Workspace `b3c811ba`, app `55aab7d`.
 
+**Result.** Dated export notes added to 11 bank questions and to T009 (13 places) and T004;
+one answered (order history content), the rest partly answered or context only; a new T009
+list of four export-raised questions. Two package lines narrowed. No export file opened.
+
 ## Speed measure and silent driver-held parcel (proposal 6) — intention, 2026-11-28 (haf330)
 
 Owner approved the plan ("finish the list"). (a) Add a reported-only speed measure to the

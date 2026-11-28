@@ -53,7 +53,8 @@ values and the meaning of blank/null fields. Mark facts not recorded today.
 | Contacts: merchant, driver/holder, branch staff and manager; stable IDs, authorized message destination, branch/merchant links, active status and replacements | |
 | Case triggers: driver cancellation request, merchant rejection and reason, delay; how each links to the order/request and when it happened | |
 
-Please attach the complete status/reason list with meanings. Also explain:
+Please attach the status/reason list with meanings (we have the labels seen in the
+September 2026 export; meanings and any other labels are still needed). Also explain:
 
 | Changes and recovery | Answer or reference |
 | --- | --- |

@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Talabetak questions narrowed by the September export — 2026-11-28 (haf330)
+
+Proposal 7 (owner "finish the list"). Workspace only. `questions_for_talabetak.md` now marks,
+with dated notes, what the export answers: order-history content and the month of data are
+answered; cancellation flow, rejection shape, volume, branches, currency, phone corrections,
+specific-time and change-address requests are partly answered. Still open: rejection text and
+where it lives, who lifts a cancel request, the 72-hour rules, who requested a cancellation (we
+ask them to confirm our proxy), the driver's view of the customer's number, Frinzo, who decides
+at a branch, "Virtual Driver", the "Cancellation" creator type, and the "Resend" and "Cancel
+Order" tags. The first-round note and two package lines say a month of history and the label
+list are no longer needed; live access is still asked.
+
 ## Scorecard speed measure; silent driver-held parcel clock — 2026-11-28 (haf330)
 
 Proposal 6 (owner "finish the list"). App `55aab7d`. Each scorecard try now records `speed`:
