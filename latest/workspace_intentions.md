@@ -117,6 +117,18 @@ The misread old-plan reply reached the correct order but approved its revised pr
 and sent three notices. The focused suite yielded 26 passed and 1 expected failure,
 also reproduced directly with the expected-failure marker disabled.
 
+## Build option A: quiet 48-hour watch for a low-risk first delay — intention, 2026-11-28 (haf330)
+
+Owner: "Yes, build it" (option A, 48-hour watch). Low risk is only a first delay labelled Request
+Postpone طلب تأجيل, سيتم توصيله في المرة الثانية or Transfer تحويل لمنطقة اخرى (old labels via
+`OLD_LABELS`); everything else, unknown labels and any second delay are high risk. A low-risk first
+delay gets a quiet watch with no questions: Delivered closes it in code without a model call; a new
+delay or a cancel request, or 48 hours with neither, starts the investigation (no forced manager
+report). High risk goes first when cases compete. Data-driven table plus a small function, a quiet
+kind of watch in the case record and store. Update the two affected drafts and their cards. Offline
+tests only; no paid runs or plays; Moustafa's seven stories untouched. Workspace `3003506b`, app
+`af188ea`.
+
 ## Soft delay triage: watch a low-risk first delay — intention, 2026-11-28 (haf330)
 
 Proposal 5 of the order export study; owner chose "Code a soft version now". Rank delays by
