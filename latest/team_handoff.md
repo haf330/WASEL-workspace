@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Played-people stalls fixed; four stories replayed — 2026-11-28 (haf330)
+
+App `6c0db13`: one general rule in `people.py` (act when the sheet covers the request), test
+added, 3,205 pass. Replay notes in `experiments/scorecard/runs/2026-11-28-replay4/notes.md`: the
+stalls are gone; code checks pass phone-label 3 of 3, self-home-after-five and
+decided-attempt-fails 2 of 3, refused-both-firm 1 of 3. The judge failed all 12, but two of those
+(phone-label try-1, 3) are judge errors (F8 on a true fact), so its trust is weaker than the
+15-play check showed. self-home-after-five still has an inventing driver (no customer line).
+
 ## Stall check of the baseline's failed plays — 2026-11-28 (haf330)
 
 `experiments/scorecard/runs/2026-11-28-baseline/stall_check.md` (no paid calls): 9 of the judge's

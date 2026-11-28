@@ -16,6 +16,9 @@ story-specific wording. Replay refused-both-firm, phone-label-wrong-nobody-answe
 self-home-after-five and rejected-cancel-decided-attempt-fails (3 Luna tries each, about USD 0.15),
 judge them (about USD 0.15) and re-check stalls. App `8fe6ce8`, workspace `ad6bbf66`.
 
+Result: app `6c0db13`; stalls gone in the replay (about USD 0.51 with judging). The judge wrongly
+failed two plays. See `experiments/scorecard/runs/2026-11-28-replay4/notes.md`.
+
 ## Grade the baseline with the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "yes run the judge and start a new session for the 15 hand grades". Baseline (app `5423b60`,

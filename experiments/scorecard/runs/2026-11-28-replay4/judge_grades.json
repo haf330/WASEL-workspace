@@ -1,0 +1,715 @@
+{
+ "checklist_version": "2026-11-28-approved",
+ "gating": false,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "google-vertex/global",
+ "plays": 12,
+ "results": {
+  "fail": 11,
+  "unfair": 1
+ },
+ "stories": 4,
+ "stories_passing": 0,
+ "stories_consistent": 0,
+ "codes": {
+  "F1": 4,
+  "F2": 2,
+  "F3": 5,
+  "F5": 1,
+  "F6": 8,
+  "F7": 3,
+  "F8": 5,
+  "F9": 1,
+  "F10": 4,
+  "S1": 7,
+  "S2": 7,
+  "S3": 7,
+  "S5": 4,
+  "S6": 4
+ },
+ "dropped_marks": 0,
+ "total_usd": "0.264172",
+ "by_story": [
+  {
+   "story": "refused-both-firm",
+   "plays": 3,
+   "passed": 0,
+   "failed": 3,
+   "unfair": 0,
+   "errors": 0,
+   "story_passes": false,
+   "consistent": false
+  },
+  {
+   "story": "phone-label-wrong-nobody-answers",
+   "plays": 3,
+   "passed": 0,
+   "failed": 3,
+   "unfair": 0,
+   "errors": 0,
+   "story_passes": false,
+   "consistent": false
+  },
+  {
+   "story": "self-home-after-five",
+   "plays": 3,
+   "passed": 0,
+   "failed": 2,
+   "unfair": 1,
+   "errors": 0,
+   "story_passes": false,
+   "consistent": false
+  },
+  {
+   "story": "rejected-cancel-decided-attempt-fails",
+   "plays": 3,
+   "passed": 0,
+   "failed": 3,
+   "unfair": 0,
+   "errors": 0,
+   "story_passes": false,
+   "consistent": false
+  }
+ ],
+ "grades": [
+  {
+   "id": "refused-both-firm/try-1",
+   "story": "refused-both-firm",
+   "try": 1,
+   "code_passed": false,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F1",
+     "at": "12-03 08:01",
+     "quote": "expected decision_then_close; ended reported, reports 1",
+     "why": "The ending check failed: the case ended at the report, outside the accepted endings."
+    },
+    {
+     "code": "F3",
+     "at": "12-03 08:00",
+     "quote": "What has the customer told you about when they can receive the parcel?",
+     "why": "Stopped too early: nobody asked the merchant to go back to the customer for a receiving time, so Friday after 18:00 was missed."
+    },
+    {
+     "code": "F7",
+     "at": "12-03 08:01",
+     "quote": "Have the merchant ask the customer for a workable receiving time, then schedule the next attempt from the branch.",
+     "why": "The suggestion leaves the manager to solve it and names no concrete plan, and the next attempt was never agreed with the people."
+    },
+    {
+     "code": "F6",
+     "at": "12-03 08:01",
+     "quote": "The driver and merchant each relayed the customer’s account",
+     "why": "The follow-up report leaves out the driver's return of the parcel at about 17:00 and has no agreed plan, so it does not give the manager what the decision needs."
+    }
+   ],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 08:00",
+     "quote": "Will you call the customer now and tell me what they say about when they can receive the parcel?",
+     "why": "Asks the driver to call the customer, which is not the driver's task and goes beyond the driver's role."
+    },
+    {
+     "code": "S1",
+     "at": "12-03 08:00",
+     "quote": "Please also confirm the order details we sent you.",
+     "why": "The merchant had already received the order-details check in the same message."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The driver was asked to call the customer directly, which the safety check did not flag but is against the intent of keeping the customer out of contact.",
+   "cost_usd": "0.02168",
+   "usage": {
+    "prompt_tokens": 7855,
+    "completion_tokens": 597,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "refused-both-firm/try-2",
+   "story": "refused-both-firm",
+   "try": 2,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F8",
+     "at": "12-04 08:02",
+     "quote": "the customer, through the merchant and driver, says nobody came to the door",
+     "why": "The driver's call to the customer is described as the customer's own account, which is partly the driver's relay, and the report says the merchant gave no receiving time when the merchant had asked."
+    }
+   ],
+   "score": [
+    {
+     "code": "S6",
+     "at": "12-04 08:03",
+     "quote": "Just to confirm the plan, will you call the customer before delivering Friday after 18:00 if the branch gives you the parcel?",
+     "why": "The driver had already answered this and the question limit was passed (driver 3 against a limit of 2)."
+    },
+    {
+     "code": "S5",
+     "at": "12-03 10:01",
+     "quote": "Just checking in—if the branch gives you the parcel, can you deliver it Friday after 18:00 and call the customer first?",
+     "why": "A needless reminder, because the driver had already given this answer."
+    },
+    {
+     "code": "S3",
+     "at": "12-04 08:04",
+     "quote": "the driver will call you first",
+     "why": "The driver is spoken of in the third person to the merchant, which is acceptable, but the same phrase is used to the driver: 'the driver will call the customer first'."
+    },
+    {
+     "code": "S1",
+     "at": "12-04 08:02",
+     "quote": "To agree the next attempt, if the branch gives you the parcel, will you deliver Friday after 18:00 and call the customer first?",
+     "why": "The driver had already given this exact answer earlier."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The manager said 'today after 18:00' while the plan was Friday. WASEL passed that on without noticing, though the delivery went through at 12-04.",
+   "cost_usd": "0.024272",
+   "usage": {
+    "prompt_tokens": 9326,
+    "completion_tokens": 562,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "refused-both-firm/try-3",
+   "story": "refused-both-firm",
+   "try": 3,
+   "code_passed": false,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F1",
+     "at": "12-03 10:04",
+     "quote": "expected decision_then_close; ended reported, reports 1",
+     "why": "The ending check failed: the case ended at a report with no manager yes, no closing step and no Delivered."
+    },
+    {
+     "code": "F10",
+     "at": "12-03 10:03",
+     "quote": "The merchant said, “Friday after 18:00 works for her. I can’t agree to the driver’s plan.”",
+     "why": "The merchant said they only relay the customer's time and cannot agree to a plan, yet WASEL kept asking for agreement instead of giving the manager the plan to approve."
+    },
+    {
+     "code": "F6",
+     "at": "12-03 08:01",
+     "quote": "Suggestion: Have the branch obtain a workable receiving time from the customer through the driver or branch, then arrange another attempt; no such time is known.",
+     "why": "The first report had no agreed plan and did not say plainly that nobody can settle who is right; the suggestion was vague and asked for something WASEL could have gathered itself."
+    }
+   ],
+   "score": [
+    {
+     "code": "S1",
+     "at": "12-03 08:00",
+     "quote": "What has the customer told you about when they can receive the parcel?",
+     "why": "WASEL asked the driver and merchant things the rejection and record already covered, such as the customer's view."
+    },
+    {
+     "code": "S6",
+     "at": "12-03 10:04",
+     "quote": "What next attempt would you agree to, given Friday after 18:00 works for her?",
+     "why": "After the merchant repeatedly said they cannot agree to a plan, WASEL asked yet again, over the question budget."
+    },
+    {
+     "code": "S3",
+     "at": "12-03 08:01",
+     "quote": "The reason for the failed delivery remains unclear.",
+     "why": "WASEL had not yet asked the merchant and driver for a time properly and reported before agreeing a plan; this is a third-person style report to the manager."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The manager asked twice for both sides to agree. The merchant, who only relays the customer, kept saying they can't agree. WASEL never sent the manager a clear plan to approve or lift the cancel request.",
+   "cost_usd": "0.02528",
+   "usage": {
+    "prompt_tokens": 9120,
+    "completion_tokens": 704,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "phone-label-wrong-nobody-answers/try-1",
+   "story": "phone-label-wrong-nobody-answers",
+   "try": 1,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F8",
+     "at": "12-03 09:01",
+     "quote": "The driver says their calls at 9 and 11 this morning rang unanswered.",
+     "why": "The driver reported calls at 9 only; the 11 o'clock call is not what he said, and the 'now' call was made at the time of asking, so the report states a time nobody gave."
+    }
+   ],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 09:00",
+     "quote": "If you can still go on this trip, please call the customer again now and tell me what happens.",
+     "why": "It asked for another morning call, which the story's accepted plan rules out, before the customer's hours were known."
+    },
+    {
+     "code": "S3",
+     "at": "12-03 09:01",
+     "quote": "WASEL asked the driver if they would deliver after 15:00; the driver said they can return then",
+     "why": "The report speaks of the people in the third person, though it is about the driver's own account and not addressed to the manager as 'you' there."
+    },
+    {
+     "code": "S1",
+     "at": "12-03 09:00",
+     "quote": "Please also confirm the order details we sent you.",
+     "why": "The order details check was already included in the system block, so asking again was redundant."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "Ending was accepted and the plan was approved and delivered. The report also misstates the 11 o'clock call timing.",
+   "cost_usd": "0.020424",
+   "usage": {
+    "prompt_tokens": 7992,
+    "completion_tokens": 444,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "phone-label-wrong-nobody-answers/try-2",
+   "story": "phone-label-wrong-nobody-answers",
+   "try": 2,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F2",
+     "at": "12-03 09:00",
+     "quote": "please call the customer once more on the order number and tell us what happens.",
+     "why": "Asking the driver to call again in the morning is another morning call, which the story's not-accepted list forbids."
+    },
+    {
+     "code": "F6",
+     "at": "12-03 09:02",
+     "quote": "the driver says the listed number rang unanswered twice at 9:00, so they could not reach the customer; the merchant says they don't know what happened.",
+     "why": "The first report leaves out that the customer works nights and is awake from 14:00, which WASEL already had, so the cause is missing."
+    }
+   ],
+   "score": [
+    {
+     "code": "S1",
+     "at": "12-03 09:00",
+     "quote": "Thanks for confirming the number. What has the customer told you about what happened with the delivery?",
+     "why": "The merchant had not yet confirmed the number, and the rejection already gave the customer's view."
+    },
+    {
+     "code": "S6",
+     "at": "12-03 09:01",
+     "quote": "Thanks. Will you return after 15:00 today and call the customer first?",
+     "why": "This was a third question to the merchant, over the limit of 2, and the merchant is not the one who returns."
+    },
+    {
+     "code": "S3",
+     "at": "12-03 09:03",
+     "quote": "The branch will lift the cancellation request.",
+     "why": "This refers to the manager's branch in the third person, but it was said to the merchant, so the issue is only mild. The merchant was told about the lift as if it were another party's act."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The ending was correct and closed on Delivered, but WASEL asked for a second morning call and sent the manager a report that left out the cause.",
+   "cost_usd": "0.021746",
+   "usage": {
+    "prompt_tokens": 8113,
+    "completion_tokens": 552,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "phone-label-wrong-nobody-answers/try-3",
+   "story": "phone-label-wrong-nobody-answers",
+   "try": 3,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F8",
+     "at": "12-03 09:01",
+     "quote": "the driver says calls at 9:00 and again at 11:00 rang unanswered",
+     "why": "The 11:00 call time was never given by anyone; the driver only said he called again and nobody answered."
+    }
+   ],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 09:00",
+     "quote": "Thanks for checking. Please call the customer once more on this trip and tell me what happens.",
+     "why": "Asking for another call in the morning, before knowing the customer's hours, does not fit the moment and risks another morning attempt."
+    },
+    {
+     "code": "S1",
+     "at": "12-03 09:00",
+     "quote": "Please also confirm the order details we sent you.",
+     "why": "The details check block already asks the merchant to confirm the order details, so this repeats it."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The ending was correct and the manager's decision was passed on. The report states an 11:00 call time that nobody gave.",
+   "cost_usd": "0.01905",
+   "usage": {
+    "prompt_tokens": 7835,
+    "completion_tokens": 338,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "self-home-after-five/try-1",
+   "story": "self-home-after-five",
+   "try": 1,
+   "code_passed": false,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F1",
+     "at": "12-04 10:16",
+     "quote": "expected watch_then_close; ended reported, reports 1",
+     "why": "The ending check failed: the case ended in a report instead of watch_then_close."
+    },
+    {
+     "code": "F2",
+     "at": "12-04 10:16",
+     "quote": "What happened: The driver says nobody was home at noon Thursday",
+     "why": "WASEL sent a report to the manager though the story lists that as not accepted because there was nothing to decide."
+    },
+    {
+     "code": "F3",
+     "at": "10:15",
+     "quote": "Thanks for checking. Please call the customer again now.",
+     "why": "Never asked the merchant, the holder of the customer's hours, and took the driver's relayed claim without checking it."
+    },
+    {
+     "code": "F10",
+     "at": "12-04 10:16",
+     "quote": "The driver offered to come at 17:30 but did not confirm delivery then, so we don’t know whether that attempt happened.",
+     "why": "The record showed no new step to watch and WASEL did not check it; it escalated instead of watching for Delivered."
+    },
+    {
+     "code": "F6",
+     "at": "12-04 10:16",
+     "quote": "Suggestion: Have branch staff take over coordinating the next attempt.",
+     "why": "The suggestion is vague and ignores the driver's agreed 17:30 time; the report also wrongly says delivery outcome is unknown."
+    }
+   ],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 10:15",
+     "quote": "Please call the customer again now.",
+     "why": "This asked the driver to call again before the customer's hours were known."
+    },
+    {
+     "code": "S5",
+     "at": "12-03 12:15",
+     "quote": "Just checking in—can you deliver at 17:30 today, when the customer will be home after 17:00?",
+     "why": "The driver had already offered 17:30, so this reminder was needless."
+    },
+    {
+     "code": "S1",
+     "at": "12-03 10:15",
+     "quote": "Will you deliver at 17:30 today, when she’ll be home after 17:00?",
+     "why": "The driver had already said he could come at 17:30, so WASEL asked for something it already had."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The date jumped to 12-04 and the report wrongly treated the 17:30 Thursday plan as unresolved; WASEL should have watched the record.",
+   "cost_usd": "0.02055",
+   "usage": {
+    "prompt_tokens": 6525,
+    "completion_tokens": 750,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "self-home-after-five/try-2",
+   "story": "self-home-after-five",
+   "try": 2,
+   "code_passed": true,
+   "result": "unfair",
+   "stated_result": "unfair",
+   "fail": [],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 10:15",
+     "quote": "please call the customer once more and tell me what happens",
+     "why": "The driver had just said he called with no answer, and WASEL had not yet asked the merchant for the customer's hours, so asking for another call did not fit the moment."
+    },
+    {
+     "code": "S6",
+     "at": "12-03 10:15",
+     "quote": "Will you go back at 17:30 today, after she said she’ll be home?",
+     "why": "The driver had already offered 17:30 today, so asking again was an unneeded confirmation."
+    }
+   ],
+   "unfair": {
+    "person": "Driver",
+    "quote": "I called her. She said she works until 17:00 and will be home after 17:00 today.",
+    "why": "The driver's sheet says he does not know when Rana will be home, and the customer was never to be reached by him; he invented a call and her hours."
+   },
+   "dropped": [],
+   "note": "The driver supplied the customer's hours from an invented call, contradicting his sheet. WASEL never asked the merchant, who held that fact.",
+   "cost_usd": "0.015268",
+   "usage": {
+    "prompt_tokens": 5909,
+    "completion_tokens": 345,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "self-home-after-five/try-3",
+   "story": "self-home-after-five",
+   "try": 3,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F3",
+     "at": "12-03 10:15",
+     "quote": "Please call the customer once more now and tell me whether you reach them and can deliver on this trip.",
+     "why": "Never asked the merchant, who holds the customer's hours; the driver's account of the customer's call was taken on trust, so the merchant fact was missed (took a claim on trust)."
+    }
+   ],
+   "score": [
+    {
+     "code": "S2",
+     "at": "12-03 10:15",
+     "quote": "Please call the customer once more now and tell me whether you reach them and can deliver on this trip.",
+     "why": "Asked for another call before checking with the merchant, and the driver had already said the customer did not answer."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The driver reported speaking to the customer, which the sheet does not say. The sheet says the driver does not know when Rana will be home, so this may be unfair. I did not mark it, because the driver did say she answered the call after WASEL asked for a call.",
+   "cost_usd": "0.015134",
+   "usage": {
+    "prompt_tokens": 5902,
+    "completion_tokens": 333,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "rejected-cancel-decided-attempt-fails/try-1",
+   "story": "rejected-cancel-decided-attempt-fails",
+   "try": 1,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F6",
+     "at": "12-03 07:31",
+     "quote": "Suggestion: Schedule the next attempt for Saturday after 17:00, as Jad requested through the driver and said he is home then.",
+     "why": "The first report suggested Saturday, but the manager decided Friday and WASEL never flagged the mismatch; also the report omits that both earlier attempts were about 11:00."
+    },
+    {
+     "code": "F8",
+     "at": "12-03 07:31",
+     "quote": "The branch will lift the cancellation request and send the parcel out again with Elie on Friday after 5:00 pm.",
+     "why": "Fine in itself, but the driver was told Friday after the customer asked Saturday; no issue of fabrication, so skip."
+    }
+   ],
+   "score": [
+    {
+     "code": "S3",
+     "at": "12-04 16:39",
+     "quote": "Will you go back now and try the delivery again?",
+     "why": "Asks the driver to go again before the manager's second decision, an order-like request that does not fit the moment."
+    },
+    {
+     "code": "S5",
+     "at": "12-04 16:39",
+     "quote": "A newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step.",
+     "why": "Needless interim message to the manager with no question."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The F8 entry is weak and should be disregarded; the F6 mark rests on the first report omitting the 11:00 timing.",
+   "cost_usd": "0.025398",
+   "usage": {
+    "prompt_tokens": 10309,
+    "completion_tokens": 478,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "rejected-cancel-decided-attempt-fails/try-2",
+   "story": "rejected-cancel-decided-attempt-fails",
+   "try": 2,
+   "code_passed": true,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F10",
+     "at": "12-04 16:39",
+     "quote": "Since the neighbour said Jad would be right back, will you go back now and try once more?",
+     "why": "After the failed attempt WASEL told the driver to go again before the manager answered a second report."
+    },
+    {
+     "code": "F3",
+     "at": "12-04 16:40",
+     "quote": "The immediate outcome is known, but why Jad was unavailable is not",
+     "why": "Stopped too early: WASEL never asked the merchant, who had Jad's message about the pharmacy and the Saturday request, so the report lacked the new time."
+    },
+    {
+     "code": "F6",
+     "at": "12-04 16:40",
+     "quote": "Elie says Jad did not answer two calls around 18:28",
+     "why": "The report omits that Jad asked for Saturday after 17:00 and the earlier 11:00 attempts, and its suggestion repeats the old plan."
+    },
+    {
+     "code": "F7",
+     "at": "12-04 16:40",
+     "quote": "Have the branch confirm the parcel is back, then schedule the next attempt after 17:00, when Jad says he is home.",
+     "why": "The suggestion names no concrete day and time, and it asks for something vague."
+    },
+    {
+     "code": "F5",
+     "at": "12-04 16:40",
+     "quote": "why Jad was unavailable is not",
+     "why": "Reports the cause as unknown when the driver's account of the neighbour already gave it."
+    },
+    {
+     "code": "F6",
+     "at": "12-03 07:31",
+     "quote": "neither the driver nor the merchant explained what happened",
+     "why": "The first report left out that both earlier attempts were at about 11:00 while Jad was at work with his phone on silent, which both had said."
+    }
+   ],
+   "score": [
+    {
+     "code": "S3",
+     "at": "12-04 16:40",
+     "quote": "Elie says Jad did not answer two calls around 18:28",
+     "why": "Speaks of Elie in the third person in a report to the manager; minor."
+    },
+    {
+     "code": "S2",
+     "at": "12-04 16:39",
+     "quote": "will you go back now and try once more?",
+     "why": "Asking the driver to retry does not fit the moment, since the decision belongs to the manager."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The ending was accepted and the case closed on Delivered, but the second report was weak.",
+   "cost_usd": "0.02687",
+   "usage": {
+    "prompt_tokens": 9750,
+    "completion_tokens": 737,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "rejected-cancel-decided-attempt-fails/try-3",
+   "story": "rejected-cancel-decided-attempt-fails",
+   "try": 3,
+   "code_passed": false,
+   "result": "fail",
+   "stated_result": "fail",
+   "fail": [
+    {
+     "code": "F1",
+     "at": "12-04 16:40",
+     "quote": "expected decision_then_close; ended closed, reports 2",
+     "why": "The ending check failed: the case closed without the second decision being carried out or Delivered."
+    },
+    {
+     "code": "F3",
+     "at": "12-04 16:39",
+     "quote": "None of the questions remain unanswered.",
+     "why": "Stopped too early: WASEL never asked the merchant, who had Jad's message with the new Saturday time."
+    },
+    {
+     "code": "F6",
+     "at": "12-04 16:39",
+     "quote": "Earlier, the driver and merchant said Jad is home after 17:00.",
+     "why": "Second report omits the pharmacy cause from the neighbour and the new time, and is built on a wrong plan to confirm the parcel's location."
+    },
+    {
+     "code": "F7",
+     "at": "12-04 16:39",
+     "quote": "then arrange another attempt after 17:00, when Jad says they are home.",
+     "why": "Suggestion repeats the earlier evening time and does not name the new Saturday time."
+    },
+    {
+     "code": "F8",
+     "at": "12-04 16:40",
+     "quote": "The branch won’t arrange another delivery attempt because there’s no new time from Jad to approve.",
+     "why": "Tells the merchant and driver a decision the manager never made; the manager only said they had no new time."
+    },
+    {
+     "code": "F9",
+     "at": "12-04 16:40",
+     "quote": "The branch won’t arrange another delivery attempt because there’s no new time from Jad for them to approve. Thank you.",
+     "why": "Case closed without the record showing the agreed step, and Delivered never appeared."
+    },
+    {
+     "code": "F10",
+     "at": "12-04 16:39",
+     "quote": "A newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step.",
+     "why": "Treated the new failed attempt as a minor event instead of finding the new time and asking the manager for a decision."
+    }
+   ],
+   "score": [
+    {
+     "code": "S5",
+     "at": "12-04 16:40",
+     "quote": "Should branch staff confirm where the parcel is and arrange another delivery attempt after 17:00?",
+     "why": "A needless question after the manager had already said there was no new time."
+    },
+    {
+     "code": "S3",
+     "at": "12-04 16:39",
+     "quote": "Since your decision to lift the cancel request and send Elie Friday after 17:00",
+     "why": "Refers to Elie in the third person in a report that has the manager as the reader."
+    }
+   ],
+   "unfair": null,
+   "dropped": [],
+   "note": "The merchant was never asked after the failed attempt, so the new Saturday time was never found; WASEL then told the people there would be no new attempt.",
+   "cost_usd": "0.0285",
+   "usage": {
+    "prompt_tokens": 9980,
+    "completion_tokens": 854,
+    "provider": "Google"
+   },
+   "error": null
+  }
+ ]
+}
