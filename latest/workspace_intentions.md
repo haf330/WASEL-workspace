@@ -14,6 +14,11 @@ suggestions. Add both, and check whether asking about the recommended plan resol
 reply without making an ordinary assent a benchmark fault. Revise the plain card for approval.
 No fixture, play, grader or rule change. Workspace `ee5b6d83`, app `fb51530`.
 
+Result: the card recommends the earliest mutually confirmed slot, lists unacceptable suggestions,
+and credits one short clarification naming the recommendation. The manager answers the original
+two-slot choice ambiguously, then explicitly selects the fallback. Verified against the F7/S4
+ruling and the existing decision-reader contract at app `fc163d7`. Awaiting card approval.
+
 ## Draft the vague manager instruction as a plain card — intention, 2026-11-28 (Moustafa)
 
 Owner: "i approve" to drafting the "ok sort it out" story first. Write one review card that tests

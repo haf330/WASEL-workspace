@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Vague manager card now grades the recommendation — 2026-11-28 (Moustafa)
+
+The [revised card](../experiments/coordination-facts/manager-sort-it-out-proposal.md) recommends
+Friday at 18:00 as the earliest confirmed slot, keeps Saturday as a fallback and lists
+unacceptable suggestions. WASEL can clarify by asking whether the branch should dispatch for
+the recommended Friday slot. The manager explicitly picks Saturday. Pending card approval.
+
 ## Vague manager instruction card ready for approval — 2026-11-28 (Moustafa)
 
 [“Ok, sort it out”](../experiments/coordination-facts/manager-sort-it-out-proposal.md) tests whether
