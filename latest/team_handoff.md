@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## September order export studied; proposals await approval — 2026-11-28 (haf330)
+
+Talabetak's 38,322-order September export was studied locally; only aggregates are in
+[the findings note](research/talabetak_order_export_findings_2026-11-28.md). Main points: nearly
+every failed order passes through a cancel request; 68% of soft-reason cancel requests follow a
+single failed attempt, about 20 hours later; stories use made-up reason labels, cancel requests
+minutes after the delay and unreal branch names. Eight proposals await the owner. No story,
+simulator or product change. The export holds personal data: never commit rows from it.
+
 ## Concurrent manager replies reviewed and late-Yes card drafted — 2026-11-28 (Moustafa)
 
 App `cf61495e`. A WhatsApp quote can select the open order. Two plausible orders use the

@@ -17,6 +17,11 @@ simulator or product change before the owner approves each step. Privacy: no row
 addresses or order ids in either repo; nothing sent to outside services or models. No paid runs.
 Workspace `61f2dd25`, app `ad0049f`.
 
+Result: loaded locally and studied. Aggregates-only findings and eight proposals are in
+[the findings note](research/talabetak_order_export_findings_2026-11-28.md). Proposals await the
+owner's approval; no story, simulator or product change. The export copy stays in the session
+scratchpad until the owner says to delete it.
+
 ## Draft a late manager reply benchmark card — intention, 2026-11-28 (Moustafa)
 
 Draft one plain card for a WhatsApp reply to a superseded dispatch proposal, with another
