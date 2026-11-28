@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Loop rework step 2: case file and time labels — intention, 2026-11-28 (haf330)
+
+Owner: "Start step 2" of `agent_loop_rework_plan.md`. Build, beside today's points memory and
+without changing how today's agent runs, a code-built case file read from the existing records
+(company steps, messages, points events, proposals, commitments, deadlines, participants) plus
+time labels ("how long ago", silence, "later than usual" from September aggregates kept in
+code). New module only; no edits to `investigation/agent.py`, `triage.py` or the simulator,
+which Moustafa's quiet-watch work is changing. Offline tests rebuild the file from recorded
+cases. No paid runs. App `55aab7d`, workspace `d71d9998`.
+
 ## Loop rework step 1: rule table and goals — intention, 2026-11-28 (haf330)
 
 Owner: "start step 1". List every instruction the current points-design agent receives
