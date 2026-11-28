@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Baseline graded by the checklist judge — 2026-11-28 (haf330)
+
+`experiments/scorecard/runs/2026-11-28-baseline/`: code checks (`code_checks_report.md`: 34 of 46
+stories pass at 2 of 3, 21 every try, about USD 2), judge grades (`judge_summary.md`,
+`judge_grades.json`: 138 plays for USD 2.67; 79 fail, 32 pass with faults, 26 clean, 1 unfair;
+20 of 46 stories pass) and calibration (`judge_calibration.md`). Judge against the 15 fair hand
+grades: 13 of 15 agree (87%, needs 90%), 1 human-failed play passed (limit 1): **not trusted yet**.
+The two disagreements are borderline (system-driver-messages-fail try-1: F6 or not;
+delay-paid-direct-concierge try-1: F7 or not). The judge marked only 1 play unfair; the hand grader
+and a stall search suggest more. App fix `8fe6ce8`: the judge loads `.env` before checking keys.
+Informational; the gate still runs on code checks only. Next: the owner settles the two plays.
+
 ## 15 baseline plays hand-graded for judge calibration — 2026-11-28 (haf330)
 
 `experiments/scorecard/runs/2026-11-28-baseline/hand_grades.md`: 15 plays graded by hand with

@@ -15,6 +15,9 @@ Owner: "yes run the judge and start a new session for the 15 hand grades". Basel
 session hand-grades 15 plays blind for EV11 calibration. No app or story change until graded.
 Workspace `8e00e171`, app `cdae1ba`.
 
+Result: judge graded 138 plays for USD 2.67 (20 of 46 stories pass); against 15 hand grades it
+agrees 13 of 15 (87%), not yet trusted. Fixed the judge's key loading (app `8fe6ce8`). See the handoff.
+
 ## Hand-grade 15 baseline plays for judge calibration — intention, 2026-11-28 (haf330)
 
 Task from the judge session: hand-grade 15 saved plays of the 2026-11-28 baseline with the approved
