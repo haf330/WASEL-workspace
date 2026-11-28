@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Report context signals (proposal 8) — intention, 2026-11-28 (haf330)
+
+Owner approved the plan ("finish the list"; this step was marked "later"). Check whether three
+context signals for the manager's report (same customer's earlier failed order this month, the
+merchant's cancel-request rate, the "Cancel Order" tag), labelled as associations, can be added
+without inventing company capabilities. Add the tag by code only if WASEL's order record already
+carries tags; for customer history and merchant rate, ask in T009 rather than build an invented
+read; stop at any material product choice. Then add a proposals 1–8 status line to the findings
+note. No export file opened, no paid runs, Moustafa's stories untouched. Workspace `792a7b88`,
+app `55aab7d`.
+
 ## Narrow the Talabetak questions with the September export (proposal 7) — intention, 2026-11-28 (haf330)
 
 Owner approved the plan ("finish the list"). Mark in `questions_for_talabetak.md` what the
