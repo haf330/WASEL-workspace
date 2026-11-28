@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Study Talabetak's September 2026 order export — intention, 2026-11-28 (haf330)
+
+Owner task (via another session): study the real order export in depth and agree with the owner how
+WASEL benefits from it. Load it locally (scratchpad SQLite only), compare real reasons, timelines
+and branches with the 47 stories and the simulator, check which open Talabetak questions it answers,
+then write an aggregates-only note in `latest/research/` and a prioritized proposal list. No story,
+simulator or product change before the owner approves each step. Privacy: no rows, names, phones,
+addresses or order ids in either repo; nothing sent to outside services or models. No paid runs.
+Workspace `61f2dd25`, app `ad0049f`.
+
 ## Draft a late manager reply benchmark card — intention, 2026-11-28 (Moustafa)
 
 Draft one plain card for a WhatsApp reply to a superseded dispatch proposal, with another
