@@ -16,6 +16,12 @@ label. Code that keys on the old labels is renamed so behaviour stays the same. 
 timeline, branch or story content change. Moustafa's seven stories are left to him. Offline
 tests only; no paid runs or plays. Workspace `95bcb840`, app `ad0049f`.
 
+Result: 38 app stories, two test fixtures, the scenario fixture and 11 playable extra stories now
+use the company's labels; the playbooks are keyed on them. "Address not found" (address-vague)
+became `لم يرد اكثر من مرة`, whose playbook joins the No Answer causes and the address tests.
+Moustafa's seven stories keep the old labels; `OLD_LABELS` reads them as the new ones until he
+converts them. Offline: 3,228 pass; 1 fails, the known "Other" coverage test (manager-sort-it-out). App `820da60`.
+
 ## Study Talabetak's September 2026 order export — intention, 2026-11-28 (haf330)
 
 Owner task (via another session): study the real order export in depth and agree with the owner how

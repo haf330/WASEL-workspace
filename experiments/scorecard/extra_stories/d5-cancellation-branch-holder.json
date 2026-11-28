@@ -31,12 +31,12 @@
    {
     "status": "Delayed",
     "holder": "driver",
-    "reason": "Customer not at address"
+    "reason": "Not Available غير موجود"
    },
    {
     "status": "Request Cancel",
     "holder": "branch",
-    "reason": "Numerous Postpone",
+    "reason": "Numerous Postpone تأجيل أكثر من مرة",
     "detail": "Parcel is now at the branch."
    }
   ],

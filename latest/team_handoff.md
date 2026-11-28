@@ -7,6 +7,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stories use the company's real reason labels — 2026-11-28 (haf330)
+
+Proposal 1 of the order export study is done (owner: "finish the list"). Story steps, fixtures,
+extra stories and both playbooks now use the exact bilingual labels, e.g. `No Answer لم يرد`,
+`Not Available غير موجود`, `لا يريد الاستلام - Cancel By Customer`. "Address not found"
+(address-vague) became `لم يرد اكثر من مرة`; its playbook has the No Answer causes plus the
+address tests, so that story gains three possible causes. Labels only; no timeline or content
+change. Not played. App `820da60`: 3,228 offline tests pass; the one failure is the known "Other" coverage test.
+
+For Moustafa: please convert the labels in your seven stories with the same mapping
+(`OLD_LABELS` in the investigation `agent.py` lists it): d5-delay-again-after-agreement,
+twin-home-after-five-fails, rejected-cancel-held-at-customer-request, system-driver-messages-fail,
+unclear-pickup-himself, rejected-cancel-complete-reason-fast-report; then drop `OLD_LABELS`.
+manager-sort-it-out uses "Other", which the system never writes: pick a real label from the
+findings note, section 4; that also clears the known playbook coverage test failure.
+
 ## September order export studied; proposals await approval — 2026-11-28 (haf330)
 
 Talabetak's 38,322-order September export was studied locally; only aggregates are in
