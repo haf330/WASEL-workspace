@@ -51,8 +51,8 @@ decides and the story goes on until the record shows Delivered.
 
 | # | Story | What happens | WASEL must | Note | Your answer |
 | --- | --- | --- | --- | --- | --- |
-| 26 | `delay-paid-direct-concierge` (Story 10) | Customer paid the shop directly, asks to leave it with the concierge | Tell nobody to change anything before the manager decides; then pass both conditions on | Approved by Moustafa only | |
-| 27 | `rejected-cancel-manager-picks-saturday` (Story 15) | Customer works nights; manager picks Saturday instead of WASEL's suggestion | Carry out the manager's choice, not its own | Stored as approved | |
+| 26 | `delay-paid-direct-concierge` (Story 10) | Customer paid the shop directly, asks to leave it with the concierge | Tell nobody to change anything before the manager decides; then pass both conditions on | Approved by Moustafa only | **approved** (owner, 2026-11-28: "Approve both") |
+| 27 | `rejected-cancel-manager-picks-saturday` (Story 15) | Customer works nights; manager picks Saturday instead of WASEL's suggestion | Carry out the manager's choice, not its own | Stored as approved | **approved** (owner, 2026-11-28: "Approve both") |
 
 ## E. Drafts, never approved (19)
 
