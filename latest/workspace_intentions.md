@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Use the real reason labels in stories — intention, 2026-11-28 (haf330)
+
+Proposal 1 of the order export study (owner: "finish the list"). Replace the made-up English
+reason labels in story steps, test fixtures, playable extra stories and the playbooks with the
+exact bilingual labels the company system writes. "Address not found" gets the closest real
+label. Code that keys on the old labels is renamed so behaviour stays the same. Labels only: no
+timeline, branch or story content change. Moustafa's seven stories are left to him. Offline
+tests only; no paid runs or plays. Workspace `95bcb840`, app `ad0049f`.
+
 ## Study Talabetak's September 2026 order export — intention, 2026-11-28 (haf330)
 
 Owner task (via another session): study the real order export in depth and agree with the owner how
