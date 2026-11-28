@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Approval list: stories 5 to 14 approved — 2026-11-28 (haf330)
+
+Owner: "Approve all ten" (group A stories 5 to 14 of `latest/story_approval_list.md`, after the
+rework in which WASEL agrees the plan with the people before the manager approves). Recorded in
+app `dac299d`. Stories 1 to 4 were fixed as the owner asked but not yet approved; groups B to E wait.
+
 ## Owner review of stories 1 to 4; new steps wake WASEL (M220) — 2026-11-28 (haf330)
 
 Owner reviewed group A stories 1 to 4 of `latest/story_approval_list.md` (fixes in the review
