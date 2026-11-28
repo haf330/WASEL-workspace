@@ -63,4 +63,6 @@ judge planned in EV6 to EV10 that would read the benchmark blocks is not built.
 
 ## Baseline run
 
+**Frozen 2026-11-28 at app `5423b60`.** No app or story change until all 138 plays are graded.
+
 46 stories, Luna, 3 plays each (138 plays): about USD 1.80 and 45 minutes; code checks only.
