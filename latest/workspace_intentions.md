@@ -16,6 +16,11 @@ leave the card pending approval, and add it to the proposed coverage register.
 No plays, runner, WASEL or grader changes, or edits to existing stories.
 Workspace `ff897393`, app `af188ead`.
 
+Result: recorded the [Tripoli card](../experiments/coordination-facts/three-reports-one-manager.md)
+with three pending reports, plain-text approvals and separate closure checks. Verified
+that all three recovery intervals overlap in each reported 60-minute cluster. Logged
+the card as proposed coverage, pending owner review. No new playable fixture or play.
+
 ## Check the September export for concurrent coordination triggers — intention, 2026-11-28 (Moustafa)
 
 Analyze the supplied workbook locally for same-branch clustering of plausible

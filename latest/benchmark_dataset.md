@@ -101,6 +101,15 @@ Other gaps:
    (his to convert) and `parcel-never-with-driver` (open product question in the handoff). **Branches (2026-11-28, app `af188ea`):** the cast uses
    Talabetak's real branch names (Beirut Main, Zouk, Riyaq, Ghaziyeh, Tripoli).
 
+## Proposed coverage
+
+| Card | Kind | Skill | Grounding | Trigger | Expected ending | Approval |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md) | unclear | attribute a plain reply to its order and plan | Partly, September warehouse clusters | three rejected cancellations | each case closes on its own delivery after approval | pending plain card |
+
+The runner needs a shared manager thread and checkpoints for each order to represent
+this card. The approved and playable story counts stay as recorded above.
+
 ## Every story
 
 App stories are in `WASEL/src/wasel_runtime/evaluation/stories/`, drafts in

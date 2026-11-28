@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Three overlapping manager reports grounded in the September export — 2026-11-28 (Moustafa)
+
+[Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md)
+awaits owner review. The September export has seven warehouse-days, three in Tripoli, on
+which three or more conservative cancellation-recovery orders recorded requests within
+an hour and all still awaited redispatch. The workbook has no manager approval waits.
+The card uses three fictional Tripoli orders and plain replies to test ambiguity,
+out-of-order approval and a superseded plan. App `af188ead`; no play or fixture.
+
 ## Six draft stories for the real reasons — 2026-11-28 (haf330)
 
 Proposal 4 of the order export study (owner: "finish the list"). Six drafts in
