@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Use the company's real branch names in the cast — intention, 2026-11-28 (haf330)
+
+Proposal 3 of the order export study (owner: "finish the list"). Rename the shared cast's five
+made-up branches to the real branch that serves each area (Beirut → Beirut Main, Jounieh → Zouk,
+Zahle → Riyaq, Saida → Ghaziyeh, Tripoli → Tripoli): display names and branch ids change, the
+story-sheet keys stay so every story still loads. People stay made up; `synthetic:` references
+stay. Fix story text that names a branch, and any town that does not fit its branch. Moustafa's
+seven stories are left to him. Offline tests only; no paid runs or plays. Workspace `b9d79e57`,
+app `ac3d30f`.
+
 ## Make story timelines match the company record — intention, 2026-11-28 (haf330)
 
 Proposal 2 of the order export study (owner: "finish the list"). In stories that start from a
