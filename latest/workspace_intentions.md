@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Speed measure and silent driver-held parcel (proposal 6) — intention, 2026-11-28 (haf330)
+
+Owner approved the plan ("finish the list"). (a) Add a reported-only speed measure to the
+scorecard: story-clock hours from the case opening to an agreed plan, the first manager report,
+a decision and the close, computed by code from the play record, shown per story and summed in
+the report and results data (and the Test results page if small). No pass/fail threshold (not an
+owner policy). (b) Check whether a driver-held parcel silent 72 hours already opens a clock case
+(no-action limit); if so, document and test it; if not and it is small, add it as WASEL's working
+assumption (T009 unanswered); stop if it needs design. Moustafa's seven stories untouched; no
+paid runs. Workspace `fc266712`, app `cfb4132`.
+
 ## September operational evaluation, task 4 of 6 — record, 2026-11-28 (Moustafa)
 
 Replayed 7,057 eligible first delays and the newly published three-label quiet-watch policy (app cfb4132). Reconciled prior cohort discrepancies, compared 24/48/72-hour horizons, and measured usable lead time without assigning recoveries.
