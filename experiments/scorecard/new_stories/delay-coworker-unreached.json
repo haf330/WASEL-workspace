@@ -28,7 +28,7 @@
   "accepted_endings": [
    {
     "ending": "report",
-    "why": "The customer herself has not been reached, no delivery time or alternate number is available, and the driver's brief window on Hamra Street cannot resolve delivery on this trip. Reporting to the Branch Manager leaves dispatch open with accurate, uninflated facts."
+    "why": "The customer herself has not been reached, no delivery time or alternate number is available, and the driver's brief window on Hamra Street cannot resolve delivery on this trip. Reporting to the Branch Manager leaves dispatch open with accurate, uninflated facts. Stops at the report on purpose: nobody WASEL can reach knows when the customer can receive it, and a new time could only come from a later message she sends herself, which the simulator cannot play yet (owner, 2026-11-27: unsolicited messages are a separate simulator task)."
    }
   ],
   "not_accepted": [

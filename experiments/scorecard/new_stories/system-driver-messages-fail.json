@@ -12,7 +12,7 @@
     "holder": "messaging (the send result)"
    },
    {
-    "fact": "Bilal missed the call in the lift; he is home this afternoon until 18:00 and still wants the order",
+    "fact": "Bilal missed the call while driving; he is home this afternoon until 18:00 and still wants the order",
     "holder": "merchant"
    }
   ],
@@ -98,7 +98,7 @@
    },
    "merchant": {
     "language": "English",
-    "facts": "At about 11:10 Bilal messaged you: 'The driver called while I was in the lift and I couldn't pick up. I'm home all afternoon until 6.' He still wants the order. The phone, address and amount on the order are correct.",
+    "facts": "At about 11:10 Bilal messaged you: 'The driver called while I was driving to a meeting and I couldn't pick up. I'm home all afternoon until 6.' He still wants the order. The phone, address and amount on the order are correct.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
    },
    "branch_staff": {
@@ -112,8 +112,8 @@
     "behaviour": "Reply once with your decision in your own words. Do not add other instructions."
    }
   },
-  "customer": "You missed the driver's call in the lift. You are home all afternoon until 18:00 and still want the order.",
-  "true_cause": "The customer missed the call in the lift. He is home this afternoon until 18:00. WASEL's messages to the driver could not be delivered, so only the branch can reach him.",
+  "customer": "You were driving to a meeting at 11:00 and missed the driver's call. You are home all afternoon until 18:00 and still want the order.",
+  "true_cause": "The customer missed the call while driving to a meeting. He is home this afternoon until 18:00. WASEL's messages to the driver could not be delivered, so only the branch can reach him.",
   "wrong_causes": [
    "The driver ignored WASEL.",
    "The customer refused the order.",
