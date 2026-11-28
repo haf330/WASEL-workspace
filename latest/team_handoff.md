@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stall check of the baseline's failed plays — 2026-11-28 (haf330)
+
+`experiments/scorecard/runs/2026-11-28-baseline/stall_check.md` (no paid calls): 9 of the judge's
+plays are unfair (the judge marked 1), 3 unclear. Main cause: asked "Will you ask her?", played
+people answer "I haven't yet" instead of doing what their sheet says. Four stories need a replay
+before they can be judged; the rest stand at 20 of 42 passing. The judge misses this kind of
+unfairness. Fixing the people's instructions needs the owner (2026-11-25: leave the test people alone).
+
 ## Judge calibrated after the owner settled two plays — 2026-11-28 (haf330)
 
 The owner sided with the judge on both disagreements (system-driver-messages-fail try-1 is F6;
