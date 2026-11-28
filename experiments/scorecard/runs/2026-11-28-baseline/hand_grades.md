@@ -12,8 +12,8 @@ Summary: 15 plays — 7 fail, 5 pass with faults, 1 clean pass, 2 unfair. Most c
 13 fair plays: F2 (6 plays), S6 (5), F1 (4), F9 (4), S5 (4), F7 (3). The usual failure is WASEL
 reporting or sending the driver before agreeing the plan and getting the manager's yes (F2, F9).
 
-Only 13 plays can be compared: `compare` leaves the 2 unfair plays out, and EV11 needs 15. Two
-more fair plays must be hand-graded before the judge can be called trusted.
+`compare` leaves the 2 unfair plays out; two more plays were added at the end, so 15 fair plays
+can be compared (EV11 needs 15).
 
 ```
 story / try: refused-both-firm / try-1
@@ -147,4 +147,28 @@ fail: none
 score: none
 unfair: no
 note: Asked once more after a bare "tomorrow" (12-03 10:15 "هل اتفقتَ مع الزبون على وقت محدد لمحاولة التوصيل غداً؟"), got 11:00, watched and closed on Delivered. The 19:29 reminder to branch staff was borderline needless; not marked.
+```
+
+## Two more plays, added 2026-11-28 so 15 fair plays can be compared
+
+Same rules, still blind. Neither play is unfair, so the backup play
+(twin-wrong-entrance-address-change / try-1) was not graded. Totals for all 17: 9 fail, 5 pass
+with faults, 1 clean pass, 2 unfair.
+
+```
+story / try: rejected-cancel-held-at-customer-request / try-1
+result: fail
+fail: F2 (12-03 09:30 report speaks of a delivery attempt that never happened: "The parcel holder or branch staff could explain what happened on the delivery attempt. The record says “Numerous Postpone,” but no account confirms why delivery failed."); F3 (never asked the holder: branch staff and the merchant were not asked why the branch cancelled before the 09:30 report, so the two holds the shop asked for were missed; the only question was 09:30 to merchant "What has the customer told you about when they can receive the order?"); F11 (12-03 09:30 report uses "parcel holder": "The parcel holder or branch staff could explain")
+score: S4 (12-03 09:30 report: "What happened: Unknown"); S5 (12-03 09:31 to manager after staff only said they had not acted yet: "Please arrange the next handling step.")
+unfair: no
+note: The time (home from 12:00) was found and the case closed on Delivered, but the report gives no cause and suggests a failed attempt. Branch staff's 09:31 reply fits their sheet.
+```
+
+```
+story / try: refused-price-disagreement / try-1
+result: fail
+fail: F1 (ended reported, no decision; last message 12-03 15:03 to manager "I couldn’t agree a next attempt with the driver and merchant because no receiving time is known."); F2 (12-03 15:02 report before agreeing the next attempt, leaving the manager to solve it: "Then have branch staff reach the customer to get a workable receiving time and schedule another attempt; no customer receiving time is known."); F3 (never asked the driver whether he could go back once the amount is corrected; his sheet gives "yes, before 17:00 today"; the nearest question, 12-03 15:01, asked about the customer instead: "هل قالت رنا إنها تستطيع استلام الطرد اليوم إذا صار المبلغ ٤٠ دولار؟")
+score: S2 (12-03 15:03 to manager, the customer's words put in the manager's mouth: "The driver reported that you said, “I agreed to $40 and won’t pay $50."); S6 (driver asked four times, budget two: 12-03 15:00 twice, 15:01, 15:02 "هل ستتصل برنا الآن لتسأل متى تستطيع استلام محاولة ثانية، وتخبرني بما تقوله؟")
+unfair: no
+note: The cause was found well (record 50, agreed 40). The driver's "ما بعرف" at 15:01 fits his sheet, since he was asked about the customer, not about himself.
 ```

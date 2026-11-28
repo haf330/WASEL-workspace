@@ -14,8 +14,9 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 with faults, 1 clean pass, 2 unfair (refused-both-firm try-1: the merchant stalled instead of giving
 Friday after 18:00; self-home-after-five try-2: the driver never answered). Most common: F2 and F9
 (reporting or sending the driver before the plan is agreed and approved), S6 (repeat questions).
-`judge compare --human` reads the file. **Gap:** compare leaves unfair plays out, so only 13 count;
-EV11 needs 15, so two more fair plays need hand grades. No paid call; app unchanged at `cdae1ba`.
+`judge compare --human` reads the file. Compare leaves unfair plays out, so two more were added
+(rejected-cancel-held-at-customer-request try-1, refused-price-disagreement try-1, both fail):
+17 graded, 15 fair to compare. No paid call; app unchanged at `cdae1ba`.
 
 ## Checklist judge built, not run — 2026-11-28 (haf330)
 
