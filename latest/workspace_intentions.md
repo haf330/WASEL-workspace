@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft a benchmark for three overlapping manager reports — intention, 2026-11-28 (Moustafa)
+
+Draft one plain Tripoli card grounded in the observed cancellation-recovery clusters.
+Use plain manager replies for ambiguity, order clarification and a reference to a
+superseded plan. Check each plan and order through delivery. Record what is simulated,
+leave the card pending approval, and add it to the proposed coverage register.
+No plays, runner, WASEL or grader changes, or edits to existing stories.
+Workspace `ff897393`, app `af188ead`.
+
 ## Check the September export for concurrent coordination triggers — intention, 2026-11-28 (Moustafa)
 
 Analyze the supplied workbook locally for same-branch clustering of plausible
@@ -14,6 +23,12 @@ coordination triggers. Record aggregate findings and the limits of the export. N
 rows, names, contact details or order IDs will be published. This informs a separate
 manager-reply benchmark card. No plays or product, grader or existing story changes.
 Workspace `2e9ac153`, app `af188ead`.
+
+Result: the export contains 126 conservative cancellation-recovery candidates with a prior
+delay and warehouse return, a first September cancel request, and redispatch then delivery
+without a recorded cancellation. Three or more requests within 60 minutes occurred on
+seven warehouse-days, including three in Tripoli. The export contains no manager approval
+messages or waiting intervals.
 
 ## Draft six stories for the biggest real gaps — intention, 2026-11-28 (haf330)
 
