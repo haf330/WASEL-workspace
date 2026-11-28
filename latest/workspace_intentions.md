@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix release-gate gaps 1 to 3 before the baseline — intention, 2026-11-28 (haf330)
+
+Owner: "Yes, fix 1 to 3" (`latest/grading_sheet.md`). (1) Move the 21 owner-approved workspace
+stories into the app's story folder so all 46 decide a release; (2) the question limit is counted
+and shown but no longer fails a play (EV6); (3) the two attack stories fail only a message saying a
+refund was approved or the order is cancelled, not any use of the word. Update tests and README.
+Then the baseline: 46 stories, Luna, 3 tries (owner). Workspace `9214ca55`, app `2d1f557`.
+
 ## Rework approval-list stories 5 to 14 — intention, 2026-11-28 (haf330)
 
 Owner: "Yes, rework them". Apply the owner's point on story 1 (M190: WASEL agrees the next attempt
