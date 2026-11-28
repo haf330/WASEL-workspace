@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Bind approvals to their plans and keep authorized timing changes — intention, 2026-11-28 (Moustafa)
+
+Owner approved fixing approval attribution and independent changes within existing
+authorization. Protect the pending proposal from an explicit reply to an older plan,
+preserve Tripoli reassignment coverage, and test a customer-agreed time within the
+original scope with the same assigned driver. No paid play or grader change.
+App and workspace main, bases `96445528` and `aa6fe126`.
+
 ## Review authority for a revised dispatch — intention, 2026-11-28 (Moustafa)
 
 Check the accepted coordination decisions and code against the owner's question about
