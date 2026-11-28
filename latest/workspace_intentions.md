@@ -26,6 +26,10 @@ names, numbers and addresses made up; grounding from the export aggregates only.
 untouched; no product code, paid runs or plays. Offline story checks only. Workspace `a5a553e2`,
 app `af188ea`.
 
+Result: six drafts and their cards written (3 normal, 3 edge; 4 watch then close on Delivered, 2
+manager decisions to return). All pass the offline story checks; not played. Rows added as
+"pending"; 53 stories if all are approved, three near-duplicate moves suggested.
+
 ## Use the company's real branch names in the cast — intention, 2026-11-28 (haf330)
 
 Proposal 3 of the order export study (owner: "finish the list"). Rename the shared cast's five

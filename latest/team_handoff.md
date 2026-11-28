@@ -7,6 +7,20 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Six draft stories for the real reasons — 2026-11-28 (haf330)
+
+Proposal 4 of the order export study (owner: "finish the list"). Six drafts in
+`experiments/scorecard/new_stories/`, `approved: false`, not in the app, not played; cards for
+one-by-one approval in `real-reason-stories-2026-11-28.md`, rows "pending" in
+`benchmark_dataset.md`. Postponed twice until payday, not ordered (the daughter ordered) and no
+WhatsApp (second number on the order) and transfer (wrong round) watch and close on Delivered;
+wrong item (shop packed another order) and wants to open a sealed box end in a report and the
+manager's return, closing on "In Return". All six pass `check_story.py`, the story-shape checks
+of the scorecard tests and `list --story-folder` (no calls). Not checked: whether the agent
+handles a scripted Request Cancel inside an open delay case, and closing on In Return, until
+played. With all six the set is 53 against about 40; three near-duplicate moves are suggested
+in the dataset note. App unchanged (`af188ea`).
+
 ## Owner decision: no rule for a system-held cancel request — 2026-11-28 (haf330)
 
 Owner, on whether WASEL should look past a cancel request under the office's system holder to the

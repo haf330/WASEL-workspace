@@ -42,6 +42,16 @@ Moved to `experiments/scorecard/extra_stories/` 2026-11-27 (owner: "Yes, cut all
 playable with `--story-folder`, not counted): `d5-delay-holder-cannot-act-manager-decides`, `self-new-time-once`, `self-wrong-entrance`, `self-handover-later-today`, `d5-cancellation-branch-holder`, `phone-driver-used-old-number`, `phone-merchant-gave-wrong`, `cannot-be-determined`, `price-accounts-conflict`, `merchant-has-not-spoken-to-customer`, `delay-old-pin-changed-address`, `clock-branch-staff-silent`, `delay-old-pin-merchant-silent`. Reasons in
 `benchmark_story_review_coordination.md`, "Cutting to about 40". Counts above are after the move.
 
+**Real-reason drafts (2026-11-28, haf330, order export proposal 4):** six drafts in
+`experiments/scorecard/new_stories/` (`approved: false`, not played, cards in
+`real-reason-stories-2026-11-28.md`) cover the real reasons no story had: Request Postpone →
+Numerous Postpone, Not Ordered, Wrong Item, wants to open, No WhatsApp, Transfer. Kinds: 3 normal,
+3 edge; endings: 4 watch then close on Delivered, 2 decision then close on the return ("In
+Return"). All 47 + 6 would be 53 against about 40; suggested moves to `extra_stories/` (owner
+decides): one of group B (`rejected-cancel-shop-guess-condition`), one of D
+(`phone-record-wrong-silent-driver`) and one of E, since rejected cancellations are 18 of 47
+stories but rare in the record.
+
 Other gaps:
 1. **`benchmark` block:** done 2026-11-27 (haf330, owner: "continue the process without me"):
    all 25 app stories and all drafts have one. App stories carry the slide-31 kind in
@@ -112,7 +122,7 @@ clock story whose expected answer is a report.
 | `self-merchant-confirms-details` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | yes |  |
 | `self-old-customer-pin` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | yes | F |
 | `twin-wrong-entrance-address-change` | app | normal | report (delay/clock) | Partly | delay | decision_then_close | yes | yes |  |
-| `clock-waiting-scheduled-transfer` | draft | normal | 1 solve without manager | Partly* | 72-hour clock | watch_then_close | yes | yes |  |
+| `clock-waiting-scheduled-transfer` | draft | normal | 1 solve without manager | Partly* | 72-hour clock | watch_then_close | yes | yes | I |
 | `delay-coworker-unreached` | draft | normal | report (delay/clock) | Partly | delay | report | yes | yes |  |
 | `delay-paid-direct-concierge` | draft | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | yes |  |
 | `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close (contents check first) | yes | yes |  |
@@ -148,3 +158,9 @@ clock story whose expected answer is a report.
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | yes | yes |  |
 | `plan-changes-driver-reassigned` | draft | long-running | 4 follow through | Weak* | delay | watch_then_close | yes | yes |  |
+| `delay-postponed-again-until-payday` | draft | normal | 1 solve without manager | Grounded* | delay | watch_then_close | pending | yes |  |
+| `delay-not-ordered-daughter-ordered` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | pending | yes | C (shape only) |
+| `delay-wrong-item-shop-packed-another` | draft | normal | report (delay/clock) | Grounded* | delay | decision_then_close (return) | pending | yes |  |
+| `delay-wants-to-open-sealed-earbuds` | draft | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | pending | yes |  |
+| `delay-no-whatsapp-second-number` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | pending | yes |  |
+| `delay-transfer-wrong-branch-round` | draft | normal | 1 solve without manager | Partly* | delay | watch_then_close | pending | yes | I |
