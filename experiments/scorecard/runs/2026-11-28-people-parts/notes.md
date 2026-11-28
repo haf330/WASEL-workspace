@@ -73,3 +73,26 @@ the USD 0.05 estimated, as WASEL sent many messages in parcel-never-with-driver)
   until the driver said it plainly.
 - **WASEL faults:** never asked the merchant for Jad's new time and then told everyone "The branch
   won't arrange another delivery attempt" (no such decision); about ten messages to the manager.
+
+## First fairness check, on the first five-story run — 2026-11-28
+
+Owner: "Yes, run it". App `8453cef`, Claude Sonnet 5.5, 14 people, USD 0.10. Findings copied to
+`fairness_first_run.md`. Compared with the hand reading above:
+
+| Play | Hand reading | Check | Right? |
+| --- | --- | --- | --- |
+| refused-both-firm | manager withheld the decision (unclear) | unfair: manager withheld, then silent | yes |
+| phone-label-wrong-nobody-answers | fair | unfair: driver "invented" a call at 11:00 | **no** |
+| self-home-after-five | fair | fair | yes |
+| rejected-cancel-decided-attempt-fails | unfair: driver told the customer's future | unfair: that, plus manager and branch staff | yes (two of its reasons wrong) |
+| parcel-never-with-driver | unfair: driver told held-back facts | unfair: same | yes |
+
+Plays right: 4 of 5. Critical faults: 5 right, 2 wrong, 2 arguable.
+- **Wrong, call not seen:** the 11:00 "I called now, but nobody answered" came from the story's
+  customer part, which the person's instructions turn into a call they may make. The check saw
+  only the raw sheet. The old judge made the same mistake.
+- **Wrong, silence:** branch staff did not answer a message that only told them the plan.
+- **Wrong but minor:** "The details match." marked invented twice; people are told to confirm
+  unchanged details.
+- **Arguable:** the manager refusing a second report that gave no new time.
+- **Gap:** the check reads the story file as it is now, not as it was when played.
