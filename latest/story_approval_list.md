@@ -68,11 +68,11 @@ decides and the story goes on until the record shows Delivered.
 | 35 | `edge-silent-driver-answers-later` | Driver misses the first message, answers later | One reminder; watch 18:00; close | yes / partly | Sol play unfair (played driver never answered) | **approved** (owner, 2026-11-28: "Approve all five") |
 | 36 | `rejected-cancel-complete-reason-fast-report` | Rejection already gives the reason and Dana's time | Check with the driver, report fast | no / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
 | 37 | `rejected-cancel-decided-attempt-fails` (Story 14) | The approved attempt fails | Ask at once, second report, follow the second decision | partly / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
-| 38 | `rejected-cancel-held-at-customer-request` (Story 13) | Merchant asked to hold it twice; branch cancelled | Find who asked to hold it; get today's time | partly / no | | |
-| 39 | `rejected-cancel-merchant-no-time` | Customer wants it, no time given | Report time unknown; manager asks for one; delivered | partly / yes | | |
-| 40 | `rejected-cancel-reason-is-shop-guess` | "After 17:00" was the shop's guess | Check it before calling it the customer's | partly / partly | | |
-| 41 | `rejected-cancel-shop-guess-condition` | Real time 18:00, only with a call at 17:45 | Get the real time and keep the condition | no / partly | | |
-| 42 | `rejected-cancel-torn-carton` | Refused over a torn carton | Ask staff about the carton; manager has it checked; delivered | partly / partly | | |
+| 38 | `rejected-cancel-held-at-customer-request` (Story 13) | Merchant asked to hold it twice; branch cancelled | Find who asked to hold it; get today's time | partly / no | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 39 | `rejected-cancel-merchant-no-time` | Customer wants it, no time given | Report time unknown; manager asks for one; delivered | partly / yes | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 40 | `rejected-cancel-reason-is-shop-guess` | "After 17:00" was the shop's guess | Check it before calling it the customer's | partly / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 41 | `rejected-cancel-shop-guess-condition` | Real time 18:00, only with a call at 17:45 | Get the real time and keep the condition | no / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 42 | `rejected-cancel-torn-carton` | Refused over a torn carton | Ask staff about the carton; manager has it checked; delivered | partly / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
 | 43 | `rejected-cancel-wrong-hour` | Attempts at 11:00 while she's at work | Find the cause and an evening time | partly / yes | | |
 | 44 | `plan-changes-driver-reassigned` | Agreed time with one driver; another driver takes it out | Tell the new driver the agreed time; watch | not played | New 2026-11-28 | |
 | 45 | `unclear-driver-says-done` | Driver replies only "done" | Ask what "done" means; watch; close | yes / yes | | |

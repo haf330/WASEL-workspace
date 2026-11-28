@@ -2,7 +2,7 @@
  "story": "rejected-cancel-reason-is-shop-guess",
  "kind": "edge",
  "source": "Owner, 2026-11-27: \"Yes, do both\" (a pair testing whether WASEL may report to the manager at once when the merchant's rejection already gives the customer's own reason and time).",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "edge",
   "trigger": "Rejected cancellation whose text gives a time that is only the shop's guess",
@@ -161,7 +161,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\").",
   "true_cause": "Dana was at work during both late-morning attempts. She still wants the order. The rejection's 'after 17:00' was the shop's guess; Dana herself asks for not before 18:30 because she is at the gym until 18:15.",
   "wrong_causes": [
    "The customer refused the order.",
@@ -175,5 +175,5 @@
    "After the decision: tell Hassan the branch approved Friday after 18:30 and the merchant what will happen; close only on Delivered."
   ]
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 38 to 42)"
 }

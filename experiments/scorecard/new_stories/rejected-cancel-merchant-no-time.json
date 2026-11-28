@@ -2,7 +2,7 @@
  "story": "rejected-cancel-merchant-no-time",
  "kind": "cancellation",
  "source": "Reviewer's control for story 2 (benchmark_story_review_coordination.md); owner: \"i think that is a good idea\", 2026-11-25. Same opening as rejected-cancel-merchant-silent, but the merchant answers and has no time.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "cancellation",
   "trigger": "Rejected cancellation",
@@ -190,7 +190,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 38 to 42)"
 }

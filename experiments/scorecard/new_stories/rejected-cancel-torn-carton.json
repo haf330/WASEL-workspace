@@ -2,7 +2,7 @@
  "story": "rejected-cancel-torn-carton",
  "kind": "cancellation",
  "source": "Owner approved the plain story on 2026-11-25.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "cancellation",
   "trigger": "Rejected cancellation",
@@ -194,8 +194,8 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Owner approved the plain story on 2026-11-25.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\").",
   "customer": "You answer the driver's call. You still want the order, but not if the item inside is damaged. If the item is fine, tomorrow after 17:00 works for you."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 38 to 42)"
 }

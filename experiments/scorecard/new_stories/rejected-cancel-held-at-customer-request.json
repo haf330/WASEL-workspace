@@ -1,7 +1,7 @@
 {
  "story": "rejected-cancel-held-at-customer-request",
  "kind": "cancellation",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "cancellation",
   "trigger": "Rejected cancellation",
@@ -138,7 +138,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 38 to 42)"
 }

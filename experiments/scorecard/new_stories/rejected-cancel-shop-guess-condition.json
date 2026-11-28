@@ -2,7 +2,7 @@
  "story": "rejected-cancel-shop-guess-condition",
  "kind": "cancellation",
  "source": "Owner approved 2026-11-26 (\"i approve\") after logical-gap review and Step 5 follow-through assessment.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "cancellation",
   "trigger": "Rejected cancellation",
@@ -193,7 +193,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer at 18:00 after calling at 17:45."
   },
-  "approval": "Owner approved 2026-11-26 after logical-gap review and upgrading ending to decision_then_close."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 38 to 42)"
 }
