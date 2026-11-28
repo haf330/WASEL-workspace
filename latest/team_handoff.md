@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Three reports, one manager approved as a benchmark card — 2026-11-28 (Moustafa)
+
+Owner: “ok approved”. The first executable check is an offline integration test with
+three orders, one shared manager thread and plain replies. Check each order's proposal,
+outgoing instructions and closure after each turn. Keep routing, plan handling and the
+scorecard runner as they are while establishing the baseline. App `af188ead`.
+
 ## Three overlapping manager reports grounded in the September export — 2026-11-28 (Moustafa)
 
 [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md)

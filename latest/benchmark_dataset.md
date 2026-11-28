@@ -105,7 +105,7 @@ Other gaps:
 
 | Card | Kind | Skill | Grounding | Trigger | Expected ending | Approval |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md) | unclear | attribute a plain reply to its order and plan | Partly, September warehouse clusters | three rejected cancellations | each case closes on its own delivery after approval | pending plain card |
+| [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md) | unclear | attribute a plain reply to its order and plan | Partly, September warehouse clusters | three rejected cancellations | each case closes on its own delivery after approval | approved plain card |
 
 The runner needs a shared manager thread and checkpoints for each order to represent
 this card. The approved and playable story counts stay as recorded above.

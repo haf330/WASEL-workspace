@@ -1,7 +1,8 @@
 # Three reports, one manager
 
-Benchmark card for owner review. Kind: unclear. Skill: match a manager's decision to the
-right order and plan when several reports are waiting in the same chat.
+Benchmark card approved by the owner on 2026-11-28. This unclear-reply story tests
+whether WASEL matches a manager's decision to the right order and plan when several
+reports are waiting in the same chat.
 
 ## What the September export establishes
 
