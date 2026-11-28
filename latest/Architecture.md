@@ -7,6 +7,14 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Approval scope and authorized timing changes (2026-11-28, M221).** App `d89e96a`:
+`investigation/plan_authority.py` checks `earlier_plan_reply` in `_after_report` so a reply
+linked or matching only a superseded proposal asks about the current plan without recording
+an approval. During an active decision watch, `_coordinate_approved_time` updates the
+`DECISION_NOT_SEEN` check when the same assigned driver confirms a customer-agreed time
+inside an explicit single-day delivery window (`delivery_window` / `agreed_delivery_time`);
+new drivers or times outside the window still report for manager approval.
+
 **Saved-order switch, experiment only (2026-11-25).** `CaseAgentBase.saved_orders` is None by
 default. When the scorecard sets it (`--saved-order`), `read_order_details` adds a
 `wasel_saved_order` section, labelled not proof, with its differences from the company record.

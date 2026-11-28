@@ -164,6 +164,16 @@
   box-sizing: border-box;
 }
 
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
 html &gt; body {
   /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
   --color-background-primary: var(
@@ -401,6 +411,81 @@ pre code {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+[data-codex-dashboard-annotation-hover],
+[data-codex-dashboard-annotation-hover] * {
+  cursor: var(--codex-dashboard-review-cursor, crosshair) !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
 }
 
 .tooltip {
@@ -1522,6 +1607,25 @@ svg.lucide {
   color: var(--destructive);
 }
 
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
 html&gt;body{padding:0}&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -2095,6 +2199,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;p class=&quot;text-small&quot;&gt;25 Nov: M190, app 52bed3a: a rejected cancellation is worked like a delay. The agent may agree a plan with the people (same commitment check as a delay watch) and reports it for the manager&#x27;s yes or no to lifting the cancel request; after a yes it watches the agreed step until the record shows it. Points design only; 3,087 offline tests; not yet run live. Item stays white. 72/109.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;25 Nov: version on coordination cases (owner EV17): every agent wake records the service version, and one rule says which version a case belongs to (its last wake; &quot;mixed&quot; after a redeploy; only numbered releases count as production). No page reads it yet. Offline tests only. No item status change.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;25 Nov: Statistics page (owner ST1-ST4, app 144db5e): charts for agent quality across versions, case outcomes and cost and reliability, for a day, 7 or 30 days; browser-checked. Item added, green. 73/110.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;28 Nov: checklist judge built offline (app, informational): one call per saved play against the approved play checklist, quotes checked against the play, a free listing, paid only with --live, and a calibration compare for EV11. No paid run, not calibrated. Item added, white.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;28 Nov: M221, app d89e96a: manager replies pointing to a superseded plan (WhatsApp reply-to, old time, or old driver) now ask about the pending plan instead of approving it, and the same assigned driver may move a decision check to a customer-agreed time inside an explicit single-day approved window. Verified offline with scripted models (189 tests pass across 7 suites); no live plays. No item status change.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;26 Nov: realistic pretend company (owner GA5-GA7, app cc22603): 7 branches, 61 routes, 96 invented drivers over public place names; stories go to the route driver of the customer&#x27;s area; other shops&#x27; orders run in the background. Also fixed: OpenAI refused every delay decision (app eb8bc5c). 74/111.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;26 Nov: playground split view (app 4ef63e6): one chat per person side by side, a guide line, the shop&#x27;s events with case links, Start fresh; offline tests and browser-checked. Paid check of the stories waits. 74/111.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;25 Nov: grader sign-in and playground (owner GA1-GA4, app b45e467): sign-in for the hosted service only, a view-only grader account, and a Playground page with an invented shop per grader and three one-click stories; offline tests and browser-checked. Hosting not started. 74/111.&lt;/p&gt;
@@ -2110,6 +2216,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;p class=&quot;text-small&quot;&gt;26 Nov: apps 90452ba to 0255ed2 (M200 to M209): a time the customer passed on is reported as theirs, staff are asked about the parcel&#x27;s condition, a missing destination is said to be not confirmed, the scorecard&#x27;s model gate; the wait for a call&#x27;s result stays offered and its result is filed under its point; reports say &quot;WASEL asked&quot;, the not-yet reminder repeats the request, and the merchant is asked at the latest when the driver says he has not called. Luna replays after each fix; affected tests only. No item status change.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;26 Nov: M210, app a67f368: the manager report never suggests getting a fact from someone who said they do not know it. Two Luna replays of the no-call probe (USD 0.036): one partly (reported without the one wait), one right. Tests: 175 affected pass. No item status change.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;26 Nov: M211, app cf14870: the driver may be asked to call the customer about a point he could not answer, and a delay that must report gets no new question in the same minute. Story 7 replayed on Luna (USD 0.011): right. Tests: 221 affected pass. No item status change.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;27 Nov (app 4a45462): every scorecard story plays with one shared made-up cast (five branches with managers and staff, six drivers, three shops, six customers); no &quot;Invented&quot; names or simulator notes reach the agent or the played people. 54 stories moved onto it, each offline-checked; Story 12 (parcel waiting for a scheduled transfer) drafted. Tests: 3,176 pass. No paid runs. No item status change.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;25 Nov: agent 0.1 released (tag agent-v0.1, app 3e8669b): 30 of 37 approved stories on one try each, USD 0.37, 15 minutes; results page in the app&#x27;s docs. No item status change. 72/109.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;25 Nov: agent versions (owner AV1-AV7, app 00a6161 to 3e8669b): every running setup and the scorecard play the points design; numbered beta agent versions from agent-v tags; production runs from a released tag while development continues; scorecard tries play 4 at a time with their own people model; every run is compared with production; releasing needs all 37 approved stories; one command writes the graders&#x27; results page; the README is trimmed. 3,053 offline tests. Item added, green. 72/109.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;24 Nov: app 219c259: the report writer reads limits by what they plainly mean; the 5pm report now suggests an attempt after 5pm and names the route clash (replay). Item stays white. 71/108.&lt;/p&gt;
@@ -2252,6 +2359,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       {&quot;id&quot;: &quot;scorecard-results&quot;, &quot;label&quot;: &quot;Scorecard results saved and shown on the operations page / simulator&quot;, &quot;kind&quot;: &quot;Operations&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Each run is saved (schema 30: runs, tries, graded messages; append-only) with the app commit, prompt version and models; one shared definition of story results. /operations shows a Test results section (latest run, each story, earlier runs) marked simulated, and /operations/test-runs/&lt;run&gt; each try&#x27;s messages, wording marks and failed checks. Read-only; runs start from the command line.&quot;, &quot;evidence&quot;: &quot;App f044d6e, cd38be8. Tests for save and read-back, upgrade, backup, early database check and the pages; browser-checked at desktop and phone width. The first real run (2026-11-22) is saved and shown.&quot;},
       {&quot;id&quot;: &quot;scorecard-grader&quot;, &quot;label&quot;: &quot;Wording grader (informational)&quot;, &quot;kind&quot;: &quot;Verification&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Four pass/fail marks per message (says what it must, clear and polite, right language, nothing invented) from a closed checklist of numbered faults by message type; the model writes its reason first, then a fault code or none, which decides the mark. Claude Sonnet 5.5 via Google Vertex (ZDR). Optional in scorecard runs (--grade); never part of pass/fail.&quot;, &quot;evidence&quot;: &quot;Rubric v2.1 in the app (grader_prompt.md). Calibration on 30 messages: 116 of 120 marks agree with the ratings (v1 105, v2 108), 29 of 30 whole messages (USD 0.32). Ratings were Claude&#x27;s at the owner&#x27;s request, apart from three owner marks.&quot;},
       {&quot;id&quot;: &quot;scorecard-grader-gate&quot;, &quot;label&quot;: &quot;Wording grader counts toward pass/fail&quot;, &quot;kind&quot;: &quot;Verification&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;Planned: let the grader&#x27;s marks decide a story&#x27;s pass or fail once it is shown to be steady and trusted.&quot;, &quot;evidence&quot;: &quot;Not done: the grader&#x27;s own consistency (grading the same messages twice, about USD 0.32), a check on fresh messages, ideally some owner ratings, and the owner&#x27;s decision.&quot;},
+      {&quot;id&quot;: &quot;scorecard-judge&quot;, &quot;label&quot;: &quot;Checklist judge: one call grades a whole play (informational)&quot;, &quot;kind&quot;: &quot;Verification&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;One model call per saved play grades it against the owner-approved play checklist (F1-F11 fail items, S1-S9 score items, a time and exact quote for every mark, unfair plays replayed); marks whose quote is not in the play are dropped and the result follows the kept marks. Reads the story&#x27;s benchmark block, code checks and one timeline of messages, manager replies and company record steps. Command lists a finished run for free, grades with --live, and compares with a person&#x27;s grades (EV11: at least 90% agreement, at most one human fail passed). Claude Sonnet 5.5. Never gating.&quot;, &quot;evidence&quot;: &quot;Built offline 2026-11-28 (14 synthetic tests with stand-in models, full suite green). No paid run yet: grading the 138 baseline plays is estimated at USD 4-6 (at most about 10.5). Not calibrated: needs about 15 hand-graded plays and the compare command.&quot;},
       {&quot;id&quot;: &quot;scorecard-live-checks&quot;, &quot;label&quot;: &quot;Scorecard checks on real cases (needs you, review) / simulator&quot;, &quot;kind&quot;: &quot;Operations&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Real coordination cases are checked with the scorecard&#x27;s message rules and question limits when the page is read (no model call, no table, no agent change). A message a real person saw that contacted the customer, showed an internal id, used another alphabet or a system label adds a needs-you reason; &#x27;the manager&#x27; and over-limit questions are shown and counted. Case page Checks block; Quality on real cases (open and closed in 7 days) with a recorded Mark as reviewed action. Question limits by case kind in one place, shared with the stories.&quot;, &quot;evidence&quot;: &quot;App b591400 (plan scorecard_step5_live_checks_plan_2026-11-21.md, L1-L5). 9 tests plus a story-limits test; browser-checked at desktop and phone with invented cases, including a review that cleared the reason. Not yet seen on real company cases (T009). Review fix 22 Nov (app 8a27ac3): only messages that may have reached the person are checked (not claimed-only or failed sends).&quot;},
       {&quot;id&quot;: &quot;dashboard-insights&quot;, &quot;label&quot;: &quot;Insights views and weekly weakness report / simulator&quot;, &quot;kind&quot;: &quot;Operations&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Six views on /operations/insights (top problems, where time goes, where money goes, where cases get stuck, why people stepped in, version against version) worked out when read from spans and the app database for 7 or 30 days, with &#x27;too few to judge&#x27; under 5; a weekly weakness report made Monday 08:00 Beirut by the service and kept per week, with fixed-rule next steps.&quot;, &quot;evidence&quot;: &quot;App 930371b (plan dashboard_insights_plan_2026-11-22.md, I1-I5), schema 31; 13 tests on invented spans and cases; browser-checked at desktop and phone. No real traffic yet. Not built: monitoring graphs and alerts, controls and release gate, rating on the case page.&quot;},
       {&quot;id&quot;: &quot;monitoring-alerts&quot;, &quot;label&quot;: &quot;Monitoring graphs, service targets and alerts / simulator&quot;, &quot;kind&quot;: &quot;Operations&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Four service targets worked out in the app (replies within 30 s, model calls after fallback, confirmed sends, reports within 15 min of the last answer) and shown on the operations page; counts and timings sent to Grafana Cloud by OpenTelemetry every minute when its keys are set; the Grafana dashboard and alert rules kept as a file with a load command; right-away email alerts and a daily 08:00 summary, off until the service is really hosted; spending alerted only.&quot;, &quot;evidence&quot;: &quot;App (plan monitoring_alerts_plan_2026-11-22.md, M1-M6): wasel_runtime/targets.py, monitoring.py, grafana.py, deploy/grafana/monitoring.toml; 11 tests on invented spans and cases, a local stand-in endpoint and a mocked Grafana API; browser-checked at desktop and phone. Live check on the owner&#x27;s Grafana Cloud stack: numbers arrive under the expected names, dashboard and 9 rules load and evaluate healthy (quiet while alerts are off). Two alerts set off on purpose (broken rule, service stopped); both emails reached the owner. The other alerts were not fired one by one. Review fixes 22 Nov (app 8a27ac3): one model request counts once; report timing uses replies attached to the case; cost counted once; per-provider call counter for the provider alert; alerts gate reads the latest switch value. The new rules are not yet loaded on the real stack.&quot;},
@@ -2299,7 +2407,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;pickup-playground&#x27;, label:&#x27;Try pickup in the playground&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;S3-3: a Request pickup button in the intake playground stands in for the company menu and runs the S3-2 pickup conversation against the playground\&#x27;s simulated company, with test controls (website order, mark collected) and an inspector for the request, notes, branch notice and per-turn cost.&#x27;, evidence:&#x27;Workspace only (application code unchanged; doc line 0c5c3c8). 7 new scripted host tests; 85 playground tests and 54 offline checks pass. Live smoke run in the browser: intake order created, pickup requested, two merchant notes, confirmed; exactly one notice to the invented branch manager, about $0.0004 reported. Simulated company and recording messaging only; the real menu/router and repeat-request policy remain open.&#x27;},
       {id:&#x27;coordination-records&#x27;, label:&#x27;Simulated coordination reads + durable records&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 increment 1: order step history and CRM cancellation rejections through a company port, implemented only by the simulator with invented statuses; virtual holders; per-branch late and no-action limits, default 72 hours; SQLite schema 7 with cases, one thread per person, attributed claims, messages and deadlines; messages claimed before sending and never repeated. No agent, model call or trigger.&#x27;, evidence:&#x27;Application 4978c0e: 58 new tests and 1,782 total pass, covering restart, repeated keys, concurrent callers, an interrupted send and a killed process, merchant and thread scoping, and invalid data; Ruff and README examples pass. Simulated company and recording messaging only (T009 open).&#x27;},
       {id:&#x27;coordination-agent&#x27;, label:&#x27;Coordination agent on rejected cancellations (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4: since 2026-11-14 the application runs one agent, the case investigator (wasel_core.coordination.investigation), behind the same coordinator; the old tool-loop agent and the decision and review agents were removed. Woken by a rejection, a reply or a deadline, it re-reads the order each time and names roles, never addresses. Code keeps the shared guards: attributed quotes, the manager\&#x27;s own words to decide, a newer company step or the manager\&#x27;s words to close, fixed reminders, manager silence flags the case, and outages and crashes resume without repeating a message.&#x27;, evidence:&#x27;Application 0b111be on merged main (f0ac3c3): 1,910 tests pass, Ruff check and format clean. Decide inputs byte-identical to the experiment on all 12 question-set points (IDs and times masked). Live R149 on the app agent: 36 of 36 acceptable on the 12 approved points x 3, $0.0318, matching R147. Earlier 17-scenario regression evidence (4439ff5) was for the removed agent. Invented scenarios and simulated company and messaging only (T009 open).&#x27;},
-      {id:&#x27;coordination-reply-attribution&#x27;, label:&#x27;Multi-case reply attribution and isolation&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:false, detail:&#x27;Stage 4 increment 3 implementation: save one person-thread reply; attach exact excerpts only to eligible cases; hold ambiguous or contradictory replies and resolve them with later explicit clarification. Case reads expose only assigned words. Model-quality acceptance of the clarification rate remains open.&#x27;, evidence:&#x27;Router (application f8f00c1, 2026-11-15): taps, reply-to and the one waiting case place replies by code; otherwise Luna sees each case\&#x27;s own conversation and must agree on three tries; a hold offers one tap per order. Live check on 21 approved invented items (M123): 11 of 14 right, 3 held, 0 wrong. M127 question-matching instructions: same on the 21, 8 of 12 on the held-out set, 0 wrong. Decisions API tried and dropped (M121/M122). Pending: the 1-in-10 hold bar and a real channel for taps and reply-to (T009).&#x27;},
+      {id:&#x27;coordination-reply-attribution&#x27;, label:&#x27;Multi-case reply attribution and isolation&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:false, detail:&#x27;Stage 4 increment 3 implementation: save one person-thread reply; attach exact excerpts only to eligible cases; hold ambiguous or contradictory replies and resolve them with later explicit clarification. Case reads expose only assigned words. Model-quality acceptance of the clarification rate remains open.&#x27;, evidence:&#x27;Router (application f8f00c1, 2026-11-15): taps, reply-to and the one waiting case place replies by code; otherwise Luna sees each case\&#x27;s own conversation and must agree on three tries; a hold offers one tap per order. Live check on 21 approved invented items (M123): 11 of 14 right, 3 held, 0 wrong. M127 question-matching instructions: same on the 21, 8 of 12 on the held-out set, 0 wrong. Decisions API tried and dropped (M121/M122). M221 (app d89e96a, 2026-11-28): plan-attribution guard prevents plain-text, WhatsApp reply-to, and same-time old-driver stale replies from approving a pending revision (189 offline scripted tests pass). Pending: the 1-in-10 hold bar, live verification of plan-scoped replies, and a real channel for taps and reply-to (T009).&#x27;},
       {id:&#x27;coordination-order-data&#x27;, label:&#x27;Simulated order details for the investigator&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Current and first-submitted order values through the coordination port, implemented only by the simulator, and earlier cases on an order. The investigator reads them through its order_details and earlier_cases checks. The separate phone-comparison tool was removed with the old agent on 2026-11-14.&#x27;, evidence:&#x27;Application 70b4515, then 0b111be: tests, full suite and Ruff pass. Real company data unverified (T009).&#x27;},
       {id:&#x27;coordination-investigation&#x27;, label:&#x27;Agent investigates where the problem lies&#x27;, kind:&#x27;LLM workflow&#x27;, done:true, detail:&#x27;The case investigator asks each person\&#x27;s own account first, tests the possible causes in a cause-based playbook, stops asking once a cause is established, does what that cause allows, then reports to the Branch Manager with a fixed-section report, carries out bounded manager tasks and follows through (owner M45-M50 and 2026-11-13/14 decisions). Moved from the workspace experiment into the application on 2026-11-14. Rejected cancellations only, invented data and simulator.&#x27;, evidence:&#x27;Live on 12 invented hidden-cause scenarios x 3 (experiment): true cause found in 26 of 36, old agent 7 of 35. Frozen 12-point question set: R147 36/36 on the experiment, R149 36/36 on the application. Owner-played R143-R148 informed the fixes. Scenarios and grading are our own; not a pass mark or reliability claim.&#x27;},
       {&quot;id&quot;: &quot;agent-memory-points&quot;, &quot;label&quot;: &quot;Coordination agent memory, tools and instructions: case points, tools by stage, instructions by stage / live decision checks&quot;, &quot;kind&quot;: &quot;LLM workflow&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;M156: points drawn up by code, a memory writer checked word for word, a named open point per question, one question per point and person (M167; was one follow-up), 3 rounds per person before the report, a safety stop at 8 per case, and a shorter decider view with a transcript lookup. M157: each decision is thinking plus one action from the tools the stage offers (asking leaves the list once question limits apply; waiting only while a reply is owed), a lighter ask, no overlapping tools, every action returning done, refused or waiting with a fixed code, no notes in the decision, a report written from the points, and a tool-list version. M158: the decider&#x27;s own instructions by stage, about 40-50% shorter, with worked examples and reason advice beside the playbook. All behind coordination_memory = points (default off). M159 fixed the shared playbook for both designs (unique test ids, delay causes as data, every cause says what follows, neutral wording). M166-M167 (23 Nov): untouched playbook tests are not listed as points, ask only what the next step needs, and the driver may be asked once to try again on this trip.&quot;, &quot;evidence&quot;: &quot;App 3ff8392 (memory), e3fcb53 (tools) 970c2d9 (instructions) and dfbf904 (playbooks); 2,778 tests pass (one clock-dependent staff-actions test fails after 21:00, also on the unchanged commit), including 8 playbook structure checks, 15 points, 22 tools and 27 instructions checks with scripted models; the notes design keeps its prompts and schemas unchanged. Live: 24 stories on 23 Nov (points 11, notes 16), then fixes; 15 live decision replays after M166-M167, 13 without the odd question. M170–M177 (app cd7de11): source-based decisions, feasible same-trip recovery, decision-relevant cancellation handoff, and no core-point hard stop. 2,976 offline tests pass. Luna fixed decisions: 3/4 baseline, 4/4 after clarification. Full stories outside tuning, same five: baseline 5/5, revised 2/5. App b857b71 adds retry evidence, M178 and M179: 8 stories 2/8 (24 Nov). App 119a1dd same-trip conditions as ruling out: 8 stories 4/8. M191 confirmed pin relay: signed offline fixtures verify exact native and pasted links in driver and Branch Manager payloads, and clarification for unusable references. Live pin selection and full-story acceptance pending.&quot;},

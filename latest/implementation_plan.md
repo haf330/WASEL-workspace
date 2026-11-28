@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Approval scope and authorized timing changes (2026-11-28, M221).** App `d89e96a` binds
+manager approvals to the pending plan (`_after_report` rejects replies pointing to an
+earlier proposal by `reply_to` or distinguishing time/driver details) and allows the same
+assigned driver to update the decision watch for a customer-agreed time inside an explicit
+single-day approved delivery window (`_coordinate_approved_time`). Verified offline only with
+scripted models (189 tests passed across 7 suites; no live plays).
+
 **Checklist judge (2026-11-28).** Built offline in the app (`evaluation/judge.py`): one Claude
 Sonnet 5.5 call grades one saved play against the approved `play_checklist.md`, with a time and an
 exact quote for every mark (marks whose quote is not in the play are dropped). `list` is free,

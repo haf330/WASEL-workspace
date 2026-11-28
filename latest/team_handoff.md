@@ -7,6 +7,27 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Approval scope and authorized timing changes verified offline — 2026-11-28 (Moustafa)
+
+App `d89e96a` (M221): `_after_report` now rejects manager replies referencing a superseded
+plan (`reply_to` or distinguishing time/driver details via `plan_authority.py`), tracing
+`superseded_plan_reply` and asking about the pending plan. `_coordinate_approved_time`
+allows the same assigned driver to update the `DECISION_NOT_SEEN` watch to a
+customer-agreed time within an explicit single-day authorized window without a second
+manager decision; outside-window agreements and reassignments still report for approval.
+Removed the `xfail` marker from the Tripoli reassignment stale-reply test (covering
+plain-text, WhatsApp `reply_to`, and same-time old-driver replies), kept the separate
+same-driver window test (`within-approval`, `after-first-check`, `outside-approval`), and
+fixed `after-first-check` to advance and fire the initial check first.
+
+Verification (offline, scripted models, Windows `-X utf8`): Ruff check/format clean on the 5
+touched Python files; 189 passed across 7 test suites (8 unit plan-authority, 4 concurrent
+reports, 63 delays, 11 reply attribution, 51 agent, 43 points, 9 cancellation plan).
+Preserved unstaged `uv.lock` deletion in `WASEL/` and untracked 2026-11-27 scorecard run
+artifacts in workspace. Limits: no live plays, no grader changes, no edits to stories haf330
+is converting, T009 delegation rules remain open, and scorecard runner multi-order support is
+still pending.
+
 ## Revised dispatch authority reviewed — 2026-11-28 (Moustafa)
 
 M142 and the early replacement-time decision currently send changes after a manager

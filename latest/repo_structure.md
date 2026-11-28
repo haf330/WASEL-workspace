@@ -60,7 +60,8 @@ design's shared decide prompt, stage instructions and card text (M158, revised M
 the applicable slice and adapts its advice for points. `roles.json` holds the role limits.
 
 `investigation/evidence.py` checks numbered pin confirmations and extracts the exact link
-for the existing driver-send and manager-proposal paths.
+for the existing driver-send and manager-proposal paths. `investigation/plan_authority.py`
+checks superseded-plan reply references and single-day authorized delivery windows (M221).
 
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the

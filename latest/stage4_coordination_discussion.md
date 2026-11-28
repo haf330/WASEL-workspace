@@ -1,5 +1,25 @@
 # Stage 4 coordination discussion
 
+## M221 — bind approvals to the pending plan and keep authorized timing changes, 2026-11-28
+
+Owner approved two behaviors after the concurrent Tripoli review: (1) a manager reply that
+points to a superseded plan (by WhatsApp `reply_to` or distinguishing plan details such as an
+old time or driver) must never be recorded as approval of the pending replacement; WASEL
+traces `superseded_plan_reply` and asks about the current plan instead. (2) A timing change
+during an active decision watch can proceed without a second manager approval when the same
+assigned driver and the customer agree on one time inside an explicitly authorized single-day
+delivery window (revising M142(5) for that bounded case; branch reassignments, non-window
+approvals, and outside-window times still follow the normal report/decision path).
+
+Built in app `d89e96a` (`plan_authority.py`, `base.py`, `prompts/read_follow_through.md`,
+`docs/coordination.md`, `README.md`). Verified offline with scripted models (189 tests passed:
+8 unit, 4 concurrent-report including plain-text, WhatsApp `reply_to`, and old-driver stale
+replies, 63 delay tests including same-driver inside/after-first-check/outside-window cases,
+11 reply attribution, 51 agent, 43 points, 9 cancellation-plan; Ruff lint and format clean).
+Limits: no live plays; T009 company delegation rules remain unverified with Talabetak;
+window parsing requires an explicit single-day range tied to the assigned driver; old-driver
+matching checks person holders from the order step history.
+
 ## M219 — a failed send does not stop the case, 2026-11-27
 
 Owner (haf330), after `system-driver-messages-fail` (WASEL handed the case to staff as soon as the

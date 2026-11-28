@@ -15,6 +15,15 @@ preserve Tripoli reassignment coverage, and test a customer-agreed time within t
 original scope with the same assigned driver. No paid play or grader change.
 App and workspace main, bases `96445528` and `aa6fe126`.
 
+Result: app `d89e96a` implements M221 (`plan_authority.py`, `_after_report` superseded-plan
+guard, `_coordinate_approved_time` same-driver single-day window watch update, and
+`read_follow_through.md`). Fixed the `after-first-check` test setup in
+`test_investigation_delays.py` and added a `ProposalState` guard in `_coordinate_approved_time`.
+Ruff lint/format clean; 189 offline scripted-model tests passed across plan-authority,
+concurrent-reports, delays, reply-attribution, agent, points, and cancellation-plan suites.
+Preserved unrelated `uv.lock` deletion and untracked 2026-11-27 scorecard run folders.
+No live plays, grader changes, or edits to stories haf330 is converting; T009 remains open.
+
 ## Review authority for a revised dispatch — intention, 2026-11-28 (Moustafa)
 
 Check the accepted coordination decisions and code against the owner's question about

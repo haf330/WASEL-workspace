@@ -107,9 +107,13 @@ Other gaps:
 | --- | --- | --- | --- | --- | --- | --- |
 | [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md) | unclear | attribute a plain reply to its order and plan | Partly, September warehouse clusters | three rejected cancellations | each case closes on its own delivery after approval | approved plain card |
 
-App `9644552` checks the card offline with scripted model responses and one manager thread.
-It records an expected failure when a stale reply is misread as approval of a revision.
-The scorecard runner still needs a shared manager thread and per-order checkpoints.
+App `d89e96a` (M221) resolves the expected failure on the Tripoli reassignment card:
+plain-text, WhatsApp `reply_to`, and same-time old-driver stale replies all hold the
+pending revision and ask about the current plan. A separate offline integration test
+(`test_same_driver_customer_agreement_respects_the_approved_delivery_window`) covers
+same-driver customer-agreed timing changes inside, after the first check, and outside an
+approved delivery window. All checks remain scripted-model offline; the scorecard runner
+still needs a shared manager thread and per-order checkpoints.
 
 ## Every story
 
