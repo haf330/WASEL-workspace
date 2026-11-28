@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tighten the checklist judge — intention, 2026-11-28 (haf330)
+
+Owner: "tighten but do not make that large run, make only these that we had isues with, the
+budget is tight on us". Two general judge rules: F8 only after searching every message and finding
+nobody said it (code drops an F8 without that statement); check each person's replies against
+their sheet first, for stalls and invented facts (unfair). Re-judge only the problem plays: the 9
+baseline unfair plays and 3 replay plays (about USD 0.25). No new hand grades, no full run.
+App `6c0db13`, workspace `d54da980`.
+
 ## Fix the played people's stalls and replay four stories — intention, 2026-11-28 (haf330)
 
 Owner: "Yes, fix and replay" (revises 2026-11-25 "leave the test people alone" for this one
