@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Coordination agent loop rework (2026-11-28, owner approved).** Plan:
+[agent_loop_rework_plan.md](agent_loop_rework_plan.md). One case agent per order with built-in
+tool calling, a code-kept case file, about 11 goals with reasons instead of about 190 rules,
+seven hard limits in code, message-pace limits instead of question caps, a second reader before
+each message. Built alongside today's agent; switch only when it wins on the same stories.
+Step 1 (rule table and goals for owner review) is next. No app change yet.
+
 **Report context signals (2026-11-28, proposal 8): not built.** WASEL's order reads carry no
 tags, no other orders of the customer and no merchant rate, and the manager report is written by
 the model, so a new input would need paid runs to check. Asked in T009 ("Can the order reads give

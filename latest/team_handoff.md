@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Coordination agent loop rework planned — 2026-11-28 (haf330)
+
+Owner approved [agent_loop_rework_plan.md](agent_loop_rework_plan.md): one case agent per
+order (decides and writes in the same step, built-in tool calling, Luna at high effort), a
+four-layer memory kept by code, short goals with reasons, reason and stage skills, seven hard
+limits in code (branch actions need an approved current plan; small fixes on this trip do not),
+message-pace limits replacing the question caps, a second reader before each message, resumable
+wakes and new events fed into a running wake. Built alongside today's agent. Planning only: no
+app change, no paid run. Next: the rule table and goals for owner review; app code waits for
+the triage work in `coordination/agent.py`, `investigation/agent.py`, `memory/coordination.py`.
+
 ## September operational evaluation completed and verified — 2026-11-28 (Moustafa)
 
 [september_operational_evaluation_2026-11-28.md](research/september_operational_evaluation_2026-11-28.md)

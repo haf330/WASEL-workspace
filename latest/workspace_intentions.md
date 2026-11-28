@@ -90,6 +90,10 @@ choices one question at a time, then write a short plan under `latest/` linked f
 edits in `coordination/agent.py`, `investigation/agent.py`, `memory/coordination.py`); this
 task does not touch them. No paid runs. Workspace `94e77296`, app `ce3f315`.
 
+Result: the owner settled every choice in chat and approved the plan
+(`agent_loop_rework_plan.md`, linked from `implementation_plan.md`). No app code changed, no
+paid runs. Next: step 1, the 190-rule table and the full goal list for owner review.
+
 ## September operational evaluation, task 3 of 6 — record, 2026-11-28 (Moustafa)
 
 Checked the four triggers, rejection contract, actual playbook selector, simulator status vocabulary, 47 approved story files and six drafts. Documented missing source fields and distinguished the concurrent quiet-watch reservation from released behavior.
