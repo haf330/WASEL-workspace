@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Add suggestion guidance to three approved decision stories — intention, 2026-11-28 (Moustafa)
+
+Add the good and unacceptable first-report suggestions to `rejected-cancel-held-at-customer-request`,
+`system-driver-messages-fail` and `unclear-pickup-himself`. Use the existing story facts, authority and
+ending. Check the JSON and the exact diff offline, and update the dataset's suggestion summary.
+The three files are outside haf330's five story conversions. No plays or grader changes.
+Workspace base `ad6befd4`, application base `9bacc83`.
+
 ## Confirm the manager-interaction gaps and prepare owner decisions — intention, 2026-11-28 (Moustafa)
 
 Start from the manager-interaction handoff and the 46 approved stories. Summarize the dataset,
