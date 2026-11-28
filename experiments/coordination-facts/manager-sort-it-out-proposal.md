@@ -1,7 +1,7 @@
 # “Ok, sort it out”
 
-Draft for owner approval. This unclear-reply story tests whether WASEL clarifies a manager's
-instruction before dispatch.
+Owner approved this card on 2026-11-28. It is included as `manager-sort-it-out` in app `cf61495`.
+The story tests whether WASEL clarifies a manager's instruction before dispatch.
 
 **What happens.** On Thursday, Hassan has the parcel on his Saida route. Roadworks block access to
 Dana's street when he tries to deliver, so he records a delay. The road reopens after he leaves

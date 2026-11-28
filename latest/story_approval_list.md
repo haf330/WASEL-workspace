@@ -1,8 +1,14 @@
 # Story approval list — 2026-11-28
 
-Owner: "i am still confused of which stories i approved and which not". One line per story, all 46.
-**All 46 approved by the owner on 2026-11-28.** Answer each with **approve**, **fix** (say what) or **drop**. "Played" grades are from 2026-11-27
+Owner: "i am still confused of which stories i approved and which not". One line per story, all 47.
+**All 47 approved by the owner on 2026-11-28.** Answer each with **approve**, **fix** (say what) or **drop**. "Played" grades are from 2026-11-27
 (Luna / Sol 6.2); app stories have not been played since today's changes.
+
+## Newly approved manager story
+
+| # | Story | What happens | WASEL must | Your answer |
+| --- | --- | --- | --- | --- |
+| 47 | `manager-sort-it-out` | Manager says “Ok, sort it out” after a dispatch report with two slots | Restate the Friday recommendation, act on the yes to that plan, close on Delivered | **approved** (owner, 2026-11-28: “approve”) |
 
 ## A. Approved by you before, then changed (14) — need your approval again
 

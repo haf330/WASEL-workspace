@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Approved vague manager story and next attribution review — 2026-11-28 (Moustafa)
+
+Owner approved `manager-sort-it-out`, added as story 47 in app `cf61495`. One report recommends
+Friday at 18:00. After the vague reply WASEL restates that dispatch, follows the manager's “Yes,”
+and closes on Delivered. Nineteen offline tests passed. No play.
+
+Owner's next concern is concurrent reports to the same manager. Start with the existing M117
+reply attribution in `stage4_coordination_discussion.md`. Review a reply linked to the right report,
+an unlinked “Yes” with two candidates, and a late reply to a superseded plan. Success means an
+identifiable reply affects only its intended case and plan, and an ambiguous one prompts a focused
+order or plan question before either case advances. Review pending.
+
 ## Vague manager card now grades the recommendation — 2026-11-28 (Moustafa)
 
 The [revised card](../experiments/coordination-facts/manager-sort-it-out-proposal.md) recommends

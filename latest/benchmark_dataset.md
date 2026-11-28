@@ -27,11 +27,12 @@ audit. Moustafa and the owner should correct any row.
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 2 | none once approved (`plan-changes-driver-reassigned` added 2026-11-28) |
 | tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 3 | none once approved (`system-down-when-watch-due` added 2026-11-28 after M218, app `a4c8065`) |
-| **Total** | **about 40** | **25** | **21** | 46 stories, all 46 approved by the owner on 2026-11-28 (`latest/story_approval_list.md`) |
+| **Total at initial review** | **about 40** | **25** | **21** | 46 stories at the initial review (`latest/story_approval_list.md`) |
 
-The app/draft split above is from the dataset review. All 46 approved stories are now in the app.
-At app `fb51530`, 28 end in a manager decision and close, 16 in a watch and close, and two at a
-report. Two of the decision stories start with an agreed watch that fails before the first report.
+The app/draft split above is from the dataset review. App `cf61495` has 47 approved stories,
+including five unclear stories. Of the 47, 29 end in a manager decision and close, 16 in a watch
+and close, and two at a report. Two decision stories start with an agreed watch that fails before
+the first report.
 
 Dropped 2026-11-27 (owner: "Yes, drop all four"; files in `experiments/scorecard/new_stories/dropped/`):
 `no-answer-bad-hour`, `self-second-call-answers`, `visit-time-disputed` (app), and
@@ -56,8 +57,8 @@ Other gaps:
    (owner, 2026-11-27).
 6. **Suggestion (owner, 2026-11-27):** every story states a good suggestion and the unacceptable
    ones in `benchmark.suggestion` (one entry per report); an unacceptable suggestion fails the
-   checklist under F7. At app `fb51530`, all 28 decision-to-close stories have suggestion entries.
-   Across all 46 stories, 41 have the field and 30 have nonempty entries.
+   checklist under F7. At app `cf61495`, all 29 decision-to-close stories have suggestion entries.
+   Across all 47 stories, 42 have the field and 31 have nonempty entries.
 7. **Stories continue until resolved (owner, 2026-11-27):** "stories continue until the case is
    resolved, unless there is an explicitly justified reason to stop. Neither the first nor the
    second report is inherently an ending." Every `report` and `report_after_decision` ending below
@@ -65,11 +66,12 @@ Other gaps:
    **Manager cycle:** "WASEL should continue handling subsequent manager
    decisions until the case is resolved"; a story should continue past a report or a decision
    where it can. Done: an approved plan that fails, then a
-   second decision (Story 14), the manager picks another option (Story 15). Still missing: a vague
-   instruction, a changed decision (the manager's task: Story 4, unplayed). Since app `1e37192` a played manager can
+   second decision (Story 14), the manager picks another option (Story 15), and a vague instruction
+   (`manager-sort-it-out`). A changed decision after approval is still a gap. Since app `1e37192` a played manager can
    decide later reports; a person writing later on their own still needs a simulator change.
-   [“Ok, sort it out”](../experiments/coordination-facts/manager-sort-it-out-proposal.md) is a plain
-   card for owner approval and sits outside the 46 approved fixtures.
+   [“Ok, sort it out”](../experiments/coordination-facts/manager-sort-it-out-proposal.md) was
+   approved on 2026-11-28. The owner queued concurrent reports to the same manager for a separate
+   reply-attribution review.
    App stories done 2026-11-27 (haf330, app `532223e`): 14 continue to the manager's decision and
    Delivered. On 2026-11-28 the owner approved continuing `d5-delay-again-after-agreement` and
    `twin-home-after-five-fails` (app `fb51530`). Both preserve the original watch, get a fresh
@@ -136,6 +138,7 @@ clock story whose expected answer is a report.
 | `unclear-vague-tomorrow` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
 | `unclear-driver-says-done` | draft | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
 | `unclear-pickup-himself` | draft | unclear | 6 unclear replies | Weak | delay | decision_then_close | yes | yes |  |
+| `manager-sort-it-out` | app | unclear | 6 unclear replies | Partly* | delay | decision_then_close (yes to restated dispatch) | yes | yes |  |
 | `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | yes | yes |  |
