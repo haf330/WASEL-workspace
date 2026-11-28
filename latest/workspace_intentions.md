@@ -14,6 +14,12 @@ scripted model responses, and plain manager replies. Check case routing, proposa
 outgoing actions and separate closure. Record any gaps without changing WASEL behavior,
 the grader, the scorecard runner or existing stories. No benchmark plays.
 Workspace `05b8fa37`, app `af188ead`.
+
+Result: app `9644552` adds two scripted three-order checks. The ordinary flow passed.
+The misread old-plan reply reached the correct order but approved its revised proposal
+and sent three notices. The focused suite yielded 26 passed and 1 expected failure,
+also reproduced directly with the expected-failure marker disabled.
+
 ## Soft delay triage: watch a low-risk first delay — intention, 2026-11-28 (haf330)
 
 Proposal 5 of the order export study; owner chose "Code a soft version now". Rank delays by

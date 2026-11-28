@@ -107,8 +107,9 @@ Other gaps:
 | --- | --- | --- | --- | --- | --- | --- |
 | [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md) | unclear | attribute a plain reply to its order and plan | Partly, September warehouse clusters | three rejected cancellations | each case closes on its own delivery after approval | approved plain card |
 
-The runner needs a shared manager thread and checkpoints for each order to represent
-this card. The approved and playable story counts stay as recorded above.
+App `9644552` checks the card offline with scripted model responses and one manager thread.
+It records an expected failure when a stale reply is misread as approval of a revision.
+The scorecard runner still needs a shared manager thread and per-order checkpoints.
 
 ## Every story
 

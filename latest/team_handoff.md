@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Concurrent manager report check run offline — 2026-11-28 (Moustafa)
+
+App `9644552` adds the test for [Three reports, one manager](../experiments/coordination-facts/three-reports-one-manager.md).
+Three orders share a manager thread. With scripted model reads, a bare Yes was held,
+specific approvals advanced only their case, and deliveries closed separately. Reports
+and the revision were staged in the fixture. When a scripted reader mistook the explicit
+17:00 reply for approval of the 18:00 revision, WASEL approved the revision and sent
+three simulated notices. The other two orders stayed pending. The known failure is a
+strict expected failure. The focused suite had 26 passes and one expected failure.
+Owner review is pending on requiring fresh approval when a reply names a superseded plan.
+No play, product rule, runner or grader change.
+
 ## Three reports, one manager approved as a benchmark card — 2026-11-28 (Moustafa)
 
 Owner: “ok approved”. The first executable check is an offline integration test with
