@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Status/detail separation and one 24 h quiet-watch extension — intention, 2026-11-28 (Moustafa)
+
+From the September evaluation §7 items 1–2. Owner: "I support the proposal"; re-check timing
+"Yes, 24 h once" (when a new delivery attempt is already recorded at hour 48, watch quietly 24 h
+more, once per case, then investigate at hour 72; delivery closes, a new delay or request
+investigates as now). Evidence: of 386 September orders with a redispatch at hour 48, 242 settle
+by an event within 24 h; 144 reach hour 72 (32 later cancel). Planned: keep raw status and detail
+apart in the simulator and add `Cancel Confirmed` and `Delivered & Return` as statuses; close a
+quiet watch on `Delivered & Return`; the one-time extension; offline tests; docs and dashboard.
+No paid runs. App `55aab7d`, workspace `9d983b68`.
+
 ## September operational evaluation, task 6 of 6 — record, 2026-11-28 (Moustafa)
 
 Completed [september_operational_evaluation_2026-11-28.md](research/september_operational_evaluation_2026-11-28.md) against audited application `55aab7d` (`ce3f315` -> `cfb4132` -> `55aab7d`) and workspace `d09fe248`: distinguished cohort creation exposure from September calendar workload, ranked bounded operational opportunities, defined a cluster-assigned baseline/shadow/assisted staff-work pilot, and added a prioritized assessment separating actionable work from descriptive limits.
