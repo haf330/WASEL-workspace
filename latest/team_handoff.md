@@ -15,6 +15,16 @@ a branch call to the driver before the customer's cutoff, and approval for a nam
 pickup. Offline checks verified the delta and complete suggestion coverage for the 26
 decision-to-close stories. No plays. The owner still has the three manager-story choices.
 
+## Fairness check of the played people built — 2026-11-28 (haf330)
+
+Owner: "Yes, do both". App `b2e7a57` (two sheet gaps: the Friday driver leaves with the parcel;
+the Friday round reaches the customer after 10:00) and `8453cef`: `python -m
+wasel_runtime.evaluation.fairness list|check <run> [--live]`, one call per played person per play,
+only their sheet and their own numbered messages, later events due by each reply worked out by
+code; each fault quotes the message (and the sheet where needed) and code drops a bad quote; a
+critical fault makes the play unfair. Offline tests only (3,221 pass); not yet run with a model.
+Last replay (USD 0.10) in `experiments/scorecard/runs/2026-11-28-people-parts/notes.md`.
+
 ## Played-people fixes after two replays — 2026-11-28 (haf330)
 
 App `9bacc83` and `399fa43`: a story's customer part may have timed events (a call never tells the

@@ -48,6 +48,9 @@ Five problem stories converted (review: `experiments/scorecard/people_sheets_in_
 the other 41 still use paragraph sheets. 3,213 tests pass. Not yet played with a model; the
 fairness check is not built yet.
 
+Later the same day: three replays (USD 0.13, 0.05, 0.10) and fixes (app `9bacc83`, `399fa43`,
+`b2e7a57`); the fairness check is built offline (app `8453cef`), not yet run with a model.
+
 ## Deep research before reworking the agentic loop — intention, 2026-11-28 (haf330)
 
 Owner: "the entire agentic loop needs rework but this time i am not working on it without
