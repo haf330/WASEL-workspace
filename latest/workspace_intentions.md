@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## September operational evaluation, task 6 of 6 — record, 2026-11-28 (Moustafa)
+
+Completed [september_operational_evaluation_2026-11-28.md](research/september_operational_evaluation_2026-11-28.md) against audited application `55aab7d` (`ce3f315` -> `cfb4132` -> `55aab7d`) and workspace `d09fe248`: distinguished cohort creation exposure from September calendar workload, ranked bounded operational opportunities, defined a cluster-assigned baseline/shadow/assisted staff-work pilot, and added a prioritized assessment separating actionable work from descriptive limits.
+
+**QA reconciliation of interim checkpoints (`cab07632`–`97d8029c`).** Separating raw `status` from `detail` removed `73` `Picked Up` (`detail = Delayed`) and `2` `Picked Up` (`detail = Cancel Confirmed`) collisions. Corrected figures verified independently by both `lxml` XML and `openpyxl` + SQLite readers (`38,322` orders, `306,036` events): `0/38,322` `delay_count` mismatches; `0/9,219` blank raw `Delayed` reasons (`29/4,285` blank `Request Cancel` reasons); `1,593` multi-delay orders with `1,089` changed first-to-second labels (`134` `Postpone -> No Answer`); `3,225` first-delay delivery milestones (`3,089` ordinary, `136` exchanges, `2,397` requests, `1,451` further delays, `19.2 h` median gap and `375/3,347` `<1 h` before first request); `5,089/9,219` specific delay-playbook matches; `3,091`/`3,171`/`4,677` prospective first-delay triage signals; `1,677` 48 h quiet-watch timeouts (`52.4%`, `386` with explicit redispatch, `1,083` ordinary and `49` exchange deliveries within 48 h); `95` delay and `7` confirmation recording accounts across `9,219` and `3,632` rows; and History F's `+20.9 h` step as `Picked Up` (`In Warehouse`). Research only; no app, playbook or story files modified.
+
 ## Report context signals (proposal 8) — intention, 2026-11-28 (haf330)
 
 Owner approved the plan ("finish the list"; this step was marked "later"). Check whether three

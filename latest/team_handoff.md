@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## September operational evaluation completed and verified — 2026-11-28 (Moustafa)
+
+[september_operational_evaluation_2026-11-28.md](research/september_operational_evaluation_2026-11-28.md)
+is complete, independently verified, and reconciled against app `55aab7d` (`ce3f315` -> `cfb4132` -> `55aab7d`) and workspace `d09fe248`. Research only; no app, story, or playbook changes.
+
+Worth pursuing now: (1) enforce strict `(status, detail)` separation in any Talabetak adapter (`In Warehouse` and `In Return` live in `detail`; flattening `Picked Up` details creates `73` false `Delayed` triggers—breaking `44` low-risk 48 h watches prematurely—and `2` false `Cancel Confirmed` steps, while raw `Cancel Confirmed` and `Delivered & Return` are absent from simulator `STEP_STATUSES`); (2) shadow a progress-aware 48 h watch reread on `386/1,677` already-redispatched timeouts and close quiet forward watches on `Delivered & Return` (`49/3,198` within 48 h) while keeping reverse/settlement state separate; (3) adopt the top blind-prefix benchmarks (`567` ambiguous `Request Cancel -> Warehouse` cases where `332` delivered and `235` canceled; progressing 48 h watches; custody without explicit dispatch; exchange/financial state) separately from the 47 conversational stories.
+
+Gated on Talabetak (`T009`) or pilot data: keep `Request Cancel -> Warehouse` read-only without a rejection feed, tune `55aab7d`'s 72 h driver-held clock before enabling outreach (`764/922` gaps deliver without cancel), and run the baseline timing plus cluster-assigned pilot (`3,351/4,285` request rows share an account-minute with another order, so event counts measure transitions rather than staff hours or rescued deliveries).
+
 ## Report context signals not built; asked in T009 — 2026-11-28 (haf330)
 
 Proposal 8 (owner "finish the list", marked "later"). No app change. WASEL's order reads (C2
