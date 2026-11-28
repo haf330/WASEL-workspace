@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Check the September export for concurrent coordination triggers — intention, 2026-11-28 (Moustafa)
+
+Analyze the supplied workbook locally for same-branch clustering of plausible
+coordination triggers. Record aggregate findings and the limits of the export. No source
+rows, names, contact details or order IDs will be published. This informs a separate
+manager-reply benchmark card. No plays or product, grader or existing story changes.
+Workspace `2e9ac153`, app `af188ead`.
+
 ## Draft six stories for the biggest real gaps — intention, 2026-11-28 (haf330)
 
 Proposal 4 of the order export study (owner: "finish the list"). Write six draft stories, each
