@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Soft delay triage: watch a low-risk first delay — intention, 2026-11-28 (haf330)
+
+Proposal 5 of the order export study; owner chose "Code a soft version now". Rank delays by
+risk from the recorded reason; a low-risk first delay is only watched, a failed watch or a second
+delay is investigated as today; unknown labels count as high risk. First study where the first
+move is chosen and which approved stories this changes; stop and report if it changes how
+approved stories must play. Offline tests only; no paid runs or plays; Moustafa's seven stories
+untouched. Workspace `56580c95`, app `af188ea`.
+
+Result: stopped before coding. Ten approved delay stories start with `Not Available غير موجود`
+(on the owner's low-risk list) and expect WASEL to ask the driver first; watching first would
+change how they play. Two design choices are also open (how long to watch, and what a failed
+quiet watch leads to). Options went to the owner; no app change.
+
 ## Record approval of the concurrent manager report card — intention, 2026-11-28 (Moustafa)
 
 Record the owner's approval of the Tripoli card and identify the first offline check.
