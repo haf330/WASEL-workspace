@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Grade the baseline with the checklist judge — intention, 2026-11-28 (haf330)
+
+Owner: "yes run the judge and start a new session for the 15 hand grades". Baseline (app `5423b60`,
+46 stories x 3 Luna plays, about USD 2): code checks pass 34 of 46 stories at 2 of 3. Run
+`judge grade --live` on all 138 plays (paid, about USD 4–6, upper bound USD 10.36). A separate
+session hand-grades 15 plays blind for EV11 calibration. No app or story change until graded.
+Workspace `8e00e171`, app `cdae1ba`.
+
 ## Build the checklist judge — intention, 2026-11-28 (haf330)
 
 Owner: "let's build it your strategy is good but in a new session". Build, in the app next to the
