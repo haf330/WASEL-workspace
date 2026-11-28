@@ -31,6 +31,14 @@ a branch call to the driver before the customer's cutoff, and approval for a nam
 pickup. Offline checks verified the delta and complete suggestion coverage for the 26
 decision-to-close stories. No plays. The owner still has the three manager-story choices.
 
+## Fairness check matches the hand reading on five plays — 2026-11-28 (haf330)
+
+App `72e0ca5`, `fc163d7`: the check now sees each person's standing instructions and a driver's
+call outcome, ignores silence after a message that only informs, quotes the person's own reply
+(one more ask if a quote fails), and plays save `people_sheets.json`. Three checks of the same
+five-story run (USD 0.10, 0.11, 0.11): 4, 4, then 5 of 5 plays right. Too few plays to trust it
+alone. Notes: `experiments/scorecard/runs/2026-11-28-people-parts/notes.md`.
+
 ## Fairness check of the played people built — 2026-11-28 (haf330)
 
 Owner: "Yes, do both". App `b2e7a57` (two sheet gaps: the Friday driver leaves with the parcel;

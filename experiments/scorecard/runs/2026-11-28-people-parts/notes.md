@@ -117,3 +117,16 @@ people's sheets). Same run, 14 people, USD 0.11. Findings in `fairness_second_ru
   person's reply, so code dropped them ("quote not in that message"). Six faults were dropped
   this way. Fix: say plainly which message to quote, and ask the model once more about faults
   whose quotes failed.
+
+## Third fairness check after the quoting fix — 2026-11-28
+
+Owner: "Yes, fix and re-run". App `fc163d7` (quote the person's own reply; one more ask when a
+quote fails). Same run, 14 people, USD 0.11. Findings in `fairness_third_run.md`.
+
+**Plays right: 5 of 5** against the hand reading (refused-both-firm, rejected-cancel-decided-
+attempt-fails and parcel-never-with-driver unfair; phone-label and self-home-after-five fair).
+No fault was dropped, so the clearer instruction alone was enough; the extra ask never ran.
+Left: the manager's refusal of the second report is marked critical (arguable, as before), and
+one non-fault ("No answer.", which the check itself says matches the sheet) is listed as minor.
+Five plays is far too few to trust the check; it needs more labelled plays (research: about 60
+per fault type) before it may decide a replay on its own.
