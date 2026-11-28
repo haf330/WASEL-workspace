@@ -68,6 +68,8 @@ Other gaps:
    second decision (Story 14), the manager picks another option (Story 15). Still missing: a vague
    instruction, a changed decision (the manager's task: Story 4, unplayed). Since app `1e37192` a played manager can
    decide later reports; a person writing later on their own still needs a simulator change.
+   [“Ok, sort it out”](../experiments/coordination-facts/manager-sort-it-out-proposal.md) is a plain
+   card for owner approval and sits outside the 46 approved fixtures.
    App stories done 2026-11-27 (haf330, app `532223e`): 14 continue to the manager's decision and
    Delivered. On 2026-11-28 the owner approved continuing `d5-delay-again-after-agreement` and
    `twin-home-after-five-fails` (app `fb51530`). Both preserve the original watch, get a fresh

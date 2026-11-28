@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Vague manager instruction card ready for approval — 2026-11-28 (Moustafa)
+
+[“Ok, sort it out”](../experiments/coordination-facts/manager-sort-it-out-proposal.md) tests whether
+WASEL gets an explicit choice between two viable slots, then follows the approved dispatch to
+Delivered. Uses the existing unclear-reply path on app `fb51530`. Plain card only, pending owner
+approval. No fixture or play.
+
 ## Story 16 gate restored and two failed watches continued — 2026-11-28 (Moustafa)
 
 Owner: "i approve" to the three recommendations. App `2fad60d` gates Story 16 on its existing

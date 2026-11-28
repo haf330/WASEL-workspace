@@ -14,6 +14,11 @@ whether WASEL gets an explicit choice before dispatch. Use the Talabetak workflo
 dispatch and the delivery record, and the current decision reader for the clarification. The card
 needs the owner's approval before becoming a fixture. No play. Workspace `3e72459a`, app `fb51530`.
 
+Result: drafted `experiments/coordination-facts/manager-sort-it-out-proposal.md` for the owner.
+Two feasible slots make the unclear reply testable through a single clarification, then the
+branch dispatches on the explicitly chosen slot. Checked against slides 4–5 and the current
+decision reader. The approved set is still 46 stories. No play.
+
 ## Continue two failed-watch stories through delivery — intention, 2026-11-28 (Moustafa)
 
 Owner: "i approve" to the three recommended choices. Keep the opening watches in
