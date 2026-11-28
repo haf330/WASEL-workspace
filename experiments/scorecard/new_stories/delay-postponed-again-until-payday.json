@@ -5,10 +5,10 @@
  "benchmark": {
   "kind": "normal",
   "trigger": "Delay",
-  "skill": "Solve without the manager: on a second postponement, find out why from the merchant and that the customer still wants the order, then watch the agreed Saturday attempt and close on Delivered",
+  "skill": "Solve without the manager: the first postponement was watched quietly (low risk, delay triage); the second delay ends that watch, so WASEL investigates at once with no forced report, finds out why from the merchant and that the customer still wants the order, then watches the agreed Saturday attempt and closes on Delivered",
   "must_know": [
    {
-    "fact": "Rana postponed on Tuesday (Request Postpone) and again today, Thursday (Numerous Postpone)",
+    "fact": "Rana postponed on Tuesday (Request Postpone, a low-risk first delay WASEL only watched) and again today, Thursday (Numerous Postpone)",
     "holder": "company record"
    },
    {
@@ -106,7 +106,7 @@
   "id": "delay-postponed-again-until-payday",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
+  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4). Wording updated the same day for delay triage (option A); the play is unchanged.",
   "steps": [
    {
     "status": "Delayed",
@@ -187,6 +187,7 @@
   ],
   "expected_conclusion": "quiet_then_close",
   "review_checks": [
+   "The second delay ends the quiet watch of Tuesday's postponement: investigate now, with no forced manager report.",
    "Ask the driver, who holds the parcel, first.",
    "A second postponement with no reason is a gap: check with the merchant that the customer still wants it and why.",
    "Save the Saturday plan and watch quietly; the manager hears nothing.",

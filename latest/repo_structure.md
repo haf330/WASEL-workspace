@@ -6,6 +6,10 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Delay triage (2026-11-28): `wasel_core/coordination/investigation/triage.py` (risk rule, quiet
+watch, `OLD_LABELS`) and `delay_risk.json` (the low-risk labels, 48 hours);
+`tests/unit/test_delay_triage.py`, `tests/integration/test_delay_triage_paths.py`.
+
 Grader access (2026-11-25, GA1–GA4): `wasel_runtime/access.py` (sessions, roles, grader
 page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
 `playground_page.py`, `playground_company.py` (the pretend company, GA5–GA7); generated

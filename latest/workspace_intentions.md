@@ -152,6 +152,13 @@ kind of watch in the case record and store. Update the two affected drafts and t
 tests only; no paid runs or plays; Moustafa's seven stories untouched. Workspace `3003506b`, app
 `af188ea`.
 
+Result: app `cfb4132` (rebased on Moustafa's `ce3f315`). Rule, quiet watch, ranking and tests
+built; 3,290 offline tests pass with the known "Other" failure. No approved story changes; the
+transfer draft is now a no-question watch (offline play closes on Delivered with no model call),
+the postpone draft changed in wording only. Docs, living documents and dashboard line updated (the
+export was patched by hand to match the source; the visualize renderer is not on this machine).
+Not played with a model.
+
 ## Soft delay triage: watch a low-risk first delay — intention, 2026-11-28 (haf330)
 
 Proposal 5 of the order export study; owner chose "Code a soft version now". Rank delays by

@@ -50,7 +50,11 @@ Numerous Postpone, Not Ordered, Wrong Item, wants to open, No WhatsApp, Transfer
 Return"). All 47 + 6 would be 53 against about 40; suggested moves to `extra_stories/` (owner
 decides): one of group B (`rejected-cancel-shop-guess-condition`), one of D
 (`phone-record-wrong-silent-driver`) and one of E, since rejected cancellations are 18 of 47
-stories but rare in the record.
+stories but rare in the record. **Delay triage (2026-11-28, option A):** a low-risk first delay
+is now only watched for 48 hours with no questions. `delay-transfer-wrong-branch-round` changed to
+match: WASEL asks nobody, the record runs to Delivered inside 48 hours, and code closes. In
+`delay-postponed-again-until-payday` the second delay ends that watch, so it plays as before
+(wording only). No approved story opens on a low-risk first delay (checked by an app test).
 
 Other gaps:
 1. **`benchmark` block:** done 2026-11-27 (haf330, owner: "continue the process without me"):

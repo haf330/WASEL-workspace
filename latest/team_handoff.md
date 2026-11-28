@@ -7,6 +7,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Delay triage: quiet 48-hour watch for a low-risk first delay — 2026-11-28 (haf330)
+
+Owner: "Yes, build it" (option A, 48 hours). App `cfb4132`. A first delay recorded as Request
+Postpone, سيتم توصيله في المرة الثانية or Transfer is watched quietly with no questions:
+Delivered closes it in code; a new delay, a cancel request or 48 hours start the investigation,
+with no forced manager report. Every other delay (including Not Available, unknown labels and
+second delays) is investigated at once, and high-risk cases go first. Rule and table in
+`investigation/triage.py` and `delay_risk.json`. Offline tests: 3,290 pass, the known "Other"
+failure. No approved story opens on a low-risk first delay, so none changes (an app test checks
+this). Drafts: `delay-transfer-wrong-branch-round` is now a no-question watch (played offline with
+no model call: closes on Delivered, all checks pass); `delay-postponed-again-until-payday` wording
+only. Not played with a model.
+
+For Moustafa: `OLD_LABELS` moved to `investigation/triage.py` (still importable from the
+investigation `agent.py`). Your seven stories are untouched and unaffected.
+
 ## Postponed deliveries studied — 2026-11-28 (Moustafa)
 
 [postponed_deliveries_2026-11-28.md](research/postponed_deliveries_2026-11-28.md): no

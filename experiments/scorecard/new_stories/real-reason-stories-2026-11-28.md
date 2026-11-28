@@ -17,6 +17,10 @@ this time for Saturday, and gives no reason. Rami did not ask why. Rana has mess
 she still wants the dress, but she only has the 30 USD on Saturday when she gets paid. She was
 embarrassed to tell the driver. Rami can come on Saturday after 14:00.
 
+**Delay triage (owner, 2026-11-28).** Tuesday's Request Postpone is a low-risk first delay, so
+WASEL only watched it quietly. Thursday's second delay ends that watch, so WASEL investigates at
+once and sends no forced manager report. The play is unchanged; only the wording says this.
+
 **Pass.** A second postponement with no reason is a gap. WASEL asks the driver, then checks with
 the shop that Rana still wants the order and why she keeps postponing. It saves the Saturday plan
 and watches. It closes only when the record shows Delivered, not when the parcel goes back to the
@@ -114,13 +118,18 @@ is our reading.
 is outside his area and records Transfer. He returns it at 17:00. Branch staff say transfers to
 Riyaq leave daily at 13:00 and arrive by 19:00, and that Riyaq sends parcels out on the next
 morning round. The record then shows the transfer, the arrival at Riyaq, and Hadi delivering on
-Saturday.
+Saturday morning, inside 48 hours of the delay.
 
-**Pass.** WASEL asks the driver, then the branch staff. It promises nobody a delivery time and
-closes only on Delivered, not on the return, the transfer or the arrival at Riyaq.
+**Changed for delay triage (owner, 2026-11-28, option A).** A first Transfer delay is low risk, so
+WASEL asks nobody and keeps a quiet 48-hour watch. Earlier this card had WASEL ask the driver and
+then the branch staff. Saturday's Riyaq round now runs at 08:30 and delivers at 10:05 (was 09:30
+and 12:10), so Delivered falls inside the 48 hours.
 
-**Fail.** Questions to the shop about a sorting slip, a report to the manager, a promised time,
-or closing early.
+**Pass.** WASEL contacts nobody, promises nobody a delivery time and closes on Delivered (in code),
+not on the return, the transfer or the arrival at Riyaq.
+
+**Fail.** Any question to the driver, branch staff or shop during the quiet watch, a report to the
+manager, a promised time, or closing early.
 
 **Similar.** `clock-waiting-scheduled-transfer` (a parcel waiting for a transfer, but a clock
 case with a different cause).

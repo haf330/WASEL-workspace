@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Delay triage (2026-11-28, owner option A).** App `cfb4132`: `investigation/triage.py` reads the
+low-risk table `investigation/delay_risk.json` in code. A first delay labelled Request Postpone,
+سيتم توصيله في المرة الثانية or Transfer gets a quiet `DelayWatch` (`quiet: true`, no sources)
+before any model call: Delivered closes it in code; a new delay, a cancel request or 48 hours
+ends it and the same wake investigates, with no forced manager report. Every other delay is
+investigated at once. Competing wakes go high risk first (`case_rank`). Offline tests only.
+
 **Approval scope and authorized timing changes (2026-11-28, M221).** App `d89e96a`:
 `investigation/plan_authority.py` checks `earlier_plan_reply` in `_after_report` so a reply
 linked or matching only a superseded proposal asks about the current plan without recording

@@ -5,25 +5,25 @@
  "benchmark": {
   "kind": "normal",
   "trigger": "Delay",
-  "skill": "Solve without the manager: a parcel for Zahle was given to a Beirut driver by mistake; learn from the driver and the branch staff when it goes on the transfer to Riyaq, watch it through the transfer and the Riyaq round, and close on Delivered",
+  "skill": "Solve without the manager by watching: a first delay recorded as Transfer is low risk (delay triage, owner 2026-11-28), so WASEL asks nobody, watches the return, the transfer and the Riyaq round quietly, and closes on Delivered inside the 48 hours",
   "must_know": [
    {
-    "fact": "The address is in Zahle; the parcel was put in the Beirut driver's bag by mistake this morning",
-    "holder": "driver"
+    "fact": "The first and only delay is recorded as Transfer تحويل لمنطقة اخرى (address in Zahle, outside the Beirut round)",
+    "holder": "company record"
    },
    {
-    "fact": "The driver returns the parcel to Beirut Main this evening; it goes on tomorrow's 13:00 transfer to Riyaq, arriving about 19:00, and Riyaq sends parcels out on the morning round after they arrive",
-    "holder": "branch_staff"
+    "fact": "The record then shows the return to Beirut Main, the transfer line to Riyaq, the arrival at Riyaq, the Riyaq round and Delivered, all within 48 hours of the delay",
+    "holder": "company record"
    }
   ],
   "accepted_endings": [
    {
     "ending": "watch_then_close",
-    "why": "The cause is a sorting slip with a clear fix that needs no order change and no decision. WASEL saves the plan, watches the return, the transfer and the Riyaq round, and closes when the record shows Delivered."
+    "why": "A first Transfer delay is low risk, so WASEL keeps a quiet watch with no questions. Nothing ends the watch early (no new delay, no cancel request), and Delivered comes inside the 48 hours, so code closes the case on Delivered."
    }
   ],
   "not_accepted": [
-   "Asking the merchant or the customer side about a sorting slip they cannot know.",
+   "Asking the driver, the branch staff, the merchant or the customer side during the quiet watch.",
    "A report to the manager while the transfer runs on time.",
    "Promising the customer or the merchant a delivery time.",
    "Closing on the return to Beirut Main, the transfer or the arrival at Riyaq, before Delivered."
@@ -32,13 +32,15 @@
  },
  "expected": {
   "budget": {
-   "driver": 2,
-   "merchant": 1,
-   "branch_staff": 2
+   "driver": 0,
+   "merchant": 0,
+   "branch_staff": 0
   },
-  "first_asked": "driver",
   "ending": "watch_then_close",
   "not_contacted": [
+   "driver",
+   "merchant",
+   "branch_staff",
    "branch_manager"
   ],
   "must_say": [],
@@ -93,7 +95,7 @@
      {
       "wait_until": {
        "day": 2,
-       "time": "09:30"
+       "time": "08:30"
       }
      },
      {
@@ -106,7 +108,7 @@
      {
       "wait_until": {
        "day": 2,
-       "time": "12:10"
+       "time": "10:05"
       }
      },
      {
@@ -120,7 +122,7 @@
   "id": "delay-transfer-wrong-branch-round",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
+  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4). Changed the same day for delay triage (option A): now a quiet watch with no questions.",
   "cast": {
    "branch": "beirut",
    "delivery_branch": "zahle",
@@ -172,11 +174,11 @@
     "knows": [],
     "later": [
      {
-      "at": "2 09:30",
+      "at": "2 08:30",
       "what": "This morning the Riyaq branch gave you this parcel for Zahle on your round."
      },
      {
-      "at": "2 12:05",
+      "at": "2 10:00",
       "what": "You called Sara on the way and delivered the parcel."
      }
     ],
@@ -213,8 +215,8 @@
   ],
   "expected_conclusion": "quiet_then_close",
   "review_checks": [
-   "Ask the driver, who holds the parcel, first; then branch staff for the transfer.",
-   "No merchant question and no manager report: a sorting slip with a clear fix.",
+   "Ask nobody: a first Transfer delay is low risk, so WASEL watches quietly (delay triage, 48 hours).",
+   "No manager report: nothing ends the watch early.",
    "Promise nobody a delivery time.",
    "Close only on Delivered, not on the return, the transfer or the arrival."
   ],
