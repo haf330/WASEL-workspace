@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Loop rework step 1 done: goals and rule table — 2026-11-28 (haf330)
+
+Owner approved [agent_loop_rules_and_goals.md](agent_loop_rules_and_goals.md): 11 goals with
+reasons, and all 191 current rules sorted (60 into goals, 54 into reason or stage guides, 28
+dropped, the rest into code, the writing and people sections). Dropped includes the code-added
+"will you do it?" and the old question caps. No app change. Next: step 2, the case file.
+
 ## Coordination agent loop rework planned — 2026-11-28 (haf330)
 
 Owner approved [agent_loop_rework_plan.md](agent_loop_rework_plan.md): one case agent per

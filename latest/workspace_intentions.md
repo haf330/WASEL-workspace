@@ -15,6 +15,10 @@ tool not offered, folds into a goal, dropped with reason) and draft the full goa
 reasons, for owner review one by one. Output under `latest/`. Planning only: no app code
 change, no paid runs. Workspace `bd8039fc`, app `55aab7d`.
 
+Result: `agent_loop_rules_and_goals.md`. 605 instruction sentences, 191 rules, each sorted
+(60 into goals, 54 into reason or stage guides, 28 dropped, 17 writing, 15 done by code, 10 code
+gates, 5 people, 2 other). Owner approved the 11 goals and the sorting. Next: plan step 2.
+
 ## Status/detail separation and one 24 h quiet-watch extension — intention, 2026-11-28 (Moustafa)
 
 From the September evaluation §7 items 1–2. Owner: "I support the proposal"; re-check timing

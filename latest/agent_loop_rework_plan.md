@@ -162,7 +162,8 @@ the parallel triage session.
 Each step ends with offline tests passing; live plays only where the step needs them, each
 paid run with its cost stated first, single runs read one by one.
 
-1. **Sort the rules and draft the goals.** The 190-rule table and the full goal list, reviewed
+1. **Sort the rules and draft the goals.** Done 2026-11-28, owner approved:
+   [agent_loop_rules_and_goals.md](agent_loop_rules_and_goals.md). The 190-rule table and the full goal list, reviewed
    by the owner. Done = owner approves both.
 2. **Case file and time labels.** Built beside today's points memory, from the same records.
    Done = offline tests rebuild the file from recorded cases.
