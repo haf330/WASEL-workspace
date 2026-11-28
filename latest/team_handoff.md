@@ -65,6 +65,17 @@ a branch call to the driver before the customer's cutoff, and approval for a nam
 pickup. Offline checks verified the delta and complete suggestion coverage for the 26
 decision-to-close stories. No plays. The owner still has the three manager-story choices.
 
+## All other stories in parts — 2026-11-28 (haf330)
+
+Owner: "Yes, convert the rest". App `ad0049f`: the last 25 stories' people in parts (40 of 47 now).
+Plain people keep their facts word for word as one `knows` item; people who hold facts back, act
+when asked, have timed events or decide are split by hand (record in
+`experiments/scorecard/people_sheets_in_parts_review.md`). Not played. **Moustafa:** still
+paragraph sheets, left for you: `manager-sort-it-out`, `d5-delay-again-after-agreement`,
+`twin-home-after-five-fails`, `rejected-cancel-held-at-customer-request`,
+`system-driver-messages-fail`, `unclear-pickup-himself`, `rejected-cancel-complete-reason-fast-report`.
+They play as before; convert them the same way when you are done with them.
+
 ## Ten more stories in parts; one failing test from a new story — 2026-11-28 (haf330)
 
 Owner: "convert without showing me". App `8ea5004`: ten more stories' people in parts (15 of 47 now;
