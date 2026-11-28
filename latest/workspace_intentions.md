@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Narrow the Talabetak questions with the September export (proposal 7) — intention, 2026-11-28 (haf330)
+
+Owner approved the plan ("finish the list"). Mark in `questions_for_talabetak.md` what the
+September 2026 export answers, fully or partly, with a dated note (aggregates only, from
+`research/talabetak_order_export_findings_2026-11-28.md`), keep the original questions visible,
+and narrow each to what is still open. Touch the first-round request and the two packages only
+where a request is now unnecessary. Workspace only; no export file opened, no paid runs.
+Workspace `b3c811ba`, app `55aab7d`.
+
 ## Speed measure and silent driver-held parcel (proposal 6) — intention, 2026-11-28 (haf330)
 
 Owner approved the plan ("finish the list"). (a) Add a reported-only speed measure to the
