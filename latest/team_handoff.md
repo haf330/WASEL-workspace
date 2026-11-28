@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Played people: sheets in parts, five stories converted — 2026-11-28 (haf330)
+
+First part of the loop rework (owner: start with the played people). App `0dfec61`: a sheet may
+be in parts (`knows`, `when_asked` items with ids, timed `later` events, `behaviour`); code keeps
+what each person has done, shows a later event only once its time has passed, and gives every
+message its time. The five stories with unfair people are converted and owner-approved (side by
+side in `experiments/scorecard/people_sheets_in_parts_review.md`); the other 41 are unchanged.
+Finding: in self-home-after-five the driver did not invent; the story's customer line gives her
+hours on a call, so the judge's "unfair" was wrong (whether she answers at 12:15 is a story
+question for the owner). Next: one paid play of each of the five (about USD 0.15, ask first),
+then the fairness check. No dashboard change (test tooling, no item status change).
+
 ## Research for the agentic-loop rework — 2026-11-28 (haf330)
 
 Owner: the whole loop needs rework, but only after detailed research. Report:

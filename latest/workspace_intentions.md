@@ -16,6 +16,13 @@ played people from the research (People 1 to 3): a short sheet, a state block co
 facts hidden until due, a set reply for anything off the sheet, and a fairness check. No paid run.
 App `11ad8c6`, workspace `631aceff`.
 
+Result: owner "Yes, start with 5", then "Approve, commit". App `0dfec61`: sheets in parts
+(`knows`, `when_asked` with ids, timed `later`, `behaviour`), code keeps what each person did,
+hides later events until due and times every message; 6 reasoned instructions for these sheets.
+Five problem stories converted (review: `experiments/scorecard/people_sheets_in_parts_review.md`);
+the other 41 still use paragraph sheets. 3,213 tests pass. Not yet played with a model; the
+fairness check is not built yet.
+
 ## Deep research before reworking the agentic loop — intention, 2026-11-28 (haf330)
 
 Owner: "the entire agentic loop needs rework but this time i am not working on it without
