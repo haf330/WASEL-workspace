@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Study postponed deliveries before any triage change — intention, 2026-11-28 (Moustafa)
+
+The owner asked to study the postponed-delivery cases first. The question is whether a
+follow-up can usefully start when an expected delivery does not happen, without
+investigating every postponed order. Use the September workbook in ignored `scratch/`:
+outcomes after `Request Postpone`, how often the next attempt happens and when, what comes
+before a cancel request, and whether the export records the agreed date. Backtest candidate
+triggers for volume, precision, recall and lead time against the manual baseline. Publish
+aggregates only in `latest/research/`. Study only: no app or rule change, no paid calls.
+Workspace `b806ae61`, app `ce3f315`.
+
 ## Presentation impact, unit economics and triage backtest — intention, 2026-11-28 (Moustafa)
 
 Join `orders`, `order_events` and `merchant_payment_lines` from the September workbook
