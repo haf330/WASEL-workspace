@@ -51,6 +51,14 @@ a branch call to the driver before the customer's cutoff, and approval for a nam
 pickup. Offline checks verified the delta and complete suggestion coverage for the 26
 decision-to-close stories. No plays. The owner still has the three manager-story choices.
 
+## Ten more stories in parts; one failing test from a new story — 2026-11-28 (haf330)
+
+Owner: "convert without showing me". App `8ea5004`: ten more stories' people in parts (15 of 47 now;
+before and after in `experiments/scorecard/people_sheets_in_parts_review.md`). Skipped the six
+stories Moustafa changed today and Story 16. Not played. **Moustafa:** one app test fails on
+`main` since `cf61495`, before this change: `test_every_reason_the_stories_play_is_covered_or_listed`,
+because `manager-sort-it-out` uses the record reason `Other`, which no playbook lists.
+
 ## Fairness check matches the hand reading on five plays — 2026-11-28 (haf330)
 
 App `72e0ca5`, `fc163d7`: the check now sees each person's standing instructions and a driver's
