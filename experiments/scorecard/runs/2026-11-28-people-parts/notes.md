@@ -47,3 +47,10 @@ passes, parcel-never-with-driver fails (ending).
   he called. Fix: keep what each done item gave at the time, and let a call be made again.
 - **parcel-never-with-driver ends stuck:** after WASEL told the manager the driver's confirmation,
   the manager sent nothing (likely a null reply), so the case never reached a decision.
+
+## Fixes after the replay — 2026-11-28
+
+Owner: "fix" (no replay). App `399fa43`: each done item is kept as it read when used, and a call to
+the customer can be made again; played people answer a message that brings what they said they
+needed (the stuck manager). Not yet played. Also seen: WASEL set no reminder after the manager's
+silence, so the play stopped; that belongs to the agent rework.

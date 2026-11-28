@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Played-people fixes after two replays — 2026-11-28 (haf330)
+
+App `9bacc83` and `399fa43`: a story's customer part may have timed events (a call never tells the
+future); one converted sheet keeps held-back facts in `when_asked`; done items keep what they gave
+then, calls can repeat; people answer a message that brings what they asked for. Replay of 2
+stories (USD 0.05) before the last fix; the last fix is not played yet. Notes in
+`experiments/scorecard/runs/2026-11-28-people-parts/notes.md`. Moustafa: stories
+`rejected-cancel-decided-attempt-fails` and `parcel-never-with-driver` changed again.
+
 ## Manager-story coverage and ownership checked — 2026-11-28 (Moustafa)
 
 App `9bacc83`. All 46 approved stories are in the app. Four stop at a report by design. Correction
