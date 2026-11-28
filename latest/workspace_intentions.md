@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Presentation impact, unit economics and triage backtest — intention, 2026-11-28 (Moustafa)
+
+Join `orders`, `order_events` and `merchant_payment_lines` from the September workbook
+locally in ignored `scratch/`. Publish only aggregates in
+`latest/research/presentation_impact_and_roi_2026-11-28.md`. Cover the money at stake in
+all returned orders, in soft-reason failures and in single-attempt soft cancels. Add the
+observed recovery benchmarks (corrected numbers, rejected cancellations, silent gaps over
+72 h). Replay trigger-every-delay against Proposal 5 triage: cases per day, peak cases per
+manager, the share of soft failures reached before the cancel request, OpenRouter spend at
+USD 0.015 per case, and net ROI at 10/20/30% rescue. Add a 10-line Loop 2 schema note. No
+paid calls, no workbook data outside this machine, no IDs or names committed. Workspace
+`a857f929`, app `ce3f315`.
+
 ## Calibrate the playground to September's real mechanics — intention, 2026-11-28 (Moustafa)
 
 Presentation readiness (5 December). Change the one-click "late" story to a real delay label
