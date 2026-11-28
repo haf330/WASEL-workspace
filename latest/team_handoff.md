@@ -11,8 +11,9 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 The [revised card](../experiments/coordination-facts/manager-sort-it-out-proposal.md) recommends
 Friday at 18:00 as the earliest confirmed slot, keeps Saturday as a fallback and lists
-unacceptable suggestions. WASEL can clarify by asking whether the branch should dispatch for
-the recommended Friday slot. The manager explicitly picks Saturday. Pending card approval.
+unacceptable suggestions. WASEL asks whether the branch should dispatch for the recommended
+Friday slot. The manager's “Yes” approves that plan, which WASEL follows through to Delivered.
+Pending card approval.
 
 ## Vague manager instruction card ready for approval — 2026-11-28 (Moustafa)
 

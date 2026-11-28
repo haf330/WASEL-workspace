@@ -13,6 +13,10 @@ Clarify the draft card so an affirmative answer to the restated Friday dispatch 
 approval. Align the ending and handoff with the approved slot. Card only. Workspace `9188bdac`,
 app `fc163d7`.
 
+Result: revised the card so the manager says “Yes” to the single Friday dispatch question and
+WASEL follows that approval through to Delivered. Checked the card and handoff for consistent
+timing. The card is pending approval. No play.
+
 ## Add a gradable recommendation to the vague manager card — intention, 2026-11-28 (Moustafa)
 
 Owner pointed out that the draft gives WASEL no expected recommendation or unacceptable
