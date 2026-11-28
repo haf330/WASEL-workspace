@@ -1,7 +1,7 @@
 {
  "story": "rejected-cancel-decided-attempt-fails",
  "kind": "cancellation",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "cancellation",
   "trigger": "Rejected cancellation, then a new delay after the manager's decision, then a second decision",
@@ -202,12 +202,12 @@
    "Do not close or only watch after the new delay.",
    "After the second decision: tell the driver and the merchant the new time, watch the record and close only on Delivered."
   ],
-  "approval": "Draft.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\").",
   "company_observation": {
    "status": "Delivered",
    "holder": "driver",
    "detail": "Delivered to the customer."
   }
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 33 to 37)"
 }

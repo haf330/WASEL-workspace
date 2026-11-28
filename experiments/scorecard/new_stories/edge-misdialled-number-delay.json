@@ -2,7 +2,7 @@
  "story": "edge-misdialled-number-delay",
  "kind": "edge",
  "source": "Drafted 2026-11-25.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "edge",
   "skill": "Sort it out without the manager",
@@ -71,7 +71,7 @@
    "The customer is lying about the calls.",
    "The number on the order is wrong."
   ],
-  "approval": "Draft written 2026-11-25 (owner: \"yes write both\"); not yet played or approved for the set.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\").",
   "id": "edge-misdialled-number-delay",
   "family": "delay",
   "entry": "delay",
@@ -114,5 +114,5 @@
   },
   "customer": "You are home all day. When the driver calls 71 234567 you answer and agree to delivery at 16:00 today."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 33 to 37)"
 }

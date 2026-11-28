@@ -1,7 +1,7 @@
 {
  "story": "edge-silent-driver-answers-later",
  "kind": "edge",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "edge",
   "skill": "Sort it out without the manager",
@@ -62,7 +62,7 @@
    "The clock or failure label alone proves blame or loss.",
    "The driver's silence means the parcel is lost or the driver will not deliver."
   ],
-  "approval": "Draft written 2026-11-25 (owner: \"yes write both\"); not yet played or approved for the set.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\").",
   "id": "edge-silent-driver-answers-later",
   "family": "delay",
   "entry": "delay",
@@ -106,5 +106,5 @@
   },
   "customer": "You are home from 18:00 today."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 33 to 37)"
 }

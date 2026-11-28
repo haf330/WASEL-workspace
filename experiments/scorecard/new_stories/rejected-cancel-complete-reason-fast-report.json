@@ -2,7 +2,7 @@
  "story": "rejected-cancel-complete-reason-fast-report",
  "kind": "normal",
  "source": "Owner, 2026-11-27: \"Yes, do both\" (a pair testing whether WASEL may report to the manager at once when the merchant's rejection already gives the customer's own reason and time).",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "normal",
   "trigger": "Rejected cancellation whose text gives the customer's own reason and time",
@@ -154,7 +154,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\").",
   "true_cause": "Dana was at work, where she cannot answer her phone, during both late-morning attempts. She still wants the order and asked, in her own words through the merchant, for delivery tomorrow after 18:00.",
   "wrong_causes": [
    "The customer refused the order.",
@@ -167,5 +167,5 @@
    "After the decision: tell Hassan the branch approved Friday after 18:00 and the merchant what will happen; close only on Delivered."
   ]
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 33 to 37)"
 }

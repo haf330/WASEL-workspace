@@ -2,7 +2,7 @@
  "story": "delay-record-price-differs",
  "kind": "delay",
  "source": "Story 11. Owner asked for a revision on 2026-11-26 (\"now revise this story\"). Delay twin of the app story refused-price-disagreement (record 50, submitted 40, cancel request, ending report): here the driver still holds the parcel nearby and the case should close on the same trip after the manager decides.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "delay",
   "trigger": "First recorded Delay",
@@ -201,7 +201,7 @@
    "holder": "driver",
    "detail": "Delivered at 12:18; 35 USD collected."
   },
-  "approval": "Owner asked for the revision on 2026-11-26."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all five\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all five\" (drafts 33 to 37)"
 }

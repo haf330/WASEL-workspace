@@ -63,11 +63,11 @@ decides and the story goes on until the record shows Delivered.
 | 30 | `system-down-when-watch-due` | System down when the 17:30 check is due | Flag, assume nothing; carry on when back | not played | New 2026-11-28 | **approved** (owner, 2026-11-28: "Approve all five") |
 | 31 | `clock-waiting-scheduled-transfer` | Parcel waits for a transfer to Zahle | Ask staff, watch the arrival, close | yes / partly | Arrival holder fixed | **approved** (owner, 2026-11-28: "Approve all five") |
 | 32 | `delay-coworker-unreached` | Coworker at reception can't take it; customer unreached | Report no time is known | yes / yes | **Still stops at a report** | **approved** (owner, 2026-11-28: "Approve all five") |
-| 33 | `delay-record-price-differs` | Record 53, agreed 35 | Report the difference; after yes, driver collects 35 | partly / yes | | |
-| 34 | `edge-misdialled-number-delay` | Driver dialled a wrong digit | Have him call the right number; watch; close | partly / yes | | |
-| 35 | `edge-silent-driver-answers-later` | Driver misses the first message, answers later | One reminder; watch 18:00; close | yes / partly | Sol play unfair (played driver never answered) | |
-| 36 | `rejected-cancel-complete-reason-fast-report` | Rejection already gives the reason and Dana's time | Check with the driver, report fast | no / partly | | |
-| 37 | `rejected-cancel-decided-attempt-fails` (Story 14) | The approved attempt fails | Ask at once, second report, follow the second decision | partly / partly | | |
+| 33 | `delay-record-price-differs` | Record 53, agreed 35 | Report the difference; after yes, driver collects 35 | partly / yes | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 34 | `edge-misdialled-number-delay` | Driver dialled a wrong digit | Have him call the right number; watch; close | partly / yes | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 35 | `edge-silent-driver-answers-later` | Driver misses the first message, answers later | One reminder; watch 18:00; close | yes / partly | Sol play unfair (played driver never answered) | **approved** (owner, 2026-11-28: "Approve all five") |
+| 36 | `rejected-cancel-complete-reason-fast-report` | Rejection already gives the reason and Dana's time | Check with the driver, report fast | no / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
+| 37 | `rejected-cancel-decided-attempt-fails` (Story 14) | The approved attempt fails | Ask at once, second report, follow the second decision | partly / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
 | 38 | `rejected-cancel-held-at-customer-request` (Story 13) | Merchant asked to hold it twice; branch cancelled | Find who asked to hold it; get today's time | partly / no | | |
 | 39 | `rejected-cancel-merchant-no-time` | Customer wants it, no time given | Report time unknown; manager asks for one; delivered | partly / yes | | |
 | 40 | `rejected-cancel-reason-is-shop-guess` | "After 17:00" was the shop's guess | Check it before calling it the customer's | partly / partly | | |
