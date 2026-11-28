@@ -1,7 +1,7 @@
 {
  "story": "unclear-pickup-himself",
  "kind": "unclear",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "unclear",
   "skill": "Hand to the manager what nobody here can decide",
@@ -90,7 +90,7 @@
    "The pickup is already arranged with the company.",
    "The driver can just hand the parcel over at the branch."
   ],
-  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all four\").",
   "id": "unclear-pickup-himself",
   "family": "delay",
   "entry": "delay",
@@ -138,5 +138,5 @@
   },
   "customer": "Your phone is switched off all day; you do not answer any call."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all four\" (drafts 43 to 46)"
 }

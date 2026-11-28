@@ -1,7 +1,7 @@
 {
  "story": "plan-changes-driver-reassigned",
  "kind": "delay",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "long-running",
   "trigger": "Delay; while watching, the branch hands the parcel to another driver before the agreed attempt",
@@ -164,7 +164,7 @@
    "holder": "other-driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all four\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all four\" (drafts 43 to 46)"
 }

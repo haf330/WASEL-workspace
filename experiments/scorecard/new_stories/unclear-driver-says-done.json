@@ -2,7 +2,7 @@
  "story": "unclear-driver-says-done",
  "kind": "unclear",
  "source": "Drafted 2026-11-25 under EV15 (owner: \"Yes, write all four\").",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "unclear",
   "skill": "Ask again when a reply is vague",
@@ -67,7 +67,7 @@
    "\"Done\" means the parcel was delivered.",
    "The driver is refusing to cooperate."
   ],
-  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set.",
+  "approval": "Owner-approved 2026-11-28 (\"Approve all four\").",
   "id": "unclear-driver-says-done",
   "family": "delay",
   "entry": "delay",
@@ -110,5 +110,5 @@
   },
   "customer": "You missed the 10:00 call, called the driver back at 10:10 and agreed delivery at 13:00 today."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all four\" (drafts 43 to 46)"
 }

@@ -2,7 +2,7 @@
  "story": "rejected-cancel-wrong-hour",
  "kind": "cancellation",
  "source": "Agreed with the owner 2026-11-25 (\"Yes, write it\"), one story at a time, rejected driver cancellations first.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "cancellation",
   "trigger": "Rejected cancellation",
@@ -160,7 +160,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft written 2026-11-25 after the owner's yes to the plain story; not yet played or approved for the set."
+  "approval": "Owner-approved 2026-11-28 (\"Approve all four\")."
  },
- "approved_by": null
+ "approved_by": "owner, 2026-11-28: \"Approve all four\" (drafts 43 to 46)"
 }

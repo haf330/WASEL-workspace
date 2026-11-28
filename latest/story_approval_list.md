@@ -1,7 +1,7 @@
 # Story approval list — 2026-11-28
 
 Owner: "i am still confused of which stories i approved and which not". One line per story, all 46.
-Answer each with **approve**, **fix** (say what) or **drop**. "Played" grades are from 2026-11-27
+**All 46 approved by the owner on 2026-11-28.** Answer each with **approve**, **fix** (say what) or **drop**. "Played" grades are from 2026-11-27
 (Luna / Sol 6.2); app stories have not been played since today's changes.
 
 ## A. Approved by you before, then changed (14) — need your approval again
@@ -73,7 +73,7 @@ decides and the story goes on until the record shows Delivered.
 | 40 | `rejected-cancel-reason-is-shop-guess` | "After 17:00" was the shop's guess | Check it before calling it the customer's | partly / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
 | 41 | `rejected-cancel-shop-guess-condition` | Real time 18:00, only with a call at 17:45 | Get the real time and keep the condition | no / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
 | 42 | `rejected-cancel-torn-carton` | Refused over a torn carton | Ask staff about the carton; manager has it checked; delivered | partly / partly | | **approved** (owner, 2026-11-28: "Approve all five") |
-| 43 | `rejected-cancel-wrong-hour` | Attempts at 11:00 while she's at work | Find the cause and an evening time | partly / yes | | |
-| 44 | `plan-changes-driver-reassigned` | Agreed time with one driver; another driver takes it out | Tell the new driver the agreed time; watch | not played | New 2026-11-28 | |
-| 45 | `unclear-driver-says-done` | Driver replies only "done" | Ask what "done" means; watch; close | yes / yes | | |
-| 46 | `unclear-pickup-himself` | Merchant: "he'll pick it up himself" | Ask who, where, when; report the order change | yes / partly | **Still stops at a report** | |
+| 43 | `rejected-cancel-wrong-hour` | Attempts at 11:00 while she's at work | Find the cause and an evening time | partly / yes | | **approved** (owner, 2026-11-28: "Approve all four") |
+| 44 | `plan-changes-driver-reassigned` | Agreed time with one driver; another driver takes it out | Tell the new driver the agreed time; watch | not played | New 2026-11-28 | **approved** (owner, 2026-11-28: "Approve all four") |
+| 45 | `unclear-driver-says-done` | Driver replies only "done" | Ask what "done" means; watch; close | yes / yes | | **approved** (owner, 2026-11-28: "Approve all four") |
+| 46 | `unclear-pickup-himself` | Merchant: "he'll pick it up himself" | Ask who, where, when; report the order change | yes / partly | **Still stops at a report** | **approved** (owner, 2026-11-28: "Approve all four") |
