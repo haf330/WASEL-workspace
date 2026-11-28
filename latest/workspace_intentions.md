@@ -18,6 +18,10 @@ read; stop at any material product choice. Then add a proposals 1–8 status lin
 note. No export file opened, no paid runs, Moustafa's stories untouched. Workspace `792a7b88`,
 app `55aab7d`.
 
+**Result.** Not built: the order reads carry none of the three signals and the report is
+model-written. New T009 question added; plan, dashboard (edited by hand) and findings status line
+updated. Workspace only.
+
 ## Narrow the Talabetak questions with the September export (proposal 7) — intention, 2026-11-28 (haf330)
 
 Owner approved the plan ("finish the list"). Mark in `questions_for_talabetak.md` what the

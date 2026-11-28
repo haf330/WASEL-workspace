@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Report context signals not built; asked in T009 — 2026-11-28 (haf330)
+
+Proposal 8 (owner "finish the list", marked "later"). No app change. WASEL's order reads (C2
+history, C3 details) carry no tags, no other orders of the customer and no merchant rate, and
+the manager report is written by the model from a case view, so any new input needs paid runs to
+check. A new T009 question asks whether the order API can return tags, the customer's last-30-day
+outcomes and the merchant's cancel-request share. The findings note now ends with a status line
+for proposals 1–8. Owner choice later, once Talabetak answers: build the signals as optional
+simulated fields now, or wait for the real fields (recommended: wait).
+
 ## Talabetak questions narrowed by the September export — 2026-11-28 (haf330)
 
 Proposal 7 (owner "finish the list"). Workspace only. `questions_for_talabetak.md` now marks,

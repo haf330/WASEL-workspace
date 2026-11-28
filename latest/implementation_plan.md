@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Report context signals (2026-11-28, proposal 8): not built.** WASEL's order reads carry no
+tags, no other orders of the customer and no merchant rate, and the manager report is written by
+the model, so a new input would need paid runs to check. Asked in T009 ("Can the order reads give
+the manager context?"); waits for Talabetak's answer and an owner choice. No app change.
+
 **Speed measure and silent driver-held parcels (2026-11-28, proposal 6).** App `55aab7d`. The
 scorecard now reports story-clock hours to an agreed plan, the first manager report, a decision
 and the close, per story and across stories; no threshold (not an owner policy). A parcel silent

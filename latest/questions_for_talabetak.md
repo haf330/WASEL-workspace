@@ -697,3 +697,19 @@ The export raised four points we cannot read with confidence
 - **Who requested a cancellation.** There is no direct field. Is our proxy right: a cancel
   request after a driver's delay with the same or an escalated reason is a driver request, and
   one with no earlier attempt is a merchant or office request?
+
+### Can the order reads give the manager context? — 2026-11-28
+
+In September 2026, three things went with lower delivery: the same customer had an earlier
+failed order that month (63% delivered against 90% for first orders), some merchants had far
+more cancel requests than others (1% to 51% among merchants with 100+ orders), and orders with
+the "Cancel Order" tag were 11% delivered. WASEL would show these to the Branch Manager as
+context only, never as the cause. WASEL's proposed reads (C2 history, C3 details) carry none of
+them today. Could your order API return, for one order:
+
+1. its tags (such as "Cancel Order", "Resend", "Number Correct"), with who set each and when;
+2. the outcomes (delivered, cancelled, returned) of the same customer's other orders in the last
+   30 days, matched by your own customer record or phone number;
+3. the merchant's share of orders with a cancel request over a recent period you choose?
+
+If only some exist, which ones, and may WASEL show them to the Branch Manager?

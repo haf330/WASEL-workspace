@@ -169,3 +169,8 @@ stories are left to him.
    what is still open.
 8. **Report signals (later):** an earlier failed order for the same customer, the merchant's
    cancel rate, and the "Cancel Order" tag, as context for the manager, labelled as associations.
+
+**Proposals status (2026-11-28, after the owner's "finish the list"):** 1 labels done; 2 timelines
+done; 3 branch names done; 4 new stories done as drafts (six, not approved or played); 5 when to
+step in done (48-hour quiet watch, app `cfb4132`); 6 speed done (reported only, app `55aab7d`);
+7 Talabetak questions done; 8 report signals open (no data in WASEL's order reads; asked in T009).
