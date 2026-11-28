@@ -54,3 +54,22 @@ Owner: "fix" (no replay). App `399fa43`: each done item is kept as it read when 
 the customer can be made again; played people answer a message that brings what they said they
 needed (the stuck manager). Not yet played. Also seen: WASEL set no reminder after the manager's
 silence, so the play stopped; that belongs to the agent rework.
+
+## Replay after the last fix — 2026-11-28
+
+Owner: "Yes, play them". App `399fa43`, one try each, about USD 0.10 (agent USD 0.08; more than
+the USD 0.05 estimated, as WASEL sent many messages in parcel-never-with-driver). Plays in
+`scratch/people-parts-fix2-20261128/`. Code checks: both fail, on WASEL's side.
+
+- **Leak fixed:** the Friday driver no longer tells Jad's 18:35 message or Saturday request.
+- **No false silence:** the manager answered every message that brought what he asked for.
+- **Conversion gap (mine):** asked at 18:39 where the parcel is, the driver said "I'm not sure
+  where it is now". The 18:32 event does not say he left with the parcel; only the hidden 18:40
+  event says he returns it at the end of the round.
+- **Story gap (owner):** parcel-never-with-driver's driver can take it "on my Friday morning
+  round" but the sheet gives no time, so he answered "I don't know if it'll be after 10" to the
+  customer's "after 10:00"; the manager's rule expects them to fit.
+- **Manager rigid but to the sheet:** asked five times for confirmation that no call was made
+  until the driver said it plainly.
+- **WASEL faults:** never asked the merchant for Jad's new time and then told everyone "The branch
+  won't arrange another delivery attempt" (no such decision); about ten messages to the manager.
