@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## September operational evaluation, task 4 of 6 — record, 2026-11-28 (Moustafa)
+
+Replayed 7,057 eligible first delays and the newly published three-label quiet-watch policy (app cfb4132). Reconciled prior cohort discrepancies, compared 24/48/72-hour horizons, and measured usable lead time without assigning recoveries.
+
+**Task 5 of 6 — intention.** Rank candidate benchmark scenarios by frequency, decision risk and evidence strength. Specify event prefixes, withheld facts, acceptable actions, and grading; proposals only. Application `cfb4132`, workspace parent `fc266712`.
+
 ## Plan the coordination agent loop rework — intention, 2026-11-28 (haf330)
 
 Owner: rework the coordination agent loop, discussing first. Planning only; no app code

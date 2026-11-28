@@ -70,3 +70,47 @@ Application source and runner inspected at published `ce3f315`; workspace benchm
 | Recently drafted coverage | Six workspace drafts address postpone progression, Not Ordered, Wrong Item, parcel opening, No WhatsApp and transfer. All six specify driver-first; four expect a watch and two a decision. The approved scheduled-transfer clock story already tests a branch-staff answer and a watch. | The previous study's six reason gaps have partly been addressed in draft. O, P and R support their opening labels. The daughter's order, wrong packing, shop policy or second phone in a draft is scenario design unless supplied separately. The drafts give no coverage for C versus D on warehouse re-entry alone. [Six draft stories](https://github.com/haf330/WASEL-workspace/tree/94e77296/experiments/scorecard/new_stories) · [Scheduled transfer](https://github.com/haf330/WASEL/blob/ce3f315/src/wasel_runtime/evaluation/stories/clock-waiting-scheduled-transfer.json) |
 
 Order intake, merchant amendments and pickup requests also exist against the simulator. September's status log lacks original submissions, conversational turns and time-stamped change authorization. Their accuracy and labor impact cannot be estimated from these rows. A final correction tag is an audit clue, not necessarily information WASEL had during intake.
+
+## 4. Which interventions survive a decision-time test?
+
+**Change during this audit.** Application `cfb4132` and workspace `c85d4216` supersede the quiet-watch reservation described in section 3. The published app now watches three exact first-delay labels in code for up to 48 hours. A second delay or Request Cancel ends that watch, a current Delivered row can close it, and timeout starts investigation. The other first delays, including repeated-no-answer in Arabic, go straight to investigation. Two drafts were updated. The transfer draft now expects a quiet watch. None of the 47 approved stories opens on a low-risk first delay according to the published integration check. The selector's old-label aliases moved to the triage module. [Current implementation](https://github.com/haf330/WASEL/blob/cfb4132/src/wasel_core/coordination/investigation/triage.py) · [Risk labels](https://github.com/haf330/WASEL/blob/cfb4132/src/wasel_core/coordination/investigation/delay_risk.json) · [Offline checks](https://github.com/haf330/WASEL/blob/cfb4132/tests/integration/test_delay_triage_paths.py)
+
+### Replay from the first delay
+
+Restrict evaluation to the first delay before the first request and before any delivery, confirmation or cancellation. This leaves 7,057/7,081 orders; 24 already had a request. For the next table a signal can use only (a) the exact first-delay label, or (b) arrival of a second delay if no earlier signal. Stop at first request. Count at most one signal per order. The later request and cancellation are scoring labels only. These are **delay-only** comparisons; the clock and CRM rejection inputs in the earlier all-trigger simulation are different. No policy was executed against Talabetak.
+
+| Delay signal | Orders signaled / 7,057 | Before first request by ≥1 h / 3,347 request orders with earlier delay | By ≥6 h / same 3,347 | Strictly earlier than request among 3,069 later canceled in this group |
+|---|---:|---:|---:|---:|
+| Every first delay | 7,057 | 3,070 | 2,564 | 3,064 |
+| Proposal 5 exact five labels, otherwise second delay | 3,131 | 1,673 | 1,383 | 1,645 |
+| Same five plus Arabic repeated-no-answer | 3,211 | 1,736 | 1,436 | 1,709 |
+| Published immediate-investigation labels, otherwise second delay; timer excluded here | 4,717 | 2,889 | 2,324 | 2,936 |
+
+The five labels are ordinary No Answer, Wrong Number, Not Ordered, No WhatsApp and Numerous Postpone. The three published low-risk labels are ordinary Request Postpone, “will be delivered the second time” and “Transfer to another area”. These are different policies. Adding the Arabic label to the five-label baseline yields **80 incremental signaled orders and 64 incremental later cancellations reached strictly before request**. The prior study's 90 is the gross number of first delays with that label. Neither number measures a save. C and E illustrate the distinction between recognizing risk and having time to do anything about it.
+
+### Is the quiet watch quiet enough?
+
+Of the 7,057 eligible orders, 3,198 have one of the three low-risk first reasons and 3,859 initially qualify for immediate investigation. Assume immediate ingestion at the first delay, every later event seen in sequence, and no competing case, messages, feed gaps or other clock. Score the **first** subsequent delay, request or delivery by the deadline, giving events at the boundary priority. Exchange delivery is shown separately. These are observed event-prefix analogues, **not** production wake counts. In the code the deadline starts when the watch is actually created, and closing checks the current status. Batching, polling or an intervening Paid row can change runtime behavior.
+
+| Horizon on the same 3,198 orders | Ordinary delivery first | Exchange delivery first | New delay first | Request first | No such milestone by deadline | Later canceled among timeouts |
+|---|---:|---:|---:|---:|---:|---:|
+| 24 h | 421 | 17 | 125 | 44 | 2,591 | 507/2,591 |
+| **48 h** | **1,056** | **47** | **350** | **73** | **1,672** | **372/1,672** |
+| 72 h | 1,549 | 72 | 586 | 104 | 887 | 213/887 |
+
+The 48 h timeout selects 52.3% of eligible low-risk orders, including 385/1,672 with an explicit fresh dispatch already recorded after the delay. Of those 385, 307 later delivered and 78 canceled. The timeout share is 791/1,486 for orders created September 1–15 and 881/1,712 for September 16–30. Longer observation reduces timer volume and also delays attention. The month cannot tell which horizon helps staff or customers. The previous postpone-only “no new attempt” clock stops at redispatch; the released quiet watch does not. Its earlier 838 figure and this replay's 1,672 answer different questions. Even restricting this replay to the ordinary postpone label gives 1,077 timeouts.
+
+- **S · clears without another adverse event.** Postpone at 0 → warehouse +1.4 and +42.5 → delivery +44.6. At 0 there is no agreed date. At +44.6 a fresh read has enough evidence to close a forward-delivery watch.
+- **T · redispatch while the timer runs.** Postpone at 0 → warehouse +3.0 → explicit dispatch +3.5 → delivery +56.0. At hour 48 the progress scan is known and the delivery is still in the future. Test a record check before asking the driver to explain the old postpone.
+- **U · exchange caught by the physical definition.** Postpone at 0 → warehouse and dispatch +19.6 → Delivered & Return +21.6 → later return. One of 47/3,198 exchange-first prefixes within 48 h. Requiring the literal status Delivered can miss this movement.
+- **V · request during a quiet watch.** Postpone at 0 → warehouse +16.6 and +23.5 → numerous-postponements request +47.8 → warehouse +68.1 → dispatch +113.9 → delivery +121.1. The request changes what can be discussed. It does not grant permission to act.
+
+### Other conclusions from the prior reports
+
+| Prior interpretation | Independently checked evidence | Result for decision-making |
+|---|---|---|
+| 430 failures among 2,083 ordinary first postponements | The exact label gives **427/2,083** canceled. Adding a different “Request Postpone … more than once” label contributes 3/5 canceled, giving **430/2,088**. B and S show ordinary postponements with different subsequent timing. | Publish exact-label and grouped-label denominators together. A reason suggesting another contact is insufficient evidence that an employee made a call or learned a date. |
+| A corrected number improves delivery | Exact Wrong Number first delay gives 66/81 delivered with a final correction tag and 36/159 without it. Including the urgent label reproduces the earlier **76/91 vs 36/168**. Across all tagged orders, 302/368 delivered. **W** · wrong-number delay at 0 → dispatch +48.2 → exchange delivery +50.9 (tag present at extract). **X** · same initial label → request +2.5 → confirm +74.9 → cancel +103.1 (tag absent). | The association holds. The tag's timing, whether a usable number was actually supplied, and the effect of prompting for correction are unknown. Do not select a live case using its eventual tag. |
+| 163–268 “coordination episodes a day” measures workload; 334/335 rescued by rejection | The earlier workload figures are simulation volumes with a one-case assumption and a retrospective rejection proxy. C, D and G show why the proxy is inadequate. Of 3,961 requested orders, 338 eventually delivered, including four with a confirmation. | Keep the strong observed delivery baseline. Neither staffing need, number of merchant rejections, independent cause-finding nor incremental deliveries is identified. There is no observed basis for projecting financial or time savings. |
+
+[Earlier export findings](talabetak_order_export_findings_2026-11-28.md) · [Earlier triage and ROI analysis](presentation_impact_and_roi_2026-11-28.md) · [Earlier postponement analysis](postponed_deliveries_2026-11-28.md)
