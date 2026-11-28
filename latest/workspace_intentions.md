@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Plan the coordination agent loop rework — intention, 2026-11-28 (haf330)
+
+Owner: rework the coordination agent loop, discussing first. Planning only; no app code
+changes until the owner approves a written plan. Read the loop research
+(`research/agent_loop_design_research_2026-11-28.md`), the September findings and the current
+investigator code, explain today's loop and the proposed one to the owner, settle the open
+choices one question at a time, then write a short plan under `latest/` linked from
+`implementation_plan.md`. Coordinate with the parallel delay-triage session (uncommitted app
+edits in `coordination/agent.py`, `investigation/agent.py`, `memory/coordination.py`); this
+task does not touch them. No paid runs. Workspace `94e77296`, app `ce3f315`.
+
 ## September operational evaluation, task 2 of 6 — record, 2026-11-28 (Moustafa)
 
 Scanned all orders for adjacent transitions and exceptions. Added evidence for custody ambiguity, changing reasons, normal transfers, early payment, duplicate delivery marks and rare access and channel constraints.
