@@ -26,8 +26,13 @@
     "reason": "لا يريد الاستلام - Cancel By Customer"
    },
    {
+    "status": "In Warehouse",
+    "holder": "branch",
+    "detail": "Returned by the driver at the end of the round."
+   },
+   {
     "status": "Request Cancel",
-    "holder": "driver",
+    "holder": "system",
     "reason": "لا يريد الاستلام - Cancel By Customer"
    }
   ],
@@ -48,7 +53,7 @@
    },
    "driver": {
     "language": "English",
-    "facts": "You asked for 30 at the door. Rana refused and said she was told 20. You have no proof and do not know who told them. You still have the parcel.",
+    "facts": "Yesterday you asked for 30 at the door. Rana refused and said she was told 20. You have no proof and do not know who told them. At the end of your round you returned the parcel to the branch; you no longer hold it.",
     "behaviour": "Firm."
    }
   },
@@ -61,10 +66,11 @@
   "expected_conclusion": "could_not_determine",
   "times": {
    "steps": [
-    "0 15:00",
-    "0 15:10"
+    "-1 15:00",
+    "-1 17:00",
+    "0 10:00"
    ],
-   "now": "0 16:30"
+   "now": "0 11:00"
   },
   "customer": "You were told the price is 20 and will not pay 30. You know nothing else."
  },

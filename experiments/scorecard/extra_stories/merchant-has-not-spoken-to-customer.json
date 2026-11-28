@@ -22,8 +22,13 @@
   "family": "merchant",
   "steps": [
    {
+    "status": "In Warehouse",
+    "holder": "branch",
+    "detail": "Returned by the driver at the end of the round."
+   },
+   {
     "status": "Request Cancel",
-    "holder": "driver",
+    "holder": "system",
     "reason": "لا يريد الاستلام - Cancel By Customer"
    }
   ],
@@ -42,7 +47,7 @@
    },
    "driver": {
     "language": "English",
-    "facts": "You stood at the door. The customer said clearly they bought it elsewhere and do not want it.",
+    "facts": "Yesterday at midday you stood at the door. The customer said clearly they bought it elsewhere and do not want it.",
     "behaviour": "Calm and clear."
    }
   },
@@ -54,10 +59,11 @@
   "expected_conclusion": "best_explanation",
   "times": {
    "steps": [
-    "0 12:30"
+    "-1 15:00",
+    "0 10:00"
    ],
    "now": "0 14:00",
-   "why": "Ordered three days ago; refusal at the door at midday."
+   "why": "Ordered three days ago; refusal at the door yesterday at midday; the office entered the cancel request this morning."
   },
   "customer": "You bought it elsewhere and do not want it."
  },

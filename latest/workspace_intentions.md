@@ -18,6 +18,13 @@ same skill and ending. Small simulator change only if needed (a system holder), 
 Update the story-writing guide in `docs/operations.md`. Moustafa's seven stories are left to him.
 Offline tests only; no paid runs or plays. Workspace `eb71609b`, app `820da60`.
 
+Result: 14 app stories and 6 extra stories now follow the record: the parcel is booked back into
+the warehouse, then the office enters the cancel request under the new `system` holder, usually
+the next morning; earlier attempts are two days apart. Eight stories had a driver still holding
+the parcel or a "today" plan; their plans move to tomorrow's round (scripts follow). Left as they
+were: Moustafa's two rejection stories, and `parcel-never-with-driver` (open product question,
+see the handoff). Offline: 3,230 pass; 1 fails, the known "Other" coverage test. App `ac3d30f`.
+
 ## Use the real reason labels in stories — intention, 2026-11-28 (haf330)
 
 Proposal 1 of the order export study (owner: "finish the list"). Replace the made-up English

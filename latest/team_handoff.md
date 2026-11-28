@@ -7,6 +7,38 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story timelines match the company record — 2026-11-28 (haf330)
+
+Proposal 2 of the order export study is done (owner: "finish the list"). In every rejected-
+cancellation story the driver's attempt comes first, the parcel is booked back `In Warehouse`,
+and office staff enter `Request Cancel` under the new `system` holder ("Virtual Driver (office
+account)"), usually the next morning; earlier attempts are two days apart. 14 app stories and
+6 extra stories changed. Not played. App `ac3d30f`: 3,230 offline tests pass; the one failure is
+the known "Other" coverage test. The writing rule is in `docs/operations.md` (scorecard section).
+
+Content changed because a driver no longer holds the parcel after the cancel request:
+address-vague, phone-company-record-wrong, phone-label-wrong-nobody-answers and
+refused-price-disagreement now plan tomorrow's round instead of "today" (manager sheet,
+must-know, suggestion and script follow); refused-really-postponed and
+phone-record-wrong-silent-driver move the end-of-day return from the script into the record;
+the driver's "yesterday" wording changed in rejected-cancel-torn-carton and the chained stories
+(Tuesday became Monday). rejected-cancel-shop-guess-condition lost its morning registration step
+so its 72-hour clock stays not due. Extra story price-accounts-conflict: the driver returned the
+parcel.
+
+Open product question (not changed): WASEL reads the latest step's holder as who has the
+parcel. A cancel request under `system` therefore reads as branch-held; that is right when the
+parcel is back in the warehouse, but in `parcel-never-with-driver` the record must show the
+driver holding it, so that story keeps a driver-held cancel request. Should WASEL look past a
+system-held cancel request to the last real custody step? Also, with a branch-held parcel the
+full report heads the driver's account "The branch's account". Next plays should watch whether
+WASEL still asks the driver first in the converted stories.
+
+For Moustafa: rejected-cancel-held-at-customer-request and
+rejected-cancel-complete-reason-fast-report need the same change (cancel request under `system`
+the next morning, an `In Warehouse` step first, attempts two days apart); then drop them from
+`OWN_TIMELINE` in `test_evaluation_scorecard.py`. Your five delay stories need nothing for this step.
+
 ## Stories use the company's real reason labels — 2026-11-28 (haf330)
 
 Proposal 1 of the order export study is done (owner: "finish the list"). Story steps, fixtures,

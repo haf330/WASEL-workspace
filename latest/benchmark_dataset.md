@@ -84,7 +84,11 @@ Other gaps:
    fast-path decision still awaits the Talabetak answer under T009.
 9. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
-   checked on 2026-11-27, the others not yet.
+   checked on 2026-11-27, the others not yet. **Timeline (2026-11-28, app `ac3d30f`):** every
+   rejected-cancellation story puts the cancel request about a day after the attempt, under the
+   office's `system` holder, after the parcel is back in the warehouse, except Moustafa's
+   `rejected-cancel-held-at-customer-request` and `rejected-cancel-complete-reason-fast-report`
+   (his to convert) and `parcel-never-with-driver` (open product question in the handoff).
 
 ## Every story
 
