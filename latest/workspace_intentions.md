@@ -14,6 +14,12 @@ check the latest played-people work for story ownership, and bring the owner the
 on Story 16, the two second reports and the next manager story. This review changes no stories
 and runs no plays. Workspace base `3e11e4d9`, application base `9bacc83`.
 
+Result: confirmed 46 approved stories (26 decision-to-close, 16 watch-to-close, four report
+endings) and the three missing decision suggestions. Both failed-watch stories already give
+reasons to stop and have no prior manager decision. Checked the five played-people files against
+haf330's conversion and replay. The owner has the three choices. No story edits or plays in this
+review.
+
 ## Plan the played-people rework (first part of the loop rework) — intention, 2026-11-28 (haf330)
 
 Owner: "luna is not the problem, yes we start with the played people as they should also be the

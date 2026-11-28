@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Manager-story coverage and ownership checked — 2026-11-28 (Moustafa)
+
+App `9bacc83`. All 46 approved stories are in the app. Four stop at a report by design. Correction
+to the manager-interaction check below: `d5-delay-again-after-agreement` and
+`twin-home-after-five-fails` both give a reason in `accepted_endings` and start with an agreed watch,
+then report for the first time when the attempt fails. A continuation needs a reachable source
+for a fresh time. Awaiting the owner's choices on the Story 16 gate, these continuations and the
+next plain manager card. Keep all five converted files listed in `people_sheets_in_parts_review.md`
+with haf330, including Story 14 as a reference only. No plays in this review.
+
 ## First play of the five sheets in parts — 2026-11-28 (haf330)
 
 Owner: "Yes, play the 5". One try each, about USD 0.13; code checks 2 of 5. Notes in
