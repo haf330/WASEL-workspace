@@ -13,6 +13,10 @@ Draft one plain card for a WhatsApp reply to a superseded dispatch proposal, wit
 order still waiting for the same manager. Include the fresh approval and delivery checks.
 Card only, pending owner approval. Workspace `00ea7219`, app `cf61495e`.
 
+Result: drafted [Late “Yes” to the old dispatch plan](../experiments/coordination-facts/late-yes-to-old-dispatch-proposal.md)
+with a fixed WhatsApp quote, a second order still pending, and separate fresh approvals.
+The card proposes an offline regression first and awaits owner approval. No fixture or play.
+
 ## Review concurrent manager reply attribution — intention, 2026-11-28 (Moustafa)
 
 Review linked, ambiguous unlinked, and superseded-plan approvals against M117, code, and
@@ -25,7 +29,8 @@ router example held in all three saved H17 samples, with no equivalent scorecard
 for two manager reports. The manager decision reader checks the receipt time against the
 current proposal and ignores the quoted message reference. A stale quote can therefore
 reach the decision reader paired with the replacement plan. Existing tests cover prior
-decision checks and fresh approval of a revision. Offline regression checks are in progress.
+decision checks and fresh approval of a revision. Fourteen focused offline tests passed.
+The broader run reached 100% without assertion failures and exited on Windows temp cleanup.
 
 ## Convert the approved “Ok, sort it out” card — intention, 2026-11-28 (Moustafa)
 

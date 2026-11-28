@@ -7,6 +7,20 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Concurrent manager replies reviewed and late-Yes card drafted — 2026-11-28 (Moustafa)
+
+App `cf61495e`. A WhatsApp quote can select the open order. Two plausible orders use the
+router and hold path. The saved H17 example held in three of three samples. The worst gap
+is within an order: the decision reader pairs a newly received Yes with the latest proposal
+even when its quote points to an older report. Start with an offline regression for that
+case, then review a plan-reference check before decision processing. The single-order
+scorecard cannot currently represent the two orders and fixed quote needed for this card.
+
+[Late “Yes” to the old dispatch plan](../experiments/coordination-facts/late-yes-to-old-dispatch-proposal.md)
+awaits owner approval. Fourteen focused offline tests passed. No play, WASEL or grader
+change, or edit to haf330's conversion files. Independently reproduced the playbook
+coverage failure for the Other delay reason in manager-sort-it-out.
+
 ## Approved vague manager story and next attribution review — 2026-11-28 (Moustafa)
 
 Owner approved `manager-sort-it-out`, added as story 47 in app `cf61495`. One report recommends
