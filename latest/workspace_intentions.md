@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Confirm the manager-interaction gaps and prepare owner decisions — intention, 2026-11-28 (Moustafa)
+
+Start from the manager-interaction handoff and the 46 approved stories. Summarize the dataset,
+check the latest played-people work for story ownership, and bring the owner the three choices
+on Story 16, the two second reports and the next manager story. This review changes no stories
+and runs no plays. Workspace base `3e11e4d9`, application base `9bacc83`.
+
 ## Plan the played-people rework (first part of the loop rework) — intention, 2026-11-28 (haf330)
 
 Owner: "luna is not the problem, yes we start with the played people as they should also be the
