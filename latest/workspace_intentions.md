@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit what the second reader is shown offline - intention, 2026-11-29 (Moustafa)
+
+Owner: "Proceed with the second reader audit independently." On app `1804cbf` and workspace
+`a8f3520`, check whether `reader.brief_for` gives the reader the facts it needs for each kind of
+message (out-of-date or newer plans, this-trip fixes, reports, updates, answers). Probes run in a
+clean scratch copy of the app, not the shared checkout. Report-only: no product edits until the
+owner sees the confirmed issues. A later fix to `reader.py`/`reader_prompt.md` avoids
+`plug.py`, `wake.py` and `agent.py`, which the parallel boundary-fix session holds. No provider calls.
+
 ## Fix case-agent quiet watch, verified reads and wake dedupe - intention, 2026-11-29 (Moustafa)
 
 Owner approved three fixes from the offline audit (app `1804cbf`, workspace `42a8b02`):
