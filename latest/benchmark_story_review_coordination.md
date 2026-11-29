@@ -1214,6 +1214,19 @@ later so note them". Check every existing story against this list later and add 
 3. A driver does not keep an undelivered parcel overnight; he returns it to the branch at the end
    of the day and takes it out again for the next attempt (owner, 2026-11-27: "Returns it").
 
+### Check of all other stories against the rules — 2026-11-29 (haf330)
+
+Checked the 30 approved stories not checked on 2026-11-27 (and reread the 17) and the six
+real-reason drafts. No story breaks rules 1 or 2. Rule 3: `rejected-cancel-decided-attempt-fails`
+had no Friday pickup, evening return or Saturday pickup in its record. Ten rejected-cancellation
+stories delivered the next day with no pickup step after the night at the branch. The draft
+`delay-transfer-wrong-branch-round` had transfers to Riyaq every day, against every other day in
+its twin. Owner: "Fix all now" (app `a373422`; the draft's wording in the workspace). Left as is:
+`rejected-cancel-shop-guess-condition` and `rejected-cancel-torn-carton` get the customer's time
+from a driver calling while the parcel is at the branch, which the owner accepted for
+`rejected-cancel-wrong-hour`; four cancellation records have no delay row before the return, which
+September shows on about 1 in 7 first cancel requests. Not replayed.
+
 ## Arabizi plan changed — 2026-11-27 (haf330)
 
 Owner: "instead of making new arabizi stories, we transform the stories we have in english to

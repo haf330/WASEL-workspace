@@ -1,7 +1,7 @@
 {
  "story": "delay-no-whatsapp-second-number",
  "source": "Drafted 2026-11-28 for the order export study (proposal 4). Grounding: Partly (the No WhatsApp label and its outcomes, 51% delivered and 64% later cancel requests, are from the export; that drivers use WhatsApp for a location pin is our reading, and the export does not show second numbers). Names, numbers and the address are made up.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "edge",
   "trigger": "Delay",
@@ -72,7 +72,7 @@
   "id": "delay-no-whatsapp-second-number",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
+  "approval": "Owner-approved 2026-11-29 (\"Approve all six\") after the realism check; side: tuning. Earlier: Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
   "cast": {
    "branch": "tripoli",
    "delivery_branch": "tripoli",
@@ -154,5 +154,6 @@
    "holder": "driver",
    "detail": "Delivered to the customer's wife at home."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-29: \"Approve all six\" (after the realism check)"
 }

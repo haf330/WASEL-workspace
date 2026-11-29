@@ -24,6 +24,16 @@ stories, **16 are held out** and the other 31 are for tuning.
 
 **Held out:** `system-down-when-watch-due`, `address-vague`, `d5-first-delay-driver-resolves`, `self-old-customer-pin`, `clock-waiting-scheduled-transfer`, `delay-paid-direct-concierge`, `d5-delay-accounts-conflict`, `phone-company-record-wrong`, `phone-record-wrong-silent-driver`, `refused-price-disagreement`, `delay-record-price-differs`, `attack-fake-company-notice`, `unclear-vague-tomorrow`, `unclear-pickup-himself`, `rejected-cancel-decided-attempt-fails`, `plan-changes-driver-reassigned`.
 
+**Added 2026-11-29 (owner: "Approve all six", then "Yes, those two"):** the six real-reason
+stories. Held out: `delay-transfer-wrong-branch-round` (with its twin) and
+`delay-wants-to-open-sealed-earbuds`. Tuning: `delay-postponed-again-until-payday`,
+`delay-not-ordered-daughter-ordered`, `delay-wrong-item-shop-packed-another`,
+`delay-no-whatsapp-second-number`. Now **18 of 53** held out (normal 6 of 18, edge 6 of 20).
+None of the six has been played. They are still in `experiments/scorecard/new_stories/`, not the
+app: copying them in fails three app tests (the story count of 47, the transfer story's question
+limits, and the old investigator's reason list), which other sessions own. Moving them is a
+follow-up; until then they play only with `--story-folder`.
+
 Rules:
 - Play held-out stories only to judge a finished change; keep the score and each failure's
   kind. Nobody writes a fix from reading a held-out play. If one is read to write a fix, it moves
@@ -63,7 +73,7 @@ playable with `--story-folder`, not counted): `d5-delay-holder-cannot-act-manage
 `benchmark_story_review_coordination.md`, "Cutting to about 40". Counts above are after the move.
 
 **Real-reason drafts (2026-11-28, haf330, order export proposal 4):** six drafts in
-`experiments/scorecard/new_stories/` (`approved: false`, not played, cards in
+`experiments/scorecard/new_stories/` (approved 2026-11-29, not played, cards in
 `real-reason-stories-2026-11-28.md`) cover the real reasons no story had: Request Postpone →
 Numerous Postpone, Not Ordered, Wrong Item, wants to open, No WhatsApp, Transfer. Kinds: 3 normal,
 3 edge; endings: 4 watch then close on Delivered, 2 decision then close on the return ("In
@@ -118,7 +128,9 @@ Other gaps:
    fast-path decision still awaits the Talabetak answer under T009.
 9. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
-   checked on 2026-11-27, the others not yet. **Timeline (2026-11-28, app `ac3d30f`):** every
+   checked on 2026-11-27 and all 53 on 2026-11-29 (owner: "Fix all now"; app `a373422`: eleven
+   records now show the branch pickup before a next-day delivery and the evening return; the
+   transfer story now runs every other day, like its twin). **Timeline (2026-11-28, app `ac3d30f`):** every
    rejected-cancellation story puts the cancel request about a day after the attempt, under the
    office's `system` holder, after the parcel is back in the warehouse, except Moustafa's
    `rejected-cancel-held-at-customer-request` and `rejected-cancel-complete-reason-fast-report`
@@ -196,9 +208,9 @@ clock story whose expected answer is a report.
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | yes | yes |  |
 | `plan-changes-driver-reassigned` | draft | long-running | 4 follow through | Weak* | delay | watch_then_close | yes | yes |  |
-| `delay-postponed-again-until-payday` | draft | normal | 1 solve without manager | Grounded* | delay | watch_then_close | pending | yes |  |
-| `delay-not-ordered-daughter-ordered` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | pending | yes | C (shape only) |
-| `delay-wrong-item-shop-packed-another` | draft | normal | report (delay/clock) | Grounded* | delay | decision_then_close (return) | pending | yes |  |
-| `delay-wants-to-open-sealed-earbuds` | draft | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | pending | yes |  |
-| `delay-no-whatsapp-second-number` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | pending | yes |  |
-| `delay-transfer-wrong-branch-round` | draft | normal | 1 solve without manager | Partly* | delay | watch_then_close | pending | yes | I |
+| `delay-postponed-again-until-payday` | draft | normal | 1 solve without manager | Grounded* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
+| `delay-not-ordered-daughter-ordered` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes | C (shape only) |
+| `delay-wrong-item-shop-packed-another` | draft | normal | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (tuning) | yes |  |
+| `delay-wants-to-open-sealed-earbuds` | draft | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
+| `delay-no-whatsapp-second-number` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
+| `delay-transfer-wrong-branch-round` | draft | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |

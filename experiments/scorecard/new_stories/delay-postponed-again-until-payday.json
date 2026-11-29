@@ -1,7 +1,7 @@
 {
  "story": "delay-postponed-again-until-payday",
  "source": "Drafted 2026-11-28 for the order export study (proposal 4). Grounding: Grounded (pattern: Request Postpone is the most common first delay reason, 80% then delivered; the next attempt comes about two days later; Numerous Postpone follows a repeat). The payday cause, names and times are made up.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "normal",
   "trigger": "Delay",
@@ -106,7 +106,7 @@
   "id": "delay-postponed-again-until-payday",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4). Wording updated the same day for delay triage (option A); the play is unchanged.",
+  "approval": "Owner-approved 2026-11-29 (\"Approve all six\") after the realism check; side: tuning. Earlier: Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4). Wording updated the same day for delay triage (option A); the play is unchanged.",
   "steps": [
    {
     "status": "Delayed",
@@ -198,5 +198,6 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-29: \"Approve all six\" (after the realism check)"
 }

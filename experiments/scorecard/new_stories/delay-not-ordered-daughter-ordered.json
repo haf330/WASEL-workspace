@@ -1,7 +1,7 @@
 {
  "story": "delay-not-ordered-daughter-ordered",
  "source": "Drafted 2026-11-28 for the order export study (proposal 4). Grounding: Partly (the Not Ordered label and its outcomes, 26% delivered and 86% later cancel requests, are from the export; the export has no free text, so 'someone else in the household ordered' is our reading). Names, numbers and times are made up.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "edge",
   "trigger": "Delay",
@@ -73,7 +73,7 @@
   "id": "delay-not-ordered-daughter-ordered",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
+  "approval": "Owner-approved 2026-11-29 (\"Approve all six\") after the realism check; side: tuning. Earlier: Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
   "cast": {
    "branch": "zahle",
    "delivery_branch": "zahle",
@@ -164,5 +164,6 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-29: \"Approve all six\" (after the realism check)"
 }

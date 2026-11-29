@@ -18,6 +18,9 @@ side; record approvals and sides in `benchmark_dataset.md`. No paid runs, no pla
 stories, no agent, case file, plug, runner, triage or simulator edits. App `7d59829`, workspace
 `bfc93258`.
 
+Result: app `a373422` (eleven story records fixed, owner "Fix all now"); six real-reason
+stories approved, two held out (18 of 53). Moving them into the app is still to do.
+
 ## Loop rework step 5: the case agent with a real model — intention, 2026-11-29 (haf330)
 
 Owner: "ok onto step 5". Check that the configured providers (OpenAI, Azure, Claude Haiku

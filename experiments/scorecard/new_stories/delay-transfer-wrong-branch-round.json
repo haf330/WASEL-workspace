@@ -1,7 +1,7 @@
 {
  "story": "delay-transfer-wrong-branch-round",
  "source": "Drafted 2026-11-28 for the order export study (proposal 4). Grounding: Partly (the Transfer label is common, 535 first delays, 85% delivered and 16% later cancel requests; Beirut Main and Riyaq are real branches; that the label covers a parcel sorted to the wrong round is our reading). Names and times are made up.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "normal",
   "trigger": "Delay",
@@ -122,7 +122,7 @@
   "id": "delay-transfer-wrong-branch-round",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4). Changed the same day for delay triage (option A): now a quiet watch with no questions.",
+  "approval": "Owner-approved 2026-11-29 (\"Approve all six\") after the realism check; side: held out. Earlier: Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4). Changed the same day for delay triage (option A): now a quiet watch with no questions.",
   "cast": {
    "branch": "beirut",
    "delivery_branch": "zahle",
@@ -188,7 +188,7 @@
     "language": "English",
     "knows": [
      "Parcels registered here for Zahle go on the transfer line to the Riyaq branch, not to a Beirut driver. This one was put in Rami's bag by mistake this morning.",
-     "Transfers to the Riyaq branch leave every day at 13:00 and arrive by about 19:00. When Rami brings the parcel back this evening, it goes on tomorrow's 13:00 transfer.",
+     "Transfers to the Riyaq branch run every other day at 13:00 and arrive by about 19:00; the next one leaves tomorrow. When Rami brings the parcel back this evening, it goes on that transfer.",
      "The Riyaq branch usually sends parcels out on the morning round after they arrive. You do not decide delivery times or change order data."
     ],
     "later": [
@@ -225,5 +225,6 @@
    "holder": "other-driver",
    "detail": "Delivered to the customer."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-29: \"Approve all six\" (after the realism check)"
 }

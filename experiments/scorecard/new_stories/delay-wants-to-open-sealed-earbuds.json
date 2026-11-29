@@ -1,7 +1,7 @@
 {
  "story": "delay-wants-to-open-sealed-earbuds",
  "source": "Drafted 2026-11-28 for the order export study (proposal 4). Grounding: Grounded (pattern: 'wants to open the parcel' has 24% delivered and 83% later cancel requests; 43% of orders carry the no-opening condition). The earbuds, the earlier fake pair, names and times are made up.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "edge",
   "trigger": "Delay",
@@ -111,7 +111,7 @@
   "id": "delay-wants-to-open-sealed-earbuds",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
+  "approval": "Owner-approved 2026-11-29 (\"Approve all six\") after the realism check; side: held out. Earlier: Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
   "cast": {
    "customer": "maya",
    "merchant": "techcorner"
@@ -196,5 +196,6 @@
    "holder": "branch",
    "detail": "On the way back to the merchant."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-29: \"Approve all six\" (after the realism check)"
 }

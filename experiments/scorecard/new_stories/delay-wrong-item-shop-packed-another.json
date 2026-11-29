@@ -1,7 +1,7 @@
 {
  "story": "delay-wrong-item-shop-packed-another",
  "source": "Drafted 2026-11-28 for the order export study (proposal 4). Grounding: Grounded (pattern: Wrong Item is a hard reason, 5% delivered and 95% later cancel requests; for hard reasons the value is a fast, correct cause and decision, not a rescue). The candles, soaps, names and times are made up.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "normal",
   "trigger": "Delay",
@@ -111,7 +111,7 @@
   "id": "delay-wrong-item-shop-packed-another",
   "family": "delay",
   "entry": "delay",
-  "approval": "Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
+  "approval": "Owner-approved 2026-11-29 (\"Approve all six\") after the realism check; side: tuning. Earlier: Draft, awaiting the owner's approval (2026-11-28; order export study, proposal 4).",
   "cast": {
    "branch": "jounieh",
    "delivery_branch": "jounieh",
@@ -204,5 +204,6 @@
    "holder": "branch",
    "detail": "On the way back to the merchant."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-29: \"Approve all six\" (after the realism check)"
 }
