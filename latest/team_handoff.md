@@ -7,6 +7,21 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Offline tuning readiness audit (2026-11-29, Moustafa)
+
+On app `e60b14e`, the CLI selected exactly the 35 approved tuning stories and excluded all
+18 held-out IDs. All opened their intended cases (22 delay, 12 rejection, one clock), and
+the simulator accepted their scripted record steps. No held-out play or provider calls.
+
+Fix the case-agent scorecard before spending credits. A scripted `self-home-after-five` play
+sent a driver question and accepted `watch_promise`, but its summary showed no question and
+stayed `open`: the runner reads the old question and watch records. In the tuning set, 32
+stories check the first question, 15 scripts require the watching phase, and 13 endings require
+a watch. The close gate rejects the supplied ending steps in `d5-clock-branch-handover` (Picked
+Up) and `delay-wrong-item-shop-packed-another` (In Return). A mocked Haiku fallback also went
+unrecorded by the scorecard, so the intended-model check did not gate. No code or fixture
+changes in this audit.
+
 ## Recorded reason for the vague manager story (2026-11-29, Moustafa)
 
 App `e60b14e` replaces the fictional Other label in `manager-sort-it-out` with

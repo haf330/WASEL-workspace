@@ -14,6 +14,11 @@ documented split against runner selection, open each tuning story through the re
 and coordinator, and check ending scripts and scorecard setup. No provider calls, held-out
 plays, fixture edits or runtime changes.
 
+Result: the CLI selects exactly the approved 35 and excludes the 18 held-out stories.
+All 35 created a simulator order and opened the intended case kind. Their scripted company
+steps were accepted by the simulator. The case-agent scorecard still has the gaps in the
+handoff. No provider calls, held-out plays, fixtures or runtime changes.
+
 ## Use a recorded delay label in manager-sort-it-out - intention, 2026-11-29 (Moustafa)
 
 The owner asked to push the offline fixture fix if safe. Verify the existing two-file patch
