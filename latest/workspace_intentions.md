@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Windows: read the investigator's files as UTF-8 — intention, 2026-11-29 (Moustafa)
+
+Owner: "Yes, fix it". On Windows, `investigation/agent.py` reads `delay_playbook.json` and its
+prompt cards without `encoding="utf-8"`, so the module fails to load (cp1252 cannot decode the
+Arabic text) and every test that imports it errors. Plan: add the encoding to both reads, a test
+that no `src` text read or write leaves the encoding out, and fix any test file that breaks on
+Windows for the same reason. Offline only; no paid runs; Langfuse code untouched (haf330's
+active work). App `68cacb2`, workspace `94735861`.
+
 ## Langfuse send timeouts — intention, 2026-11-29 (haf330)
 
 Owner: "now fix the timeout issue too". Every recent paid run lost one to three Langfuse batches
