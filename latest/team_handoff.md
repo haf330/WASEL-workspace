@@ -20,6 +20,10 @@ story-by-story fix as overfitting; research on how others avoid it is in
 `latest/agent_tuning_practice.md`. Owner approved a story split: 16 of 47 held out, never
 used to write fixes (`benchmark_dataset.md`, "Tuning and held-out stories"). Read it before
 playing any story with either agent.
+First tuning run (31 stories, `--case-agent`, app `7d59829`, owner: "Yes, run all 31") did not
+play: the OpenRouter account's credit is used up (HTTP 402 from all routes; the key's own
+allowance still shows about USD 31.8). Spent about USD 0.11. Its saved run
+(`2494bff5`) is invalid: compare nothing against it. Rerun after the owner adds credit.
 
 ## Loop rework step 4: instructions written — 2026-11-29 (haf330)
 
