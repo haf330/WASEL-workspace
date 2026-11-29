@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Story variants (2026-11-29).** Arabizi and difficult-manner variants of approved stories,
+and four "will not help" drafts that must end through the manager (app `f6c79b4`; see
+`benchmark_dataset.md`, "Variants"). Offline tests only; played after the agent passes the
+original set. Slow replies need a simulator change first.
+
 **Less sent to Langfuse (2026-11-29).** One span per model call goes to Langfuse (app
 `68cacb2`); the local store keeps all. A batch that times out is now sent again (app
 `a578818`). Only chosen runs are sent (app `c1ec5ae`: `--langfuse`, or the hosted settings).

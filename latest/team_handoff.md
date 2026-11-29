@@ -16,6 +16,18 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
+## Story variants built — 2026-11-29 (haf330)
+
+Owner: "go ahead and build it". App `f6c79b4`: a variant is laid over an approved story at play
+time, never copied. General: `<story>~<manner>-<role>` with `arabizi`, `angry`, `rude`,
+`aggressive`, `unhelpful`, `short`; only how that person writes changes. Four "will not help"
+drafts (`--stories variants`, need `--allow-draft`) end through the manager's decision on the
+company step; each pairs with `rude-<same person>`. Table in `benchmark_dataset.md`, "Variants".
+Offline tests only (full suite 3,422 pass); not played. To play after the agent passes the
+original set. Slow replies need a simulator change, not built. **For Moustafa:** runner change is
+small (loader, location check by base name); judge and fairness now look stories up with
+`runner.stories_by_name`.
+
 ## Active work: case-agent scorecard (2026-11-29, Moustafa)
 
 Moustafa owns scorecard question, watch, and model attribution fixes on `main` in both

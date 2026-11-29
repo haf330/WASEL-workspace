@@ -22,6 +22,11 @@ Played only after the agent passes the original set. Offline tests only; no paid
 module beside the runner so Moustafa's scorecard fixes are not touched. App `e60b14e`,
 workspace `0f08bee1`.
 
+Result: app `f6c79b4`. Six general manners and four "will not help" drafts (merchant refuses,
+merchant silent, branch staff will not check, driver refuses), `--variants`, `--stories variants`,
+a "By variant" report table; judge and fairness checks find variant plays. 16 new offline tests;
+full suite 3,422 pass. Not played; slow replies not built.
+
 ## Fix the case-agent scorecard - intention, 2026-11-29 (Moustafa)
 
 Owner asked to fix the offline audit findings. App `e60b14e`, workspace `b0d66a5`

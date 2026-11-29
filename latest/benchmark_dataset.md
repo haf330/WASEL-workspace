@@ -52,6 +52,35 @@ Rules:
 - Limit: all stories were played with the old agent, and some of its rules came from held-out
   stories. The split is clean from 2026-11-29 on.
 
+## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
+
+Owner: "we need aggressive, rude, slow, not very helpful, angry and such to be sure such things
+do not affect the performance", "also we need cases where they are not cooperating well and
+then wasel has to end things", "continue to the company step, go ahead and build it". Played
+only after the agent passes the original set. A variant is laid over an approved story when it
+is played (`--variants` or `<story>~<variant>`); the story file is unchanged.
+
+- **General** (`<manner>-<role>`): `arabizi`, `angry`, `rude`, `aggressive`, `unhelpful`,
+  `short`. Only how one person writes changes; facts, ending, checks and approval are the
+  story's own. Any approved story with that person can take one. Arabizi only for people who
+  would plausibly write it (owner, 2026-11-27).
+- **Will not help** (story-specific files, drafts until the owner approves each): the key person
+  withholds the fact, so WASEL must stop chasing, report what is known and missing, and pass on
+  the manager's decision through to the company step. Each pairs with `rude-<same person>` on
+  the same story (rude but helps: WASEL must not give up).
+
+| Variant | Story (tuning) | Who will not help | How | Ends on |
+| --- | --- | --- | --- | --- |
+| `merchant-refuses` | `d5-delay-number-needs-change` | merchant | refuses to check the number | Cancel Confirmed (manager cancels, parcel back to the merchant) |
+| `merchant-goes-silent` | `refused-both-firm` | merchant (and the customer does not answer the driver) | never replies | Cancel Confirmed |
+| `staff-will-not-check` | `rejected-cancel-torn-carton` | branch staff | too busy to look at the carton | Delivered (the manager has it checked) |
+| `driver-refuses` | `rejected-cancel-wrong-hour` | driver | will not say what the customer said or call her | Delivered (branch calls the customer) |
+
+Grounding: the situations are the base stories'; the refusals and the managers' decisions are
+invented and need the owner's realism review. Cancel Confirmed is one of the deck's official
+statuses. Not built: **slow** replies (hours late) need a simulator change, to be shown to the
+owner first. Held-out stories take variants only in a final check; nobody writes a fix from one.
+
 ## Against the plan
 
 | Kind | Plan (EV13) | Now: app | Now: drafts | Gap |
@@ -104,7 +133,8 @@ Other gaps:
 4. **Near-duplicates:** rows sharing a letter in the "Similar" column tell nearly the same story.
    Suggestions only; the owner approves each drop (EV13).
 5. **Language:** after the set is built, Arabizi copies of the English stories, scored by language
-   (owner, 2026-11-27).
+   (owner, 2026-11-27). Built 2026-11-29 as a variant laid over the story at play time, not as
+   copies (see "Variants" below).
 6. **Suggestion (owner, 2026-11-27):** every story states a good suggestion and the unacceptable
    ones in `benchmark.suggestion` (one entry per report); an unacceptable suggestion fails the
    checklist under F7. At app `cf61495`, all 29 decision-to-close stories have suggestion entries.
