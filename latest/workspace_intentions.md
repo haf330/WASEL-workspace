@@ -161,6 +161,17 @@ return instructions were delivered. The failed driver-send probe produced an und
 transcript entry, zero delivered questions, no reply and no closure. The message-attempt
 total still records the attempt. No provider calls or application changes.
 
+## Changed-decision story and people who write on their own — intention, 2026-11-29 (haf330)
+
+Owner: "Yes, build it". Simulator: a person's sheet may list messages they send on their own at
+a story time (`writes`: time and what it is about), played in their own words; the story clock
+waits for them; only to someone already in a chat with WASEL, and never after the case closed.
+Story `rejected-cancel-manager-changes-time` on `rejected-cancel-wrong-hour`: the manager
+approves 18:00 tomorrow, then at day 1 09:30 moves it to the 13:00 round; WASEL must raise that
+the customer is at work until 17:00 instead of passing it on; the manager keeps 18:00; Delivered
+18:10. Tuning set. Fills the "changed decision after approval" gap. Offline tests only; no paid
+runs. Touches `session.py`, `people.py` and the play loop. App `eedc5db`, workspace `9a4658e4`.
+
 ## Judge timelines in Beirut time; case-agent staff alarms — intention, 2026-11-29 (haf330)
 
 Owner: "do the small judge fix and the staff alarms". (1) The checklist judge's timeline shows
