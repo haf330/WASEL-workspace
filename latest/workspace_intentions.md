@@ -16,6 +16,12 @@ Steps tick only from real signals the page already reads (agent and person messa
 steps, cases, orders), never from a script. Chapter progress is kept per browser tab. Checked
 with the scripted preview at desktop and phone width; a paid play waits for the owner.
 
+Result: app `f69918c`. Chapter 1 played for real in the scripted preview (steps 1-2 ticked from
+real messages, ideas fill and focus the box). Chapters 2-3 and every chapter ending checked by
+feeding the page invented agent messages and case events, because the preview runs without
+the coordination agent. Desktop and 375 px fine; 157 page tests pass. Not done: a paid play
+with the real agent.
+
 ## Guided, game-like playground: clickable mock-up - intention, 2026-11-29 (haf330)
 
 Owner: make the playground a journey that guides the player on what to do next, keeps them free

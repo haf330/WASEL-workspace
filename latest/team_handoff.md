@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground journey and Start fresh fix (2026-11-29, haf330)
+
+App `a5180f1`/`50a793e`: Start fresh works again (page confirm; typed words now on the channel
+clock, so a reset hides them). App `f69918c`: the playground is a guided journey: chapters with
+steps that tick only from real messages, company steps and cases, a "Your move" card with
+editable reply ideas, "Your turn" on the waiting chat, twists and an end card. Checked in the
+scripted preview (chapters 2-3 with invented data); a paid play with the real agent is next.
+Sidebar unchanged (owner).
+
 ## Playground design polish (2026-11-29, haf330)
 
 App `eedc5db`, design only, using Emil Kowalski's skills (installed in haf330's personal skills
