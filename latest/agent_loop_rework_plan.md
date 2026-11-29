@@ -130,7 +130,7 @@ step; no message sent twice.
   plan.
 - **Manager**: one report, then updates only if they change the decision, about 2 before a
   decision.
-- **Case**: about 20 messages raises a staff alarm, not a stop. A cost alarm at about USD 0.30.
+- **Case**: about 20 messages raises a staff alarm, not a stop. A cost alarm at about USD 0.30. Built 2026-11-29 (app `7ad65c6`).
 - **Wake**: about 8 steps, 3 messages, 3 added events, 10 minutes. **Call**: 2 minutes (to
   check at high effort).
 - **Replies are judged against what was asked**, by the agent in context: "ok" to a yes/no
@@ -192,7 +192,7 @@ paid run with its cost stated first, single runs read one by one.
    same stories on old and new agents, a one-time comparison with a stronger model, and a
    backup-model check. Done = the new agent is better on the same stories and the owner agrees.
 8. **Switch and rework the judge.** Make the new agent the default, then the per-failure
-   judges (including showing judge timelines in Beirut time, not UTC).
+   judges (including showing judge timelines in Beirut time, not UTC). Beirut time done 2026-11-29 (app `3cb0964`).
 
 ## Settled last, and still open
 - Settled (owner, 2026-11-28): build alongside today's agent behind a setting and switch only

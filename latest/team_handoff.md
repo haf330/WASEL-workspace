@@ -154,6 +154,14 @@ case agent with scripted replies. The manager approved the return, both instruct
 delivered, and the case stayed open through In Warehouse and Request Cancel before closing
 on In Return. A failed driver send earned zero question credit. No paid play.
 
+## Judge times in Beirut time; staff alarms — 2026-11-29 (haf330)
+
+Owner: "do the small judge fix and the staff alarms". App `3cb0964`: the checklist judge's timeline
+shows Beirut time, not UTC. App `7ad65c6`: after each case-agent wake, 20+ WASEL messages or USD
+0.30+ of model cost on a case flags staff once for each (`staff_alarm` traced; the first flag
+reason stays; the agent keeps working). **For Moustafa:** small addition at the end of
+`CaseWake.run` (`_alarms`). Offline tests only (3,484 pass).
+
 ## Will-not-help stories approved — 2026-11-29 (haf330)
 
 Owner reviewed the four will-not-help variants: "all good". App `231e375` marks them approved, so

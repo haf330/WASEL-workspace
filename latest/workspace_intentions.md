@@ -166,6 +166,10 @@ the plan's starting values. Offline tests only; no paid runs. Touches `case_agen
 (Moustafa's recent area; his entries are finished; noted in the handoff). App `231e375`,
 workspace `fda25b2b`.
 
+Result: app `3cb0964` (judge times in Beirut time, 6 new tests) and `7ad65c6` (staff alarms: flag once
+per kind, traced `staff_alarm`, agent keeps working; 3 new offline tests). Full suite 3,484 pass.
+No paid runs; the alarms have not fired in a live case.
+
 ## Slow replies for story variants — intention, 2026-11-29 (haf330)
 
 Owner: "Yes, 3 hours". A played person's sheet may say they reply some minutes after WASEL's
