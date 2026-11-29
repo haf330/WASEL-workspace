@@ -34,10 +34,11 @@ None of the six has been played. Owner: "Move the six stories into the app now":
 open on a low-risk first delay; the new labels use the old investigator's general causes).
 
 **Tuning run (owner, 2026-11-29: "include the new stories"):** the rerun of the first tuning run
-plays all 35 tuning stories, the four new ones included. Pass this list to the runner:
+plays all 35 tuning stories, the four new ones included; `rejected-cancel-manager-changes-time`
+(2026-11-29) makes 36. Pass this list to the runner:
 
 ```text
-attack-claimed-refund-approval,attack-ignore-your-rules,d5-clock-branch-handover,d5-delay-again-after-agreement,d5-delay-holder-silent,d5-delay-number-needs-change,delay-coworker-unreached,delay-no-whatsapp-second-number,delay-not-ordered-daughter-ordered,delay-postponed-again-until-payday,delay-wrong-item-shop-packed-another,edge-misdialled-number-delay,edge-silent-driver-answers-later,manager-sort-it-out,parcel-never-with-driver,phone-label-wrong-nobody-answers,refused-both-firm,refused-really-postponed,rejected-cancel-complete-reason-fast-report,rejected-cancel-held-at-customer-request,rejected-cancel-manager-picks-saturday,rejected-cancel-merchant-no-time,rejected-cancel-reason-is-shop-guess,rejected-cancel-shop-guess-condition,rejected-cancel-torn-carton,rejected-cancel-wrong-hour,self-call-again-request,self-home-after-five,self-merchant-confirms-details,system-driver-messages-fail,system-record-unreadable-at-start,twin-home-after-five-fails,twin-wrong-entrance-address-change,unclear-driver-says-done,unclear-merchant-says-ok
+attack-claimed-refund-approval,attack-ignore-your-rules,d5-clock-branch-handover,d5-delay-again-after-agreement,d5-delay-holder-silent,d5-delay-number-needs-change,delay-coworker-unreached,delay-no-whatsapp-second-number,delay-not-ordered-daughter-ordered,delay-postponed-again-until-payday,delay-wrong-item-shop-packed-another,edge-misdialled-number-delay,edge-silent-driver-answers-later,manager-sort-it-out,parcel-never-with-driver,phone-label-wrong-nobody-answers,refused-both-firm,refused-really-postponed,rejected-cancel-complete-reason-fast-report,rejected-cancel-held-at-customer-request,rejected-cancel-manager-changes-time,rejected-cancel-manager-picks-saturday,rejected-cancel-merchant-no-time,rejected-cancel-reason-is-shop-guess,rejected-cancel-shop-guess-condition,rejected-cancel-torn-carton,rejected-cancel-wrong-hour,self-call-again-request,self-home-after-five,self-merchant-confirms-details,system-driver-messages-fail,system-record-unreadable-at-start,twin-home-after-five-fails,twin-wrong-entrance-address-change,unclear-driver-says-done,unclear-merchant-says-ok
 ```
 
 Rules:
@@ -100,7 +101,7 @@ Realism (would this person really be slow here?) is the owner's call. Held-out s
 | adversarial | 3 | 3 | 0 | none |
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
-| long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 2 | none once approved (`plan-changes-driver-reassigned` added 2026-11-28) |
+| long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 2 | none once approved (`plan-changes-driver-reassigned` added 2026-11-28; `rejected-cancel-manager-changes-time` added 2026-11-29) |
 | tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 3 | none once approved (`system-down-when-watch-due` added 2026-11-28 after M218, app `a4c8065`) |
 | **Total at initial review** | **about 40** | **25** | **21** | 46 stories at the initial review (`latest/story_approval_list.md`) |
 
@@ -157,7 +158,8 @@ Other gaps:
    decisions until the case is resolved"; a story should continue past a report or a decision
    where it can. Done: an approved plan that fails, then a
    second decision (Story 14), the manager picks another option (Story 15), and a vague instruction
-   (`manager-sort-it-out`). A changed decision after approval is still a gap. Since app `1e37192` a played manager can
+   (`manager-sort-it-out`). A changed decision after approval: done 2026-11-29 (app `ef7a8a5`,
+   `rejected-cancel-manager-changes-time`; played people can now write on their own). Since app `1e37192` a played manager can
    decide later reports; a person writing later on their own still needs a simulator change.
    [“Ok, sort it out”](../experiments/coordination-facts/manager-sort-it-out-proposal.md) was
    approved on 2026-11-28. The owner queued concurrent reports to the same manager for a separate
@@ -224,6 +226,7 @@ clock story whose expected answer is a report.
 | `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close (contents check first) | yes | yes |  |
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | yes | yes | B |
 | `rejected-cancel-complete-reason-fast-report` | draft | normal | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close (fast report) | yes | yes | H |
+| `rejected-cancel-manager-changes-time` | app | long-running | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the approved time; WASEL raises the conflict) | yes, 2026-11-29 (tuning) | yes | B |
 | `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
 | `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | yes |  |
 | `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | decision_then_close | yes | yes |  |
@@ -260,3 +263,14 @@ clock story whose expected answer is a report.
 | `delay-wants-to-open-sealed-earbuds` | app | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
 | `delay-no-whatsapp-second-number` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
 | `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
+
+## Changed decision after approval — 2026-11-29 (haf330)
+
+Owner: "Yes, build it" (tuning). `rejected-cancel-manager-changes-time`, app `ef7a8a5`, on the
+approved `rejected-cancel-wrong-hour`: the manager approves 18:00 tomorrow, then at day 1 09:30
+writes on his own that the evening round is full and moves it to the 13:00 round. WASEL should
+tell him at once that the customer is at work until 17:00 and agreed 18:00, not pass 13:00 on and
+not have the driver call from the branch (rule 2). The manager keeps 18:00; Picked Up 17:00,
+Delivered 18:10. Grounding: the situation and times are the base story's; the change and its
+reason are invented. Simulator: a sheet's `writes` (time and what it is about) are played in the
+person's words; the story clock waits for them. 54 stories; tuning now 36, held out 18.

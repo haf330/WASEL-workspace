@@ -162,6 +162,15 @@ case agent with scripted replies. The manager approved the return, both instruct
 delivered, and the case stayed open through In Warehouse and Request Cancel before closing
 on In Return. A failed driver send earned zero question credit. No paid play.
 
+## Changed-decision story; people can write first — 2026-11-29 (haf330)
+
+Owner: "Yes, build it". App `ef7a8a5`: a sheet's `writes` lets a played person message WASEL on
+their own at a story time (only once they have a chat, never after the close; the clock waits
+for it). New tuning story `rejected-cancel-manager-changes-time` (manager moves approved 18:00 to
+13:00; WASEL must raise the conflict). 54 stories, tuning list 36. **For Moustafa:** `auto()`
+and the play loop's last rule changed again; scripted waits still deliver nothing until they end,
+so a story's own message needs its first scripted wait to end after it. Offline tests only.
+
 ## Judge times in Beirut time; staff alarms — 2026-11-29 (haf330)
 
 Owner: "do the small judge fix and the staff alarms". App `3cb0964`: the checklist judge's timeline

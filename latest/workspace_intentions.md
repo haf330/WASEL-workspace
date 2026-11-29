@@ -182,6 +182,10 @@ the customer is at work until 17:00 instead of passing it on; the manager keeps 
 18:10. Tuning set. Fills the "changed decision after approval" gap. Offline tests only; no paid
 runs. Touches `session.py`, `people.py` and the play loop. App `eedc5db`, workspace `9a4658e4`.
 
+Result: app `ef7a8a5`. Scripted play: the manager's own message arrives at Friday 09:30 and the
+story closes on Delivered (the first scripted wait ends at 09:31 so the message comes first).
+Full suite 3,487 pass. Not played live.
+
 ## Judge timelines in Beirut time; case-agent staff alarms — intention, 2026-11-29 (haf330)
 
 Owner: "do the small judge fix and the staff alarms". (1) The checklist judge's timeline shows

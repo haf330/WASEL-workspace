@@ -24,6 +24,9 @@ time labels. Paired offline replays pass. Fixture conversion is still open.
 decision model, and recognizes recorded pickup or return when it completes the specific
 work the case was waiting for. Offline tests pass. The 35-story live tuning run is next.
 
+**Changed-decision story (2026-11-29).** Played people can write on their own; new tuning story
+where the manager changes an approved time (app `ef7a8a5`). 54 stories. Offline tests only.
+
 **Judge times and staff alarms (2026-11-29).** The checklist judge's timeline is in Beirut time
 (app `3cb0964`). The case agent alerts staff at 20 messages or USD 0.30 on a case, without stopping
 (app `7ad65c6`; plan §6 starting values). Offline tests only.
