@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Script the wrong-item return end to end - intention, 2026-11-29 (Moustafa)
+
+Owner asked to proceed offline. Run the approved wrong-item story through the scorecard and
+case agent with scripted replies, then simulate a failed driver message. Check approval,
+delivered instructions, closure timing and question accounting. App `93ee5c4`, workspace
+`594ec14`. No provider calls or held-out stories.
+
 ## Story variants: Arabizi, difficult attitudes, people who will not help — intention, 2026-11-29 (haf330)
 
 Owner: "continue to the company step, go ahead and build it". A variant is a layer laid over an
