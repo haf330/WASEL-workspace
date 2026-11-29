@@ -29,6 +29,15 @@ Touches `case_agent/plug.py`, `case_agent/wake.py`, `coordination/agent.py`, and
 offline tests. Excludes unapproved 20-message / USD 0.30 alarms, story fixtures, held-out
 stories, and live provider calls.
 
+Result: app `5c6a92c`. Wired `quiet_first_move` into `CaseAgentLoop.run`; replaced stale
+`wake.history` fallback with `company_read_failed` + M218 `_wait_for_company` and added
+`_require_deadline_history` before firing `wake:`/`promise:` checks; tracked `seen_watermark`
+through `CaseWake` / `WakeOutcome` to eliminate redundant post-wake `reply` wakes while keeping
+final-step, fourth-news, and new-trigger wakes intact. Added 17 regression tests in
+`tests/integration/test_case_agent_boundaries.py`. Ruff check/format clean on all 4 Python
+files; 258 passed across 10 focused offline suites; scratch audit re-run confirmed all 3 fixes.
+No live plays, held-out stories, or unapproved alarms.
+
 ## Audit case-agent quiet watch, timers and wake boundaries offline - intention, 2026-11-29 (Moustafa)
 
 On app `1804cbf` and workspace `a8f3520`, run an offline scripted audit of the reworked case

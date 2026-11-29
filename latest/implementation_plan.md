@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Case-agent quiet watch, verified reads and wake dedupe (2026-11-29).** App `5c6a92c` fixes
+the three offline-audited boundaries: `quiet_first_move` runs before `CaseWake`, mid-wake or
+pre-timer company read failures follow M218 (`company_read_failed` / `deadline_blocked`), and
+mid-wake replies already consumed in `CaseWake` do not trigger a redundant `reply` wake. 258
+offline tests pass; live tuning still awaits OpenRouter credit.
+
 **Case-agent plan approval (2026-11-29).** App `e3e3e65` ties the decision to a delivered
 current report or follow-up and preserves the manager's reply reference. The audited vague
 and older approvals stay pending. Scripted cases pass. Live tuning is still pending.

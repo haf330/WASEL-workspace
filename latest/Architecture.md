@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case-agent quiet watch, verified reads and wake dedupe (2026-11-29).** App `5c6a92c`:
+`CaseAgentLoop` now runs `quiet_first_move` for low-risk first delays before waking the model;
+failed or mismatched `read_order_history` calls raise `company_read_failed` (M218 retry/flag)
+instead of falling back to stale `wake.history`, `CaseAgentCoordinator` checks readability
+before firing `wake:`/`promise:` checks, and `CaseWake` reports consumed mid-wake news so
+`CaseCoordinator._wake_traced` does not launch a redundant `reply` wake. Offline tests only.
+
 **Case-agent manager approval (2026-11-29).** The saved report and follow-up messages carry
 a plan association. The case file shows linked quote numbers. The wake checks the manager's
 reply against the delivered current proposal before it saves a decision.

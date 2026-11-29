@@ -7,6 +7,30 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case-agent quiet watch, verified reads and wake dedupe fixed offline (2026-11-29, Moustafa)
+
+App `5c6a92c`. Implemented and verified offline the three owner-approved boundary fixes:
+
+- **Quiet watch restored (`case_agent/plug.py`):** `CaseAgentLoop.run` runs `quiet_first_move`
+  before `CaseWake`, so low-risk first delays watch 48 h quietly, `Delivered` /
+  `Delivered & Return` close in code, `Picked Up / To Be Delivered` extends once by 24 h, and
+  a new delay or cancel request investigates immediately in the same wake.
+- **Stale company-read fallback removed (`plug.py`, `wake.py`, `agent.py`):** Unread or
+  mismatched `read_order_history` calls raise `company_read_failed` so `CaseWake` stops and
+  `_wait_for_company` flags `company_unreachable` and retries without acting on stale
+  `wake.history`. `CaseAgentCoordinator` also checks readability before firing `wake:` and
+  `promise:` checks (`deadline_blocked`, `move_deadline`).
+- **Redundant wakes eliminated (`wake.py`, `plug.py`, `agent.py`):** `CaseWake` reports
+  `seen_watermark` for mid-wake inbound/feed news actually shown to a subsequent `model.step`,
+  suppressing duplicate `reply` wakes and cancelling consumed pending `REPLY_FROM` markers while
+  still waking on final-step replies, 4th-news overflows, and mid-wake triggers.
+
+Verification (offline synthetic fixtures only, Ruff clean on 4 touched Python files): 258
+passed across 10 focused suites (including 17 new tests in
+`tests/integration/test_case_agent_boundaries.py`), plus scratch boundary probe re-run. Limits:
+no live model calls or held-out stories; 20-message / USD 0.30 alarms remain unbuilt; 35-story
+live tuning still awaits OpenRouter credit.
+
 ## What the second reader is shown: audit (2026-11-29, Moustafa)
 
 App `1804cbf`, clean scratch copy, five scripted probes, no provider calls, no product edits.
