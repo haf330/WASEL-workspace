@@ -16,6 +16,9 @@ clean scratch copy of the app, not the shared checkout. Report-only: no product 
 owner sees the confirmed issues. A later fix to `reader.py`/`reader_prompt.md` avoids
 `plug.py`, `wake.py` and `agent.py`, which the parallel boundary-fix session holds. No provider calls.
 
+Result: five scripted probes on a clean copy of app `1804cbf` confirmed five gaps in
+`brief_for` (listed in the handoff). No product edits; fixes await the owner.
+
 ## Fix case-agent quiet watch, verified reads and wake dedupe - intention, 2026-11-29 (Moustafa)
 
 Owner approved three fixes from the offline audit (app `1804cbf`, workspace `42a8b02`):

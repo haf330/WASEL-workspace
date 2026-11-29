@@ -7,6 +7,23 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## What the second reader is shown: audit (2026-11-29, Moustafa)
+
+App `1804cbf`, clean scratch copy, five scripted probes, no provider calls, no product edits.
+Confirmed gaps in `reader.brief_for` (what the reader sees, not how the live model judges):
+
+1. Record detail and holder are dropped: a `Picked Up` step with `In Return | Note: On the way
+   back.` reaches the reader as `Picked Up`, so "on its way back to you" looks unsupported.
+2. A manager update shows no plan at all while the manager holds one (`approved_plan` null,
+   pending plan text absent).
+3. Reports and manager updates get no "their latest messages": the manager's replies appear only
+   among others, and WASEL's earlier reports and updates to the manager are not shown.
+4. A this-trip fix is not marked; the reader sees only `instruct` with no plan.
+5. Minor: after a newer plan is declined, the brief still shows only the older approved plan.
+
+Proposed fix stays inside `reader.py` and `reader_prompt.md` (no `wake.py`, `plug.py`,
+`agent.py`), awaiting the owner. Live reader judgment remains unverified.
+
 ## Case-agent quiet watch, timer and wake boundaries audited offline (2026-11-29, Moustafa)
 
 App `1804cbf`. Synthetic scripted audit (104 baseline case-agent tests pass; zero held-out
