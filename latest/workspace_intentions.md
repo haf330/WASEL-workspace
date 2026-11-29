@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Bind case-agent approvals to the manager's plan - intention, 2026-11-29 (Moustafa)
+
+Owner authorized fixes to the verified approval bugs. App `3a1bbc9`, workspace `ba93afa`.
+Use recorded report, reply and delivery evidence to reject reused or old approvals. Keep
+vague delegation and bare assent to a choice pending. Preserve approval after one focused
+restatement. Scripted offline checks only.
+
 ## Audit manager approval boundaries offline - intention, 2026-11-29 (Moustafa)
 
 On app `0a3e887` and workspace `490a414`, use scripted input to check vague, clear,
