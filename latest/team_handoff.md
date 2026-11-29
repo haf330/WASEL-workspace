@@ -14,7 +14,9 @@ November's runs made about 72,000 Langfuse records; the free plan allows 50,000 
 the request, route and successful-try wrappers stay local (failed ones are sent). 46% fewer spans
 on November's runs. Offline acceptance runs no longer send. Local traces unchanged. Tests and
 offline S1–S4 pass; not yet seen in Langfuse (over the limit until it resets). The owner may apply
-for Langfuse's research credits. Open: export timeouts (no retry of a failed batch).
+for Langfuse's research credits. Timeouts fixed in app `a578818`: the library never retried a
+timeout; now a failed batch is tried again after 2 s and 6 s (30 s wait, batches of 128).
+Checked offline against a slow stand-in; not yet in a paid run.
 
 ## Story realism check and the six real-reason stories — 2026-11-29 (haf330)
 

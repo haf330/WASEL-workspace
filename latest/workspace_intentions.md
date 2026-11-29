@@ -15,6 +15,9 @@ longer wait, and a retry of a failed batch after a short pause before counting i
 The local store's batching stays as it is. Offline tests against a slow local stand-in; no paid
 runs. App `68cacb2`, workspace `83f313cc`.
 
+Result: app `a578818`. The library never retried a timeout; now each failed batch is tried
+again after 2 s and 6 s, with a 30 s wait and batches of 128. Offline checks only.
+
 ## Send less to Langfuse — intention, 2026-11-29 (haf330)
 
 Owner: "Yes, trim it" (November's runs made about 72,000 Langfuse records against the free
