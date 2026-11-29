@@ -35,6 +35,10 @@ phase and scoring, and model provenance on the case-agent scorecard path. Preser
 investigator's scoring. Verify with scripted plays and mocked HTTP. Keep the two mismatched
 closure statuses visible while checking the existing case closure rules. No paid calls.
 
+Result: app `93ee5c4`. All four audit findings addressed, including the two conditional
+closure paths. 111 focused tests pass on the final changes. Ruff passes on the changed
+Python files. The paid tuning run is still pending.
+
 ## Audit the approved 35-story tuning run - intention, 2026-11-29 (Moustafa)
 
 Owner asked to start the offline audit. App `e60b14e`, workspace `c894a6a`. Check the

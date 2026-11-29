@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Case-agent scorecard (2026-11-29).** App `93ee5c4` counts questions and watches, checks the
+decision model, and recognizes recorded pickup or return when it completes the specific
+work the case was waiting for. Offline tests pass. The 35-story live tuning run is next.
+
 **Story variants (2026-11-29).** Arabizi and difficult-manner variants of approved stories,
 and four "will not help" drafts that must end through the manager (app `f6c79b4`; see
 `benchmark_dataset.md`, "Variants"). Offline tests only; played after the agent passes the
@@ -640,7 +644,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 74 of 111 tracked items. Item counts are not estimates of effort or production
+count is 74 of 114 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

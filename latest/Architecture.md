@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case-agent story evaluation (2026-11-29).** The scorecard reads delivered question messages
+and saved promise checks. Each try records the models used for the case agent's decisions.
+The close gate checks new pickup or return evidence against the saved watch or approved
+plan. This path is exercised in the simulator.
+
 **Case agent checks before sending (2026-11-29, loop rework step 6, offline only).**
 `case_agent/reader.py`: a code screen (internal ids, other orders, the manager's words), then a
 second reader (Luna low) that sees the draft and its grounds but not the agent's reasoning and

@@ -28,11 +28,13 @@ original set. Slow replies need a simulator change, not built. **For Moustafa:**
 small (loader, location check by base name); judge and fairness now look stories up with
 `runner.stories_by_name`.
 
-## Active work: case-agent scorecard (2026-11-29, Moustafa)
+## Case-agent tuning scorecard fixed offline (2026-11-29, Moustafa)
 
-Moustafa owns scorecard question, watch, and model attribution fixes on `main` in both
-repositories, based on app `e60b14e` and published workspace `c894a6a`. Work is in isolated
-checkouts. No investigator, OpenRouter usage, or story changes planned.
+App `93ee5c4` counts delivered questions, runs scripts on promise watches, and requires model
+attribution for live case-agent tries. The close gate accepts a new pickup for a watched
+branch handover in a clock case and a new In Return record for an explicitly approved
+merchant return. 111 focused tests pass on the final changes. The 35-story paid run
+remains pending. No held-out plays.
 
 ## Offline tuning readiness audit (2026-11-29, Moustafa)
 
