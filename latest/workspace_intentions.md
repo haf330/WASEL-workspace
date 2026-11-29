@@ -73,6 +73,10 @@ that no `src` text read or write leaves the encoding out, and fix any test file 
 Windows for the same reason. Offline only; no paid runs; Langfuse code untouched (haf330's
 active work). App `68cacb2`, workspace `94735861`.
 
+Result: app `3d1aef7`. Both reads fixed; new `test_source_text_files_name_their_encoding`
+(fails without the fix). No test file needed a change. Full suite on Windows: 3,403 pass, 1
+failure (the known "Other" label, since fixed in app `e60b14e`). Offline only.
+
 ## Langfuse send timeouts — intention, 2026-11-29 (haf330)
 
 Owner: "now fix the timeout issue too". Every recent paid run lost one to three Langfuse batches

@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Windows: investigator files read as UTF-8 — 2026-11-29 (Moustafa)
+
+Owner: "Yes, fix it". On Windows `investigation/agent.py` failed to load: it read
+`delay_playbook.json` and the prompt cards with the cp1252 default, which cannot decode the Arabic.
+App `3d1aef7` names UTF-8 in both reads and adds a test that every text read and write in `src`
+names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. Offline only.
+OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
+about USD −0.20 and calls return 402, so paid runs still wait for credit.
+
 ## Active work: case-agent scorecard (2026-11-29, Moustafa)
 
 Moustafa owns scorecard question, watch, and model attribution fixes on `main` in both
