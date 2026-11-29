@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground spotlight tutorial - intention, 2026-11-29 (haf330)
+
+Owner: a tutorial for whoever enters that dims the screen and lights what it explains, following
+outside guidance. Plan (`playground_page.py` only, no outside scripts): a welcome plus five
+anchored steps (chapters, Your move, chats, shop time, More situations), shown once per browser
+with a "Take the tour" button to replay; steps whose element is missing are skipped; the dimmed
+page cannot be clicked; focus moves into the tour, Escape closes it and focus returns; reduced
+motion and Calm turn its motion off. Checked in the free preview at desktop and phone width.
+
 ## Playground situations library - intention, 2026-11-29 (haf330)
 
 Owner: "yep" to more stories to choose from. Keep the three chapters as "Start here"; add about 8
