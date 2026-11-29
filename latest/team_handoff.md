@@ -16,6 +16,13 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
+## Scripted wrong-item return check (2026-11-29, Moustafa)
+
+App `93ee5c4`. The approved wrong-item story passed offline through the real scorecard and
+case agent with scripted replies. The manager approved the return, both instructions were
+delivered, and the case stayed open through In Warehouse and Request Cancel before closing
+on In Return. A failed driver send earned zero question credit. No paid play.
+
 ## Story variants built — 2026-11-29 (haf330)
 
 Owner: "go ahead and build it". App `f6c79b4`: a variant is laid over an approved story at play

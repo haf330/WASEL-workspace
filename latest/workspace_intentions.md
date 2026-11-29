@@ -14,6 +14,11 @@ case agent with scripted replies, then simulate a failed driver message. Check a
 delivered instructions, closure timing and question accounting. App `93ee5c4`, workspace
 `594ec14`. No provider calls or held-out stories.
 
+Result: the scripted story passed every gating check. One approval was recorded and both
+return instructions were delivered. The failed driver-send probe produced an undelivered
+transcript entry, zero delivered questions, no reply and no closure. The message-attempt
+total still records the attempt. No provider calls or application changes.
+
 ## Story variants: Arabizi, difficult attitudes, people who will not help — intention, 2026-11-29 (haf330)
 
 Owner: "continue to the company step, go ahead and build it". A variant is a layer laid over an
