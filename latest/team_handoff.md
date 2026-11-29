@@ -7,6 +7,34 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case-agent quiet watch, timer and wake boundaries audited offline (2026-11-29, Moustafa)
+
+App `1804cbf`. Synthetic scripted audit (104 baseline case-agent tests pass; zero held-out
+stories or provider calls):
+
+- **Quiet 48 h delay watch missing on `CaseAgentLoop`:** Low-risk first delays (`Transfer`,
+  `Request Postpone`) call the model immediately (`quiet_watch=false`) instead of starting a
+  48 h quiet watch as `CaseInvestigator` does, and an existing quiet watch is not closed in code
+  when `Delivered` arrives.
+- **Mid-wake company-read fallback hides outages:** In `CaseAgentLoop.run`, if
+  `read_order_history` fails after `_wake_traced`'s initial read, `plug.py` silently returns
+  stale `wake.history` across all in-wake reads and the post-wake `note_seen_step` without
+  flagging `company_unreachable`. On `promise:` / `wake:` due timers during an outage,
+  `CaseAgentCoordinator` fires the `TIMELINE_CHECK` before checking history (`deadline_fired` +
+  `wake_failed`), unlike `CaseCoordinator`'s `deadline_blocked` + `move_deadline`, though its
+  retry `WAKE` still recovers cleanly when the record returns.
+- **Mid-wake reply causes a redundant wake; resume works; alarms unbuilt:** When an inbound
+  reply arrives mid-wake, `CaseWake` holds the outgoing message and feeds the reply to step 2,
+  but `CaseCoordinator._wake_traced` sees `after_watermark != before_watermark` and immediately
+  runs a second `reply` wake. Failed model/reader wakes resume with the same `wake_id` and block
+  duplicate sends (`already_sent`). The plan's 20-message and USD 0.30 staff alarms are unbuilt.
+
+Proposed next fixes (awaiting owner approval before app edits): wire `quiet_first_move` into
+`CaseAgentLoop`, handle `read_order_history` failures explicitly instead of falling back to stale
+`wake.history` (plus check readability before firing `TIMELINE_CHECK`), avoid re-waking for
+replies already consumed inside `CaseWake`, and wire the 20-message / USD 0.30 alarms. Limits:
+offline synthetic scripts only; no live model judgment tested.
+
 ## Instructions against the approved plan audited offline (2026-11-29, Moustafa)
 
 App `1804cbf`. A scripted instruction can name approved plan 1 while changing its day, time,

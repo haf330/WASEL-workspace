@@ -17,6 +17,21 @@ resumed-wake idempotency through `CaseAgentCoordinator`, and whether the plan's 
 USD 0.30 code alarms exist. Synthetic fixtures only; no held-out stories, no provider calls,
 and no app or fixture edits.
 
+Result: offline audit on app `1804cbf` (104 baseline case-agent tests pass; synthetic probes in
+ignored `scratch/`). (1) `CaseAgentLoop` does not call `quiet_first_move`: low-risk first delays
+(`Transfer`, `Request Postpone`) immediately wake the model instead of starting a 48 h quiet
+watch, and an existing quiet watch is not closed in code on `Delivered`. (2) On `promise:` /
+`wake:` timer outages, `CaseAgentCoordinator._handle_deadline_traced` fires the
+`TIMELINE_CHECK` before reading company history (`deadline_fired` + `wake_failed` instead of
+`deadline_blocked` + `move_deadline`), though the `_wait_for_company` retry `WAKE` recovered on
+company return and closed when `Delivered` arrived; however, mid-wake `read_order_history`
+failures in `CaseAgentLoop.run` silently fall back to stale `wake.history` without flagging
+`company_unreachable`. (3) Mid-wake inbound replies are held and fed to the next step by
+`CaseWake`, but `CaseAgentCoordinator._wake_traced`'s `after_watermark != before_watermark` check
+immediately launches an extra redundant `reply` wake; failed model/reader wakes resume with the
+same `wake_id` and block duplicate sends (`already_sent`); the plan's 20-message and USD 0.30
+staff alarms are not yet built. No app edits, held-out plays or provider calls.
+
 ## Audit instructions against the approved plan offline - intention, 2026-11-29 (Moustafa)
 
 On app `e3e3e65` and workspace `25beeed`, check whether an instruction can cite a valid
