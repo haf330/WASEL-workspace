@@ -19,7 +19,8 @@ stories, no agent, case file, plug, runner, triage or simulator edits. App `7d59
 `bfc93258`.
 
 Result: app `a373422` (eleven story records fixed, owner "Fix all now"); six real-reason
-stories approved, two held out (18 of 53). Moving them into the app is still to do.
+stories approved, two held out (18 of 53). Moved into the app, app `43e9c02` (owner: "Move the six
+stories into the app now").
 
 ## Loop rework step 5: the case agent with a real model — intention, 2026-11-29 (haf330)
 

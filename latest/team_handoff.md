@@ -13,9 +13,9 @@ All 53 stories checked against the owner's realism rules (notes in
 `benchmark_story_review_coordination.md`). Owner: "Fix all now": app `a373422` adds the branch
 pickup (and one evening return) to eleven story records; the transfer draft now matches its twin.
 Owner approved the six real-reason stories and their sides: 18 of 53 held out
-(`benchmark_dataset.md`). They stay in `experiments/scorecard/new_stories/` until three app tests
-(story count, question limits, old reason list) are updated; that follow-up touches files other
-sessions own. Evaluation tests pass; full suite has only the known "Other" failure. No paid runs.
+(`benchmark_dataset.md`). Owner: "Move the six stories into the app now": app `43e9c02` (53 stories;
+story count, the transfer story's question-limit exception, the triage check and the old reason
+list updated). Not played. The pending 31-story tuning run now has 35 tuning stories. Evaluation tests pass; full suite has only the known "Other" failure. No paid runs.
 
 ## Loop rework step 5: live model adapter — 2026-11-29 (haf330)
 

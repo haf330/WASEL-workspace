@@ -29,10 +29,9 @@ stories. Held out: `delay-transfer-wrong-branch-round` (with its twin) and
 `delay-wants-to-open-sealed-earbuds`. Tuning: `delay-postponed-again-until-payday`,
 `delay-not-ordered-daughter-ordered`, `delay-wrong-item-shop-packed-another`,
 `delay-no-whatsapp-second-number`. Now **18 of 53** held out (normal 6 of 18, edge 6 of 20).
-None of the six has been played. They are still in `experiments/scorecard/new_stories/`, not the
-app: copying them in fails three app tests (the story count of 47, the transfer story's question
-limits, and the old investigator's reason list), which other sessions own. Moving them is a
-follow-up; until then they play only with `--story-folder`.
+None of the six has been played. Owner: "Move the six stories into the app now": app `43e9c02`
+(53 stories; the transfer story keeps its zero question budget and is the one story expected to
+open on a low-risk first delay; the new labels use the old investigator's general causes).
 
 Rules:
 - Play held-out stories only to judge a finished change; keep the score and each failure's
@@ -72,8 +71,8 @@ Moved to `experiments/scorecard/extra_stories/` 2026-11-27 (owner: "Yes, cut all
 playable with `--story-folder`, not counted): `d5-delay-holder-cannot-act-manager-decides`, `self-new-time-once`, `self-wrong-entrance`, `self-handover-later-today`, `d5-cancellation-branch-holder`, `phone-driver-used-old-number`, `phone-merchant-gave-wrong`, `cannot-be-determined`, `price-accounts-conflict`, `merchant-has-not-spoken-to-customer`, `delay-old-pin-changed-address`, `clock-branch-staff-silent`, `delay-old-pin-merchant-silent`. Reasons in
 `benchmark_story_review_coordination.md`, "Cutting to about 40". Counts above are after the move.
 
-**Real-reason drafts (2026-11-28, haf330, order export proposal 4):** six drafts in
-`experiments/scorecard/new_stories/` (approved 2026-11-29, not played, cards in
+**Real-reason drafts (2026-11-28, haf330, order export proposal 4):** six stories,
+now in the app (approved 2026-11-29, app `43e9c02`, not played, cards in
 `real-reason-stories-2026-11-28.md`) cover the real reasons no story had: Request Postpone →
 Numerous Postpone, Not Ordered, Wrong Item, wants to open, No WhatsApp, Transfer. Kinds: 3 normal,
 3 edge; endings: 4 watch then close on Delivered, 2 decision then close on the return ("In
@@ -208,9 +207,9 @@ clock story whose expected answer is a report.
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | decision_then_close (after failed watch) | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | yes | yes |  |
 | `plan-changes-driver-reassigned` | draft | long-running | 4 follow through | Weak* | delay | watch_then_close | yes | yes |  |
-| `delay-postponed-again-until-payday` | draft | normal | 1 solve without manager | Grounded* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
-| `delay-not-ordered-daughter-ordered` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes | C (shape only) |
-| `delay-wrong-item-shop-packed-another` | draft | normal | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (tuning) | yes |  |
-| `delay-wants-to-open-sealed-earbuds` | draft | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
-| `delay-no-whatsapp-second-number` | draft | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
-| `delay-transfer-wrong-branch-round` | draft | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
+| `delay-postponed-again-until-payday` | app | normal | 1 solve without manager | Grounded* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
+| `delay-not-ordered-daughter-ordered` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes | C (shape only) |
+| `delay-wrong-item-shop-packed-another` | app | normal | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (tuning) | yes |  |
+| `delay-wants-to-open-sealed-earbuds` | app | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
+| `delay-no-whatsapp-second-number` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
+| `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
