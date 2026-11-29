@@ -14,7 +14,8 @@ action or recipient: the code gate checks only the plan number and state and sen
 probes. Content is the second reader's job. It had the plan text, but after a changed approval
 ("Yes but make it Saturday") it saw only the old Friday proposal. Fixed: the reader now gets the
 proposal, the manager's reply and whether the message carries out that plan; the prompt says the
-reply wins. No regex content gate added (owner choice if wanted). Live reader judgment unverified.
+reply wins. Owner, 2026-11-29: "Leave it to reader": no code check of an instruction's day,
+time or driver against the plan. Live reader judgment unverified.
 
 ## Windows: investigator files read as UTF-8 — 2026-11-29 (Moustafa)
 
