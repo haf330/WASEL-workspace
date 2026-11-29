@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix case-agent quiet watch, verified reads and wake dedupe - intention, 2026-11-29 (Moustafa)
+
+Owner approved three fixes from the offline audit (app `1804cbf`, workspace `42a8b02`):
+(1) restore the 48 h quiet watch on `CaseAgentLoop`; (2) stop acting on stale `wake.history`
+fallbacks and check company readability before firing `promise:`/`wake:` timers; (3) eliminate
+redundant `CaseAgentCoordinator` wakes for inbound news already consumed inside `CaseWake`.
+Touches `case_agent/plug.py`, `case_agent/wake.py`, `coordination/agent.py`, and focused
+offline tests. Excludes unapproved 20-message / USD 0.30 alarms, story fixtures, held-out
+stories, and live provider calls.
+
 ## Audit case-agent quiet watch, timers and wake boundaries offline - intention, 2026-11-29 (Moustafa)
 
 On app `1804cbf` and workspace `a8f3520`, run an offline scripted audit of the reworked case
