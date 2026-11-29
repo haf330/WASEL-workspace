@@ -18,6 +18,7 @@ owner sees the confirmed issues. A later fix to `reader.py`/`reader_prompt.md` a
 
 Result: five scripted probes on a clean copy of app `1804cbf` confirmed five gaps in
 `brief_for` (listed in the handoff). No product edits; fixes await the owner.
+Then, on "Fix all four": app `99ebb4a` fixes gaps 1-4; 94 focused offline tests pass.
 
 ## Fix case-agent quiet watch, verified reads and wake dedupe - intention, 2026-11-29 (Moustafa)
 

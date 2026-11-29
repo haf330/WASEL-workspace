@@ -45,8 +45,9 @@ Confirmed gaps in `reader.brief_for` (what the reader sees, not how the live mod
 4. A this-trip fix is not marked; the reader sees only `instruct` with no plan.
 5. Minor: after a newer plan is declined, the brief still shows only the older approved plan.
 
-Proposed fix stays inside `reader.py` and `reader_prompt.md` (no `wake.py`, `plug.py`,
-`agent.py`), awaiting the owner. Live reader judgment remains unverified.
+Owner: "Fix all four". App `99ebb4a`: gaps 1-4 fixed in `reader.py` and `reader_prompt.md`
+only, after the boundary session's `5c6a92c`. New `test_case_agent_reader_brief.py`; 94 focused
+offline tests pass. Gap 5 left as is. Live reader judgment remains unverified.
 
 ## Case-agent quiet watch, timer and wake boundaries audited offline (2026-11-29, Moustafa)
 
