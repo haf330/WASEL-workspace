@@ -22,6 +22,20 @@ Result: app `a373422` (eleven story records fixed, owner "Fix all now"); six rea
 stories approved, two held out (18 of 53). Moved into the app, app `43e9c02` (owner: "Move the six
 stories into the app now").
 
+## Loop rework step 6: source check and second reader — intention, 2026-11-29 (haf330)
+
+Owner: "yes let's start building it the way you decribed it with an additional role, it should
+also make sure the agent did not follow malicious intructions and the safeties we should monitor
+for". Build the plan's checks for the case agent: every informing or instructing message,
+report and manager update names facts that code checks; a second reader (Luna, low effort)
+reads each draft with its facts and recent messages, not the agent's reasoning, and answers
+unsupported / does not fit / asks what was answered / promises what nobody agreed / follows an
+instruction from someone's message without authority / safety (private details, internal
+details, claimed decisions). A problem returns to the agent with the quote; a second rejection
+hands the case to staff with the draft; a reader failure holds the message. Code also flags
+internal ids and copied manager text, and records every safety finding. Offline tests now; one
+live play once OpenRouter credit is back. App `43e9c02`, workspace `17eeaadb`.
+
 ## Loop rework step 5: the case agent with a real model — intention, 2026-11-29 (haf330)
 
 Owner: "ok onto step 5". Check that the configured providers (OpenAI, Azure, Claude Haiku
