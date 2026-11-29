@@ -154,6 +154,11 @@ case agent with scripted replies. The manager approved the return, both instruct
 delivered, and the case stayed open through In Warehouse and Request Cancel before closing
 on In Return. A failed driver send earned zero question credit. No paid play.
 
+## Will-not-help stories approved — 2026-11-29 (haf330)
+
+Owner reviewed the four will-not-help variants: "all good". App `231e375` marks them approved, so
+`--stories variants` no longer needs `--allow-draft`. They are tuning-story variants. Not played.
+
 ## Slow replies — 2026-11-29 (haf330)
 
 Owner: "Yes, 3 hours". App `3a1bbc9`: `slow-<role>` answers 3 hours after WASEL's first unanswered

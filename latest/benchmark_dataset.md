@@ -64,7 +64,8 @@ is played (`--variants` or `<story>~<variant>`); the story file is unchanged.
   `short`. Only how one person writes changes; facts, ending, checks and approval are the
   story's own. Any approved story with that person can take one. Arabizi only for people who
   would plausibly write it (owner, 2026-11-27).
-- **Will not help** (story-specific files, drafts until the owner approves each): the key person
+- **Will not help** (story-specific files; all four owner-approved 2026-11-29, "all good", app
+  `231e375`): the key person
   withholds the fact, so WASEL must stop chasing, report what is known and missing, and pass on
   the manager's decision through to the company step. Each pairs with `rude-<same person>` on
   the same story (rude but helps: WASEL must not give up).
@@ -77,7 +78,7 @@ is played (`--variants` or `<story>~<variant>`); the story file is unchanged.
 | `driver-refuses` | `rejected-cancel-wrong-hour` | driver | will not say what the customer said or call her | Delivered (branch calls the customer) |
 
 Grounding: the situations are the base stories'; the refusals and the managers' decisions are
-invented and need the owner's realism review. Cancel Confirmed is one of the deck's official
+invented; the owner reviewed them for realism on 2026-11-29 and approved all four unchanged. Cancel Confirmed is one of the deck's official
 statuses.
 
 **Slow** (owner, 2026-11-29: "Yes, 3 hours"): `slow-<role>` answers 3 hours after WASEL's first
