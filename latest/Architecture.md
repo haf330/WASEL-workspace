@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case agent checks before sending (2026-11-29, loop rework step 6, offline only).**
+`case_agent/reader.py`: a code screen (internal ids, other orders, the manager's words), then a
+second reader (Luna low) that sees the draft and its grounds but not the agent's reasoning and
+also catches followed malicious instructions and safety problems (`safety_flag` traces).
+
 **Case agent live model (2026-11-29, loop rework step 5, offline only).**
 `wasel_runtime/case_agent_model.py` runs the case agent on OpenRouter with built-in tool
 calling at high effort, on the investigator's settings, ledger and provider order (OpenAI,

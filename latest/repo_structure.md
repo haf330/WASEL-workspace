@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Loop rework step 6 (2026-11-29): `case_agent/reader.py`, `reader_prompt.md`, `plug.py`;
+`tests/unit/test_case_agent_reader.py`, `tests/integration/test_case_agent_plays.py`.
+
 Loop rework step 5 (2026-11-29): `WASEL/src/wasel_runtime/case_agent_model.py` (live model with
 tool calling); `tests/unit/test_case_agent_model.py`; `experiments/case-agent-smoke/` (paid smoke play).
 

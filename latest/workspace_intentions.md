@@ -36,6 +36,8 @@ hands the case to staff with the draft; a reader failure holds the message. Code
 internal ids and copied manager text, and records every safety finding. Offline tests now; one
 live play once OpenRouter credit is back. App `43e9c02`, workspace `17eeaadb`.
 
+Result: built and tested offline (see handoff); live play waits for OpenRouter credit.
+
 ## Loop rework step 5: the case agent with a real model — intention, 2026-11-29 (haf330)
 
 Owner: "ok onto step 5". Check that the configured providers (OpenAI, Azure, Claude Haiku

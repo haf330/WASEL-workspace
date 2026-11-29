@@ -18,6 +18,14 @@ story count, the transfer story's question-limit exception, the triage check and
 list updated). Not played. Owner: "include the new stories": the pending tuning rerun plays all 35 tuning
 stories (list in `benchmark_dataset.md`). Evaluation tests pass; full suite has only the known "Other" failure. No paid runs.
 
+## Loop rework step 6: second reader built — 2026-11-29 (haf330)
+
+App: code screen and second reader before every case-agent message (`case_agent/reader.py`,
+`reader_prompt.md`; live `LiveMessageReader`, Luna low). The owner added a role: catch followed
+malicious instructions and safety problems, each traced as `safety_flag`. A second rejection
+goes to staff; a reader failure holds the message. Offline tests only. The live play and the
+35-story tuning run wait for OpenRouter credit (account balance below zero).
+
 ## Loop rework step 5: live model adapter — 2026-11-29 (haf330)
 
 App: `wasel_runtime/case_agent_model.py` (`LiveCaseModel`: OpenRouter tool calling, high

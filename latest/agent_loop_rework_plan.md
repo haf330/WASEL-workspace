@@ -185,6 +185,9 @@ paid run with its cost stated first, single runs read one by one.
    Before step 7's play-and-fix: how others avoid overfitting to stories
    (`agent_tuning_practice.md`, 2026-11-29), awaiting the owner.
 6. **Source check and second reader.** Done = offline tests plus one live play.
+   Built 2026-11-29 with the owner's extra role (checks for followed malicious instructions and
+   safety findings, each traced as `safety_flag`); offline tests pass. The live play waits for
+   OpenRouter credit.
 7. **Play and fix.** Single plays of chosen stories, read with the owner, fix causes. Then the
    same stories on old and new agents, a one-time comparison with a stronger model, and a
    backup-model check. Done = the new agent is better on the same stories and the owner agrees.
