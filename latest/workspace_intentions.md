@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Guided playground journey in the real page - intention, 2026-11-29 (haf330)
+
+Owner tried the mock-up: "build it into the real playground". In `playground_page.py` only (no
+new routes or service changes): the three stories become chapters with progress, a "Your move"
+card, editable reply ideas, "Your turn" on the waiting chat, optional twists and an end card.
+Steps tick only from real signals the page already reads (agent and person messages, company
+steps, cases, orders), never from a script. Chapter progress is kept per browser tab. Checked
+with the scripted preview at desktop and phone width; a paid play waits for the owner.
+
 ## Guided, game-like playground: clickable mock-up - intention, 2026-11-29 (haf330)
 
 Owner: make the playground a journey that guides the player on what to do next, keeps them free
