@@ -10,7 +10,8 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 ## Playground situations library (2026-11-29, haf330)
 
 App `dc7bece`: below the three chapters, eight more situations (four delays, two refused
-cancels, two "try to trick it") plus Surprise me. New `playground.SCENARIOS` entries with
+cancels, two "try to trick it") plus Surprise me. App `2381588`: owner asked to hide them, so they now sit in a "More
+situations" menu beside Surprise me (closes on a pick, an outside click or Escape). New `playground.SCENARIOS` entries with
 September's reason labels, shapes from tuning stories only (no held-out shape, no Request
 Postpone or Transfer start). Not yet played with the real agent.
 
