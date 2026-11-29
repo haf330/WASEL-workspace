@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Guided, game-like playground: clickable mock-up - intention, 2026-11-29 (haf330)
+
+Owner: make the playground a journey that guides the player on what to do next, keeps them free
+to write anything, and is fun; "mock-up first". On app `50a793e`: a throwaway page in ignored
+`scratch/playground-journey/` with scripted replies (no service, no model calls): three chapters
+on a path, a checklist per chapter, a "Your move" pointer and "Your turn" chat, editable reply
+ideas, optional twists, and an end card per chapter. Owner tries it before any product change.
+Also fixed today (app `a5180f1`, `50a793e`): Start fresh (page confirm; typed words on the
+channel clock). Sidebar stays as is (owner).
+
 ## Polish the grader playground with Emil Kowalski's design skills - intention, 2026-11-29 (haf330)
 
 Owner: improve the dashboards and UI, the playground first, using github.com/emilkowalski/skills
