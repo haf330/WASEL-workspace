@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Langfuse send timeouts — intention, 2026-11-29 (haf330)
+
+Owner: "now fix the timeout issue too". Every recent paid run lost one to three Langfuse batches
+to a 10 s timeout, and a lost batch was never sent again. Plan: smaller Langfuse batches, a
+longer wait, and a retry of a failed batch after a short pause before counting it as failed.
+The local store's batching stays as it is. Offline tests against a slow local stand-in; no paid
+runs. App `68cacb2`, workspace `83f313cc`.
+
 ## Send less to Langfuse — intention, 2026-11-29 (haf330)
 
 Owner: "Yes, trim it" (November's runs made about 72,000 Langfuse records against the free
