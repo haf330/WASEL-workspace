@@ -177,6 +177,9 @@ paid run with its cost stated first, single runs read one by one.
    reading.
 5. **The case agent.** Built-in tool calling, after checking both providers support it.
    Done = offline tests and one live smoke play.
+   Done = offline tests and one live smoke play.
+   Adapter and offline tests done 2026-11-29 (`wasel_runtime/case_agent_model.py`); live
+   smoke play awaits the owner's go-ahead.
 6. **Source check and second reader.** Done = offline tests plus one live play.
 7. **Play and fix.** Single plays of chosen stories, read with the owner, fix causes. Then the
    same stories on old and new agents, a one-time comparison with a stronger model, and a

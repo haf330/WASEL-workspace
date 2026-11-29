@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Loop rework step 5 (2026-11-29): `WASEL/src/wasel_runtime/case_agent_model.py` (live model with
+tool calling); `tests/unit/test_case_agent_model.py`.
+
 Loop rework step 4 (2026-11-29): `case_agent/instructions.py`, `instructions/` (`charter.md`,
 `kinds/`, `reasons/`, `stages/`), `skills/`; `tests/unit/test_case_agent_instructions.py`.
 

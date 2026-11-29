@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Loop rework step 5: live model adapter (2026-11-29).** The case agent can call the real
+model with built-in tool calling (offline tests only). Done when one paid smoke play runs,
+after the owner's go-ahead with the cost stated first.
+
 **Loop rework step 4: instructions written (2026-11-29).** Charter and guides committed for the
 owner's reading (see Architecture); done when the owner has read them. Next: step 5, the case
 agent with a real model, after checking both providers' tool calling.

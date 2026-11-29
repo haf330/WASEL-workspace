@@ -16,6 +16,9 @@ at high effort for the case agent (owner). Offline tests with recorded HTTP repl
 the owner, with the cost stated first, before one paid smoke play. Not wired into the service.
 App `d0de0ae`, workspace `e2def220`.
 
+Result: adapter and 6 offline tests done; provider check done (all three routes accept tools
+and reasoning). Smoke play not run; waits for the owner.
+
 ## Loop rework step 4: instructions and skills — intention, 2026-11-29 (haf330)
 
 Owner: "Start step 4". Write the case agent's always-on charter (purpose, the 11 approved

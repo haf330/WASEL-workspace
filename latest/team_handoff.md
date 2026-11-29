@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Loop rework step 5: live model adapter — 2026-11-29 (haf330)
+
+App: `wasel_runtime/case_agent_model.py` (`LiveCaseModel`: OpenRouter tool calling, high
+effort, same settings, ledger and fallback as the investigator) and small hooks in
+`geography/openrouter.py`. 6 mocked-HTTP tests; full suite 3,382 pass, 1 known "Other" failure.
+No live call yet. Next: one paid smoke play once the owner agrees.
+
 ## Loop rework step 4: instructions written — 2026-11-29 (haf330)
 
 App `d0de0ae`: `case_agent/instructions/charter.md` (11 goals, people, limits, writing, five
