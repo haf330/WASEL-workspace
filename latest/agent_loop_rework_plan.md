@@ -182,6 +182,8 @@ paid run with its cost stated first, single runs read one by one.
    smoke play run 2026-11-29 (`experiments/case-agent-smoke/`, about USD 0.01): tool calling
    works end to end; it found `read_order` lacked the order details (fixed) and that the agent
    did not ask when the driver called. Step 5 done.
+   Before step 7's play-and-fix: how others avoid overfitting to stories
+   (`agent_tuning_practice.md`, 2026-11-29), awaiting the owner.
 6. **Source check and second reader.** Done = offline tests plus one live play.
 7. **Play and fix.** Single plays of chosen stories, read with the owner, fix causes. Then the
    same stories on old and new agents, a one-time comparison with a stronger model, and a

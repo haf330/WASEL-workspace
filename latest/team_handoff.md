@@ -15,8 +15,9 @@ effort, same settings, ledger and fallback as the investigator) and small hooks 
 Smoke play ran (owner: "Yes, run it"; `experiments/case-agent-smoke/README.md`, about USD 0.01):
 fixed `parallel_tool_calls` refused by every route and `read_order` missing the order details.
 Replay (owner: "Yes, replay it", about USD 0.012): cause found by the 4th message, but
-the agent kept asking after the driver said they cannot and never reported a plan. Next: a
-general fix on when to report, then step 6.
+the agent kept asking after the driver said they cannot and never reported a plan. Owner stopped the
+story-by-story fix as overfitting; research on how others avoid it is in
+`latest/agent_tuning_practice.md`, awaiting the owner's choice.
 
 ## Loop rework step 4: instructions written — 2026-11-29 (haf330)
 
