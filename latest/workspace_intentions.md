@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit manager approval boundaries offline - intention, 2026-11-29 (Moustafa)
+
+On app `0a3e887` and workspace `490a414`, use scripted input to check vague, clear,
+and late/quoted approval. Inspect whether a recorded decision can authorize an instruction.
+No runtime changes, provider calls or held-out plays.
+
 ## Shadow the tuning fixture conversion - intention, 2026-11-29 (Moustafa)
 
 On app `0a3e887` and workspace `1e39eb0`, compare both custody record forms in isolated
