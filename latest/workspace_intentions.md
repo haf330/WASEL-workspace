@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit tuning-story custody records offline - intention, 2026-11-29 (Moustafa)
+
+Owner asked for the next audit. On app `93ee5c4` and workspace `0b33c04`, compare the 35
+approved tuning stories with the documented status/detail shape. Probe differences that
+could affect triggers, watches or closure. No live calls, held-out plays or fixture edits.
+
 ## Script the wrong-item return end to end - intention, 2026-11-29 (Moustafa)
 
 Owner asked to proceed offline. Run the approved wrong-item story through the scorecard and
