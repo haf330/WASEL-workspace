@@ -14,6 +14,12 @@ approved plan number while changing its day, time, driver or action. Use a match
 instruction as the control. Compare what the deterministic gate and the second reader
 (stubbed, offline) catch. Verify any suspected bug before fixing. No provider calls.
 
+Result: app `1804cbf`. The code gate sent all five probes citing approved plan 1: the
+matching control and a changed day, time, action or person. It checks only the number and state.
+The reader saw the plan text, but for a changed approval it saw the old proposal; the manager's
+change was only among the latest messages. Now it gets the proposal and the manager's reply.
+69 focused offline tests pass. Whether the live reader catches a mismatch is unverified.
+
 ## Bind case-agent approvals to the manager's plan - intention, 2026-11-29 (Moustafa)
 
 Owner authorized fixes to the verified approval bugs. App `3a1bbc9`, workspace `ba93afa`.

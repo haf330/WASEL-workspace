@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Instructions against the approved plan audited offline (2026-11-29, Moustafa)
+
+App `1804cbf`. A scripted instruction can name approved plan 1 while changing its day, time,
+action or recipient: the code gate checks only the plan number and state and sent all five
+probes. Content is the second reader's job. It had the plan text, but after a changed approval
+("Yes but make it Saturday") it saw only the old Friday proposal. Fixed: the reader now gets the
+proposal, the manager's reply and whether the message carries out that plan; the prompt says the
+reply wins. No regex content gate added (owner choice if wanted). Live reader judgment unverified.
+
 ## Windows: investigator files read as UTF-8 — 2026-11-29 (Moustafa)
 
 Owner: "Yes, fix it". On Windows `investigation/agent.py` failed to load: it read
