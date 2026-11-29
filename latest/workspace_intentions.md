@@ -63,6 +63,16 @@ return instructions were delivered. The failed driver-send probe produced an und
 transcript entry, zero delivered questions, no reply and no closure. The message-attempt
 total still records the attempt. No provider calls or application changes.
 
+## Slow replies for story variants — intention, 2026-11-29 (haf330)
+
+Owner: "Yes, 3 hours". A played person's sheet may say they reply some minutes after WASEL's
+first unanswered message (one reply covering everything sent meanwhile); a reply due between
+22:00 and 08:00 comes at 08:00. The story clock moves to the earlier of WASEL's next timer and
+the next late reply, instead of ending when no timer is left. New manner `slow-<role>` = 180
+minutes, nothing else changed. A free check lists the stories whose fixed times leave room for
+it. Offline tests only; no paid runs. Touches `session.py` and one rule of the play loop in
+`runner.py` (told to Moustafa in the handoff). App `f6c79b4`, workspace `b9342b4a`.
+
 ## Story variants: Arabizi, difficult attitudes, people who will not help — intention, 2026-11-29 (haf330)
 
 Owner: "continue to the company step, go ahead and build it". A variant is a layer laid over an
