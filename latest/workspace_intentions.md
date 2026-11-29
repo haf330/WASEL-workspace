@@ -13,6 +13,10 @@ Owner asked for the next audit. On app `93ee5c4` and workspace `0b33c04`, compar
 approved tuning stories with the documented status/detail shape. Probe differences that
 could affect triggers, watches or closure. No live calls, held-out plays or fixture edits.
 
+Result: 20 of 35 tuning stories use custody as a status, across 25 warehouse rows and
+one return row. A paired clock replay, return replay, and pure time-label check reproduced
+three status/detail differences. See the handoff. No runtime, fixture or held-out changes.
+
 ## Script the wrong-item return end to end - intention, 2026-11-29 (Moustafa)
 
 Owner asked to proceed offline. Run the approved wrong-item story through the scorecard and

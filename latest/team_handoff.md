@@ -16,6 +16,22 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
+## Offline custody audit for tuning stories (2026-11-29, Moustafa)
+
+App `93ee5c4`. 20 of 35 tuning stories use In Warehouse or In Return as a status (25
+warehouse rows, one return row). Paired offline probes found three effects:
+
+- `d5-clock-branch-handover`: using Picked Up / In Warehouse removes the simulator's
+  registration time. The late clock disappears and the no-action clock still opens the case.
+- `delay-wrong-item-shop-packed-another`: using Picked Up / In Return leaves the approved
+  case open. The close gate refuses the record, while the original fixture closes.
+- Picked Up / To Be Delivered counts as a new attempt in the quiet watch, yet the case-file
+  time label still says no new attempt after the delay, with or without a note on the detail.
+
+Address these deterministic consumers before converting fixtures. The documented source is
+the September export findings and the existing status/detail handoff, not raw export rows.
+No runtime or fixture changes, held-out plays or provider calls.
+
 ## Scripted wrong-item return check (2026-11-29, Moustafa)
 
 App `93ee5c4`. The approved wrong-item story passed offline through the real scorecard and
