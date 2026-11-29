@@ -144,6 +144,17 @@ return instructions were delivered. The failed driver-send probe produced an und
 transcript entry, zero delivered questions, no reply and no closure. The message-attempt
 total still records the attempt. No provider calls or application changes.
 
+## Judge timelines in Beirut time; case-agent staff alarms — intention, 2026-11-29 (haf330)
+
+Owner: "do the small judge fix and the staff alarms". (1) The checklist judge's timeline shows
+UTC clock times while the stories and sheets use Beirut time; show Beirut time. (2) Plan §6: a
+case that reaches about 20 WASEL messages, or about USD 0.30 of model cost, raises a staff alarm,
+not a stop. Built at the end of each case-agent wake: flag the case for staff (first reason
+kept, as today) and trace `staff_alarm` once per kind; the agent keeps working. Thresholds stay
+the plan's starting values. Offline tests only; no paid runs. Touches `case_agent/wake.py`
+(Moustafa's recent area; his entries are finished; noted in the handoff). App `231e375`,
+workspace `fda25b2b`.
+
 ## Slow replies for story variants — intention, 2026-11-29 (haf330)
 
 Owner: "Yes, 3 hours". A played person's sheet may say they reply some minutes after WASEL's
