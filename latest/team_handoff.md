@@ -16,6 +16,12 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
+## Active work: custody record consumers (2026-11-29, Moustafa)
+
+Moustafa owns the deterministic custody fixes on main, based on app `93ee5c4` and workspace
+`b89e8c7`: simulator registration, case-agent approved return, and case-file attempt labels.
+No fixture conversion, provider calls, or changes to OpenRouter usage.
+
 ## Offline custody audit for tuning stories (2026-11-29, Moustafa)
 
 App `93ee5c4`. 20 of 35 tuning stories use In Warehouse or In Return as a status (25

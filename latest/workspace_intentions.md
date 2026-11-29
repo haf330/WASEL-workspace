@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Verify and fix the custody record consumers - intention, 2026-11-29 (Moustafa)
+
+App `93ee5c4`, workspace `b89e8c7`. Owner asked to ensure the fixes are valid. Keep company
+status and detail intact. Teach the simulator clock, approved-return closure and scorecard,
+and case-file dispatch label to read the documented pairs. Keep existing fixtures and the
+simulator's registration assumption. Verify both formats and negative cases offline.
+
 ## Audit tuning-story custody records offline - intention, 2026-11-29 (Moustafa)
 
 Owner asked for the next audit. On app `93ee5c4` and workspace `0b33c04`, compare the 35
