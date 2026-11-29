@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix the case-agent scorecard - intention, 2026-11-29 (Moustafa)
+
+Owner asked to fix the offline audit findings. App `e60b14e`, workspace `b0d66a5`
+(published workspace base `c894a6a`). Scope: delivered question accounting, promise watch
+phase and scoring, and model provenance on the case-agent scorecard path. Preserve the
+investigator's scoring. Verify with scripted plays and mocked HTTP. Keep the two mismatched
+closure statuses visible while checking the existing case closure rules. No paid calls.
+
 ## Audit the approved 35-story tuning run - intention, 2026-11-29 (Moustafa)
 
 Owner asked to start the offline audit. App `e60b14e`, workspace `c894a6a`. Check the

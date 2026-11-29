@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Active work: case-agent scorecard (2026-11-29, Moustafa)
+
+Moustafa owns scorecard question, watch, and model attribution fixes on `main` in both
+repositories, based on app `e60b14e` and published workspace `c894a6a`. Work is in isolated
+checkouts. No investigator, OpenRouter usage, or story changes planned.
+
 ## Offline tuning readiness audit (2026-11-29, Moustafa)
 
 On app `e60b14e`, the CLI selected exactly the 35 approved tuning stories and excluded all
