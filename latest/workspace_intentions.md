@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Send less to Langfuse — intention, 2026-11-29 (haf330)
+
+Owner: "Yes, trim it" (November's runs made about 72,000 Langfuse records against the free
+plan's 50,000). Langfuse gets one record per model call (with its token use and cost) and the
+agent's own steps; the wrapper records around each call (`model_request`, `model_route`,
+`model_try`) stay only in the local store, except failed tries and routes. Offline acceptance
+runs send nothing. The local store is unchanged. Offline tests only, no paid runs. App
+`3cf2953`, workspace `6c5fd46e`.
+
 ## Story realism check and the six pending real-reason stories — intention, 2026-11-29 (haf330)
 
 Asked by the coordination session for the owner. (1) Check the 30 approved stories not checked
