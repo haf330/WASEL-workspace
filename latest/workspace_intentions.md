@@ -20,7 +20,8 @@ layer is tested. Offline tests only, no paid runs. App `a1eeaee`, workspace `c75
 
 First part done: app commit after `a1eeaee` (see handoff): `coordination/case_agent/` tools,
 gates and time tool; 24 new offline tests; full suite 3,338 pass, 1 known "Other" failure.
-Remaining in step 3: running calls against the records, resumable wakes, mid-wake events.
+Second part done: app `9554ab9` (`act.py`, `wake.py`, `people.py`); 9 new offline tests; full
+suite 3,347 pass, 1 known "Other" failure. Step 3 complete. No paid runs.
 
 ## Store the three 2026-11-27 Story 14 and 15 runs against today's stories — intention, 2026-11-28 (Moustafa)
 

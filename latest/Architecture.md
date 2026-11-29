@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case agent wake (2026-11-29, loop rework step 3 done).** `case_agent/wake.py` runs one wake
+against a model port: steps of tool calls, each gated and carried out by `act.py` on the saved
+records; 8 steps, 3 refusals or 2 capped wakes hand to staff; news arriving mid-step holds that
+step's messages and the agent decides again; a failed wake resumes with the same id and never
+sends twice. `people.py` lists who may be contacted (never a customer). Scripted model only;
+not used by the service.
+
 **Case agent tools and gates (2026-11-29, loop rework step 3, first part).**
 `coordination/case_agent/`: `tools.py` (15 tools for built-in tool calling, sent in full and in
 the same order every call, with a version), `gates.py` (the seven hard limits and 3 messages a

@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Loop rework step 3 done: one wake end to end — 2026-11-29 (haf330)
+
+App `9554ab9`: `case_agent/act.py` carries out allowed calls on the records, `wake.py` runs a wake
+(8 steps; 3 refusals or 2 capped wakes hand to staff; news mid-step holds that step's messages;
+a failed wake resumes with the same id and never sends twice), `people.py` lists who may be
+contacted. Scripted model only; not used by the service. Full suite 3,347 pass, 1 known "Other"
+failure. No paid runs. Next: step 4, instructions and skills for owner reading.
+
 ## Loop rework step 3, first part: tools and gates — 2026-11-29 (haf330)
 
 App `d238495`: `coordination/case_agent/` with 15 tools for built-in tool calling (full list every

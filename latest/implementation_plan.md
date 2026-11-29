@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Loop rework step 3 done (2026-11-29).** One wake runs end to end with a scripted model:
+calls carried out on the records, refusal and step limits, held messages on news, resumed
+wakes. Next: step 4, the instructions and skills (for owner reading).
+
 **Loop rework step 3, first part: tools and gates (2026-11-29).** The tool list, the seven
 hard limits as code gates and time worked out in code; offline tests (see Architecture). Next:
 running the calls against the records, resumable wakes, mid-wake events.
