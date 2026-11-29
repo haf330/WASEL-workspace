@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Loop rework step 4: instructions and skills — intention, 2026-11-29 (haf330)
+
+Owner: "Start step 4". Write the case agent's always-on charter (purpose, the 11 approved
+goals with reasons, the people, hard limits with reasons, how to write, 3 to 5 fresh worked
+examples) and the guides code loads (one per company reason, one per stage, the two extras),
+from the approved rule table and today's playbooks, with no percentages or September numbers
+in them. Add a loader that picks the reason and stage guide, and offline structure tests. No
+agent uses them yet; owner reads them before any real-model play. No paid runs. App
+`9554ab9`, workspace `766949c5`.
+
 ## Loop rework step 3: tools and gates — intention, 2026-11-29 (haf330)
 
 Owner: "yes start with tools and gates". Build, beside today's agent and unused by it, the
