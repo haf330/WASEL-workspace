@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Use a recorded delay label in manager-sort-it-out - intention, 2026-11-29 (Moustafa)
+
+The owner asked to push the offline fixture fix if safe. Verify the existing two-file patch
+on app `c1ec5ae` with workspace `1b12a45`. Replace the fictional reason with the recorded
+No Reason label while keeping the general playbook and immediate investigation. Focused
+offline checks only. Publish from isolated checkouts so the running suite keeps its files.
+
 ## Langfuse only for chosen runs — intention, 2026-11-29 (haf330)
 
 Owner: "Yes, add it" (stay on the free plan; the coupon needs a paid subscription). Scorecard
