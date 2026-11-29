@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit instructions against the approved plan offline - intention, 2026-11-29 (Moustafa)
+
+On app `e3e3e65` and workspace `25beeed`, check whether an instruction can cite a valid
+approved plan number while changing its day, time, driver or action. Use a matching
+instruction as the control. Compare what the deterministic gate and the second reader
+(stubbed, offline) catch. Verify any suspected bug before fixing. No provider calls.
+
 ## Bind case-agent approvals to the manager's plan - intention, 2026-11-29 (Moustafa)
 
 Owner authorized fixes to the verified approval bugs. App `3a1bbc9`, workspace `ba93afa`.
