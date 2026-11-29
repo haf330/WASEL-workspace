@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Polish the grader playground with Emil Kowalski's design skills - intention, 2026-11-29 (haf330)
+
+Owner: improve the dashboards and UI, the playground first, using github.com/emilkowalski/skills
+(installed in the owner's personal skills folder). On app `231e375`, workspace `d232fd9`: a
+design-only round on `/operations/playground` (`playground_page.py`, shared `page_style.py` and
+`lively.js` only where the playground needs it). Planned: a guided first screen instead of four
+empty chats, clearer story and time controls (Start fresh set apart), the active story marked,
+new messages that fade in, press feedback everywhere, `ease-out` instead of `ease-in`. Keeps the
+current colours, the grader's access and every route. Checked in the browser at desktop and phone
+width with the scripted preview (no paid calls). Other dashboards wait for a later round.
+
 ## Audit what the second reader is shown offline - intention, 2026-11-29 (Moustafa)
 
 Owner: "Proceed with the second reader audit independently." On app `1804cbf` and workspace
