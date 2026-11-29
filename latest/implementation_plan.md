@@ -7,8 +7,8 @@ Dated progress entries up to this date were moved unchanged to
 as accepted. Add new entries as short sections under this one.
 
 **Loop rework step 5: live model adapter (2026-11-29).** The case agent can call the real
-model with built-in tool calling (offline tests only). Done when one paid smoke play runs,
-after the owner's go-ahead with the cost stated first.
+model with built-in tool calling Smoke play ran
+2026-11-29 (about USD 0.01; `experiments/case-agent-smoke/`); step 5 done.
 
 **Loop rework step 4: instructions written (2026-11-29).** Charter and guides committed for the
 owner's reading (see Architecture); done when the owner has read them. Next: step 5, the case

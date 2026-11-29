@@ -12,7 +12,9 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 App: `wasel_runtime/case_agent_model.py` (`LiveCaseModel`: OpenRouter tool calling, high
 effort, same settings, ledger and fallback as the investigator) and small hooks in
 `geography/openrouter.py`. 6 mocked-HTTP tests; full suite 3,382 pass, 1 known "Other" failure.
-No live call yet. Next: one paid smoke play once the owner agrees.
+Smoke play ran (owner: "Yes, run it"; `experiments/case-agent-smoke/README.md`, about USD 0.01):
+fixed `parallel_tool_calls` refused by every route and `read_order` missing the order details.
+Next: step 6 (source check and second reader), or a second smoke play first.
 
 ## Loop rework step 4: instructions written — 2026-11-29 (haf330)
 

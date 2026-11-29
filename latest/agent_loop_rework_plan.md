@@ -179,7 +179,9 @@ paid run with its cost stated first, single runs read one by one.
    Done = offline tests and one live smoke play.
    Done = offline tests and one live smoke play.
    Adapter and offline tests done 2026-11-29 (`wasel_runtime/case_agent_model.py`); live
-   smoke play awaits the owner's go-ahead.
+   smoke play run 2026-11-29 (`experiments/case-agent-smoke/`, about USD 0.01): tool calling
+   works end to end; it found `read_order` lacked the order details (fixed) and that the agent
+   did not ask when the driver called. Step 5 done.
 6. **Source check and second reader.** Done = offline tests plus one live play.
 7. **Play and fix.** Single plays of chosen stories, read with the owner, fix causes. Then the
    same stories on old and new agents, a one-time comparison with a stronger model, and a

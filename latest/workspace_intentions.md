@@ -17,7 +17,8 @@ the owner, with the cost stated first, before one paid smoke play. Not wired int
 App `d0de0ae`, workspace `e2def220`.
 
 Result: adapter and 6 offline tests done; provider check done (all three routes accept tools
-and reasoning). Smoke play not run; waits for the owner.
+and reasoning). Smoke play ran 2026-11-29 (owner: "Yes, run it"), about USD 0.01; findings in
+`experiments/case-agent-smoke/README.md`.
 
 ## Loop rework step 4: instructions and skills — intention, 2026-11-29 (haf330)
 

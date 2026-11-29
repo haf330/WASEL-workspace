@@ -7,7 +7,7 @@ Dated entries up to this date were moved unchanged to
 additions and historical layouts.
 
 Loop rework step 5 (2026-11-29): `WASEL/src/wasel_runtime/case_agent_model.py` (live model with
-tool calling); `tests/unit/test_case_agent_model.py`.
+tool calling); `tests/unit/test_case_agent_model.py`; `experiments/case-agent-smoke/` (paid smoke play).
 
 Loop rework step 4 (2026-11-29): `case_agent/instructions.py`, `instructions/` (`charter.md`,
 `kinds/`, `reasons/`, `stages/`), `skills/`; `tests/unit/test_case_agent_instructions.py`.
