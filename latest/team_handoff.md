@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Less sent to Langfuse — 2026-11-29 (haf330)
+
+November's runs made about 72,000 Langfuse records; the free plan allows 50,000 a month. Owner:
+"Yes, trim it". App `68cacb2`: Langfuse gets one span per model call, with its tokens and cost;
+the request, route and successful-try wrappers stay local (failed ones are sent). 46% fewer spans
+on November's runs. Offline acceptance runs no longer send. Local traces unchanged. Tests and
+offline S1–S4 pass; not yet seen in Langfuse (over the limit until it resets). The owner may apply
+for Langfuse's research credits. Open: export timeouts (no retry of a failed batch).
+
 ## Story realism check and the six real-reason stories — 2026-11-29 (haf330)
 
 All 53 stories checked against the owner's realism rules (notes in

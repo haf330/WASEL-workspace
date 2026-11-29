@@ -16,6 +16,9 @@ agent's own steps; the wrapper records around each call (`model_request`, `model
 runs send nothing. The local store is unchanged. Offline tests only, no paid runs. App
 `3cf2953`, workspace `6c5fd46e`.
 
+Result: app `68cacb2` (`LangfuseTrim`); offline acceptance sets `tracing_langfuse = false`.
+On November's recorded runs 46% fewer spans go to Langfuse. Offline checks only.
+
 ## Story realism check and the six pending real-reason stories — intention, 2026-11-29 (haf330)
 
 Asked by the coordination session for the owner. (1) Check the 30 approved stories not checked

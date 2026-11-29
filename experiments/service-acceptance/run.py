@@ -93,6 +93,7 @@ def write_settings(folder: Path, mode: str, port: int, *, geography: bool) -> Pa
     if geography:
         service.append(f'geography_settings = "{(examples / "routing-intake.toml").as_posix()}"')
     if offline:
+        service.append("tracing_langfuse = false")  # 2026-11-29: offline runs stay local
         service += ["", "[service.bursts]", "wait_seconds = 0.5", "longest_seconds = 3"]
     path = folder / "settings.toml"
     path.write_text(text + "\n".join(service) + "\n", encoding="utf-8")

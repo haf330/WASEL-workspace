@@ -6,6 +6,9 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Less sent to Langfuse (2026-11-29).** One span per model call goes to Langfuse (app
+`68cacb2`); the local store keeps all. Offline checks only.
+
 **Loop rework step 6: second reader (2026-11-29).** Built with the owner's added safety role;
 offline tests pass. Done after one live play, once OpenRouter credit is back.
 
