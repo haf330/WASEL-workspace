@@ -10,7 +10,9 @@ status entries as short sections under this one.
 **Case-agent story evaluation (2026-11-29).** The scorecard reads delivered question messages
 and saved promise checks. Each try records the models used for the case agent's decisions.
 The close gate checks new pickup or return evidence against the saved watch or approved
-plan. This path is exercised in the simulator.
+plan. The simulator clock and case-agent close gate recognize the documented status/detail
+pairs while storage and scorecard summaries retain both raw fields. First warehouse
+custody as registration is a simulator rule.
 
 **Case agent checks before sending (2026-11-29, loop rework step 6, offline only).**
 `case_agent/reader.py`: a code screen (internal ids, other orders, the manager's words), then a

@@ -14,6 +14,11 @@ status and detail intact. Teach the simulator clock, approved-return closure and
 and case-file dispatch label to read the documented pairs. Keep existing fixtures and the
 simulator's registration assumption. Verify both formats and negative cases offline.
 
+Result: app `0a3e887`. Both record formats produce the same handover clocks and both return
+replays pass the scorecard. Raw status and detail remain available in the summary. 236
+offline regression tests, the eight-case return guard matrix, and Ruff on changed Python
+files passed. No fixture conversion or provider calls.
+
 ## Audit tuning-story custody records offline - intention, 2026-11-29 (Moustafa)
 
 Owner asked for the next audit. On app `93ee5c4` and workspace `0b33c04`, compare the 35

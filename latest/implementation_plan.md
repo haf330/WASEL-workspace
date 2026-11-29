@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Custody and dispatch record formats (2026-11-29).** App `0a3e887` handles the documented
+status/detail records in simulator registration, approved-return closure, and dispatch
+time labels. Paired offline replays pass. Fixture conversion is still open.
+
 **Case-agent scorecard (2026-11-29).** App `93ee5c4` counts questions and watches, checks the
 decision model, and recognizes recorded pickup or return when it completes the specific
 work the case was waiting for. Offline tests pass. The 35-story live tuning run is next.

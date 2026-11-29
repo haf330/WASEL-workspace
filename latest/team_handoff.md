@@ -16,11 +16,14 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
-## Active work: custody record consumers (2026-11-29, Moustafa)
+## Custody status and detail fixes verified offline (2026-11-29, Moustafa)
 
-Moustafa owns the deterministic custody fixes on main, based on app `93ee5c4` and workspace
-`b89e8c7`: simulator registration, case-agent approved return, and case-file attempt labels.
-No fixture conversion, provider calls, or changes to OpenRouter usage.
+App `0a3e887` reads warehouse custody in the simulator registration clock, accepts the
+documented approved return in case closure and scoring, and shares the dispatch predicate
+between the quiet watch and case-file time label. Paired replays show the same clocks and
+passing return in both formats. 236 regression tests and a separate eight-case return
+guard matrix passed. The original fixtures stay in place. No provider calls. First
+warehouse custody as registration is a simulator assumption.
 
 ## Offline custody audit for tuning stories (2026-11-29, Moustafa)
 
