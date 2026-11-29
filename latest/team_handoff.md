@@ -14,7 +14,9 @@ effort, same settings, ledger and fallback as the investigator) and small hooks 
 `geography/openrouter.py`. 6 mocked-HTTP tests; full suite 3,382 pass, 1 known "Other" failure.
 Smoke play ran (owner: "Yes, run it"; `experiments/case-agent-smoke/README.md`, about USD 0.01):
 fixed `parallel_tool_calls` refused by every route and `read_order` missing the order details.
-Next: step 6 (source check and second reader), or a second smoke play first.
+Replay (owner: "Yes, replay it", about USD 0.012): cause found by the 4th message, but
+the agent kept asking after the driver said they cannot and never reported a plan. Next: a
+general fix on when to report, then step 6.
 
 ## Loop rework step 4: instructions written — 2026-11-29 (haf330)
 
