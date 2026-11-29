@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit the approved 35-story tuning run - intention, 2026-11-29 (Moustafa)
+
+Owner asked to start the offline audit. App `e60b14e`, workspace `c894a6a`. Check the
+documented split against runner selection, open each tuning story through the real simulator
+and coordinator, and check ending scripts and scorecard setup. No provider calls, held-out
+plays, fixture edits or runtime changes.
+
 ## Use a recorded delay label in manager-sort-it-out - intention, 2026-11-29 (Moustafa)
 
 The owner asked to push the offline fixture fix if safe. Verify the existing two-file patch
