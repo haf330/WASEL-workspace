@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Langfuse only for chosen runs — intention, 2026-11-29 (haf330)
+
+Owner: "Yes, add it" (stay on the free plan; the coupon needs a paid subscription). Scorecard
+plays send to Langfuse only with a new `--langfuse` switch; the service's `tracing_langfuse`
+default becomes off, and the hosted settings (`deploy/service.toml`, `deploy/playground.toml`)
+turn it on. Local traces unchanged. Offline tests; no paid runs. App `a578818`, workspace
+`34df62c3`.
+
 ## Windows: read the investigator's files as UTF-8 — intention, 2026-11-29 (Moustafa)
 
 Owner: "Yes, fix it". On Windows, `investigation/agent.py` reads `delay_playbook.json` and its
