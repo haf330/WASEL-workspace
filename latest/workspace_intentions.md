@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit case-agent quiet watch, timers and wake boundaries offline - intention, 2026-11-29 (Moustafa)
+
+On app `1804cbf` and workspace `a8f3520`, run an offline scripted audit of the reworked case
+agent before any live tuning run: (1) quiet 48 h delay triage on `CaseAgentLoop` versus
+`Investigator`; (2) company-down handling on `CaseAgentCoordinator` `promise:`/`wake:` timers
+and mid-wake history fallback; (3) mid-wake inbound news + coordinator watermark loop,
+resumed-wake idempotency through `CaseAgentCoordinator`, and whether the plan's 20-message /
+USD 0.30 code alarms exist. Synthetic fixtures only; no held-out stories, no provider calls,
+and no app or fixture edits.
+
 ## Audit instructions against the approved plan offline - intention, 2026-11-29 (Moustafa)
 
 On app `e3e3e65` and workspace `25beeed`, check whether an instruction can cite a valid
