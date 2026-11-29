@@ -15,6 +15,9 @@ default becomes off, and the hosted settings (`deploy/service.toml`, `deploy/pla
 turn it on. Local traces unchanged. Offline tests; no paid runs. App `a578818`, workspace
 `34df62c3`.
 
+Result: app `c1ec5ae`. Message ratings also go to Langfuse only when the setting is on.
+Offline tests only.
+
 ## Windows: read the investigator's files as UTF-8 — intention, 2026-11-29 (Moustafa)
 
 Owner: "Yes, fix it". On Windows, `investigation/agent.py` reads `delay_playbook.json` and its

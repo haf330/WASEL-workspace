@@ -17,6 +17,11 @@ offline S1–S4 pass; not yet seen in Langfuse (over the limit until it resets).
 for Langfuse's research credits. Timeouts fixed in app `a578818`: the library never retried a
 timeout; now a failed batch is tried again after 2 s and 6 s (30 s wait, batches of 128).
 Checked offline against a slow stand-in; not yet in a paid run.
+Owner chose to stay on the free plan (the coupon needs a paid subscription). App `c1ec5ae`:
+nothing goes to Langfuse unless asked: `evaluation run --langfuse` for a play, or
+`[service] tracing_langfuse = true` (default now off; on in `deploy/service.toml` and
+`deploy/playground.toml`). Ratings follow the setting. **For Moustafa:** add `--langfuse` to a
+run you want to see in Langfuse.
 
 ## Story realism check and the six real-reason stories — 2026-11-29 (haf330)
 
