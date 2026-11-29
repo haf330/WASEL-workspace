@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Loop rework step 3, first part: tools and gates (2026-11-29).** The tool list, the seven
+hard limits as code gates and time worked out in code; offline tests (see Architecture). Next:
+running the calls against the records, resumable wakes, mid-wake events.
+
 **Loop rework step 2: case file and time labels (2026-11-28).** Built beside today's agent and
 not used by it yet (see Architecture). Offline tests rebuild the file from a recorded
 points-design case. Next: step 3, tools and gates.

@@ -169,7 +169,9 @@ paid run with its cost stated first, single runs read one by one.
    Done = offline tests rebuild the file from recorded cases. Done 2026-11-28: `coordination/case_file.py`,
    `time_labels.py`, 15 offline tests.
 3. **Tools and gates.** Send-message, plans, decisions, watches, pace limits, resumable wakes,
-   mid-wake events. Done = offline tests with a scripted model cover each gate and failure.
+   mid-wake events. Done = offline tests with a scripted model cover each gate and failure. First part done 2026-11-29: tool list,
+   gates and time tool (`coordination/case_agent/`); running calls, resumable wakes and mid-wake
+   events remain.
 4. **Instructions and skills.** Charter, reason and stage guides, examples. Done = owner reads
    them.
 5. **The case agent.** Built-in tool calling, after checking both providers support it.

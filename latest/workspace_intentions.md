@@ -18,6 +18,10 @@ names facts that exist. Also a time tool that turns time words into a deadline i
 general calculator). Resumable wakes and mid-wake events follow in the same step once the tool
 layer is tested. Offline tests only, no paid runs. App `a1eeaee`, workspace `c753b72b`.
 
+First part done: app commit after `a1eeaee` (see handoff): `coordination/case_agent/` tools,
+gates and time tool; 24 new offline tests; full suite 3,338 pass, 1 known "Other" failure.
+Remaining in step 3: running calls against the records, resumable wakes, mid-wake events.
+
 ## Store the three 2026-11-27 Story 14 and 15 runs against today's stories — intention, 2026-11-28 (Moustafa)
 
 Request: commit the Story 14 runs (the failed first play and its replay) and the Story 15 run,

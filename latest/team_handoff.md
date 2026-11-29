@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Loop rework step 3, first part: tools and gates — 2026-11-29 (haf330)
+
+App `d238495`: `coordination/case_agent/` with 15 tools for built-in tool calling (full list every
+call, versioned), the seven hard limits as gates with new refusal codes in `failures.py`, and a
+time tool (no calculator). Not used by any agent. 24 new offline tests; full suite 3,338 pass, 1
+known "Other" failure. No paid runs. Next: running calls, resumable wakes, mid-wake events.
+
 ## Quiet watch: one 24 h extension on a new attempt; status kept apart from detail — 2026-11-28 (Moustafa)
 
 Owner: "Yes, 24 h once" (September evaluation §7 items 1–2). App `a1eeaee`. When the 48 h quiet

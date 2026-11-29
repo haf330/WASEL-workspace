@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case agent tools and gates (2026-11-29, loop rework step 3, first part).**
+`coordination/case_agent/`: `tools.py` (15 tools for built-in tool calling, sent in full and in
+the same order every call, with a version), `gates.py` (the seven hard limits and 3 messages a
+wake, checked against the case file with fixed refusal codes) and `times.py` (time words to
+deadlines in code; no calculator). Not used by any agent yet. Still to come in step 3: running
+the calls against the records, resumable wakes and new events joining a running wake.
+
 **Case file and time labels (2026-11-28, loop rework step 2).** `coordination/case_file.py`
 builds the new case agent's working memory from saved records on every read (rebuildable, no
 writes): company steps with Beirut time and "how long ago", each person's whole conversation

@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Loop rework step 3 (2026-11-29): `wasel_core/coordination/case_agent/` (`tools.py`,
+`gates.py`, `times.py`); `tests/unit/test_case_agent_gates.py`.
+
 Loop rework step 2 (2026-11-28): `wasel_core/coordination/case_file.py` (the case file),
 `time_labels.py` and `usual_times.json` (time labels); `tests/integration/test_case_file.py`,
 `tests/unit/test_time_labels.py`. Workspace: `latest/agent_loop_rework_plan.md`,
