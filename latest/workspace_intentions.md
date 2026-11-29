@@ -7,6 +7,21 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story variants: Arabizi, difficult attitudes, people who will not help — intention, 2026-11-29 (haf330)
+
+Owner: "continue to the company step, go ahead and build it". A variant is a layer laid over an
+approved story at play time, not a copied story. General variants change only how one person
+writes (Arabizi, angry, rude, aggressive, unhelpful, short); the facts, ending and checks stay
+the story's own. Story-specific "will not help" variants make the key person withhold the fact,
+so WASEL must stop chasing, report what is known and missing with a concrete suggestion, pass on
+the manager's decision, and the story continues to the company step and close. Each pairs with a
+"rude but helps" variant of the same person. A runner switch picks the variant; scores are kept
+per variant. Slow replies need a simulator change, shown to the owner first, not in this
+increment. Built on tuning stories only; held-out stories get variants only in a final check.
+Played only after the agent passes the original set. Offline tests only; no paid runs. New
+module beside the runner so Moustafa's scorecard fixes are not touched. App `e60b14e`,
+workspace `0f08bee1`.
+
 ## Fix the case-agent scorecard - intention, 2026-11-29 (Moustafa)
 
 Owner asked to fix the offline audit findings. App `e60b14e`, workspace `b0d66a5`
