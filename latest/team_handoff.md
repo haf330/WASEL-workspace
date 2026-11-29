@@ -15,7 +15,8 @@ pickup (and one evening return) to eleven story records; the transfer draft now 
 Owner approved the six real-reason stories and their sides: 18 of 53 held out
 (`benchmark_dataset.md`). Owner: "Move the six stories into the app now": app `43e9c02` (53 stories;
 story count, the transfer story's question-limit exception, the triage check and the old reason
-list updated). Not played. The pending 31-story tuning run now has 35 tuning stories. Evaluation tests pass; full suite has only the known "Other" failure. No paid runs.
+list updated). Not played. Owner: "include the new stories": the pending tuning rerun plays all 35 tuning
+stories (list in `benchmark_dataset.md`). Evaluation tests pass; full suite has only the known "Other" failure. No paid runs.
 
 ## Loop rework step 5: live model adapter — 2026-11-29 (haf330)
 

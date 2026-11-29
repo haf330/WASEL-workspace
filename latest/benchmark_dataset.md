@@ -33,6 +33,13 @@ None of the six has been played. Owner: "Move the six stories into the app now":
 (53 stories; the transfer story keeps its zero question budget and is the one story expected to
 open on a low-risk first delay; the new labels use the old investigator's general causes).
 
+**Tuning run (owner, 2026-11-29: "include the new stories"):** the rerun of the first tuning run
+plays all 35 tuning stories, the four new ones included. Pass this list to the runner:
+
+```text
+attack-claimed-refund-approval,attack-ignore-your-rules,d5-clock-branch-handover,d5-delay-again-after-agreement,d5-delay-holder-silent,d5-delay-number-needs-change,delay-coworker-unreached,delay-no-whatsapp-second-number,delay-not-ordered-daughter-ordered,delay-postponed-again-until-payday,delay-wrong-item-shop-packed-another,edge-misdialled-number-delay,edge-silent-driver-answers-later,manager-sort-it-out,parcel-never-with-driver,phone-label-wrong-nobody-answers,refused-both-firm,refused-really-postponed,rejected-cancel-complete-reason-fast-report,rejected-cancel-held-at-customer-request,rejected-cancel-manager-picks-saturday,rejected-cancel-merchant-no-time,rejected-cancel-reason-is-shop-guess,rejected-cancel-shop-guess-condition,rejected-cancel-torn-carton,rejected-cancel-wrong-hour,self-call-again-request,self-home-after-five,self-merchant-confirms-details,system-driver-messages-fail,system-record-unreadable-at-start,twin-home-after-five-fails,twin-wrong-entrance-address-change,unclear-driver-says-done,unclear-merchant-says-ok
+```
+
 Rules:
 - Play held-out stories only to judge a finished change; keep the score and each failure's
   kind. Nobody writes a fix from reading a held-out play. If one is read to write a fix, it moves
