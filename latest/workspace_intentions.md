@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Shadow the tuning fixture conversion - intention, 2026-11-29 (Moustafa)
+
+On app `0a3e887` and workspace `1e39eb0`, compare both custody record forms in isolated
+copies of the affected tuning stories. Check triggers, watch evidence and closing records.
+Do not change approved fixtures or call a provider.
+
 ## Verify and fix the custody record consumers - intention, 2026-11-29 (Moustafa)
 
 App `93ee5c4`, workspace `b89e8c7`. Owner asked to ensure the fixes are valid. Keep company
