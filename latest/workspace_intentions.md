@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story realism check and the six pending real-reason stories — intention, 2026-11-29 (haf330)
+
+Asked by the coordination session for the owner. (1) Check the 30 approved stories not checked
+on 2026-11-27, and the 6 pending real-reason stories, against the owner's realism rules
+(`benchmark_story_review_coordination.md`) and the timeline and branch notes in item 9 of
+`benchmark_dataset.md`; list each break, where, and the smallest fix; change no story until the
+owner approves. (2) Present each pending story for approval and propose its tuning or held-out
+side; record approvals and sides in `benchmark_dataset.md`. No paid runs, no plays of held-out
+stories, no agent, case file, plug, runner, triage or simulator edits. App `7d59829`, workspace
+`bfc93258`.
+
 ## Loop rework step 5: the case agent with a real model — intention, 2026-11-29 (haf330)
 
 Owner: "ok onto step 5". Check that the configured providers (OpenAI, Azure, Claude Haiku
