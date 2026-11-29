@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Loop rework step 4: instructions written — 2026-11-29 (haf330)
+
+App `d0de0ae`: `case_agent/instructions/charter.md` (11 goals, people, limits, writing, five
+examples) and guides code picks by kind, reason and stage; `skills/` extras; `instructions.py`
+loads them for each wake. No numbers or durations in the texts. Offline tests only; full suite
+3,376 pass, 1 known "Other" failure. Awaiting the owner's reading. Next: step 5, real model.
+
 ## Loop rework step 3 done: one wake end to end — 2026-11-29 (haf330)
 
 App `9554ab9`: `case_agent/act.py` carries out allowed calls on the records, `wake.py` runs a wake

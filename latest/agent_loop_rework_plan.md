@@ -173,7 +173,8 @@ paid run with its cost stated first, single runs read one by one.
    gates and time tool (`coordination/case_agent/`). Second part done 2026-11-29: `act.py`,
    `wake.py`, `people.py`, 9 offline wake tests with a scripted model.
 4. **Instructions and skills.** Charter, reason and stage guides, examples. Done = owner reads
-   them.
+   them. Written 2026-11-29 (`case_agent/instructions/`, `skills/`); awaiting the owner's
+   reading.
 5. **The case agent.** Built-in tool calling, after checking both providers support it.
    Done = offline tests and one live smoke play.
 6. **Source check and second reader.** Done = offline tests plus one live play.

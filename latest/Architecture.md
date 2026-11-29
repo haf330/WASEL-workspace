@@ -7,6 +7,12 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case agent instructions (2026-11-29, loop rework step 4, awaiting owner reading).**
+`case_agent/instructions/`: an always-on charter (about 1,800 words, against about 54,000
+characters of prompts today) plus guides code picks by case kind, recorded reason and stage;
+`case_agent/skills/` holds the two extras the agent opens. `instructions.py` assembles them and
+names a version. No numbers or durations in the texts. Not used by the service yet.
+
 **Case agent wake (2026-11-29, loop rework step 3 done).** `case_agent/wake.py` runs one wake
 against a model port: steps of tool calls, each gated and carried out by `act.py` on the saved
 records; 8 steps, 3 refusals or 2 capped wakes hand to staff; news arriving mid-step holds that

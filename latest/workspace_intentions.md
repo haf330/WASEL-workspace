@@ -17,6 +17,10 @@ in them. Add a loader that picks the reason and stage guide, and offline structu
 agent uses them yet; owner reads them before any real-model play. No paid runs. App
 `9554ab9`, workspace `766949c5`.
 
+Result: app `d0de0ae`. Charter, 2 kind, 8 reason and 3 stage guides, 2 extras, loader with a
+version; 22 new offline tests; full suite 3,376 pass, 1 known "Other" failure. Awaiting the
+owner's reading. Labels without a guide (Change Address, Wrong Item and others) use `other.md`.
+
 ## Loop rework step 3: tools and gates — intention, 2026-11-29 (haf330)
 
 Owner: "yes start with tools and gates". Build, beside today's agent and unused by it, the
