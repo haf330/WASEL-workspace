@@ -17,7 +17,9 @@ fixed `parallel_tool_calls` refused by every route and `read_order` missing the 
 Replay (owner: "Yes, replay it", about USD 0.012): cause found by the 4th message, but
 the agent kept asking after the driver said they cannot and never reported a plan. Owner stopped the
 story-by-story fix as overfitting; research on how others avoid it is in
-`latest/agent_tuning_practice.md`, awaiting the owner's choice.
+`latest/agent_tuning_practice.md`. Owner approved a story split: 16 of 47 held out, never
+used to write fixes (`benchmark_dataset.md`, "Tuning and held-out stories"). Read it before
+playing any story with either agent.
 
 ## Loop rework step 4: instructions written — 2026-11-29 (haf330)
 

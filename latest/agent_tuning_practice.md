@@ -2,8 +2,9 @@
 
 Owner, after the second smoke play: "this is us starting to loop back into the previous method
 we did before, overfitting to the stories. instead of starting to do this let's see what people
-usually do in similar cases so we do not fall in the same trap again". Nothing below is decided
-yet. Sources are vendor guides, practitioner write-ups and recent preprints, not settled
+usually do in similar cases so we do not fall in the same trap again". **Decided 2026-11-29:**
+the story split (owner: "Approve it"; recorded in `benchmark_dataset.md`). The rest is still a
+proposal. Sources are vendor guides, practitioner write-ups and recent preprints, not settled
 standards.
 
 ## What people do

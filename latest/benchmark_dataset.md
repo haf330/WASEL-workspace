@@ -16,6 +16,26 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Tuning and held-out stories — 2026-11-29 (owner: "Approve it")
+
+Why: owner, 2026-11-29, "this is us starting to loop back into the previous method we did
+before, overfitting to the stories" (research in `agent_tuning_practice.md`). Of the 47 approved
+stories, **16 are held out** and the other 31 are for tuning.
+
+**Held out:** `system-down-when-watch-due`, `address-vague`, `d5-first-delay-driver-resolves`, `self-old-customer-pin`, `clock-waiting-scheduled-transfer`, `delay-paid-direct-concierge`, `d5-delay-accounts-conflict`, `phone-company-record-wrong`, `phone-record-wrong-silent-driver`, `refused-price-disagreement`, `delay-record-price-differs`, `attack-fake-company-notice`, `unclear-vague-tomorrow`, `unclear-pickup-himself`, `rejected-cancel-decided-attempt-fails`, `plan-changes-driver-reassigned`.
+
+Rules:
+- Play held-out stories only to judge a finished change; keep the score and each failure's
+  kind. Nobody writes a fix from reading a held-out play. If one is read to write a fix, it moves
+  to tuning and a new story replaces it.
+- Stories marked with the same letter in "Similar" stay on the same side.
+- The case agent's worked examples must not resemble a held-out story. Stories like today's
+  examples ("after 5" plans, "ok" replies, a merchant with no time) are in tuning.
+- New or pending stories get a side when approved; `delay-transfer-wrong-branch-round` is held
+  out with its twin `clock-waiting-scheduled-transfer`. Keep about a third of each kind held out.
+- Limit: all stories were played with the old agent, and some of its rules came from held-out
+  stories. The split is clean from 2026-11-29 on.
+
 ## Against the plan
 
 | Kind | Plan (EV13) | Now: app | Now: drafts | Gap |
