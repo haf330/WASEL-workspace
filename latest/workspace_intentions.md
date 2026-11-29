@@ -13,6 +13,11 @@ On app `0a3e887` and workspace `490a414`, use scripted input to check vague, cle
 and late/quoted approval. Inspect whether a recorded decision can authorize an instruction.
 No runtime changes, provider calls or held-out plays.
 
+Result: four scripted wake probes on the real case-agent gate and store. A direct yes
+after a focused question worked. The vague reply, a reused old approval, and a fresh
+reply quoting the old report each wrongly approved a plan and let an instruction through.
+No live-model, runtime, or fixture changes.
+
 ## Shadow the tuning fixture conversion - intention, 2026-11-29 (Moustafa)
 
 On app `0a3e887` and workspace `1e39eb0`, compare both custody record forms in isolated

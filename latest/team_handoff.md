@@ -16,6 +16,16 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
+## Manager approval boundary audit (2026-11-29, Moustafa)
+
+App `0a3e887`. An offline scripted case-agent wake recorded a direct yes after a focused
+Friday question and sent the instruction. Three unsupported approvals also got through:
+the vague reply to a two-slot choice, reusing the first plan's yes on a new plan, and
+a new yes whose saved reply reference quoted the earlier report. Each affected the saved
+plan and permitted an instruction in the simulated outbox. The inbound quote is saved
+but missing from the case-agent conversation view. These probes test the gate, not model
+judgment in live play. Keep the direct-yes path when binding approvals to plan evidence.
+
 ## Shadow custody fixture conversion (2026-11-29, Moustafa)
 
 App `0a3e887`. Converted 25 warehouse rows and one return row in copies of the 20 affected
