@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Loop rework step 3: tools and gates — intention, 2026-11-29 (haf330)
+
+Owner: "yes start with tools and gates". Build, beside today's agent and unused by it, the
+new case agent's tool list (name, description, argument schema for built-in tool calling) and
+the code gates that check each call against the case file: no customer contact; branch actions
+only on an approved current plan (small fixes on this trip free); no repeat of an answered
+question; message-pace limits; close only on a company step; send at most once; every message
+names facts that exist. Also a time tool that turns time words into a deadline in code (no
+general calculator). Resumable wakes and mid-wake events follow in the same step once the tool
+layer is tested. Offline tests only, no paid runs. App `a1eeaee`, workspace `c753b72b`.
+
 ## Store the three 2026-11-27 Story 14 and 15 runs against today's stories — intention, 2026-11-28 (Moustafa)
 
 Request: commit the Story 14 runs (the failed first play and its replay) and the Story 15 run,
