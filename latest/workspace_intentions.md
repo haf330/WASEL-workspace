@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Loop rework step 5: the case agent with a real model — intention, 2026-11-29 (haf330)
+
+Owner: "ok onto step 5". Check that the configured providers (OpenAI, Azure, Claude Haiku
+fallback) accept built-in tool calling with our tool list, then build a model adapter for the
+case agent's `CaseModel` port on the existing provider settings, ledger, retries and fallback,
+at high effort for the case agent (owner). Offline tests with recorded HTTP replies. Then ask
+the owner, with the cost stated first, before one paid smoke play. Not wired into the service.
+App `d0de0ae`, workspace `e2def220`.
+
 ## Loop rework step 4: instructions and skills — intention, 2026-11-29 (haf330)
 
 Owner: "Start step 4". Write the case agent's always-on charter (purpose, the 11 approved
