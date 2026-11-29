@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground design polish (2026-11-29, haf330)
+
+App `eedc5db`, design only, using Emil Kowalski's skills (installed in haf330's personal skills
+folder). Playground: the story being played is marked, shop-time controls grouped, Start fresh
+asks first, new messages fade in once, the "agent off" note is amber. Shared styles: no
+`ease-in`, press scale 0.97. Browser-checked at desktop and phone width; 180 page tests pass.
+Next: other dashboards.
+
 ## Case-agent quiet watch, verified reads and wake dedupe fixed offline (2026-11-29, Moustafa)
 
 App `5c6a92c`. Implemented and verified offline the three owner-approved boundary fixes:

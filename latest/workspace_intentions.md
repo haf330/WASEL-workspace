@@ -18,6 +18,12 @@ new messages that fade in, press feedback everywhere, `ease-out` instead of `eas
 current colours, the grader's access and every route. Checked in the browser at desktop and phone
 width with the scripted preview (no paid calls). Other dashboards wait for a later round.
 
+Result: app `eedc5db`. Story cards mark the one playing; shop-time controls grouped, Start
+fresh set apart and asks first; empty chats shorter; new messages and events fade in once; the
+"agent off" note is amber, not red; no `ease-in` left; press scale 0.97. Checked in the browser at
+1440 px and 375 px (no sideways scroll); 180 page tests pass. Not done: grader sidebar, other
+dashboards, the `wasel-soft-ui` skill still lists the old colours.
+
 ## Audit what the second reader is shown offline - intention, 2026-11-29 (Moustafa)
 
 Owner: "Proceed with the second reader audit independently." On app `1804cbf` and workspace
