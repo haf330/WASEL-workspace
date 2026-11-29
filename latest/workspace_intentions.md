@@ -13,6 +13,11 @@ On app `0a3e887` and workspace `1e39eb0`, compare both custody record forms in i
 copies of the affected tuning stories. Check triggers, watch evidence and closing records.
 Do not change approved fixtures or call a provider.
 
+Result: 26 custody rows across 20 tuning stories converted in scratch copies. At the
+scripted waits and company steps, the original and converted forms agreed on opening
+triggers, holder and branch, dispatch detection, wait labels and the closing-record
+check. No agent wakes, provider calls, or approved fixture changes.
+
 ## Verify and fix the custody record consumers - intention, 2026-11-29 (Moustafa)
 
 App `93ee5c4`, workspace `b89e8c7`. Owner asked to ensure the fixes are valid. Keep company

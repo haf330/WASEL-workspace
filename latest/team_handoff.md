@@ -16,6 +16,14 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
+## Shadow custody fixture conversion (2026-11-29, Moustafa)
+
+App `0a3e887`. Converted 25 warehouse rows and one return row in copies of the 20 affected
+tuning stories. Simulator comparisons matched for case opening and all initial triggers,
+holder and branch, dispatch detection, usual-wait labels, and the final record check.
+The probe applied scheduled waits and company steps without agent wakes. Model behavior
+on the revised wording remains unverified. Approved fixtures stay in place.
+
 ## Custody status and detail fixes verified offline (2026-11-29, Moustafa)
 
 App `0a3e887` reads warehouse custody in the simulator registration clock, accepts the
