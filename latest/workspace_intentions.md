@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground situations library - intention, 2026-11-29 (haf330)
+
+Owner: "yep" to more stories to choose from. Keep the three chapters as "Start here"; add about 8
+situation cards (delays, refused cancels, "try to trick the agent") and "Surprise me". Each is a
+new playground starting record using September's real reason labels plus a one-line role brief
+and reply ideas; steps stay real-signal only. Built from general shapes and tuning stories, never
+the 18 held-out ones; no Request Postpone or Transfer starts (they begin a quiet 48 h watch).
+Touches `playground.py` (SCENARIOS) and `playground_page.py`; checked in the free preview.
+
 ## Guided playground journey in the real page - intention, 2026-11-29 (haf330)
 
 Owner tried the mock-up: "build it into the real playground". In `playground_page.py` only (no
