@@ -16,10 +16,13 @@ names its encoding. Full suite on Windows: 3,403 pass, 1 known "Other" failure. 
 OpenRouter checked the same day: the key's cap shows USD 31.83 left, but the account balance is
 about USD −0.20 and calls return 402, so paid runs still wait for credit.
 
-## Active work: case-agent manager approval (2026-11-29, Moustafa)
+## Case-agent manager approval guards verified offline (2026-11-29, Moustafa)
 
-Moustafa owns the case-agent approval fix on main, based on app `3a1bbc9` and workspace
-`ba93afa`. No investigator policy, story fixture, or provider changes planned.
+App `e3e3e65`. A manager decision needs a reply to the delivered current plan. The case
+agent can see which message a reply quotes. Gates refuse reused approvals, old quotes,
+and the audited vague replies. A focused restatement lets the manager approve with a
+direct yes. The scripted vague-manager story closed on Delivered and the wrong-item
+return still passed. 106 offline tests passed. The live tuning run remains pending.
 
 ## Manager approval boundary audit (2026-11-29, Moustafa)
 

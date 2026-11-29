@@ -14,6 +14,10 @@ Use recorded report, reply and delivery evidence to reject reused or old approva
 vague delegation and bare assent to a choice pending. Preserve approval after one focused
 restatement. Scripted offline checks only.
 
+Result: app `e3e3e65`. The three audited paths refuse approval before instructions can
+send. Confirmed a direct yes to the restated plan and a quote of the current report.
+The cases passed 106 offline tests and two scripted scorecard replays. No provider calls.
+
 ## Audit manager approval boundaries offline - intention, 2026-11-29 (Moustafa)
 
 On app `0a3e887` and workspace `490a414`, use scripted input to check vague, clear,

@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Case-agent plan approval (2026-11-29).** App `e3e3e65` ties the decision to a delivered
+current report or follow-up and preserves the manager's reply reference. The audited vague
+and older approvals stay pending. Scripted cases pass. Live tuning is still pending.
+
 **Custody and dispatch record formats (2026-11-29).** App `0a3e887` handles the documented
 status/detail records in simulator registration, approved-return closure, and dispatch
 time labels. Paired offline replays pass. Fixture conversion is still open.

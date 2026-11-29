@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case-agent manager approval (2026-11-29).** The saved report and follow-up messages carry
+a plan association. The case file shows linked quote numbers. The wake checks the manager's
+reply against the delivered current proposal before it saves a decision.
+
 **Case-agent story evaluation (2026-11-29).** The scorecard reads delivered question messages
 and saved promise checks. Each try records the models used for the case agent's decisions.
 The close gate checks new pickup or return evidence against the saved watch or approved

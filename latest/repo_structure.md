@@ -6,6 +6,10 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Case-agent decision evidence (2026-11-29): `case_agent/approval.py` checks the report,
+follow-up and reply recorded by `act.py` and `case_file.py`. Regression coverage is in
+`tests/integration/test_case_agent_wake.py`.
+
 Loop rework step 6 (2026-11-29): `case_agent/reader.py`, `reader_prompt.md`, `plug.py`;
 `tests/unit/test_case_agent_reader.py`, `tests/integration/test_case_agent_plays.py`.
 
