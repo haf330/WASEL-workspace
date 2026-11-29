@@ -14,6 +14,10 @@ on app `c1ec5ae` with workspace `1b12a45`. Replace the fictional reason with the
 No Reason label while keeping the general playbook and immediate investigation. Focused
 offline checks only. Publish from isolated checkouts so the running suite keeps its files.
 
+Result: app `e60b14e`. The previously failing coverage check passes on the published base
+with 89 other focused tests. The corrected fixture also built a simulator order in isolation.
+No paid play.
+
 ## Langfuse only for chosen runs — intention, 2026-11-29 (haf330)
 
 Owner: "Yes, add it" (stay on the free plan; the coupon needs a paid subscription). Scorecard
