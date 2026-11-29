@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground spotlight tour (2026-11-29, haf330)
+
+App `1abe60a`: on a first visit the playground dims and lights each part in turn (welcome, then
+chapters, Your move, chats, shop time, More situations); "Take the tour" replays it. Built in
+the page, no outside library. Seen-once flag is in the browser's local storage.
+
 ## Playground situations library (2026-11-29, haf330)
 
 App `dc7bece`: below the three chapters, eight more situations (four delays, two refused

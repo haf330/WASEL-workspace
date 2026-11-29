@@ -16,6 +16,12 @@ with a "Take the tour" button to replay; steps whose element is missing are skip
 page cannot be clicked; focus moves into the tour, Escape closes it and focus returns; reduced
 motion and Calm turn its motion off. Checked in the free preview at desktop and phone width.
 
+Result: app `1abe60a`. Guidance used: short tours (3-5 steps), anchor each step to its part
+and skip missing parts, do not reshow a dismissed tour, move focus into the dialog and release
+it on Escape. Checked at 1440, 1024 and 375 px: every step lights its part and the card never
+covers it. Changed while checking: the spotlight jumps instead of sliding and scrolls are
+instant, because the moving shadow did not always repaint and smooth scrolls did not always run.
+
 ## Playground situations library - intention, 2026-11-29 (haf330)
 
 Owner: "yep" to more stories to choose from. Keep the three chapters as "Start here"; add about 8
