@@ -16,6 +16,13 @@ and reply ideas; steps stay real-signal only. Built from general shapes and tuni
 the 18 held-out ones; no Request Postpone or Transfer starts (they begin a quiet 48 h watch).
 Touches `playground.py` (SCENARIOS) and `playground_page.py`; checked in the free preview.
 
+Result: app `dc7bece`. Eight situations (wrong number, never ordered, wrong item, no WhatsApp,
+customer cancels, postponed too often, claimed approval, break its rules); four labels have no
+specific playbook entry and use the agent's general rules, as the approved tuning stories with
+the same labels do. A new test starts every situation and checks its record; 158 page tests pass.
+Preview: Surprise me started a real record with its brief; ideas, Your turn and the ending
+checked with invented agent messages. Not done: a paid play with the real agent.
+
 ## Guided playground journey in the real page - intention, 2026-11-29 (haf330)
 
 Owner tried the mock-up: "build it into the real playground". In `playground_page.py` only (no

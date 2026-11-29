@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground situations library (2026-11-29, haf330)
+
+App `dc7bece`: below the three chapters, eight more situations (four delays, two refused
+cancels, two "try to trick it") plus Surprise me. New `playground.SCENARIOS` entries with
+September's reason labels, shapes from tuning stories only (no held-out shape, no Request
+Postpone or Transfer start). Not yet played with the real agent.
+
 ## Playground journey and Start fresh fix (2026-11-29, haf330)
 
 App `a5180f1`/`50a793e`: Start fresh works again (page confirm; typed words now on the channel
