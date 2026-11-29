@@ -66,6 +66,13 @@ case agent with scripted replies. The manager approved the return, both instruct
 delivered, and the case stayed open through In Warehouse and Request Cancel before closing
 on In Return. A failed driver send earned zero question credit. No paid play.
 
+## Slow replies — 2026-11-29 (haf330)
+
+Owner: "Yes, 3 hours". App `3a1bbc9`: `slow-<role>` answers 3 hours after WASEL's first unanswered
+message, never 22:00–08:00. **For Moustafa:** the play loop's last rule changed: the clock moves
+to the earlier of the next timer and the next late reply (`session.next_reply_at`), and
+`session.wait` stops at a due reply. Offline tests only (3,443 pass); not played.
+
 ## Story variants built — 2026-11-29 (haf330)
 
 Owner: "go ahead and build it". App `f6c79b4`: a variant is laid over an approved story at play

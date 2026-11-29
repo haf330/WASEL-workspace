@@ -78,8 +78,17 @@ is played (`--variants` or `<story>~<variant>`); the story file is unchanged.
 
 Grounding: the situations are the base stories'; the refusals and the managers' decisions are
 invented and need the owner's realism review. Cancel Confirmed is one of the deck's official
-statuses. Not built: **slow** replies (hours late) need a simulator change, to be shown to the
-owner first. Held-out stories take variants only in a final check; nobody writes a fix from one.
+statuses.
+
+**Slow** (owner, 2026-11-29: "Yes, 3 hours"): `slow-<role>` answers 3 hours after WASEL's first
+unanswered message, one reply covering everything sent meanwhile, and never between 22:00 and
+08:00 (then at 08:00); the story clock waits for it. It is refused where the story's fixed times
+leave no room for two late replies (a scripted step, or a clock time in a sheet, between the start
+and then). Free check, on time only: a slow driver fits 15 stories, a merchant 16, branch staff
+3, the manager 9 (`variants.slow_fits(role)`). Tuning stories a slow driver fits:
+`d5-delay-holder-silent`, `refused-both-firm`, `refused-really-postponed`,
+`self-call-again-request`, `self-merchant-confirms-details`, `twin-wrong-entrance-address-change`.
+Realism (would this person really be slow here?) is the owner's call. Held-out stories take variants only in a final check; nobody writes a fix from one.
 
 ## Against the plan
 

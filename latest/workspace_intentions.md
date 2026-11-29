@@ -73,6 +73,11 @@ minutes, nothing else changed. A free check lists the stories whose fixed times 
 it. Offline tests only; no paid runs. Touches `session.py` and one rule of the play loop in
 `runner.py` (told to Moustafa in the handoff). App `f6c79b4`, workspace `b9342b4a`.
 
+Result: app `3a1bbc9`. `slow-<role>` (3 hours, never at night) refused where the story's times leave
+no room; fits 15 stories for a driver, 16 merchant, 3 branch staff, 9 manager. 7 new offline
+tests, including a scripted play where the reply comes 3 hours later; full suite 3,443 pass.
+Not played.
+
 ## Story variants: Arabizi, difficult attitudes, people who will not help — intention, 2026-11-29 (haf330)
 
 Owner: "continue to the company step, go ahead and build it". A variant is a layer laid over an

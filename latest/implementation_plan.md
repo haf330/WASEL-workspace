@@ -17,7 +17,7 @@ work the case was waiting for. Offline tests pass. The 35-story live tuning run 
 **Story variants (2026-11-29).** Arabizi and difficult-manner variants of approved stories,
 and four "will not help" drafts that must end through the manager (app `f6c79b4`; see
 `benchmark_dataset.md`, "Variants"). Offline tests only; played after the agent passes the
-original set. Slow replies need a simulator change first.
+original set. Slow replies (3 hours, never at night) added in app `3a1bbc9`.
 
 **Less sent to Langfuse (2026-11-29).** One span per model call goes to Langfuse (app
 `68cacb2`); the local store keeps all. A batch that times out is now sent again (app
