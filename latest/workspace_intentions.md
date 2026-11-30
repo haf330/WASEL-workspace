@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Split the phone and address rules - intention, 2026-11-30 (Moustafa)
+
+Owner: "yes, split both rules that way". Case agent: a number the merchant gives for the
+customer, and an address the merchant confirms in the same area, become small fixes on this
+trip (no manager wait); a number from anyone else, an address in another area, and correcting
+the order record stay with the manager. Edit the charter, `wrong_number.md`, `no_answer.md`,
+`address_and_pin.md`, the this-trip wording in `tools.py` and `reader.py`; drop the
+`needs_approval` values from d5 and the draft. The investigator is not changed. Offline tests
+only, no paid play. App base `efc4a50`.
+
 ## Pass/fail proposal and the held-at-customer driver rule - intention, 2026-11-30 (haf330)
 
 Owner: "write up the pass/fail proposal first, and then do the "held at customer" rule". (1) A
