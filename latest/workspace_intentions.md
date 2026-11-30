@@ -132,6 +132,12 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## All tuning stories once after the fixes - intention, 2026-11-30 (haf330)
+
+Owner: "yes run all 37 tuning stories once". Every tuning story (`--stories tuning`), one try, 11
+at once, with the reader, about USD 1.00, on app `2631763`. Since run 4 only 11 of them were
+replayed; this groups failures across the whole tuning set before any new fix. No code change.
+
 ## Held-out check after the tuning fixes - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, run them". The 18 held-out stories once each, 9 at once, with the reader, about
