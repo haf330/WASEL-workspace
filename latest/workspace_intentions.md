@@ -15,6 +15,10 @@ USD 1.50-2.50), replacing invalid run `2494bff5`. Then read every play, note eac
 kind and group them across stories; bring the groups to the owner before any change. No held-out
 story is played. No code change. App base `1abe60a`.
 
+Result: run `71e82376`, 12 of 36 pass, about USD 0.30. Three groups (reader stops most cases;
+waits with no time on silent people; saying a person wrote what the record says) in
+`case_agent_tuning_run_2.md`. No change made; waiting for the owner.
+
 ## Evaluation dashboards design round - intention, 2026-11-30 (haf330)
 
 Owner: "start with those": Testing, Production agent and Service health, plus the Weekly report

@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case-agent tuning run 2 (2026-11-30, haf330)
+
+All 36 tuning stories with the reworked agent and second reader (run `71e82376`, app `1abe60a`,
+about USD 0.30): **12 of 36 pass**. Main cause: the second reader rejects about half of all
+messages, mostly wrongly, and its second rejection hands 17 cases to staff. Also 5 stories wait
+on a silent person with no time to look again. Groups and proposed direction in
+`latest/case_agent_tuning_run_2.md`; nothing changed yet, waiting for the owner.
+
 ## Playground spotlight tour (2026-11-29, haf330)
 
 App `1abe60a`: on a first visit the playground dims and lights each part in turn (welcome, then
