@@ -173,3 +173,6 @@ showing the real words, so the agent repeated the same wrong quote; with one rea
 that used all 8 steps of the wake. The next wake set the check on the driver's later message and
 the case closed on Delivered. Proposed (not decided): when a quote is not found, the refusal
 shows that message's exact words so the agent can copy them.
+
+Owner: "Yes, show the words". App `4c91bfe`: a quote refusal now includes the message's exact words
+(offline tests only; not yet played).

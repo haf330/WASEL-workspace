@@ -14,6 +14,8 @@ quote, the refusal will include that message's exact words so the agent can copy
 in rejected-cancel-reason-is-shop-guess repeated one paraphrase three times). Refusal text only;
 no change to instructions, reader or other checks. Offline tests. App base `063b0a3`.
 
+Result: app `4c91bfe`; 3,496 offline tests pass. Not yet played live.
+
 ## "Who was asked first" no longer decides a story, and the stalled quote - intention, 2026-11-30 (haf330)
 
 Owner: "idc who is contacted first, if that is the only failure, it should pass", and "let's

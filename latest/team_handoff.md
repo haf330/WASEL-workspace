@@ -176,7 +176,8 @@ Checked in the dashboard preview (invented data) at desktop and phone. Overview 
 
 Owner: "idc who is contacted first". App `063b0a3`: `first_asked` is shown, never gating; the
 wording replay rescored is 6 of 11. The one stall came from the agent repeating a quote that
-paraphrased the driver; a fix (show the real words on refusal) waits for the owner.
+paraphrased the driver. App `4c91bfe` (owner: "Yes, show the words"): a quote refusal now shows the
+message's exact words; offline tests only.
 
 ## Wording: driver calls, manager decisions, driver assignment (2026-11-30, haf330)
 
