@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Record evaluation 1 in the course report - intention, 2026-11-30 (Moustafa)
+
+Owner: "continue your work". Starting app `4d9fa0d`, workspace `ad3662fa`, both on `main`.
+Carry the team's already-recorded evaluation 1 results into the report with the three run IDs,
+intervals, decision under the pre-set threshold, and limits on verification. Identify the artifacts
+a grader needs to recompute the comparison. Cross-check the intervals offline. Documentation only.
+Use aggregate evidence only and leave evaluation 2, tuning, and the held-out conversations alone.
+
 ## Package grader evidence for the delivery-trigger fix - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok now focus on what's next and push". Starting app `2631763`, workspace `18a712a6`,
