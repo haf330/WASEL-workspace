@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reader and silent-wait fixes, and a run without the reader - intention, 2026-11-30 (haf330)
+
+Owner: "yes do both fixes, and also let's try one run without the reader". From tuning run 2
+groups A and B (`case_agent_tuning_run_2.md`). Plan: (A) the reader gets the agent's grounds
+(order history and details, the time now, WASEL's own sent messages); its prompt says drivers
+and staff calling customers is normal, a request is not a promise, and passing one person's
+account to another in the case is normal; a second rejection no longer hands the case to staff.
+(B) every wait on a reply also gets a time to look again. A runner switch turns the reader off.
+Offline tests, then one paid run of the 36 tuning stories without the reader (about USD 0.30).
+General fixes only; no held-out story. App base `e945e0b`.
+
 ## Case-agent tuning run - intention, 2026-11-30 (haf330)
 
 Owner: credit is back (USD 200 added); "Yes, run it". Play all 36 tuning stories once with the
