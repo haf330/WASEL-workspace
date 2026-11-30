@@ -15,6 +15,8 @@ person whose contact is a holder's contact in the company record is shown under 
 contact. The reader sees the same name. No change to instructions or reader rules. Offline
 tests. App base `06e0e3b`.
 
+Result: app `5fd73fd`; 3,498 offline tests pass. Not yet played live.
+
 ## Replay of the 11 stories after the quote change - intention, 2026-11-30 (haf330)
 
 Owner: "replay the 11 stories". The same 11 tuning stories once with the reader (about USD 0.30),

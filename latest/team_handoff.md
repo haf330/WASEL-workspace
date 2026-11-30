@@ -198,7 +198,8 @@ Checked in the dashboard preview (invented data) at desktop and phone. Overview 
 Run `141506cd` (app `4c91bfe`): 5 of 11. No quote refused. Found: people are shown without the
 record's names ("driver (synthetic:driver-41)" vs holder "Hassan Zein"), so "send it with Hassan"
 confused the reader and the agent asked the driver "Are you Hassan Zein?". Proposal waits for the
-owner. Details in `latest/case_agent_tuning_run_2.md`.
+owner. App `5fd73fd` (owner: "as if this was the real system"): people now shown under the record's
+names; offline tests only. Details in `latest/case_agent_tuning_run_2.md`.
 
 ## Who was asked first no longer fails a story (2026-11-30, haf330)
 

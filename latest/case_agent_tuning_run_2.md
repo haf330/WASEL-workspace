@@ -192,3 +192,6 @@ Hassan", the reader rejected the message to the driver ("nothing shown establish
 driver is Hassan"), and the agent then asked the driver "Are you Hassan Zein?" and asked branch
 staff to arrange the attempt. Proposed (not decided): show the driver under the record's name
 when their contact is the holder's contact.
+
+Owner: "yes the agent should see these as if this was the real system". App `5fd73fd`: people are shown
+under the record's holder name ("driver Hassan Zein"); offline tests only, not yet played.
