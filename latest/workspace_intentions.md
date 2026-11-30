@@ -96,6 +96,8 @@ scorecard tests pass. Not replayed. Talabetak question added.
 Owner: "Yes, replay". The 11 tuning stories, 3 tries, 11 at once, with the reader, about USD 1.00,
 on app `feae244`. No code change.
 
+Result: run `979bd33f`, 29/33, about USD 0.75.
+
 ## Two wording changes from the 12-step replay - intention, 2026-11-30 (haf330)
 
 Owner: "yes apply both". (A) Rejected-cancellation guide: a window the customer gave ("from

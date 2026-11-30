@@ -107,6 +107,11 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Replay after two wording changes: 29/33 (2026-11-30, haf330)
+
+Run `979bd33f` (app `feae244`, about USD 0.75). The 4 failures all end with the played manager not
+deciding. Details in `case_agent_tuning_run_2.md`.
+
 ## Replay with 12 steps a wake: 28/33 (2026-11-30, haf330)
 
 Run `82fcb4e1` (app `8f4a512`, about USD 0.78). No wake ran out of steps; all 5 failures end with no

@@ -363,3 +363,12 @@ The 5 failures of run `82fcb4e1`, read with the owner:
 
 Owner: "yes apply both". App `feae244`: a customer's window counts as an agreed time; the branch
 carries out its own part of a decision without being asked. Not yet played.
+
+## Replay after the two wording changes (run `979bd33f`) — 2026-11-30
+
+Owner: "Yes, replay". App `feae244`, about USD 0.75, no provider failures, no wake out of steps.
+**29 of 33 tries pass** (28 before); 8 of 11 stories pass every try, every story at least once.
+shop-guess 3/3 and wrong-hour 3/3 (both fixed by the wording). The 4 failures all end with the
+played manager not deciding: parcel-never try 2 (warehouse fact vs the record's "Picked Up"),
+phone-label tries 1 and 3, complete-reason try 3 (manager asking for Dana's "exact" time). Not
+yet read with the owner; the fairness check can say whether the played manager kept to the sheet.
