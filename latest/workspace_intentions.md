@@ -77,6 +77,11 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Replay after the two wording changes - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, replay". The 11 tuning stories, 3 tries, 11 at once, with the reader, about USD 1.00,
+on app `feae244`. No code change.
+
 ## Two wording changes from the 12-step replay - intention, 2026-11-30 (haf330)
 
 Owner: "yes apply both". (A) Rejected-cancellation guide: a window the customer gave ("from
