@@ -1,6 +1,7 @@
 # Baseline design for the course rubric (2026-11-30, Moustafa)
 
-Owner: "Yes, design it". Proposal only; nothing built. Rubric need (`course_rubric_2026-11-30.md`):
+Owner: "Yes, design it", then "Yes, build both": **built** in app `22a4e0a`
+(`--baseline manager-first`, `--baseline simple`); not played live yet. Rubric need (`course_rubric_2026-11-30.md`):
 criterion 3 "tests a simpler design on the same cases", criterion 4 "a credible baseline on the
 same tasks, inputs, and metrics" with final cases protected and equal budgets, criterion 5
 "compares the outcome with the baseline and quantifies uncertainty".

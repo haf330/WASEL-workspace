@@ -15,6 +15,9 @@ practice in code: straight to the manager, relay the reply, close on the record)
 chosen with a scorecard switch. The case agent's own instructions and code stay unchanged.
 Offline tests; one check play per baseline only after asking. App base: current main.
 
+Result: app `22a4e0a` (`--baseline manager-first|simple`); 3 new tests, 287 case-agent and
+scorecard tests pass. Not played live yet.
+
 ## Design a baseline for the course rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, design it". Rubric criteria 3, 4 and 5 need a simpler design or current practice

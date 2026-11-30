@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Two course baselines built (2026-11-30, Moustafa)
+
+Owner: "Yes, build both". App `22a4e0a`: `evaluation run --baseline manager-first` (today's
+practice in plain code: record straight to the manager, reply word for word to the driver, close
+on the record; a non-decision goes to staff) and `--baseline simple` (case agent loop, tools and
+limits with `baselines/simple.md`, no reader). `CaseAgentLoop` gained optional `charter` and
+`wake`; the case agent is unchanged. 287 tests pass; not played live. Baselines are now frozen:
+do not tune them on story results.
+
 ## Baseline design proposed (2026-11-30, Moustafa)
 
 `latest/baseline_design_2026-11-30.md`: A, today's practice in plain code (straight to the
