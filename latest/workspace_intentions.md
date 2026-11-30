@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Package grader evidence for the delivery-trigger fix - intention, 2026-11-30 (Moustafa)
+
+Owner: "ok now focus on what's next and push". Starting app `2631763`, workspace `18a712a6`,
+both on `main`. Add an app-local evidence page and link it from the report. Show the tuning
+failure where delivery followed an incomplete manager reply, the change, and the negative and
+positive checks a grader can rerun. Verify links, distinguish saved run summaries from executable
+checks, and record any evidence still needed for submission. Documentation only. No paid calls,
+held-out transcripts, or changes to the other agent's evaluation work. The earlier grader audit
+predates this intention.
+
 ## Fresh held-out stories for evaluation 2 - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok, 10 stories and check with A only". Ten new held-out stories, written by Moustafa (not
