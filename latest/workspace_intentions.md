@@ -14,6 +14,9 @@ played on the same stories and metrics. Write options, fairness rules and cost i
 `latest/baseline_design_2026-11-30.md`; ask the owner the open choices. Planning only, no code,
 no paid calls.
 
+Result: written; two baselines proposed (A today's practice in code, B one-prompt agent), three
+open choices.
+
 ## Score WASEL against the course grading rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "we have the rubric of the project announced today ... this the highest priority right

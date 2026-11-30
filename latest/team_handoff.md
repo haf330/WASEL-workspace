@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Baseline design proposed (2026-11-30, Moustafa)
+
+`latest/baseline_design_2026-11-30.md`: A, today's practice in plain code (straight to the
+manager); B, a one-prompt agent with the same tools and limits. Frozen before a single final
+held-out run. Waiting on the owner. haf330: B touches the case agent's slot, not its code.
+
 ## Course grading rubric read (2026-11-30, Moustafa)
 
 The EECE 503P rubric came out today; owner: highest priority. `latest/course_rubric_2026-11-30.md`:
