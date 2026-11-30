@@ -17,6 +17,10 @@ checks, and record any evidence still needed for submission. Documentation only.
 held-out transcripts, or changes to the other agent's evaluation work. The earlier grader audit
 predates this intention.
 
+Result: app `4d9fa0d`, `docs/evaluation-evidence.md`, linked from the technical report. Verified
+relative links and all three offline checks with an isolated pytest temp directory on Windows.
+The raw tuning run artifacts still need to be supplied for submission.
+
 ## Fresh held-out stories for evaluation 2 - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok, 10 stories and check with A only". Ten new held-out stories, written by Moustafa (not

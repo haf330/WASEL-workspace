@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Grader walkthrough for the delivery-trigger fix (2026-11-30, Moustafa)
+
+App `4d9fa0d` on `main` links `docs/evaluation-evidence.md` from the course report. The walkthrough
+records the tuning failure, the corrected state transition, and three runnable offline checks.
+All three passed with a separate pytest temp directory after the Windows default directory failed
+cleanup. The report now carries the tuning run IDs and outcomes. The raw runs still need to be
+supplied with the submission. No paid evaluation was run.
+
 ## Evaluation protocol recorded (2026-11-30, owner via Moustafa)
 
 `latest/benchmark_dataset.md`, "Evaluation protocol for the course claim"; report section 2 (app
