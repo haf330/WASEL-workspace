@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground: Mark delivered - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, add it" (fault 4 of the chapter 2 play: a driver's "delivered" can never close the
+case, because nobody can record the delivery in the pretend company). Plan: a playground control
+`delivered` that records the company step `Delivered` on one of the grader's own shop orders
+(refused for another shop's order or one already Delivered, Paid or Returned), held by the last
+driver who held it, on its branch, then runs the service's work like the other controls. A
+"Mark delivered" button per open order under "Your shop's orders", and Your move points to it
+while a case waits on the company record. Simulator only; the agent and its rules unchanged.
+Offline tests, then one live check that the case closes (under USD 0.05). App base `46a51e6`.
+
 ## Playground: one clock for chats and case timeline - intention, 2026-11-30 (Moustafa)
 
 Owner: "Fix mixed times" (fault 3 of the chapter 2 play). Cause: the service runs on the shop
