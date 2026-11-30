@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Wording: no "call on the way", no pushing the manager, no driver assignment - intention, 2026-11-30 (haf330)
+
+Owner, after two plays: "i want to get rid of this 'call the customer on the way', that is the
+driver's job and he knows when to do it"; "WASEL kind of pressured the manager"; "this is not
+wasel's job to make sure the driver is assigned to the task next tuesday, that happens on that
+day and the manager/staff assign it". Then: "be careful with the first one ... it might result
+in wasel never asking drivers to call the customer ever again, we just need it to stop urging
+them to call on the way". Plan, wording only: the charter's driver line and one worked example;
+the waiting-for-the-manager guide (take the decision as given, no re-asking; the out-of-date
+line now says update_manager); the after-the-decision guide (driver for a later day is the
+branch's); the reader's plan-matching rule loosened (leaving out or loosely saying a detail is
+fine; adding one is not). Tools, gates and other instructions unchanged. Offline tests, then
+replay the same 11 stories with the reader (about USD 0.35). App base `07a5639`.
+
 ## Draft story: the shop owner offers another number in a No Answer delay - intention, 2026-11-30 (Moustafa)
 
 Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate
