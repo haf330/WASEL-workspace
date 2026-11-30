@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Show the real words when a quote is not found - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, show the words". When the case agent quotes a message that does not contain the
+quote, the refusal will include that message's exact words so the agent can copy them (the stall
+in rejected-cancel-reason-is-shop-guess repeated one paraphrase three times). Refusal text only;
+no change to instructions, reader or other checks. Offline tests. App base `063b0a3`.
+
 ## "Who was asked first" no longer decides a story, and the stalled quote - intention, 2026-11-30 (haf330)
 
 Owner: "idc who is contacted first, if that is the only failure, it should pass", and "let's
