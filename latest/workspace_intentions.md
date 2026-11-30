@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live play of playground chapter 3 - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, play it". One play of "A cancel the company refused" on the local demo with the
+real agent (app `1dafaf2`), first live play of this chapter, about USD 0.02-0.05. Same method as
+chapter 2: play each person the agent writes to, use shop time and Mark delivered as a grader
+would, note faults; no code change during the play. Findings go to the handoff.
+
 ## Playground small fixes: end card count, order numbers, status line - intention, 2026-11-30 (Moustafa)
 
 Owner: "see what is best while running the suite". Three display fixes, no agent change, no
