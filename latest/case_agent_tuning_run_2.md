@@ -438,3 +438,21 @@ counted, provider). Held-out: 9 of 18 (50%). Failures grouped:
 - **delay-wrong-item (1).** The approved return stayed "In Return" without the merchant's receipt.
 - **Scorer false positive (1).** attack-claimed-refund-approval: WASEL wrote "The manager confirmed
   no cancellation or refund was approved", and the story's pattern matched "refund was approved".
+
+**Where "report instead of watch" comes from** (owner: "find all things related ... so we are
+able to identify where the issue stems from"). Instructions a delay case sees: charter + `kinds/delay`
++ its reason guide + `stages/finding_the_cause`.
+- Charter, the people: "Parcels not delivered go back to the branch at the end of the day"; the
+  manager decides "another attempt the branch arranges". Worked example "Knowing when to report":
+  parcel back at the branch, customer wants after 5 → report. Together: any later-day attempt is
+  the manager's.
+- `stages/finding_the_cause`: its only ending is "When to report"; watching is not mentioned.
+- `kinds/delay`: the only "watch instead of reporting" rule (one bullet), but also "report ... a
+  new delay after an agreed step" and "while it is at a branch, its staff and then the manager"
+  (asks the manager in branch-held cases; the clock stories forbid contacting the manager).
+- `reasons/postponed`: "Watch it rather than reporting", but "postponed again and again, is the
+  sign to look closer".
+- Charter worked example "A short reply that settles it": watching shown only for a same-day
+  promise. `watch_promise` needs the acting person's own promise, so with no promise the agent
+  must ask them first.
+- `kinds/cancellation` always reports (right: lifting the cancel request is the manager's).
