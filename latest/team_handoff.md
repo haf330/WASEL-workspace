@@ -7,6 +7,27 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground chapter 3 played live (2026-11-30, Moustafa)
+
+First real-agent play of "A cancel the company refused" (local demo, app `1dafaf2`, case cost
+USD 0.011). The agent wrote to shop owner and driver; I answered as shop owner ("don't cancel,
+reachable after 5 pm on 03 999 000") and driver ("no answer yesterday, can try tomorrow after
+5"); it asked the driver to commit, then sent the manager a clear plan (lift the cancel, retry
+tomorrow after 5); manager "yes"; it told driver and owner; Mark delivered + two +1 day: case
+closed on the Delivered step, chapter Done, end card "6 messages" (correct).
+
+Worked: Your move followed whom the case waits on (owner reply taken quietly, then driver, then
+manager), the new "not waiting for an answer" hint after the closing messages, shop-time stamps
+in chats and the case timeline, Mark delivered closing the case, plain status words.
+
+Faults seen (not fixed): (1) after +1 day the status says "0 timed actions ran" although the
+case check ran and closed the case (the count is order-chat timers only); (2) the "Delivered?
+Press Mark delivered" hint also counts older chapters' open orders; (3) Mark delivered is
+allowed while a cancel request is still open (no "lift cancel" step first).
+Agent (now seen in 2 plays): it dropped the shop owner's other customer number both times (never
+passed to the driver or the report). Also: its first message to the shop owner only asks to
+check details and never mentions the refused cancel.
+
 ## Playground end card, order numbers and status words (2026-11-30, Moustafa)
 
 App `1dafaf2` closes the last fault (6) of the chapter 2 play: test chat state messages carry

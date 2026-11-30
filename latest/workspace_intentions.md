@@ -14,6 +14,9 @@ real agent (app `1dafaf2`), first live play of this chapter, about USD 0.02-0.05
 chapter 2: play each person the agent writes to, use shop time and Mark delivered as a grader
 would, note faults; no code change during the play. Findings go to the handoff.
 
+Result: played once, chapter Done, case USD 0.011. Findings in the handoff entry "Playground
+chapter 3 played live". No code change.
+
 ## Playground small fixes: end card count, order numbers, status line - intention, 2026-11-30 (Moustafa)
 
 Owner: "see what is best while running the suite". Three display fixes, no agent change, no
