@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Inventory the course submission evidence - intention, 2026-11-30 (Moustafa)
+
+Owner: "approve all" for the three grader-preparation tasks. Starting app `8e4b603`, workspace
+`0547fa8a`, both on `main`. Write a workspace checklist mapping required submission materials to
+tracked app files, workspace evidence, and outstanding attachments. Use recorded owners where
+available and identify unassigned decisions. Work from published artifacts and aggregate notes.
+No app edits, evaluation runs, held-out conversations, or external sharing.
+
 ## Verify recovery from a mid-wake company read failure - intention, 2026-11-30 (Moustafa)
 
 Owner: "approve all" for the three proposed grader-preparation tasks. Starting app `8e4b603`,
