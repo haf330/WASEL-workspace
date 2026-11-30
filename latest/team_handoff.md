@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Second-number story approved for tuning (2026-11-30, Moustafa)
+
+Owner: "Yes, for tuning". `delay-merchant-offers-second-number` moved to the app's stories (app
+`9495376`); 55 approved, 18 held out. 97 tests pass.
+
 ## watch_then_close no longer needs a watch (2026-11-30, Moustafa)
 
 Owner: "Yes, relax it". The ending passes when the case closes on a company step with no report,

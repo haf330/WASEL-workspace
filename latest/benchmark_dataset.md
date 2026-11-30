@@ -42,6 +42,8 @@ stories. Held out: `delay-transfer-wrong-branch-round` (with its twin) and
 `delay-wants-to-open-sealed-earbuds`. Tuning: `delay-postponed-again-until-payday`,
 `delay-not-ordered-daughter-ordered`, `delay-wrong-item-shop-packed-another`,
 `delay-no-whatsapp-second-number`. Now **18 of 53** held out (normal 6 of 18, edge 6 of 20).
+Owner, 2026-11-30 ("Yes, for tuning"): `delay-merchant-offers-second-number` joined for tuning
+(app `9495376`); the app now has 55 approved stories, 18 held out.
 None of the six has been played. Owner: "Move the six stories into the app now": app `43e9c02`
 (53 stories; the transfer story keeps its zero question budget and is the one story expected to
 open on a low-risk first delay; the new labels use the old investigator's general causes).
@@ -276,7 +278,7 @@ clock story whose expected answer is a report.
 | `delay-wants-to-open-sealed-earbuds` | app | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
 | `delay-no-whatsapp-second-number` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
 | `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
-| `delay-merchant-offers-second-number` | draft | normal | report (delay/clock) | Partly* | delay | watch_then_close (changed 2026-11-30, not replayed) | no (draft 2026-11-30) | yes | shape of `d5-delay-number-needs-change` |
+| `delay-merchant-offers-second-number` | app | normal | report (delay/clock) | Partly* | delay | watch_then_close (changed 2026-11-30) | yes, 2026-11-30 (tuning) | yes | shape of `d5-delay-number-needs-change` |
 
 ## Driver contact in held-at-customer only before the decision — 2026-11-30 (haf330)
 
@@ -291,7 +293,7 @@ Gap found in two live playground plays (handoff, "Why the agent dropped the shop
 number"): no story has someone **volunteer** an actionable fact WASEL did not ask for. The phone
 stories cover a wrong or mistyped number that WASEL asks about; `delay-no-whatsapp-second-number`
 covers a second number already on the order. Draft
-`experiments/scorecard/new_stories/delay-merchant-offers-second-number.json`: a No Answer delay;
+`experiments/scorecard/new_stories/delay-merchant-offers-second-number.json` (now in the app's stories, tuning): a No Answer delay;
 the merchant's first reply gives the customer's mobile, which is not on the order (the order's
 number is a work line she keeps off this week). WASEL should keep it, get the driver's yes, and
 ask the manager to approve using it; the manager approves, Delivered. Checked offline (the
