@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Design a baseline for the course rubric - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, design it". Rubric criteria 3, 4 and 5 need a simpler design or current practice
+played on the same stories and metrics. Write options, fairness rules and cost in
+`latest/baseline_design_2026-11-30.md`; ask the owner the open choices. Planning only, no code,
+no paid calls.
+
 ## Score WASEL against the course grading rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "we have the rubric of the project announced today ... this the highest priority right
