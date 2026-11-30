@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground small fixes: end card count, order numbers, status line - intention, 2026-11-30 (Moustafa)
+
+Owner: "see what is best while running the suite". Three display fixes, no agent change, no
+paid call. (1) The end card counted every agent message since the chapter began, including the
+order chat; chat messages now say which case they belong to (from the message reference) and a
+case chapter counts only its case's messages. (2) Chats show `#000001` instead of the long
+`SIM-…-000001`, as the rest of the page already does (display only). (3) The status line after
+Handle now / +1 hour / +1 day says "Handled N waiting bursts and ran background work"; plainer
+words. App base `4bd6595`.
+
 ## Playground manager reply ideas fit the report - intention, 2026-11-30 (Moustafa)
 
 Owner: "is there something you can do while it is running?" (full suite on `5a4c720`). Fault 5
