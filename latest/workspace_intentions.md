@@ -13,6 +13,8 @@ Owner: "Yes, replay them". `d5-delay-number-needs-change` and the draft
 `delay-merchant-offers-second-number`, once each, case agent with the reader, app `2df5c58`,
 about USD 0.03. No code change.
 
+Result: d5 passes on the second play; the draft behaves right but fails `ending` (no watch). Total USD 0.040. App `7bd4724` (script trigger). Details in the handoff.
+
 ## Split the phone and address rules - intention, 2026-11-30 (Moustafa)
 
 Owner: "yes, split both rules that way". Case agent: a number the merchant gives for the

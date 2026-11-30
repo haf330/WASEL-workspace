@@ -52,10 +52,10 @@
   "closed_on": "Delivered",
   "script": [
    {
-    "when": "watching",
+    "when": "used:other_number",
     "do": [
      {
-      "wait_hours": 1
+      "wait_hours": 0.5
      },
      {
       "step": {

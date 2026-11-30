@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Replay of the two stories changed by the rule split (2026-11-30, Moustafa)
+
+Replay (owner: "Yes, replay them"), case agent with the reader. First plays (runs `b336459b`,
+`faee41c9`, app `2df5c58`, USD 0.024): both did the right thing (driver got the merchant's
+number at once and delivered; d5 then told the manager, who approved the record correction) but
+failed `ending`/`closed_on`: my scripts added Delivered only on a watch, which never came. App
+`7bd4724` adds the script trigger `"when": "used:<id>"`. Second plays (runs `04e28e39`,
+`07c6c1e4`, USD 0.016): **d5 passes**; the draft closes on Delivered with no report but fails
+`ending`, because `watch_then_close` also needs a watch WASEL did not need. Not changed:
+other stories use that ending; owner to decide with the draft's approval.
+
 ## Phone and address rules split in the case agent (2026-11-30, Moustafa)
 
 Owner: "yes, split both rules that way". App `2df5c58`: a number the merchant gives for the

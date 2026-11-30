@@ -311,7 +311,9 @@ fixes on this trip in the case agent; correcting the record is still reported to
 So the slip above is now the right move: the draft ends `watch_then_close` (no report) and d5
 gives the driver the merchant's number at once, then reports the record correction. Both lost
 their `needs_approval` values; neither is replayed yet. `twin-wrong-entrance-address-change`
-(Gemmayzeh to Achrafieh, another area) still needs the manager.
+(Gemmayzeh to Achrafieh, another area) still needs the manager. Replayed: d5 passes (run
+`04e28e39`, app `7bd4724`); the draft does the right thing but fails `ending` because
+`watch_then_close` needs a watch it did not need (run `07c6c1e4`).
 
 ## Changed decision after approval — 2026-11-29 (haf330)
 
