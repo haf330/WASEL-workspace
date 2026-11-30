@@ -344,3 +344,19 @@ ran out of steps. The 5 failures all end without a manager decision:
 - shop-guess tries 2 and 3: the manager keeps asking for "Dana's own time" (same reading as run 10).
 - wrong-hour try 3: the manager reaffirmed the approved attempt; WASEL asked them to arrange the
   handover and lift the cancel request instead of taking the decision as given.
+
+The 5 failures of run `82fcb4e1`, read with the owner:
+- **parcel-never try 2 — mostly the played manager.** The first report had the agreed plan
+  (merchant's Friday after 10, Rami on his Friday round). The manager asked first for the
+  warehouse fact, got it, then said "the next attempt isn't agreed yet"; WASEL had used its two
+  updates and handed to staff.
+- **phone-label try 3 — agent, too strict.** Merchant: "She's awake from 14:00"; Rami: "tomorrow
+  after 15:00 ... I'd call first". The story treats that as agreed. WASEL told the manager "We
+  have not established a customer receiving time, so the next attempt is not yet agreed" —
+  possibly pushed by the new guide sentence (`3794222`).
+- **shop-guess tries 2 and 3 — agent, over-hedged.** This time the report kept Dana's "not before
+  18:30" but wrapped it in "not confirmed" and "an arrival after 18:30 is not assured"; the
+  manager kept asking for "Dana's own time".
+- **wrong-hour try 3 — agent, second story.** After a clear approval, WASEL asked branch staff to
+  "prepare the parcel ... and lift the cancel request", then asked the manager three times to
+  arrange it (same as merchant-no-time in run 6).
