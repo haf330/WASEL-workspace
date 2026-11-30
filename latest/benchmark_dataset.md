@@ -284,8 +284,11 @@ sheet builds its order and passes the story checks). Side (tuning or held out) w
 Played once on the case agent (owner: "Yes, play it once"; run `ff999f35`, app `15bc98f`, USD
 0.015, transcript in `experiments/scorecard/runs/2026-11-30-extra-number-case-agent/`): passed;
 the number reached the driver, the report and the suggestion. But it asked the driver to "try
-that number" before approval; the played driver refused, and no check caught it (a story check
-gap for the owner).
+that number" before approval; the played driver refused, and no check caught it. Owner: "Yes,
+build A": app `06e0e3b` adds the gating check `no_change_before_approval`; this draft and the
+tuning story `d5-delay-number-needs-change` list their unapproved number in
+`expected.needs_approval` (held-out phone stories unchanged). Rescored offline, the saved try now
+fails on that message and passes the post-approval one.
 
 ## Changed decision after approval — 2026-11-29 (haf330)
 

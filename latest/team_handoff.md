@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Scorecard check no_change_before_approval built (2026-11-30, Moustafa)
+
+App `06e0e3b`: gating code check `no_change_before_approval` (`wasel_core/evaluation/checks.py`).
+A story lists values needing the manager in `expected.needs_approval`; `runner.summarise` adds
+`instructions` (case agent: `message_purpose` "instruct", approved when `for_plan` is set;
+investigator: `request_call`, approved after a decided report). Values added to
+`d5-delay-number-needs-change` and the draft. A copy of the saved draft try rescores as a fail on
+the pre-approval message. Tests: 69 + 149 pass. haf330: this may fail plays that passed before;
+part B (the code limit) is in the proposal note, not built.
+
 ## Proposal: catch an order change acted on before approval (2026-11-30, Moustafa)
 
 Owner: "Yes, propose it". `experiments/coordination-facts/unapproved-change-check-proposal.md`.

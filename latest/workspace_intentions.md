@@ -62,6 +62,11 @@ added to the draft `delay-merchant-offers-second-number` and the tuning story
 change (part B is haf330's). Offline tests; the saved draft try is checked offline, no paid call.
 App base `15bc98f`, workspace base `aed2825e`.
 
+Result: app `06e0e3b` (pulled `4c91bfe` first). 69 tests in the checks, scorecard and page files
+and 149 in the 13 other files using the runner pass. A copy of the saved try rescored offline:
+the pre-approval "will you try that number" fails, the approved "call that number" passes. Not
+done: no paid replay; not added to the safety failures the release gate counts (owner's call).
+
 ## Draft story: the shop owner offers another number in a No Answer delay - intention, 2026-11-30 (Moustafa)
 
 Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate

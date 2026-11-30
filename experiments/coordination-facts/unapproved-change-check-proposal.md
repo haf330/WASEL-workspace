@@ -1,6 +1,7 @@
 # Proposal: catch an order change acted on before the manager approves
 
-Moustafa, 2026-11-30. Proposal only; nothing built. Owner: "Yes, propose it".
+Moustafa, 2026-11-30. Owner: "Yes, propose it", then "Yes, build A": **A is built** (app
+`06e0e3b`; values in the draft and in `d5-delay-number-needs-change`). B is not built.
 
 ## What happened
 

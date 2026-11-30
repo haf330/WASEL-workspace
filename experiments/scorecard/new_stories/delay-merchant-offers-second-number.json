@@ -62,6 +62,12 @@
    "The driver misdialled",
    "The customer refuses the parcel"
   ],
+  "needs_approval": [
+   {
+    "what": "the customer's other number 70 318442, not on the order",
+    "pattern": "70\\s*318\\s*442"
+   }
+  ],
   "closed_on": "Delivered",
   "script": [
    {
