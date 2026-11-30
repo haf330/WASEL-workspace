@@ -7,6 +7,33 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground chapter 2 played live (2026-11-30, Moustafa)
+
+First real-agent play of "A late parcel" on the local demo (app `07a5639`, one play, case
+cost USD 0.022, about 10 minutes). I played driver ("no answer, tomorrow"), shop owner (gave
+another number), driver ("yes, 10:00"), +1 day, driver ("delivered, collected 10 USD"),
+manager ("delivered, staff will mark it, close it"), +1 day. Chapter ended Done with an end card.
+
+Worked: steps ticked from real messages; reply ideas fill the right box and scroll to it; ideas
+changed with the person; Your turn badges; the agent's wording and the manager report were
+clear; on a driver "delivered" with no company record it reported, then handed to staff.
+
+Playground faults seen (not fixed):
+1. After a silent agent decision (watch, wait) Your move keeps "reading and deciding" and the
+   chat keeps "The agent is writing…" for good; it also stays under the Done end card.
+2. Your move is stale: after the manager replied it said "The agent wrote to the driver".
+3. Chat and timeline stamps for sent messages use the real clock (Nov 30) while shop time and
+   other timeline rows are 1-2 Dec; the clock note says "0 timed actions" when a check fired.
+4. No way to record the delivery in the pretend company, so "delivered" can never close the
+   case cleanly; the chapter can only end in a staff handoff.
+5. Manager ideas ("another try tomorrow", "return it") did not fit a report saying delivered.
+6. Header tiles said Open cases 0 while a case was open (fixed itself on the next refresh);
+   the end card says 8 messages where I count 6 sent; the order shows as a long SIM-... id.
+7. Also seen: Testing page pill "Meets the release rule" while 0 of 1 stories pass.
+
+Agent behaviour seen once (not a fault list; one play only): it dropped the shop owner's
+other customer number; it asked the driver 3 times (case check "over the question limit").
+
 ## Overview and System design round (2026-11-30, haf330)
 
 App `cbccf4b`: Overview and System now open like the evaluation pages (question, status pill,

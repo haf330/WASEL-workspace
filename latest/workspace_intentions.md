@@ -16,6 +16,9 @@ Expected cost about USD 0.01-0.05. No code change; findings go to the handoff. A
 before play: the Testing page pill says "Meets the release rule" while 0 of 1 stories pass.
 App base `07a5639`, workspace base `f8c1d1ba`.
 
+Result: played once, chapter ended Done; case cost USD 0.022. Findings in the handoff entry
+"Playground chapter 2 played live". No code change.
+
 ## One merchant contact per case, and a replay - intention, 2026-11-30 (haf330)
 
 Owner, after reading two plays: "the agent is thinking and reasoning and speaking really goood
