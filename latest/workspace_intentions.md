@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground: show when the agent is done and whose turn it really is - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, fix those" (faults 1 and 2 of the chapter 2 play). (1) The page clears "reading
+and deciding" / "The agent is writing…" only on a new agent message or after 90 s, so a silent
+decision looks stuck. Plan: `/test-chat/state` for a shop reports whether the agent still has
+work for it (a running turn or wake, a held message from the shop's people, a due wake on the
+shop's cases); the page clears the waiting state once the server says idle. (2) Your move says
+"reply" after any last agent message, even "thanks, staff will mark it". Correction to my play
+note: it was not stale; the agent had written to the driver. Plan: the state lists whom the
+agent is waiting on in the shop's open cases (the case page's own "waiting" logic); Your move
+asks for a reply only from them. Page and playground code only, no agent change. Offline
+tests, browser check, then one short live check (under USD 0.05). App base `07a5639`.
+
 ## Live play of playground chapter 2 - intention, 2026-11-30 (Moustafa)
 
 Owner: "Play chapter 2 live". One play of the playground's "A late parcel" chapter on the local
