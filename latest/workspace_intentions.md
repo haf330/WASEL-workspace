@@ -30,6 +30,13 @@ Result: run `71e82376`, 12 of 36 pass, about USD 0.30. Three groups (reader stop
 waits with no time on silent people; saying a person wrote what the record says) in
 `case_agent_tuning_run_2.md`. No change made; waiting for the owner.
 
+## Overview and System design round - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, do those" (Overview and System after the evaluation pages, app `e945e0b`). Design
+only; every number and control keeps its meaning and staff/grader rules stay. Plan: bring the
+shared header (question, status pill, "How to read this") and plain tiles to Overview and System,
+cut long lead text, check in the dashboard preview at desktop and phone width.
+
 ## Evaluation dashboards design round - intention, 2026-11-30 (haf330)
 
 Owner: "start with those": Testing, Production agent and Service health, plus the Weekly report
