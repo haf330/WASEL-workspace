@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## What "settle a next attempt" means - intention, 2026-11-30 (haf330)
+
+Owner: "apply, but we have to see the other failures before any new run". One sentence in the
+rejected-cancellation guide: settling a next attempt means a time the customer can receive it
+and a driver who can go then; don't ask whether she still wants it or whether someone agrees to
+the branch arranging it. Seen in 6 plays of 3 stories (run `18dbd680`). Offline tests only; no
+run until the other failures are read with the owner.
+
 ## Rerun of the three-try replay at 11 at once - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, rerun at 11". The same 33 plays (11 stories, 3 tries) on app `7534fd9`, 11 at once,
