@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fresh held-out stories for evaluation 2 - intention, 2026-11-30 (Moustafa)
+
+Owner: "ok, 10 stories and check with A only". Ten new held-out stories, written by Moustafa (not
+tuning), each approved by the owner, same skills and kind mix as the 18 held-out but different
+situations, grounded in the September export. Kept in `experiments/scorecard/fresh_held_out/`
+(not the app's stories folder, so they never enter `--stories tuning`) until evaluation 2. Each
+checked by one baseline A play only (no agent model; about USD 0.001 each). haf330 does not read
+them; the case agent does not play them before evaluation 2. First step: show the dataset table
+and propose ten outlines.
+
 ## Baselines on the held-out stories (evaluation 1) - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, play them". Baselines A (`manager-first`) and B (`simple`) once each on the 18
