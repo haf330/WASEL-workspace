@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground end card, order numbers and status words (2026-11-30, Moustafa)
+
+App `1dafaf2` closes the last fault (6) of the chapter 2 play: test chat state messages carry
+`message_reference` and, in a playground shop, `case`; a chapter that ended in a case counts only
+that case's messages. Chats show `#000001`. Shop controls say "The agent took N waiting messages
+and did its due work" / "Shop time moved N h". No paid call. All seven chapter 2 faults are now
+addressed; chapter 3 and the eight situations are still unplayed live.
+
 ## Playground manager ideas fit a delivered report (2026-11-30, Moustafa)
 
 App `4bd6595` fixes fault 5 below: manager ideas in the late and cancel chapters add "I checked,

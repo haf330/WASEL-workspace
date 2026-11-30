@@ -17,6 +17,11 @@ case chapter counts only its case's messages. (2) Chats show `#000001` instead o
 Handle now / +1 hour / +1 day says "Handled N waiting bursts and ran background work"; plainer
 words. App base `4bd6595`.
 
+Result: app `1dafaf2`. 31 tests in the playground and test chat files and 185 in the 12 files
+reading the sent list pass. Browser: the chapter 2 replay's end card now says 1 message to the
+driver (was 7, counting the owner's order chat); no `SIM-` numbers left in chats; Handle now
+says "The agent took 0 waiting messages and did its due work." No paid call.
+
 ## Playground manager reply ideas fit the report - intention, 2026-11-30 (Moustafa)
 
 Owner: "is there something you can do while it is running?" (full suite on `5a4c720`). Fault 5
