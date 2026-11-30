@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft the course demo run of show - intention, 2026-11-30 (Moustafa)
+
+Owner: "approve all" for the three grader-preparation tasks. Starting app `8e4b603`, workspace
+`959d0c41`, both on `main`. Draft a workspace-only presenter script for one invented delivery case,
+with role changes, the manager's authority, the final company record, and a recorded fallback.
+Verify the controls against the app and the fallback against a saved non-held-out example. No
+app edits, paid rehearsal, or changes to the evaluation.
+
 ## Inventory the course submission evidence - intention, 2026-11-30 (Moustafa)
 
 Owner: "approve all" for the three grader-preparation tasks. Starting app `8e4b603`, workspace
