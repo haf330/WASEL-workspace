@@ -50,6 +50,18 @@ replay the same 11 stories with the reader (about USD 0.35). App base `07a5639`.
 Result: app `15bc98f`; replay run `f52b0837`, 3 of 11 pass; 3 more fail only on the order of
 two same-turn messages. Findings in `case_agent_tuning_run_2.md`.
 
+## Scorecard check: no order change acted on before approval - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, build A" (`experiments/coordination-facts/unapproved-change-check-proposal.md`).
+A gating code check `no_change_before_approval`: a story lists values that need the manager
+(`expected.needs_approval`); the try summary records each message's own label (instruction or
+not) and whether it went before the manager's approval; the check fails on an instruction sent
+before approval that contains a listed value; stories without the field are unaffected. Values
+added to the draft `delay-merchant-offers-second-number` and the tuning story
+`d5-delay-number-needs-change` (not the held-out phone stories). Scorecard code only, no agent
+change (part B is haf330's). Offline tests; the saved draft try is checked offline, no paid call.
+App base `15bc98f`, workspace base `aed2825e`.
+
 ## Draft story: the shop owner offers another number in a No Answer delay - intention, 2026-11-30 (Moustafa)
 
 Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate
