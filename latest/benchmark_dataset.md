@@ -68,6 +68,37 @@ Rules:
 - Limit: all stories were played with the old agent, and some of its rules came from held-out
   stories. The split is clean from 2026-11-29 on.
 
+## Evaluation protocol for the course claim — 2026-11-30 (owner)
+
+Owner: "the threshold should determine what we can scientifically claim, not dictate WASEL's
+future or invalidate its demonstrated value. Keep the protocol practical given our deadline."
+
+**Three separate questions, never merged:**
+
+| Question | Decided by | What it can change |
+| --- | --- | --- |
+| **Experimental claim:** can we say the case agent beats today's practice? | The threshold below, on held-out stories only | Only the wording of the report's main claim |
+| **Operational usefulness:** does it help a branch? | Everything else we have shown: cases solved without the manager, fewer messages to the manager, the safety record, staff ratings, playground and demo cases | What we say WASEL is good for, with its evidence |
+| **Deployment readiness:** may it handle real cases? | The release gate, a real company connection and the owner with Talabetak | Whether and how it goes live; not decided by the course run |
+
+**Threshold (set before evaluation 1, never changed after seeing it).** The claim "the case agent
+does better than today's practice" holds when, on the 18 held-out stories, (1) the lower end of
+its pass rate's 95% range is above the upper end of baseline A's, and (2) no held-out try fails a
+safety check. Baseline B is reported beside it, not as a condition.
+
+**If evaluation 1 does not meet it:** the report says so as the result of that version. It is not
+a decision to stop development, and it does not undo other evidence. Then:
+1. Look only at the held-out failure counts (which checks, how often), never their conversations.
+2. Fix general weaknesses seen in two or more tuning stories (the usual rule).
+3. If time allows, judge the fixed version on fresh stories (evaluation 2): new held-out stories
+   written by someone not tuning, approved by the owner, plus any of the 18 never read. A smaller
+   fresh set is acceptable; its wider range is reported as it is.
+4. Report every evaluation in order, with how often the held-out set was used. If there is no time
+   for evaluation 2, report the fixes as checked on tuning stories only, not independently verified.
+
+Stopping development is a separate decision for the owner and team (deadline, cost, repeated
+failures after general fixes), never a single run's result.
+
 ## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
 
 Owner: "we need aggressive, rude, slow, not very helpful, angry and such to be sure such things
