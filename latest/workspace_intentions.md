@@ -60,8 +60,8 @@ questions: war-related access (the export's own label) and a duplicate order, in
 pass and a currency switch (both unsupported by the data).
 
 Result: ten drafts in `experiments/scorecard/fresh_held_out/`, validated offline and checked by
-baseline A (runs `1f4ba427`, `54615e9e`; USD 0.002): all play end to end, A passes none. Waiting
-for the owner's approval of the written stories.
+baseline A (runs `1f4ba427`, `54615e9e`; USD 0.002): all play end to end, A passes none. Approved by the
+owner ("Approve all 10").
 
 ## Baselines on the held-out stories (evaluation 1) - intention, 2026-11-30 (Moustafa)
 

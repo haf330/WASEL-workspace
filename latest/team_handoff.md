@@ -24,7 +24,8 @@ supplied with the submission. No paid evaluation was run.
 
 ## Fresh held-out stories drafted (2026-11-30, Moustafa)
 
-Ten stories for evaluation 2 in `experiments/scorecard/fresh_held_out/` (drafts; table in
+Ten stories for evaluation 2 in `experiments/scorecard/fresh_held_out/` (owner-approved, "Approve all
+10"; table in
 `benchmark_dataset.md`). **haf330: do not read them or play them on the case agent**; they are
 outside the app so `--stories tuning` never picks them up. Checked by baseline A only.
 

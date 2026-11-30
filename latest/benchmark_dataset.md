@@ -133,7 +133,7 @@ read them. Same kind mix as the 18 held out; each fills a gap:
 
 Checked by baseline A only (runs `1f4ba427` and, after two fixes, `54615e9e`): every story plays end to end; A
 passes none. Story 4's delivery now fires in every phase; story 9's manager answer was tightened.
-Status: drafts (`approved: false`) until the owner approves the written stories.
+Status: **approved** (owner, 2026-11-30: "Approve all 10"); not yet played on the case agent.
 
 ## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
 
