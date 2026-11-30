@@ -28,6 +28,11 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Raise the wake step limit to 12 - intention, 2026-11-30 (haf330)
+
+Owner: "ok raise to 12". `MAX_STEPS` in `case_agent/wake.py` from 8 to 12 model turns per wake
+(6 of 8 failures in run `17f77299` ran out of steps). Offline tests; no run.
+
 ## Three-try replay after the fixes - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, run 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader, about
