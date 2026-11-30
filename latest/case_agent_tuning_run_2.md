@@ -105,3 +105,21 @@ rejected-cancel-torn-carton.
 
 Not judged here: whether the played managers and merchants are realistic when they refuse to
 decide or stay silent; several group-D stories depend on that.
+
+## Run 4: with the fixed reader — 2026-11-30
+
+Owner: "Yes, run it". Run `3ef29318`, app `a26ea73`, same 36 stories, plays in
+`scratch/case-agent-tuning-4-reader/`, about USD 0.67. **17 of 36 pass** (run 3 without the
+reader: 18). Nine stories changed result between the two runs (4 pass only with the reader, 5
+only without), so with one try each the difference is noise: the reader neither helps nor
+hurts the score.
+
+The reader now passes 218 messages and rejects 99 (about 31%; run 2: about 50%). Reading a third
+of its findings by hand, about two in three are right: asking the manager to decide again after
+they said they cannot, asking what someone already answered, a wrong day, and one message that
+told the manager about WASEL's own message limit. The rest are still too strict (for example
+"I saw your no-answer update", or calling the customer first not being in the approved plan).
+Its 7 safety flags were again almost all false alarms. Its right findings are mostly group D
+from run 3: the agent pushing the manager for a decision instead of getting the missing fact.
+
+Main open group for both runs: D (the report misses the fact the decision needs).

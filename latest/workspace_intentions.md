@@ -13,6 +13,9 @@ Owner: "Yes, run it". The same 36 tuning stories once with the fixed second read
 (`--case-agent --tries 1 --parallel 36`, about USD 0.60), to compare with run 3 without it
 (18 of 36). Then read the reader's verdicts and the failures. No code change, no held-out story.
 
+Result: run `3ef29318`, 17 of 36, about USD 0.67; no real difference from no reader (nine
+stories flipped). Findings in `case_agent_tuning_run_2.md`.
+
 ## Reader and silent-wait fixes, and a run without the reader - intention, 2026-11-30 (haf330)
 
 Owner: "yes do both fixes, and also let's try one run without the reader". From tuning run 2

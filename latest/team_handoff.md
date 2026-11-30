@@ -22,6 +22,14 @@ full, target line, status word with icon); rings, dials and Health's lamp are go
 unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
 Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
 
+## Tuning run 4 with the fixed reader (2026-11-30, haf330)
+
+Run `3ef29318` (app `a26ea73`, about USD 0.67): **17 of 36** with the fixed reader against 18
+without it; nine stories flipped between the runs, so no real difference. The reader now
+rejects about 31% of messages (was about 50%), about two in three of them rightly; safety flags
+are still mostly false alarms. Group D (report misses the fact the manager needs) is the main
+open problem. Details in `latest/case_agent_tuning_run_2.md`.
+
 ## Reader fixes and a run without the reader (2026-11-30, haf330)
 
 App `d05a551`: the second reader sees the agent's grounds and never hands cases to staff; reply
