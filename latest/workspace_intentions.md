@@ -179,6 +179,14 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Watch an agreed step instead of reporting - intention, 2026-11-30 (haf330)
+
+Owner: "ok work with the rule as if it is real" (a later attempt the driver who keeps the parcel
+agrees needs no manager; unverified with Talabetak, question 12 / T009). Five wording changes:
+charter people line and a "Knowing when to watch" example; "When to watch instead" in
+`finding_the_cause`; `kinds/delay` asks the manager only if branch staff cannot say; `reasons/postponed`
+watches a new agreed attempt after looking closer. Offline tests; no run without the owner's OK.
+
 ## All tuning stories once after the fixes - intention, 2026-11-30 (haf330)
 
 Owner: "yes run all 37 tuning stories once". Every tuning story (`--stories tuning`), one try, 11
