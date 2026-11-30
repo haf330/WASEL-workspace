@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Failure Matrix for the course rubric - intention, 2026-11-30 (Moustafa)
+
+Owner: "while it runs, start the Failure Matrix". Rubric criterion 9. Write
+`WASEL/docs/failure-matrix.md` from existing evidence (failure stories, tests, real incidents):
+each failure with trigger, expected and actual behaviour, retry or fallback, what the user sees,
+side effects prevented, and the evidence. Documentation only, no paid calls.
+
 ## Baseline A on the tuning stories - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok run A on the tuning stories". `--baseline manager-first` on the 37 tuning stories (55
