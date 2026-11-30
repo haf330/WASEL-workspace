@@ -12,6 +12,9 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "replay the 11 stories". The same 11 tuning stories once with the reader (about USD 0.30),
 to see the quote refusal change and the scorecard without first_asked. No code change.
 
+Result: run `141506cd`, 5 of 11, about USD 0.34; no quote refused; new finding on people's
+names in `case_agent_tuning_run_2.md`.
+
 ## Show the real words when a quote is not found - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, show the words". When the case agent quotes a message that does not contain the

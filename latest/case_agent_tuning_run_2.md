@@ -176,3 +176,19 @@ shows that message's exact words so the agent can copy them.
 
 Owner: "Yes, show the words". App `4c91bfe`: a quote refusal now includes the message's exact words
 (offline tests only; not yet played).
+
+## Replay after the quote change — 2026-11-30
+
+Owner: "replay the 11 stories". Run `141506cd`, app `4c91bfe`, about USD 0.34: **5 of 11 pass**
+(previous replay rescored without first_asked: 6). No quote was refused this time, so the
+change was not exercised. Three wakes ran out of steps, each the wake right after the manager's
+decision, which has the most to do (record the decision, read the order, tell the driver, the
+merchant, set the check, write the note); one reader rejection or refusal there uses the last
+step.
+
+New finding: the agent and the reader see people only as "driver (synthetic:driver-41)", while
+the company record names the holder ("Hassan Zein"). When the manager wrote "send it with
+Hassan", the reader rejected the message to the driver ("nothing shown establishes that this
+driver is Hassan"), and the agent then asked the driver "Are you Hassan Zein?" and asked branch
+staff to arrange the attempt. Proposed (not decided): show the driver under the record's name
+when their contact is the holder's contact.
