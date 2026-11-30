@@ -456,3 +456,9 @@ able to identify where the issue stems from"). Instructions a delay case sees: c
   promise. `watch_promise` needs the acting person's own promise, so with no promise the agent
   must ask them first.
 - `kinds/cancellation` always reports (right: lifting the cancel request is the manager's).
+
+**Owner decision, 2026-11-30:** a later-day attempt that the driver who still has the parcel
+agrees (with the customer, directly or through the merchant) is the driver's own: it does not
+need the Branch Manager ("Driver's own: no"). Asked as: same driver keeps the parcel and nothing
+on the order changes. The manager still decides when the branch must send the parcel out again
+with someone, or anything on the order changes. Wording to follow, shown to the owner first.
