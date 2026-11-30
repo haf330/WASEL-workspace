@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## "Who was asked first" no longer decides a story, and the stalled quote - intention, 2026-11-30 (haf330)
+
+Owner: "idc who is contacted first, if that is the only failure, it should pass", and "let's
+inspect this failure" (rejected-cancel-reason-is-shop-guess stalled after three watch_promise
+quotes were not found). Plan: the scorecard's `first_asked` check is still shown but no longer
+decides pass or fail; the benchmark notes record the decision. Then read the stalled play and
+show the owner what was quoted and why it was refused, before any change to the agent. App
+base `15bc98f`.
+
 ## Wording: no "call on the way", no pushing the manager, no driver assignment - intention, 2026-11-30 (haf330)
 
 Owner, after two plays: "i want to get rid of this 'call the customer on the way', that is the
