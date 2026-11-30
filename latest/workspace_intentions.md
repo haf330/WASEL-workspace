@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Build the two baselines - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, build both" (`baseline_design_2026-11-30.md`). In the app: baseline A (today's
+practice in code: straight to the manager, relay the reply, close on the record) and baseline B
+(one-page instructions, same model, tools and limits, no reader), both in the case agent's slot,
+chosen with a scorecard switch. The case agent's own instructions and code stay unchanged.
+Offline tests; one check play per baseline only after asking. App base: current main.
+
 ## Design a baseline for the course rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, design it". Rubric criteria 3, 4 and 5 need a simpler design or current practice
