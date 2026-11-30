@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix lint errors and broken links - intention, 2026-11-30 (Moustafa)
+
+Moustafa: "fix the lint errors and broken links". Starting app `167cf83`, workspace `eeb9bac4`.
+App: `ruff format` the three unformatted files and wrap the two over-long lines so CI's ruff
+steps pass; no behaviour change. Workspace: repoint the 14 broken relative links in `latest/`
+(13 story files now in the app's stories folder, one deleted test). Check with ruff and the
+affected tests.
+
 ## Package a success and a failure trace for the course - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "Yes, package traces". Starting app `167cf83`, workspace `0fa1172c`, both on `main`.
