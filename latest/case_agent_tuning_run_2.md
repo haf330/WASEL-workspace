@@ -406,7 +406,7 @@ under the old scripts it would have delivered; now it does not, as intended.
 ## Held-out check after the tuning fixes (run `f54da6d7`) — 2026-11-30
 
 Owner: "Yes, run them". The 18 held-out stories once, app `7fe5d70`, 9 at once, USD 0.36.
-**9 of 18 pass** (after the scorer fix below, app `1ce7f75`; the run printed 8 of 17 counted).
+**9 of 18 pass** (after the scorer fix below, app `af4d988`; the run printed 8 of 17 counted).
 For comparison, the tuning set's last run: 31 of 33. Failure kinds only (no fix is written from
 these plays):
 - Ended with staff because the manager wanted an agreed attempt or a fact nobody had (3:

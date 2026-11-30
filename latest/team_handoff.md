@@ -144,7 +144,7 @@ safety failure. No code change.
 
 Run `f54da6d7` (app `7fe5d70`, USD 0.36), 18 held-out stories once. A large gap from tuning: the
 fixes partly fit the tuning stories. Failure kinds in `case_agent_tuning_run_2.md`; no fixes from
-them. App `1ce7f75`: a live try whose agent made no model call is no longer voided.
+them. App `af4d988`: a live try whose agent made no model call is no longer voided.
 
 ## Replay with the new manager limit: 31/33; complete-decision delivery works (2026-11-30, haf330)
 
