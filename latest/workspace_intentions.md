@@ -14,6 +14,10 @@ Moustafa: "Demo rehearsal". Starting app `3daa7d4`, workspace `3045bf9a`, both o
 chapter, about USD 0.01, standing approval). Record what matched the script, what diverged and
 the cost; fix only the workspace script. No app edits or evaluation runs.
 
+Result: played once on `3daa7d4`; all four parts worked, case closed on Delivered, chapter Done,
+USD 0.0103. Script updated for Start fresh's second click and leftover orders, the timeline not
+showing the failed attempt, and two +1 day before closure.
+
 ## Draft the course demo run of show - intention, 2026-11-30 (Moustafa)
 
 Owner: "approve all" for the three grader-preparation tasks. Starting app `8e4b603`, workspace

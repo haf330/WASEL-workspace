@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Course demo rehearsed live (2026-11-30, Moustafa)
+
+The [run of show](course-demo-run-of-show.md) played end to end on app `3daa7d4` with the points
+investigator (USD 0.0103, about five minutes): report with one suggestion, manager approval
+relayed, closed on Delivered after two +1 day. Script fixed for three small differences. If the
+demo agent changes to the case agent, rehearse again.
+
 ## Open: which agent to demo and grade (2026-11-30, Moustafa)
 
 The demo script runs the old investigator; every evaluation is of the case agent. The owner's
