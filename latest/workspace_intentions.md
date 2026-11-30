@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Deliver in a story only on a complete decision - intention, 2026-11-30 (Moustafa)
+
+Owner: "ok see how you can handle this properly and fix it; be discriminating". Instead of the
+proposed `instructed` trigger (not supported by the evidence, would fail correct branch-dispatch
+plays), stories deliver when the played manager gives the story's complete-decision answer
+(`"when": "used:<id>"`, alternatives with `|`). 24 stories with separate manager answers change
+values only; `rejected-cancel-held-at-customer-request` gets its manager sheet in parts (same
+words); 6 old-format stories with no evidence stay. 10 changed stories are held out (values only,
+not played). Guard test for `used:` ids. Then re-run baseline A on the tuning stories (about
+USD 0.01). App base: current main.
+
 ## Failure Matrix for the course rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "while it runs, start the Failure Matrix". Rubric criterion 9. Write
