@@ -49,6 +49,7 @@ It used the same chapter with invented people. Walk through these recorded event
 3. The presenter recorded Delivered in the simulated company and advanced the shop clock twice.
    The case closed on Delivered and the chapter showed **Done**, with six sent messages.
 
-The recording is a written run record, and the observed flow is from `1dafaf2`. In that run WASEL
+The recording is a written run record. Its traces are stamped app `4bd6595` (the handoff named
+`1dafaf2`); traces and final state are in `experiments/course-traces/failure-second-number-dropped/`. In that run WASEL
 dropped the alternate phone number, so this example supports the approval and closure flow. It
 also provides a concrete limitation if the instructor asks about information the agent missed.

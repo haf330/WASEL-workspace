@@ -1,0 +1,161 @@
+Trace 17f309ed98298f948c953f1ebc633ed1  (25456 ms)
+
+case_wake  +0 ms, 25456 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+  agent_call:decide  +1206 ms, 6869 ms
+    model_request:investigation_decide_tools  +1223 ms, 6826 ms
+      model_route  +2163 ms, 5883 ms  (provider=openai, attempt=1)
+        model_call:investigation_decide_tools  +2164 ms, 5882 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+          model_try  +2165 ms, 5881 ms  (provider=OpenAI, attempt=1)
+  act:ask  +8095 ms, 672 ms
+    send  +8324 ms, 90 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77)
+  agent_call:decide  +9464 ms, 5847 ms
+    model_request:investigation_decide_tools  +9475 ms, 5801 ms
+      model_route  +10015 ms, 5253 ms  (provider=openai, attempt=1)
+        model_call:investigation_decide_tools  +10016 ms, 5248 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+          model_try  +10017 ms, 5247 ms  (provider=OpenAI, attempt=1)
+  act:ask  +15336 ms, 666 ms
+    send  +15634 ms, 108 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77)
+  agent_call:decide  +17070 ms, 7878 ms
+    model_request:investigation_decide_tools  +17090 ms, 7818 ms
+      model_route  +18416 ms, 6488 ms  (provider=openai, attempt=1)
+        model_call:investigation_decide_tools  +18416 ms, 6488 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+          model_try  +18416 ms, 6487 ms  (provider=OpenAI, attempt=1)
+  act:wait_for_reply  +24989 ms, 324 ms
+    tool:wait  +25234 ms, 54 ms  (tool=wait)
+
+Trace cf672e7c25f9009da6de9bf16454e808  (13055 ms)
+
+burst_turn  +0 ms, 305 ms
+  case_wake  +354 ms, 12701 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+    agent_call:read_confirmation  +594 ms, 3301 ms
+      model_request:investigation_read_confirmation  +595 ms, 3283 ms
+        model_route  +1272 ms, 2604 ms  (provider=openai, attempt=1)
+          model_call:investigation_read_confirmation  +1272 ms, 2604 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +1272 ms, 2603 ms  (provider=OpenAI, attempt=1)
+    agent_call:write_memory  +3989 ms, 3873 ms
+      model_request:investigation_write_memory  +3989 ms, 3847 ms
+        model_route  +4738 ms, 3094 ms  (provider=openai, attempt=1)
+          model_call:investigation_write_memory  +4738 ms, 3094 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +4741 ms, 3092 ms  (provider=OpenAI, attempt=1)
+    agent_call:decide  +8567 ms, 4177 ms
+      model_request:investigation_decide_tools  +8579 ms, 4142 ms
+        model_route  +9345 ms, 3374 ms  (provider=openai, attempt=1)
+          model_call:investigation_decide_tools  +9345 ms, 3374 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +9345 ms, 3374 ms  (provider=OpenAI, attempt=1)
+    act:wait_for_reply  +12768 ms, 163 ms
+      tool:wait  +12893 ms, 25 ms  (tool=wait)
+
+Trace 8917c3279ffe70a1aab3ffef381f6fd2  (24687 ms)
+
+burst_turn  +0 ms, 316 ms
+  case_wake  +330 ms, 24357 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+    agent_call:read_confirmation  +479 ms, 3725 ms
+      model_request:investigation_read_confirmation  +480 ms, 3704 ms
+        model_route  +1334 ms, 2849 ms  (provider=openai, attempt=1)
+          model_call:investigation_read_confirmation  +1334 ms, 2849 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +1334 ms, 2849 ms  (provider=OpenAI, attempt=1)
+    agent_call:write_memory  +4286 ms, 7972 ms
+      model_request:investigation_write_memory  +4286 ms, 7950 ms
+        model_route  +4865 ms, 7371 ms  (provider=openai, attempt=1)
+          model_call:investigation_write_memory  +4866 ms, 7370 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +4866 ms, 7370 ms  (provider=OpenAI, attempt=1)
+    agent_call:decide  +13003 ms, 6622 ms
+      model_request:investigation_decide_tools  +13027 ms, 6581 ms
+        model_route  +13778 ms, 5827 ms  (provider=openai, attempt=1)
+          model_call:investigation_decide_tools  +13780 ms, 5825 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +13780 ms, 5825 ms  (provider=OpenAI, attempt=1)
+    act:ask  +19658 ms, 491 ms
+      send  +19882 ms, 96 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77)
+    agent_call:decide  +21206 ms, 3215 ms
+      model_request:investigation_decide_tools  +21232 ms, 3170 ms
+        model_route  +21822 ms, 2579 ms  (provider=openai, attempt=1)
+          model_call:investigation_decide_tools  +21824 ms, 2577 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +21825 ms, 2576 ms  (provider=OpenAI, attempt=1)
+    act:wait_for_reply  +24438 ms, 150 ms
+      tool:wait  +24550 ms, 23 ms  (tool=wait)
+
+Trace c86273b7ba0dfd5df4aa18b62089e691  (32017 ms)
+
+burst_turn  +0 ms, 342 ms
+  case_wake  +355 ms, 31663 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+    agent_call:read_confirmation  +553 ms, 3528 ms
+      model_request:investigation_read_confirmation  +554 ms, 3504 ms
+        model_route  +1177 ms, 2879 ms  (provider=openai, attempt=1)
+          model_call:investigation_read_confirmation  +1178 ms, 2878 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +1178 ms, 2878 ms  (provider=OpenAI, attempt=1)
+    agent_call:write_memory  +4212 ms, 2034 ms
+      model_request:investigation_write_memory  +4212 ms, 1993 ms
+        model_route  +4868 ms, 1326 ms  (provider=openai, attempt=1)
+          model_call:investigation_write_memory  +4868 ms, 1326 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +4868 ms, 1326 ms  (provider=OpenAI, attempt=1)
+    agent_call:decide  +7147 ms, 5436 ms
+      model_request:investigation_decide_tools  +7157 ms, 5412 ms
+        model_route  +7714 ms, 4853 ms  (provider=openai, attempt=1)
+          model_call:investigation_decide_tools  +7715 ms, 4852 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +7715 ms, 4852 ms  (provider=OpenAI, attempt=1)
+    act:report_to_manager  +12599 ms, 19291 ms
+      agent_call:read_commitment  +12701 ms, 4165 ms
+        model_request:investigation_read_commitment  +12702 ms, 4141 ms
+          model_route  +13426 ms, 3414 ms  (provider=openai, attempt=1)
+            model_call:investigation_read_commitment  +13427 ms, 3413 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+              model_try  +13427 ms, 3411 ms  (provider=OpenAI, attempt=1)
+      agent_call:write_report  +17565 ms, 13799 ms
+        model_request:investigation_write_report_plan  +17570 ms, 13762 ms
+          model_route  +18250 ms, 13079 ms  (provider=openai, attempt=1)
+            model_call:investigation_write_report_plan  +18250 ms, 13079 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+              model_try  +18254 ms, 13075 ms  (provider=OpenAI, attempt=1)
+      tool:update_theory  +31421 ms, 53 ms  (tool=update_theory)
+      tool:propose_to_manager  +31500 ms, 346 ms  (tool=propose_to_manager)
+        send  +31681 ms, 83 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77)
+
+Trace e165f0c6280f65913860403e476958b9  (17901 ms)
+
+burst_turn  +0 ms, 453 ms
+  case_wake  +467 ms, 17434 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+    agent_call:write_memory  +732 ms, 2492 ms
+      model_request:investigation_write_memory  +732 ms, 2474 ms
+        model_route  +1270 ms, 1932 ms  (provider=openai, attempt=1)
+          model_call:investigation_write_memory  +1270 ms, 1932 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +1270 ms, 1931 ms  (provider=OpenAI, attempt=1)
+    agent_call:read_decision  +3302 ms, 7964 ms
+      model_request:investigation_read_decision  +3302 ms, 7944 ms
+        model_route  +3834 ms, 7411 ms  (provider=openai, attempt=1)
+          model_call:investigation_read_decision  +3834 ms, 7411 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +3834 ms, 7411 ms  (provider=OpenAI, attempt=1)
+    tool:record_decision  +11281 ms, 65 ms  (tool=record_decision)
+    agent_call:write_message  +11435 ms, 3752 ms
+      model_request:investigation_write_message  +11436 ms, 3733 ms
+        model_route  +11990 ms, 3175 ms  (provider=openai, attempt=1)
+          model_call:investigation_write_message  +11990 ms, 3175 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +11990 ms, 3175 ms  (provider=OpenAI, attempt=1)
+    tool:tell_decision  +15218 ms, 207 ms  (tool=tell_decision)
+      send  +15291 ms, 111 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77)
+    agent_call:write_message  +15493 ms, 2031 ms
+      model_request:investigation_write_message  +15495 ms, 2011 ms
+        model_route  +16154 ms, 1351 ms  (provider=openai, attempt=1)
+          model_call:investigation_write_message  +16156 ms, 1348 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +16156 ms, 1348 ms  (provider=OpenAI, attempt=1)
+    tool:tell_decision  +17548 ms, 163 ms  (tool=tell_decision)
+      send  +17616 ms, 75 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77)
+
+Trace c21ecd75d32a095065f0616980493a31  (7767 ms)
+
+deadline:timeline_check  +0 ms, 7767 ms  (attempt=0, case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+  case_wake  +136 ms, 7631 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+    agent_call:read_decision_step  +509 ms, 7050 ms
+      model_request:investigation_read_decision_step  +511 ms, 7026 ms
+        model_route  +1165 ms, 6369 ms  (provider=openai, attempt=1)
+          model_call:investigation_read_decision_step  +1165 ms, 6369 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +1165 ms, 6368 ms  (provider=OpenAI, attempt=1)
+
+Trace 4ebac2d07a3bdca6c38f7c873dc8cbc6  (7602 ms)
+
+deadline:decision_not_seen  +0 ms, 7602 ms  (attempt=0, case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+  case_wake  +158 ms, 7444 ms  (case=361c1f03-9625-4f33-b4f7-3b49fa667b77, order=SIM-03a77edb36b84e308e07fecd0dfe5712-000004)
+    agent_call:decide  +1033 ms, 6341 ms
+      model_request:investigation_decide_tools  +1044 ms, 6315 ms
+        model_route  +1665 ms, 5693 ms  (provider=openai, attempt=1)
+          model_call:investigation_decide_tools  +1665 ms, 5693 ms  (model=openai/gpt-6-luna, provider=OpenAI)
+            model_try  +1667 ms, 5692 ms  (provider=OpenAI, attempt=1)
+    act:close_on_company_step  +7391 ms, 101 ms
+      tool:close_case  +7414 ms, 58 ms  (tool=close_case)

@@ -1,0 +1,103 @@
+{
+  "case_id": "361c1f03-9625-4f33-b4f7-3b49fa667b77",
+  "order": "SIM-03a77edb36b84e308e07fecd0dfe5712-000004",
+  "closed_at": "2026-12-07T22:25:18.598859+00:00",
+  "app_commit_stamps": [
+    "3daa7d4"
+  ],
+  "traces": [
+    "17f309ed98298f948c953f1ebc633ed1",
+    "cf672e7c25f9009da6de9bf16454e808",
+    "8917c3279ffe70a1aab3ffef381f6fd2",
+    "c86273b7ba0dfd5df4aa18b62089e691",
+    "e165f0c6280f65913860403e476958b9",
+    "c21ecd75d32a095065f0616980493a31",
+    "4ebac2d07a3bdca6c38f7c873dc8cbc6"
+  ],
+  "model_cost_usd_from_spans": 0.010301,
+  "case": {
+    "case_id": "361c1f03-9625-4f33-b4f7-3b49fa667b77",
+    "merchant_id": "fixture-merchant",
+    "company_order_number": "SIM-03a77edb36b84e308e07fecd0dfe5712-000004",
+    "trigger": "rejected_cancellation",
+    "trigger_reference": "sim-crm:f5b9dfaa-0ebc-4dbc-a289-ddada72b6673",
+    "opened_at": "2026-12-05T22:20:35.223866Z",
+    "opened_at_step": 1,
+    "last_seen_step": 3,
+    "delay_watch": null,
+    "delay_report_required": null,
+    "flagged_at": null,
+    "flag_reason": null,
+    "closed_by": "wasel:agent",
+    "closed_at": "2026-12-07T22:25:18.598859Z",
+    "closure_reason": "Company step 3 records the order as Delivered, resolving the manager-approved retry. (company step 3)"
+  },
+  "messages": [
+    {
+      "n": 27,
+      "from": "WASEL",
+      "to": "synthetic:fixture-merchant-driver",
+      "state": "sent",
+      "text": "SIMULATED - no real delivery\nOrder SIM-03a77edb36b84e308e07fecd0dfe5712-000004 · Invented Customer\nCancellation request\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5\n• Amount to collect: 10 USD\n\nWhat happened when you tried to deliver the order?"
+    },
+    {
+      "n": 28,
+      "from": "WASEL",
+      "to": "fixture-merchant-sender",
+      "state": "sent",
+      "text": "SIMULATED - no real delivery\nOrder SIM-03a77edb36b84e308e07fecd0dfe5712-000004 · Invented Customer\nCancellation request\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5\n• Amount to collect: 10 USD\n\nThanks for letting us know. What has the customer told you about when they can receive the order?"
+    },
+    {
+      "n": 29,
+      "from": "fixture-merchant-sender",
+      "at": "2026-12-05T22:21:17.798025Z",
+      "text": "Please keep the order. The customer can receive it tomorrow after 5 pm."
+    },
+    {
+      "n": 30,
+      "from": "synthetic:fixture-merchant-driver",
+      "at": "2026-12-05T22:21:41.399970Z",
+      "text": "There was no answer yesterday. I can take it tomorrow at 6 pm."
+    },
+    {
+      "n": 31,
+      "from": "WASEL",
+      "to": "synthetic:fixture-merchant-driver",
+      "state": "sent",
+      "text": "SIMULATED - no real delivery\nOrder SIM-03a77edb36b84e308e07fecd0dfe5712-000004 · Invented Customer\nCancellation request\n\nThanks, that could fit the customer's availability. Will you take the order tomorrow at 6 pm?"
+    },
+    {
+      "n": 32,
+      "from": "synthetic:fixture-merchant-driver",
+      "at": "2026-12-05T22:22:32.083494Z",
+      "text": "Yes, I will take it tomorrow at 6 pm."
+    },
+    {
+      "n": 33,
+      "from": "WASEL",
+      "to": "synthetic:fixture-branch-manager",
+      "state": "sent",
+      "text": "SIMULATED - no real delivery\nOrder SIM-03a77edb36b84e308e07fecd0dfe5712-000004 · Invented Customer\nCancellation request\n\nWhat happened: The driver says there was no answer yesterday, which accounts for the failed attempt. Any further reason is unknown; the driver, merchant or branch staff may know.\nWhat WASEL tried: WASEL asked the driver if they would take it tomorrow at 6 pm; the driver said yes. Earlier, WASEL asked the merchant when the customer could receive it; the merchant said after 5 pm tomorrow. WASEL asked the driver what happened; they said there was no answer yesterday.\nAgreed plan: The driver agreed to take the order tomorrow at 6 pm. The merchant says the customer can receive it tomorrow after 5 pm.\nSuggestion: Approve the agreed plan and lift the cancellation request; the driver will take the order tomorrow at 6 pm.\n\nDo you approve this plan and lift the cancel request? Reply yes or no.\nReply \"details\" for the full report and everyone's exact words."
+    },
+    {
+      "n": 34,
+      "from": "synthetic:fixture-branch-manager",
+      "at": "2026-12-05T22:23:40.186513Z",
+      "text": "Lift the cancel request and retry tomorrow at 6 pm with the same driver."
+    },
+    {
+      "n": 35,
+      "from": "WASEL",
+      "to": "fixture-merchant-sender",
+      "state": "sent",
+      "text": "SIMULATED - no real delivery\nOrder SIM-03a77edb36b84e308e07fecd0dfe5712-000004 · Invented Customer\nCancellation request\n\nThe branch will lift the cancellation request and arrange for the same driver to try again tomorrow at 6 pm. Thanks."
+    },
+    {
+      "n": 36,
+      "from": "WASEL",
+      "to": "synthetic:fixture-merchant-driver",
+      "state": "sent",
+      "text": "SIMULATED - no real delivery\nOrder SIM-03a77edb36b84e308e07fecd0dfe5712-000004 · Invented Customer\nCancellation request\n\nThe branch has approved lifting the cancellation request and will arrange for the same driver to try again tomorrow at 6 pm. Thank you."
+    }
+  ]
+}

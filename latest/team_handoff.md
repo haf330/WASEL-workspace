@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Course traces packaged (2026-11-30, Moustafa)
+
+`experiments/course-traces/`: a success (the rehearsal, app `3daa7d4`, closed on Delivered) and a
+failure (chapter 3 run where the investigator dropped "03 999 000"; the memory step drops it,
+manager report and driver relay omit it; all traces `ok`). Correction: that run's traces are
+stamped app `4bd6595`, not `1dafaf2`. Invented data, checked for secrets; the team decides
+whether to attach them.
+
 ## Course demo rehearsed live (2026-11-30, Moustafa)
 
 The [run of show](course-demo-run-of-show.md) played end to end on app `3daa7d4` with the points

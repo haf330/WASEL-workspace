@@ -16,6 +16,11 @@ each with its traces, final state and app revision, into `experiments/course-tra
 offline recovery checks to as the reproducible technical failure. No app edits, no paid calls,
 no held-out material.
 
+Result: `experiments/course-traces/` with both cases (7 traces each; USD 0.0103 and 0.0109),
+an index naming the step where the number was dropped, and the export script. Claims checked
+against the exported files; secret scan clean. The failure run's stamp is `4bd6595`, not the
+`1dafaf2` the handoff named; corrected in the demo script and checklist.
+
 ## Rehearse the course demo live - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "Demo rehearsal". Starting app `3daa7d4`, workspace `3045bf9a`, both on `main`. Play
