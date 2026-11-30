@@ -195,3 +195,24 @@ when their contact is the holder's contact.
 
 Owner: "yes the agent should see these as if this was the real system". App `5fd73fd`: people are shown
 under the record's holder name ("driver Hassan Zein"); offline tests only, not yet played.
+
+## The four other failures of the wording replay (run `f52b0837`) — 2026-11-30
+
+Owner: "before playing, we need to see the other 4 failures". Read with the owner:
+
+- **phone-label-wrong-nobody-answers — story setup.** The record has no driver step (only "In
+  Warehouse ... Returned by the driver" and the cancel request), so no driver can be reached,
+  and the story plays no branch staff. WASEL asked staff which driver returned it; nobody
+  answered; after the reminder it handed the case to staff. Same in run 7.
+- **rejected-cancel-held-at-customer-request — agent.** The merchant gave the cause and a time
+  ("she's back, still wants it, and will be home from 12:00 today"), which is what the manager
+  needs. WASEL's note: "no driver is listed ... Handed to staff to identify the driver". No
+  driver ever had this parcel. Same ending in run 7.
+- **rejected-cancel-merchant-no-time — agent (passed in run 7).** After the approval WASEL asked
+  branch staff "Please arrange this and let me know once it's set", then asked the manager to
+  "confirm who will arrange the branch action".
+- **rejected-cancel-complete-reason-fast-report — story date.** Dana wrote on Wednesday evening
+  "Please bring it tomorrow after 18:00", which is Thursday; the story's manager and suggestion
+  expect Friday. WASEL asked the merchant what date she meant and got "Thursday, December 10";
+  the manager then refused anything but Friday. WASEL also asked the merchant four times after
+  "I haven't checked with her yet".
