@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Package a success and a failure trace for the course - intention, 2026-11-30 (Moustafa)
+
+Moustafa: "Yes, package traces". Starting app `167cf83`, workspace `0fa1172c`, both on `main`.
+From the local demo store (invented data only), export the rehearsal case (success, `3daa7d4`)
+and the earlier chapter 3 case that dropped the shop owner's second number (failure, `1dafaf2`),
+each with its traces, final state and app revision, into `experiments/course-traces/`. Point the
+offline recovery checks to as the reproducible technical failure. No app edits, no paid calls,
+no held-out material.
+
 ## Rehearse the course demo live - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "Demo rehearsal". Starting app `3daa7d4`, workspace `3045bf9a`, both on `main`. Play
