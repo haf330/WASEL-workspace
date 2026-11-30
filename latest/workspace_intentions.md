@@ -17,6 +17,14 @@ the order record stay with the manager. Edit the charter, `wrong_number.md`, `no
 `needs_approval` values from d5 and the draft. The investigator is not changed. Offline tests
 only, no paid play. App base `efc4a50`.
 
+## Build the three pass/fail levels - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, all three" (A levels, B Story 16's limit a note, C a model check of played people
+that only proposes). Build in `wasel_core/evaluation` and the runner: fail-level checks decide;
+note-level checks are shown and counted; plays that are not a fair test (provider failures, other
+model, owner-confirmed off-script people) are left out of the pass rate. Rescore run `18dbd680`
+offline. The off-script check needs real model calls: a small paid check, asked first.
+
 ## Pass/fail proposal and the held-at-customer driver rule - intention, 2026-11-30 (haf330)
 
 Owner: "write up the pass/fail proposal first, and then do the "held at customer" rule". (1) A
