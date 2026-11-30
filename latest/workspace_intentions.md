@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Rehearse the course demo live - intention, 2026-11-30 (Moustafa)
+
+Moustafa: "Demo rehearsal". Starting app `3daa7d4`, workspace `3045bf9a`, both on `main`. Play
+`course-demo-run-of-show.md` once in the local Playground on the current app (one refused-cancel
+chapter, about USD 0.01, standing approval). Record what matched the script, what diverged and
+the cost; fix only the workspace script. No app edits or evaluation runs.
+
 ## Draft the course demo run of show - intention, 2026-11-30 (Moustafa)
 
 Owner: "approve all" for the three grader-preparation tasks. Starting app `8e4b603`, workspace
