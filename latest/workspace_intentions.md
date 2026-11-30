@@ -173,6 +173,9 @@ Owner: "yes run all 37 tuning stories once". Every tuning story (`--stories tuni
 at once, with the reader, about USD 1.00, on app `2631763`. Since run 4 only 11 of them were
 replayed; this groups failures across the whole tuning set before any new fix. No code change.
 
+Result: run `a9faf8ad`, 27 of 36 counted (USD 0.69). Main pattern across tuning and held-out:
+reporting where an agreed step should be watched.
+
 ## Held-out check after the tuning fixes - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, run them". The 18 held-out stories once each, 9 at once, with the reader, about

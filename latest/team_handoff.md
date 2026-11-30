@@ -167,6 +167,12 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## All tuning stories once: 27 of 36 (2026-11-30, haf330)
+
+Run `a9faf8ad` (app `2631763`, USD 0.69). Main shared pattern with the held-out failures: WASEL
+reports to the manager where an agreed step should be watched. Details in
+`case_agent_tuning_run_2.md`.
+
 ## Held-out check: 9 of 18 (tuning 31 of 33) (2026-11-30, haf330)
 
 Run `f54da6d7` (app `7fe5d70`, USD 0.36), 18 held-out stories once. A large gap from tuning: the

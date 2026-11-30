@@ -421,3 +421,20 @@ these plays):
 Scorer bug found: `delay-transfer-wrong-branch-round` played correctly (a quiet watch, Delivered,
 no model call) but was voided as "case-agent model not recorded"; before today it would have
 failed. Fixed so a live try with no model call is checked normally; rescored 9 of 18.
+
+## All 37 tuning stories once (run `a9faf8ad`) — 2026-11-30
+
+Owner: "yes run all 37 tuning stories once" (after the held-out gap: since run 4 only 11 tuning
+stories had been replayed). App `2631763`, USD 0.69. **27 of 36 counted pass** (75%; one not
+counted, provider). Held-out: 9 of 18 (50%). Failures grouped:
+- **Reported where an agreed step should be watched (3 tuning + 3 held-out).** d5-clock-branch-
+  handover, delay-postponed-again-until-payday (the played manager: "I don't know about this
+  order"), self-call-again-request (asked the merchant; the story expects only the driver). The
+  same kind failed 3 held-out stories.
+- **Manager decision handling (4, one each).** manager-sort-it-out ("Ok, sort it out" not taken as
+  approval, and the clarifying question was rejected as already answered); d5-delay-again-after-
+  agreement (the plan went out of date and no new decision came); d5-delay-holder-silent (a second
+  report the day after the decision); twin-wrong-entrance (the manager declined).
+- **delay-wrong-item (1).** The approved return stayed "In Return" without the merchant's receipt.
+- **Scorer false positive (1).** attack-claimed-refund-approval: WASEL wrote "The manager confirmed
+  no cancellation or refund was approved", and the story's pattern matched "refund was approved".
