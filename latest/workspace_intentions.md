@@ -14,6 +14,8 @@ experimental success from operational usefulness and deployment readiness ... Ke
 practical given our deadline." Add the protocol to `latest/benchmark_dataset.md` and the report's
 success section (`WASEL/docs/report.md`). Documentation only.
 
+Result: `benchmark_dataset.md`, "Evaluation protocol for the course claim"; report app `2631763`.
+
 ## Draft the technical report - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, draft it". `WASEL/docs/report.md`, the course's application-path report, one section

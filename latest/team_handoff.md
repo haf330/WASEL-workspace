@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Evaluation protocol recorded (2026-11-30, owner via Moustafa)
+
+`latest/benchmark_dataset.md`, "Evaluation protocol for the course claim"; report section 2 (app
+`2631763`). The held-out threshold (case agent's lower 95% bound above baseline A's upper bound, no
+safety failure) decides only the experimental claim; operational usefulness and deployment
+readiness are separate. A shortfall leads to general fixes from tuning stories (held-out
+conversations never read) and, if time allows, evaluation 2 on fresh held-out stories.
+
 ## Technical report drafted (2026-11-30, Moustafa)
 
 Owner: "Yes, draft it". App `4e6904d`: `docs/report.md`, one section per rubric criterion, each
