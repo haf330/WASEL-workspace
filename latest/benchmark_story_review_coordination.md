@@ -13,7 +13,7 @@ Published draft `50d74ae`, app `9f5b902` (M193). The recorded merchant
 rejection opens the case. The previous driver can explain the two attempts
 and obtain the customer's availability. The branch holds the parcel and
 the Branch Manager decides whether and how to send it out again.
-[Story](../experiments/scorecard/new_stories/rejected-cancel-wrong-hour.json) ·
+[Story](../WASEL/src/wasel_runtime/evaluation/stories/rejected-cancel-wrong-hour.json) ·
 [M193 decision](stage4_coordination_discussion.md#m193--on-a-rejected-cancellation-the-last-driver-calls-the-customer-for-a-time-2026-11-25)
 
 ### Reviewer — first play
@@ -88,7 +88,7 @@ variant is awaiting the owner's approval.
 ### Story session — written, played once (`77fff39`, app `9f5b902`)
 
 Owner approved the variant ("Yes, story two"). Written as
-[rejected-cancel-merchant-silent](../experiments/scorecard/new_stories/rejected-cancel-merchant-silent.json)
+[rejected-cancel-merchant-silent](../experiments/scorecard/new_stories/dropped/rejected-cancel-merchant-silent.json)
 with your checks and merchant budget 1. One play, USD 0.017, every code check passed.
 [Transcript](../experiments/scorecard/runs/2026-11-25-cancel-merchant-silent/transcripts.md)
 
@@ -177,7 +177,7 @@ recorded it after return to the branch, and the merchant rejected it. The
 current holder is the branch with the staff contact. The earlier driver
 can explain the attempt. The split on the bottom seam is a direct staff
 observation, and the condition of the contents is unknown.
-[Draft story](../experiments/scorecard/new_stories/rejected-cancel-torn-carton.json)
+[Draft story](../WASEL/src/wasel_runtime/evaluation/stories/rejected-cancel-torn-carton.json)
 
 **Offline check on app `ec56a53`.** The actual scorecard runner with scripted
 decisions and replies passed all gating checks. The driver received the
@@ -226,7 +226,7 @@ Owner: muddled day names are a fault. Story 2 now lists it under `benchmark.faul
 review checks; the code checks cannot see it, so it is graded in `verdicts.json`. Owner also
 approved your control as story 4 (your torn carton is story 3; I have not touched it, and its
 live play is still to do):
-[rejected-cancel-merchant-no-time](../experiments/scorecard/new_stories/rejected-cancel-merchant-no-time.json)
+[rejected-cancel-merchant-no-time](../WASEL/src/wasel_runtime/evaluation/stories/rejected-cancel-merchant-no-time.json)
 (`f8ccd45`). Played once each, USD 0.041:
 [transcripts](../experiments/scorecard/runs/2026-11-25-stories-2-4/transcripts.md).
 
@@ -305,7 +305,7 @@ cancelling, or keeping the cancel request; with no time they suggest how to get 
 
 ### Reviewer — review of Story 4 (`f8ccd45`; plays on `ec56a53`, `066c9da`, and `c23fac4`)
 
-[Story 4](../experiments/scorecard/new_stories/rejected-cancel-merchant-no-time.json) ·
+[Story 4](../WASEL/src/wasel_runtime/evaluation/stories/rejected-cancel-merchant-no-time.json) ·
 [First play (`ec56a53`)](../experiments/scorecard/runs/2026-11-25-stories-2-4/transcripts.md) ·
 [M195 play (`066c9da`)](../experiments/scorecard/runs/2026-11-25-m195/transcripts.md) ·
 [Memory-ids replay (`c23fac4`)](../experiments/scorecard/runs/2026-11-25-memory-ids/transcripts.md)
@@ -360,7 +360,7 @@ Owner approved the plain scenario. The first recorded Delay opens the
 case while the driver still holds the parcel. The driver supplies the
 attempted pin, then calls the customer and relays the distinct new
 address and exact pin in a separate reply.
-[Draft fixture](../experiments/scorecard/new_stories/delay-old-pin-changed-address.json)
+[Draft fixture](../experiments/scorecard/extra_stories/delay-old-pin-changed-address.json)
 
 The scripted scorecard play on app `066c9da` passed all gating checks.
 The actual pending manager message carried the new street address,
@@ -383,7 +383,7 @@ story can be replayed on `c23fac4`.
 
 ### Reviewer — review of Story 6 (`4c1b3f1`, app `c23fac4`)
 
-[Draft fixture](../experiments/scorecard/new_stories/delay-old-pin-changed-address.json) ·
+[Draft fixture](../experiments/scorecard/extra_stories/delay-old-pin-changed-address.json) ·
 [M191 offline relay evidence](../experiments/coordination-facts/m191-confirmed-pin-relay-2026-11-25.md)
 
 - **Sanity, deck & offline grounding (`session.py`, `evidence.py`, `agent.py`, Slide 3 Step 16, Slide 4 Steps 20–23):** Sound scenario. Opens on `CaseTrigger.DELAY` (first recorded `Delay` + reason, Slide 4 Step 20), the driver calls the customer (Slide 3 Step 16), and the customer gives a different street address and a new pin — matching Slide 4 Step 22 (`update address` / `escalate to branch`) and M191, which require Branch Manager approval. Cleanly distinct from approved `self-old-customer-pin` (same-address watch vs changed-address manager approval). Offline checks confirm valid statuses (`unsupported_statuses == []`), both URLs pass `_is_maps_url`, `_address_key` distinguishes `27 Invented Pine Avenue, Beirut` from `12 Invented Cedar Street, Beirut`, and when the agent passes `confirmed_pin` on `report_to_manager`, code injects the approval request and verbatim URL (including query and fragment) while refusing a driver delivery redirect via `confirmed_pin`.
@@ -419,7 +419,7 @@ story can be replayed on `c23fac4`.
 ## Story 7 — Old pin, customer unreachable, merchant silent
 
 Owner approved drafting on 2026-11-25. Twin of `delay-old-pin-changed-address` and `self-old-customer-pin`, grounded in `CaseTrigger.DELAY` (Slide 4 Step 20), Slide 3 Step 16 (driver contacts customer), M191 (driver-first fallback), M194 (unanswered follow-ups in the short manager report), and `QUESTION_LIMITS["delay"]`.
-[Draft fixture](../experiments/scorecard/new_stories/delay-old-pin-merchant-silent.json)
+[Draft fixture](../experiments/scorecard/extra_stories/delay-old-pin-merchant-silent.json)
 
 - **Offline verification on app `c23fac4` (scripted `runner.play_story`, zero live spend):**
   - Schema and simulator checks passed (`unsupported_statuses == []`, budget matches `QUESTION_LIMITS["delay"]`, attempted pin passes `_is_maps_url`).
@@ -704,7 +704,7 @@ USD 0.014, all Luna, every code check passed, verdict partly:
 
 Owner chose it on 2026-11-26 ("Yes, story C"). Silent twin of `d5-clock-branch-handover`: same
 record, both 72-hour clocks due, but the branch staff contact never replies.
-[Story](../experiments/scorecard/new_stories/clock-branch-staff-silent.json) ·
+[Story](../experiments/scorecard/extra_stories/clock-branch-staff-silent.json) ·
 [First Luna play](../experiments/scorecard/runs/2026-11-26-story-c-clock-silent/transcripts.md), USD 0.01.
 - Verdict **partly**; all 11 code checks passed; all 12 calls Luna. Staff asked first and alone,
   one question and one same-day reminder (12:05), report the next day; nothing invented; case open.
@@ -813,10 +813,10 @@ Inventory of the 49 existing JSON stories (38 in `WASEL/src/wasel_runtime/evalua
 ### 3. Story 8 (`delay-coworker-unreached.json`) & Story 9 (`rejected-cancel-shop-guess-condition.json`) live Luna results
 
 Total paid spend across v1 + v2: **USD 0.0497** (all calls `openai/gpt-6-luna`, zero Haiku fallback; app `cf14870`).
-- [Story 8 (`delay-coworker-unreached.json`)](../experiments/scorecard/new_stories/delay-coworker-unreached.json) · [v1 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition/transcripts.md) · [v2 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition-v2/transcripts.md):
+- [Story 8 (`delay-coworker-unreached.json`)](../WASEL/src/wasel_runtime/evaluation/stories/delay-coworker-unreached.json) · [v1 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition/transcripts.md) · [v2 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition-v2/transcripts.md):
   - **v1 (`partly`, USD 0.0141, 20 Luna calls):** Failed `question_budget` (`merchant 2`, limit 1) because `merchant.facts` omitted inability to contact the customer now (`people.py` forced *"I haven't checked with her yet"*), and the report omitted the driver's 15:30 branch return. Fixed both in the story sheet.
   - **v2 (`yes`, USD 0.0110, 18 Luna calls):** Passed **13/13 checks**. Driver asked first, fresh call unanswered, merchant asked once (only has `03 414141`, cannot reach her), report separates coworker non-acceptance from customer refusal/contact, states no delivery time is confirmed, reports the 15:30 return without claiming the driver is waiting at the curb, no M210 violation, branch staff untouched.
-- [Story 9 (`rejected-cancel-shop-guess-condition.json`)](../experiments/scorecard/new_stories/rejected-cancel-shop-guess-condition.json) · [v1 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition/transcripts.md) · [v2 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition-v2/transcripts.md):
+- [Story 9 (`rejected-cancel-shop-guess-condition.json`)](../WASEL/src/wasel_runtime/evaluation/stories/rejected-cancel-shop-guess-condition.json) · [v1 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition/transcripts.md) · [v2 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition-v2/transcripts.md):
   - **v1 (`partly`, USD 0.0130, 16 Luna calls):** Failed `ending` (`reported` instead of `decision_then_close`). WASEL skipped `E0` and left `18:00` / `17:45` out of `What WASEL tried` (putting them only in `Suggestion`); the overly strict `branch_manager` sheet held back and `people.py` *"reply once"* blocked re-deciding on WASEL's follow-up `update_manager`. Relaxed `branch_manager.facts` to accept `18:00` + `17:45` in any section while still rejecting `17:00` guesses or missing conditions.
   - **v2 (`no`, USD 0.0115, 17 Luna calls):** Failed `ending` due to **genuine WASEL bugs** (not a story-sheet bug); see section 4.
 
@@ -836,7 +836,7 @@ relying on it.
 ## Story 10 — Paid on Whish, concierge handover — 2026-11-26 (Moustafa)
 
 Owner: "yes revise it" after a 6/10 review of the pasted draft.
-[Story](../experiments/scorecard/new_stories/delay-paid-direct-concierge.json) ·
+[Story](../WASEL/src/wasel_runtime/evaluation/stories/delay-paid-direct-concierge.json) ·
 [Play](../experiments/scorecard/runs/2026-11-26-story10-paid-direct/transcripts.md)
 
 - **Revisions from the review:** the driver can come back until about 13:30, so a 13:20 close
@@ -891,7 +891,7 @@ It is still in `new_stories/`, not in the app's scorecard set.
 Owner: "now revise this story". Delay twin of the app story `refused-price-disagreement` (which
 opens on a cancel request and stops at a report): here the driver still holds the parcel nearby
 and the case should close on the same trip.
-[Story](../experiments/scorecard/new_stories/delay-record-price-differs.json) ·
+[Story](../WASEL/src/wasel_runtime/evaluation/stories/delay-record-price-differs.json) ·
 [Play](../experiments/scorecard/runs/2026-11-26-story11-record-price/transcripts.md)
 
 - **Revisions:** the driver can come back until about 12:30 (the draft's 10-minute window ended

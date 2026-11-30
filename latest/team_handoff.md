@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Ruff checks green again (2026-11-30, Moustafa)
+
+App `db93229`: `ruff format` on three files and one wrapped comment; code unchanged. CI's ruff
+steps had been failing on `main`. **haf330:** run `uv run ruff format` and `uv run ruff check`
+before pushing. Workspace: 14 broken links in `latest/` fixed.
+
 ## Course traces packaged (2026-11-30, Moustafa)
 
 `experiments/course-traces/`: a success (the rehearsal, app `3daa7d4`, closed on Delivered) and a

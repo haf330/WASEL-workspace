@@ -15,6 +15,11 @@ steps pass; no behaviour change. Workspace: repoint the 14 broken relative links
 (13 story files now in the app's stories folder, one deleted test). Check with ruff and the
 affected tests.
 
+Result: app `db93229` (formatting only; each file's code is unchanged, checked by comparing the
+parsed code; ruff check and format pass; 93 tests in the three test files pass). Workspace: 13
+story links repointed (7 app stories, 3 `extra_stories`, 1 `dropped`), the deleted-test link
+turned into a `git show 0b111be^:` note; 0 broken links left in `latest/`, `WASEL/docs`, README.
+
 ## Package a success and a failure trace for the course - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "Yes, package traces". Starting app `167cf83`, workspace `0fa1172c`, both on `main`.
