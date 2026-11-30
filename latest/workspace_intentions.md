@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft the technical report - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, draft it". `WASEL/docs/report.md`, the course's application-path report, one section
+per rubric criterion, from existing evidence; the final held-out numbers are left as marked
+blanks. Every claim cites a file, test or run. Documentation only, no paid calls.
+
 ## Final-run command for the course comparison - intention, 2026-11-30 (Moustafa)
 
 Owner: "yes, build the final-run command". In the app: the held-out list as data, a `compare`
