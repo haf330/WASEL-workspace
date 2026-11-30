@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Threat model and cost pages (2026-11-30, Moustafa)
+
+Owner: "ok do the threat model then the cost". App `b4c134e`: `docs/threat-model.md` (rubric 10:
+10 threats, control, test, legitimate access, residual risk; live traces of the attack stories
+on the case agent are missing on Moustafa's machine) and `docs/cost.md` (rubric 8: cost per
+successful task from runs `f30c7d69`..`979bd33f`, USD 0.026 at best; 33 plays at once doubled it
+against 11; latency from 5 local plays: a wake 21.5 s median, 40.9 s p90). haf330: your run
+notes are the source; tell Moustafa if a number is wrong.
+
 ## Stories deliver only on the manager's complete decision (2026-11-30, Moustafa)
 
 Owner: "see how you can handle this properly and fix it". App `46f1032` (Failure Matrix `72df15a`):

@@ -49,6 +49,10 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 5. **Cost per successful task (criterion 8; about +1).** From saved run results, no new plays.
 6. **Threat model page (criterion 10; about +1).** Link attacks to code limits and trace proof.
 
+**Progress, 2026-11-30:** baselines A and B built (A on tuning: 2 of 37); Failure Matrix, threat
+model and cost pages written (`WASEL/docs/failure-matrix.md`, `threat-model.md`, `cost.md`).
+Open: the final held-out run, the technical report, live traces of the attack stories.
+
 Team review risk: the instructor "tests a fresh case". The demo must handle a case nobody tuned
 for; the playground still runs the old investigator, so which agent we demo matters here.
 

@@ -16,6 +16,10 @@ with safe fixtures, trace or final-state proof, legitimate access, residual risk
 the parallel-play limit changed the result) from existing runs and tests. Documentation only, no
 paid calls.
 
+Result: app `b4c134e`. Threat model: 10 threats, every cited test exists; live traces for the
+attack stories not yet available. Cost: USD 0.026 to 0.107 per successful task; 33 plays at once
+doubled it against 11.
+
 ## Deliver in a story only on a complete decision - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok see how you can handle this properly and fix it; be discriminating". Instead of the
