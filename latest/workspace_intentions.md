@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Evaluation dashboards design round - intention, 2026-11-30 (haf330)
+
+Owner: "start with those": Testing, Production agent and Service health, plus the Weekly report
+and Ratings empty states. Design only; every number keeps its meaning. Plan: one page header
+(title, the question, the main result), one target tile for every target (number, target,
+status word Met / Missed / Too few to judge yet; nothing drawn past 100%), one line per section
+with the rules in a "How to read this" toggle, friendly empty states with commands shown only
+to staff, money formatting and Health's status pill. Overview and System wait. Checked in the
+dashboard preview (invented data) at desktop and phone width.
+
 ## Playground spotlight tutorial - intention, 2026-11-29 (haf330)
 
 Owner: a tutorial for whoever enters that dims the screen and lights what it explains, following
