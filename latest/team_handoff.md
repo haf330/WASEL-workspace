@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Company read failure recovery verified (2026-11-30, Moustafa)
+
+[Grader evidence](course-grader-recovery.md) records eight passing offline checks on app `8e4b603`.
+The stale-read checks withheld the send until recovery. The timer variants closed only after a
+fresh Delivered step. The test evidence includes stored flags and traces from the simulator.
+
 ## Grader clean install verified (2026-11-30, Moustafa)
 
 An isolated export of app `8e4b603` installed successfully with `uv sync --locked` from an empty

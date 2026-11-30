@@ -14,6 +14,10 @@ workspace `7dfed5a3`, both on `main`. Run the existing stale-record and recovery
 pinned isolated app snapshot. Write a short workspace evidence record with the tested actions,
 state changes, and limits. No app or test changes, paid calls, or held-out conversations.
 
+Result: `latest/course-grader-recovery.md`. Eight checks passed on isolated app `8e4b603`, including
+both stale-read scenarios and both timer variants. Recorded the blocked send, resumed wake, and
+closure on a fresh Delivered step. Verification was offline and simulator-based.
+
 ## Verify the grader's clean-install path - intention, 2026-11-30 (Moustafa)
 
 Owner: "go ahead". Starting app `8e4b603`, workspace `c0a69148`, both on `main`. Export the pinned
