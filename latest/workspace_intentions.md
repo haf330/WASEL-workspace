@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft story: the shop owner offers another number in a No Answer delay - intention, 2026-11-30 (Moustafa)
+
+Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate
+whether the newer case agent actually fails this scenario. If it does, investigate a general
+solution for preserving actionable information rather than introducing a scenario-specific fix."
+Also asked: why the playground still runs the investigator and what remains before the case
+agent is the default. Plan: read the dataset table and realism rules; draft one story for the
+listed gap (unlisted extra number volunteered in a No Answer delay), not approved, with what
+WASEL must suggest; update the table in the same commit; check it loads offline; answer the
+integration question from the documents and code. No agent change. The case-agent play is paid:
+ask the owner first (story, why, cost). App base `a978c0d`.
+
 ## Why the agent drops a customer number the shop owner gives - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, look into it". In both live playground plays (chapters 2 and 3) the shop owner
