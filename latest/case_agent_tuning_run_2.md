@@ -133,7 +133,7 @@ merchant who wrote to us and the company record's chat number); the agent mostly
 second, which the story does not play, so the merchant never answered. App `07a5639`: the record's
 contact is offered only when no merchant is in the case yet. Nothing else changed.
 
-Replay of those 11 (run `1093d115`, with the reader, about USD 0.25): the merchant now answers in
+Replay of those 11 (run `1093d115`, with the reader, about USD 0.33): the merchant now answers in
 all 11. **4 of 11 pass** (run 4: 3 of these 11). Two of the three that passed in run 4 now
 fail (refused-really-postponed, rejected-cancel-manager-picks-saturday); with one try each this
 is within noise. Remaining failures, not yet analysed (owner: "we will analyze the failures
