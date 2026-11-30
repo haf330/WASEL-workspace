@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground chapter 3 faults - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, fix them" (three page faults of the chapter 3 play). (1) "+1 day" says "0 timed
+actions ran" although the case check ran: drop that count (it is order-chat timers only).
+(2) The "Delivered? Press Mark delivered" hint counted older chapters' open orders: only orders
+named in this chapter's events. (3) Mark delivered went straight from Request Cancel to
+Delivered: in September's moves Delivered only follows Picked Up or Delayed (a cancel that is
+not confirmed goes back to the warehouse, then Picked Up), so from any other step it records
+Picked Up by the same driver first. No invented "lift cancel" status. The agent's dropped
+customer number is not part of this. App base `1dafaf2`.
+
 ## Live play of playground chapter 3 - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, play it". One play of "A cancel the company refused" on the local demo with the
