@@ -462,3 +462,13 @@ agrees (with the customer, directly or through the merchant) is the driver's own
 need the Branch Manager ("Driver's own: no"). Asked as: same driver keeps the parcel and nothing
 on the order changes. The manager still decides when the branch must send the parcel out again
 with someone, or anything on the order changes. Wording to follow, shown to the owner first.
+
+Checked against the September export (owner: "does the data we got recently from talabetak
+support this decision"; `research/september_operational_evaluation_2026-11-28.md`): it neither
+confirms nor refutes it. The export records no approvals or messages ("Nobody's approval or
+message is recorded"). After a first delay the next row is a warehouse entry on 6,292 of 7,081
+orders, so a driver keeping the parcel for a later day is uncommon; later attempts are usually a
+fresh dispatch from the branch, and many postponements end delivered with no further exception.
+Who may arrange another attempt is still open with Talabetak (`questions_for_talabetak.md`,
+question 12, T009: "may a driver arrange another delivery attempt"). So the rule is a working
+assumption, not a verified company fact.
