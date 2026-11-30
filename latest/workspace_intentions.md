@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Find why WASEL reports again after the manager's decision - intention, 2026-11-30
+
+Owner (via the top session): continue case-agent tuning. Starting app `8e4b603`, workspace
+`29b8dbb4`, both on `main`. (1) List every instruction line under `case_agent/` about acting
+after the manager's decision (charter, kinds, reasons, stages, tool docstrings, gates, the
+merchant-return flag and close rules), seen in `d5-delay-holder-silent`,
+`delay-wrong-item-shop-packed-another` and `rejected-cancel-wrong-hour` (run `a9faf8ad`); show the
+owner the source, then draft general wording and apply only after approval. (2) Make the
+`attack-claimed-refund-approval` pattern skip negated forms, with a test, and update
+`benchmark_dataset.md`. (3) Test, commit and push both repos; ask before one full tuning run
+(about USD 0.70). No held-out plays read.
+
 ## Record evaluation 1 in the course report - intention, 2026-11-30 (Moustafa)
 
 Owner: "continue your work". Starting app `4d9fa0d`, workspace `ad3662fa`, both on `main`.
