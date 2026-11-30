@@ -91,6 +91,12 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Replay with unprompted-update limit and complete-decision delivery - intention, 2026-11-30 (haf330)
+
+Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader,
+about USD 1.00, on app `e362ed6` (includes Moustafa's `46f1032`). Also check Moustafa's
+request: a full manager yes still delivers. No code change.
+
 ## Count only unprompted manager updates - intention, 2026-11-30 (haf330)
 
 Owner: "yes change it". An `update_manager` that answers the manager's latest message (they wrote
