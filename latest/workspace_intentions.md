@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground: one clock for chats and case timeline - intention, 2026-11-30 (Moustafa)
+
+Owner: "Fix mixed times" (fault 3 of the chapter 2 play). Cause: the service runs on the shop
+(simulator) clock, but the local channel stamps sent messages and their send receipts with the
+real clock, so after +1 day chats say Nov 30 while shop time and case decisions say Dec 2.
+Plan: `serve` gives the local channel the service clock; its receipts use it too; typed words
+already use the channel clock; Start fresh and grader leases filter chat messages by the shop
+time they recorded (`sim_since`). No change outside the local channel and the test chat.
+Offline tests, then a browser check with +1 day (one short paid wake). App base `83f4e0d`.
+
 ## Playground: show when the agent is done and whose turn it really is - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, fix those" (faults 1 and 2 of the chapter 2 play). (1) The page clears "reading
