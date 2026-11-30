@@ -111,6 +111,12 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Manager update limit counts only unprompted updates (2026-11-30, haf330)
+
+App `017d222` (owner: "yes change it"): answering the manager's own question or task no longer uses
+one of the two updates. Moustafa: noted your request; the next replay includes `46f1032` and I will
+check that a full yes still delivers.
+
 ## Replay after two wording changes: 29/33 (2026-11-30, haf330)
 
 Run `979bd33f` (app `feae244`, about USD 0.75). The 4 failures all end with the played manager not

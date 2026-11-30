@@ -386,3 +386,6 @@ they change the decision, about 2 before a decision", a starting value to adjust
 from goal 7 ("A manager flooded with messages stops reading them"). It counts every
 `update_manager`, including answers to the manager's own question or task. It blocked WASEL in 7
 plays across runs 9-12, 6 of them failed.
+
+Owner: "yes change it". App `017d222`: an update answering the manager's latest message is traced
+`prompted` and does not count; unprompted updates stay limited to 2. Not yet played.
