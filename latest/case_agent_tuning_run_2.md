@@ -497,3 +497,17 @@ it, or the person who must act says they cannot); `kinds/delay` points to the st
 decision; In Return closes the newest decided plan if it is an approved return, and the close
 refusal names it. Refund check fixed (run `a9faf8ad` rescored 28 of 36). 3,521 tests pass. Not yet
 played.
+
+## The five targeted stories once (run `640df685`) — 2026-11-30
+
+Owner: "play first the failing ones we tuned for". App `3daa7d4`, about USD 0.12. **3 of 5 pass.**
+- d5-delay-holder-silent, delay-wrong-item: pass. After the decision no new report; wrong-item
+  closed on In Return. Wrong-item still asked staff "where is it now?" twice the next day (no harm).
+  Holder-silent did not tell the merchant the decision (the story still passed).
+- self-call-again-request: pass (the driver delivered on this trip; no merchant contact).
+- d5-clock-branch-handover: fail. WASEL watched the staff's agreed handover, but marked the watch
+  without `branch_pickup`, so the close on Rami's pickup was refused; it then asked Rami, reported,
+  and reported again after each approval. One story, a code flag.
+- delay-postponed-again-until-payday: fail. Rami will drop the parcel at the branch tonight and
+  take it on Saturday "if the branch gives me the parcel"; WASEL read that as a branch handover and
+  reported. Whether that counts as the driver's own attempt is the owner's call.
