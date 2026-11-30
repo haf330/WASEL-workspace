@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground knows when the agent is done (2026-11-30, Moustafa)
+
+App `83f4e0d` fixes faults 1-2 below. `/test-chat/state` for a shop adds `agent`: `busy` (a held
+message from the shop's people, a running turn while one is held, or a due check on its open
+cases) and `awaited` (the case page's "Waiting on", mapped to chats). The page clears "reading
+and deciding" once the server says idle (fallback now 3 min, was a blind 90 s) and shows Your
+turn only for an awaited chat; otherwise "wrote but is not waiting for an answer". Correction:
+fault 2 was not stale; the agent had sent the driver a closing "thanks". Live replay USD 0.003:
+quiet "watch" now reads "Nothing is waiting for you". Faults 3-7 remain open.
+
 ## Playground chapter 2 played live (2026-11-30, Moustafa)
 
 First real-agent play of "A late parcel" on the local demo (app `07a5639`, one play, case

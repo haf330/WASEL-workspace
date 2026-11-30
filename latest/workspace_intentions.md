@@ -20,6 +20,11 @@ agent is waiting on in the shop's open cases (the case page's own "waiting" logi
 asks for a reply only from them. Page and playground code only, no agent change. Offline
 tests, browser check, then one short live check (under USD 0.05). App base `07a5639`.
 
+Result: app `83f4e0d`. 30 tests in the two affected files pass, ruff clean. Live replay of
+chapter 2 (USD 0.003): busy during the wake, Your turn on the driver, then after a quiet
+"watch" the page said "Nothing is waiting for you" within seconds. The "wrote but not waiting"
+hint is checked offline only.
+
 ## Live play of playground chapter 2 - intention, 2026-11-30 (Moustafa)
 
 Owner: "Play chapter 2 live". One play of the playground's "A late parcel" chapter on the local
