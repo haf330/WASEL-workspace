@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Case-agent tuning run - intention, 2026-11-30 (haf330)
+
+Owner: credit is back (USD 200 added); "Yes, run it". Play all 36 tuning stories once with the
+reworked case agent and its second reader (`--case-agent --tries 1 --parallel 36`, estimate
+USD 1.50-2.50), replacing invalid run `2494bff5`. Then read every play, note each failure's
+kind and group them across stories; bring the groups to the owner before any change. No held-out
+story is played. No code change. App base `1abe60a`.
+
 ## Evaluation dashboards design round - intention, 2026-11-30 (haf330)
 
 Owner: "start with those": Testing, Production agent and Service health, plus the Weekly report
