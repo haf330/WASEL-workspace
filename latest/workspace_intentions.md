@@ -16,6 +16,11 @@ numbers, the two cases' traces, and which benchmark stories cover a new number. 
 change and no paid call; the case agent is under haf330's tuning (owner: "be very careful not
 to ruin it"), so any fix is proposed to the owner first. App base `a978c0d`.
 
+Result: findings in the handoff entry "Why the agent dropped the shop owner's other number".
+Main points: the playground runs the investigator, not the case agent; the order-change rule
+exists but the number never reached a decision; no approved story covers a volunteered extra
+number. No change made.
+
 ## Playground chapter 3 faults - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, fix them" (three page faults of the chapter 3 play). (1) "+1 day" says "0 timed

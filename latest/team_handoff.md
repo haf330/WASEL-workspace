@@ -7,6 +7,30 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Why the agent dropped the shop owner's other number (2026-11-30, Moustafa, findings only)
+
+Read-only look (app `a978c0d`, no paid call, no change):
+1. The service (demo, hosted playground, graders) runs the **investigator** with "points"
+   memory (`coordination_memory = "points"` in `deploy/playground.toml`, `deploy/service.toml`);
+   the reworked **case agent** runs only in story plays (`evaluation run --case-agent`). Both
+   playground plays tested the investigator.
+2. The rule exists in both agents: a number not on the order is an order change for the
+   manager (investigator `points/cards.json`, `roles.json`; case agent `charter.md`,
+   `reasons/wrong_number.md`: "give it as the merchant said it"). An extra number already on
+   the order needs no manager (`delay-no-whatsapp-second-number`).
+3. Chapter 2: "Try her other number, 70 555 111" never entered the case points; it appears only
+   in the full report's verbatim "What each person said". Chapter 3: "reachable after 5 pm on
+   03 999 000" is quoted as a source of the agreed plan and in the full report, but not in the
+   short report, the plan or the driver's messages, and never put to the manager as a change.
+4. Case agent: `reasons/no_answer.md` (both plays were No Answer) says nothing about the
+   merchant offering another number; only `wrong_number.md` does.
+5. Benchmark: approved stories cover a wrong or mistyped number (`d5-delay-number-needs-change`,
+   failing in tuning group D, and three `phone-*` rejected-cancel stories). None covers the
+   merchant volunteering an extra, unlisted number in a No Answer delay: a gap.
+Options for the owner: (a) a new story for that gap; (b) one line in the case agent's
+`no_answer.md` like `wrong_number.md` (haf330's tuning area); (c) decide which agent the
+playground should run.
+
 ## Playground chapter 3 faults fixed (2026-11-30, Moustafa)
 
 App `73c7dfd`, README `a978c0d`: the three page faults below are fixed. Shop time moves say no
