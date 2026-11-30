@@ -19,6 +19,11 @@ WASEL must suggest; update the table in the same commit; check it loads offline;
 integration question from the documents and code. No agent change. The case-agent play is paid:
 ask the owner first (story, why, cost). App base `a978c0d`.
 
+Result so far: draft `experiments/scorecard/new_stories/delay-merchant-offers-second-number.json`
+and its table row and gap note (workspace `a8dfd38f`); it builds its order and passes the story
+checks offline, and the runner lists it as a draft. Not played: the case-agent play waits for the
+owner's yes. Integration answer given in chat from `agent_loop_rework_plan.md` (steps 7-8).
+
 ## Why the agent drops a customer number the shop owner gives - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, look into it". In both live playground plays (chapters 2 and 3) the shop owner
