@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Course submission inventory ready (2026-11-30, Moustafa)
+
+The [workspace checklist](course-submission-checklist.md) maps the required materials to app
+`8e4b603` and the workspace sources. File paths and links were verified. The team still needs to
+pin the submission revision, confirm reviewer access, and supply the required result and trace
+attachments. The inventory lists the known contact and the unassigned roles.
+
 ## Company read failure recovery verified (2026-11-30, Moustafa)
 
 [Grader evidence](course-grader-recovery.md) records eight passing offline checks on app `8e4b603`.

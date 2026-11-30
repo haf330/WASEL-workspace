@@ -15,6 +15,10 @@ tracked app files, workspace evidence, and outstanding attachments. Use recorded
 available and identify unassigned decisions. Work from published artifacts and aggregate notes.
 No app edits, evaluation runs, held-out conversations, or external sharing.
 
+Result: `latest/course-submission-checklist.md`. Verified seven workspace links and 13 app paths
+at `8e4b603`. The checklist records the pending reviewer access, result and trace attachments,
+and ownership decisions without editing the report.
+
 ## Verify recovery from a mid-wake company read failure - intention, 2026-11-30 (Moustafa)
 
 Owner: "approve all" for the three proposed grader-preparation tasks. Starting app `8e4b603`,
