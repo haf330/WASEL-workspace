@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Verify the grader's clean-install path - intention, 2026-11-30 (Moustafa)
+
+Owner: "go ahead". Starting app `8e4b603`, workspace `c0a69148`, both on `main`. Export the pinned
+app commit into ignored scratch, create a fresh environment from the README's locked install, and
+run the three offline checks in the delivery-trigger walkthrough. Record the commands, environment,
+outcomes, and Windows setup issues. No application edits, paid calls, or held-out conversations.
+
 ## Find why WASEL reports again after the manager's decision - intention, 2026-11-30
 
 Owner (via the top session): continue case-agent tuning. Starting app `8e4b603`, workspace
