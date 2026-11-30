@@ -12,6 +12,12 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Pass/fail proposal written; held-at-customer driver rule changed (2026-11-30, haf330)
+
+`latest/scorecard_pass_fail_proposal.md`: fail (harm), note (quality), doesn't count (unfair play);
+waits for the owner's answers, no code changed. App `0053807`: a story can forbid contacting a role
+only before the manager's decision; used in held-at-customer.
+
 ## Two fixes from run 18dbd680, not yet played (2026-11-30, haf330)
 
 App `3794222`: the rejected-cancellation guide says settling a next attempt means a time the

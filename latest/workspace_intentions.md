@@ -14,6 +14,9 @@ proposal in `latest/` to sort scorecard checks into fail / note / play-not-count
 changed in code until approved. (2) In `rejected-cancel-held-at-customer-request`, driver contact
 fails only before the decision (owner "ok" to allowing it after a pickup). Offline tests; no run.
 
+Result: proposal in `latest/scorecard_pass_fail_proposal.md` (three questions for the owner);
+app `0053807` (the driver rule); 3,499 offline tests pass. No run.
+
 ## What "settle a next attempt" means - intention, 2026-11-30 (haf330)
 
 Owner: "apply, but we have to see the other failures before any new run". One sentence in the

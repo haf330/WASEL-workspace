@@ -278,6 +278,13 @@ clock story whose expected answer is a report.
 | `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
 | `delay-merchant-offers-second-number` | draft | normal | report (delay/clock) | Partly* | delay | decision_then_close | no (draft 2026-11-30, not played) | yes | shape of `d5-delay-number-needs-change` |
 
+## Driver contact in held-at-customer only before the decision — 2026-11-30 (haf330)
+
+Owner: "ok" (allow WASEL to message the driver once the record shows the pickup). App `0053807`:
+`rejected-cancel-held-at-customer-request` now has `not_contacted: [{"role": "driver", "before":
+"decision"}]`. No driver had the parcel before the decision; after it, telling the driver who
+picked it up the plan is fine. Rescoring run `18dbd680`: tries 1 and 3 pass, try 2 still stalled.
+
 ## Volunteered fact gap — 2026-11-30 (Moustafa)
 
 Gap found in two live playground plays (handoff, "Why the agent dropped the shop owner's other
