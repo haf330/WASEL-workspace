@@ -221,3 +221,31 @@ Owner: "fix the two stories". App `7534fd9` (see `benchmark_dataset.md`): the wr
 now shows the driver's pickup, and Dana's message is from this morning. The two agent mistakes
 (handing to staff for want of a driver; asking branch staff to arrange) wait to be seen in more
 stories.
+
+## Replay of the 11 stories, three tries each (run `f30c7d69`) — 2026-11-30
+
+Owner: "replay them, each 3 times, and try to run the largest number of them together at the
+same time". App `7534fd9`, all 33 plays at once (`--parallel 33`), with the reader, USD 1.07.
+Output in `scratch/case-agent-tuning-8-x3/`.
+
+**10 of 33 plays pass, but the run is not a fair measure.** With 33 plays at once the model
+provider refused 414 of about 3,000 calls ("temporarily unavailable"); 59 wakes and 10 reader
+checks failed, and the backup model answered twice. Run 7 (11 at once) had no such failures.
+24 of the 33 plays were hit; 6 of them passed. Of the 9 plays not hit, 4 passed.
+
+| Story | Passed | Note |
+| --- | --- | --- |
+| parcel-never-with-driver | 0/3 | |
+| phone-label-wrong-nobody-answers | 1/3 | the 2 clean plays failed |
+| refused-both-firm | 1/3 | |
+| refused-really-postponed | 2/3 | |
+| complete-reason-fast-report | 0/3 | question limit (gating in this story); one stall |
+| held-at-customer-request | 0/3 | one failed wake; two contacted a driver |
+| manager-picks-saturday | 3/3 | |
+| merchant-no-time | 0/3 | two failed wakes |
+| shop-guess | 2/3 | |
+| shop-guess-condition | 1/3 | |
+| wrong-hour | 0/3 | all failed wakes |
+
+Lesson: about 11 plays at once is the safe limit on this account. Failures not yet read with
+the owner.

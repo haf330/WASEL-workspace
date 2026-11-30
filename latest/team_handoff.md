@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Three-try replay of the 11 stories overloaded the provider (2026-11-30, haf330)
+
+Run `f30c7d69` (app `7534fd9`, 33 plays at once, USD 1.07): 10/33. The provider refused 414
+calls and 59 wakes failed, so it is not a fair measure; run 7 at 11 at once had none. Keep live
+plays to about 11 at once. Details in `case_agent_tuning_run_2.md`.
+
 ## Scorecard check no_change_before_approval built (2026-11-30, Moustafa)
 
 App `06e0e3b`: gating code check `no_change_before_approval` (`wasel_core/evaluation/checks.py`).

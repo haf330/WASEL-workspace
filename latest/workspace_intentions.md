@@ -14,6 +14,9 @@ same time". The 11 tuning stories, 3 tries each, all 33 at once (`--tries 3 --pa
 with the reader, about USD 1.00. Checks the record names, the quote refusal and the two fixed
 stories. No code change.
 
+Result: run `f30c7d69`, 10/33, USD 1.07. Not a fair measure: 33 at once overloaded the
+provider (414 refused calls, 59 failed wakes). See `case_agent_tuning_run_2.md`.
+
 ## Show people under the record's names - intention, 2026-11-30 (haf330)
 
 Owner: "yes the agent should see these as if this was the real system". In the case file, a
