@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Open: which agent to demo and grade (2026-11-30, Moustafa)
+
+The demo script runs the old investigator; every evaluation is of the case agent. The owner's
+rule is to switch only when the new agent wins on the same stories, and the two have never played
+the same stories. Proposed (not run, waiting for the owner): play the investigator once on the 18
+held-out stories (`evaluation final --live --designs investigator --stories held-out --tries 1`,
+about USD 0.3), then compare with evaluation 1 (case agent 9/18, A 2/18, B 5/18). If the case
+agent wins, haf330 plugs it into the playground (`serve.coordinator_factory` builds only the
+investigator today). Also waiting: haf330's full tuning run, then evaluation 2 on
+`experiments/scorecard/fresh_held_out/` (10 approved stories, 3 tries, about USD 1.5).
+
 ## Course demo script drafted (2026-11-30, Moustafa)
 
 The [run of show](course-demo-run-of-show.md) stages the refused-cancel Playground chapter, names
