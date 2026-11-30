@@ -15,6 +15,11 @@ that case's messages. Chats show `#000001`. Shop controls say "The agent took N 
 and did its due work" / "Shop time moved N h". No paid call. All seven chapter 2 faults are now
 addressed; chapter 3 and the eight situations are still unplayed live.
 
+Full suite started on `5a4c720`: 3,490 passed, 6 failed (46 min). All 6 were in the playground
+and test chat files that I edited while the run was going (one expected the old "Clock moved"
+words the new code no longer says); all 6 pass on `1dafaf2`, as do those files in full (31) and
+the 12 files reading sent messages (185). No full run on `1dafaf2` itself.
+
 ## Playground manager ideas fit a delivered report (2026-11-30, Moustafa)
 
 App `4bd6595` fixes fault 5 below: manager ideas in the late and cancel chapters add "I checked,
