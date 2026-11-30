@@ -1,7 +1,7 @@
 # Proposal: how a story play passes or fails — 2026-11-30 (haf330)
 
 Owner: "i want to revise how we pass and fail a story too" and "write up the pass/fail proposal
-first". **Proposal only; nothing changed in code.** Evidence: run `18dbd680` (33 plays, app
+first". **Approved by the owner on 2026-11-30 ("Yes, all three"); built in app `71169ba`.** Evidence: run `18dbd680` (33 plays, app
 `7534fd9`) and the failures read with the owner (`case_agent_tuning_run_2.md`).
 
 ## Today
@@ -81,3 +81,15 @@ would be reported after approval (no new model calls needed: the saved plays are
 - **C. Played people's slips found by a model check that only proposes, the owner confirming?**
   Recommended yes: by hand only, slips are easy to miss; letting the check decide alone could hide
   real agent failures.
+
+## Built — 2026-11-30 (app `71169ba`)
+
+As proposed. Two findings while building: (1) the fairness check already existed
+(`wasel_runtime.evaluation.fairness`, 2026-11-28, one paid call per person per play), so C reuses
+it: its unfair plays are proposals; the owner confirms them in the run folder's
+`not_counted.json`. (2) Failed model calls were traced without their source; they now carry
+`source: "model"`, and the summary counts `provider_failures`. `rescore <run folder>` applies
+today's checks and stories to a finished run, free.
+
+Rescored (today's stories, no fairness check yet): run `18dbd680` 24 of 33 tries (was 17); run
+`f30c7d69` (33 at once) 6 of 9 counted, 24 not counted for provider failures.

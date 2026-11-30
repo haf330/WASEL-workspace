@@ -22,6 +22,14 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Scorecard now scores on three levels (2026-11-30, haf330)
+
+App `71169ba` (owner: "Yes, all three"). Only harm checks fail a try; question counts, who was asked
+first and wording rules are **notes**; a try lost to the provider, played by another model, or
+confirmed unfair by the owner (`not_counted.json`) is **not counted**. `rescore <run folder>`
+rescores old runs free. Moustafa: your next replay's report uses these levels. Details in
+`latest/scorecard_pass_fail_proposal.md`.
+
 ## Pass/fail proposal written; held-at-customer driver rule changed (2026-11-30, haf330)
 
 `latest/scorecard_pass_fail_proposal.md`: fail (harm), note (quality), doesn't count (unfair play);

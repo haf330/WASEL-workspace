@@ -297,3 +297,10 @@ with the owner.
   Branch Manager decides".
 
 No new run yet (owner: see the failures first).
+
+## Rescored with the three pass/fail levels — 2026-11-30
+
+App `71169ba`, `python -m wasel_runtime.evaluation.rescore` (no model calls, today's stories
+including the held-at-customer rule). Run `18dbd680`: **24 of 33** tries pass (was 17). Still
+failing: the no-decision plays (6; agent, fixed in `3794222`, not played) and 3 stalls (fixed in
+`efc4a50`, not played). Run `f30c7d69`: 6 of 9 counted; 24 not counted (provider failures).

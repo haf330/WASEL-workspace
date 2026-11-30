@@ -34,6 +34,9 @@ note-level checks are shown and counted; plays that are not a fair test (provide
 model, owner-confirmed off-script people) are left out of the pass rate. Rescore run `18dbd680`
 offline. The off-script check needs real model calls: a small paid check, asked first.
 
+Result: app `71169ba`; the off-script check already existed (fairness check) and is wired in as
+proposals the owner confirms. 3,501 offline tests pass. Run `18dbd680` rescored: 24/33. No run.
+
 ## Pass/fail proposal and the held-at-customer driver rule - intention, 2026-11-30 (haf330)
 
 Owner: "write up the pass/fail proposal first, and then do the "held at customer" rule". (1) A
