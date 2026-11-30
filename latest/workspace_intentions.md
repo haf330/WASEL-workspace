@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Why the agent drops a customer number the shop owner gives - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, look into it". In both live playground plays (chapters 2 and 3) the shop owner
+gave another number for the customer and the agent never passed it to the driver or the
+manager's report. Investigation only: read the agent's instructions, tools and rules on phone
+numbers, the two cases' traces, and which benchmark stories cover a new number. No product
+change and no paid call; the case agent is under haf330's tuning (owner: "be very careful not
+to ruin it"), so any fix is proposed to the owner first. App base `a978c0d`.
+
 ## Playground chapter 3 faults - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, fix them" (three page faults of the chapter 3 play). (1) "+1 day" says "0 timed
