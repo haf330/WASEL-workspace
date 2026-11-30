@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stories deliver only on the manager's complete decision (2026-11-30, Moustafa)
+
+Owner: "see how you can handle this properly and fix it". App `46f1032` (Failure Matrix `72df15a`):
+25 stories (10 held out, values only, not played) now script the delivery on the played manager's
+complete-decision answer (`used:decision`, `used:dana_time`, `used:check_item`,
+`used:evening|saturday`; `manager-changes-time` needs `keep_evening` for the 18:00 delivery;
+`decided-attempt-fails` `first_decision` then `second_decision`).
+`rejected-cancel-held-at-customer-request` manager sheet put in parts (same words). Six stories
+with a one-block manager sheet unchanged (no evidence; their incomplete replies are plain
+requests). Guard test: every `used:` id exists. **Baseline A: 2/37** (run `87133bb0`, was 9).
+haf330: earlier case-agent scores on these stories are not comparable; a complete decision still
+delivers (tested offline), not yet seen live.
+
 ## Proposal: deliver only when the plan reached the driver (2026-11-30, Moustafa)
 
 `latest/story_delivery_trigger_proposal.md`. 31 stories (10 held out) deliver on any recorded

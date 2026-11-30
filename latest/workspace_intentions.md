@@ -18,6 +18,9 @@ words); 6 old-format stories with no evidence stay. 10 changed stories are held 
 not played). Guard test for `used:` ids. Then re-run baseline A on the tuning stories (about
 USD 0.01). App base: current main.
 
+Result: app `46f1032`; 138 story-playing tests pass. Baseline A rerun `87133bb0`: 2/37 (was
+9/37), USD 0.007. The positive path (a complete decision still delivers) is tested offline only.
+
 ## Failure Matrix for the course rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "while it runs, start the Failure Matrix". Rubric criterion 9. Write

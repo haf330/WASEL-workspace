@@ -1,6 +1,11 @@
 # Proposal: deliver in a story only when the plan reached the driver (2026-11-30, Moustafa)
 
-Owner: "yes, propose a fix for the stories". Proposal only; nothing changed.
+Owner: "yes, propose a fix for the stories", then "see how you can handle this properly and fix
+it". **Superseded by a different fix (app `46f1032`):** the `instructed` trigger below was not
+built. Evidence showed all seven false passes were incomplete decisions, not missing
+instructions, and the charter has the branch, not WASEL, arrange a later-day driver, so it would
+fail correct plays. Instead deliveries wait for the played manager's complete-decision answer
+(`used:<id>`), which the stories already defined. See the handoff.
 
 ## The fault
 
