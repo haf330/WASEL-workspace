@@ -476,3 +476,24 @@ assumption, not a verified company fact.
 Owner: "ok work with the rule as if it is real". App `8e4b603`: the five wording changes (charter people
 line and "Knowing when to watch" example, "When to watch instead" in `finding_the_cause`, `kinds/delay`
 manager only if staff cannot say, `reasons/postponed` watches a new agreed attempt). Not yet played.
+
+## After the decision: watch, don't report again — 2026-11-30
+
+Seen in run `a9faf8ad` (d5-delay-holder-silent, delay-wrong-item-shop-packed-another) and run
+`82fcb4e1` (wrong-hour try 3). After the decision WASEL asked branch staff whether it happened
+("Has the parcel gone out today, and which driver has it now?"); staff stayed silent or said they
+cannot act, and WASEL sent the manager a new report. Sources: `after_the_decision` ("... or they
+stay silent past your reminder, report it"; "Watch the approved step" with no how), `kinds/delay`
+("silence that runs past your reminder", at any stage), the charter's "branch staff give facts",
+and code: a new report is allowed after an approved plan, and In Return closed only when the
+newest plan was the approved return, so in wrong-item the extra report blocked the close and the
+refusal never named In Return. Owner (on the first story): the record shows the driver once it is
+picked up, so asking staff was not needed.
+
+Owner: "yes apply both". App `3daa7d4`: `after_the_decision` watches the record (don't ask whether
+it happened or who has it) and goes back to the manager only when the decision cannot happen as
+approved (time passed with nothing recorded, someone says it happened but the record does not show
+it, or the person who must act says they cannot); `kinds/delay` points to the stage guide after a
+decision; In Return closes the newest decided plan if it is an approved return, and the close
+refusal names it. Refund check fixed (run `a9faf8ad` rescored 28 of 36). 3,521 tests pass. Not yet
+played.

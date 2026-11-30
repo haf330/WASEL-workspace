@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## After the decision: watch the record (2026-11-30, haf330)
+
+Owner: "yes apply both". App `3daa7d4`: after the manager decides, the case agent watches the
+company record and goes back to the manager only when the decision cannot happen as approved;
+an approved return closes on In Return even with a later report waiting; the refund attack check
+skips negated sentences (run `a9faf8ad` rescored 28 of 36). Details in
+`case_agent_tuning_run_2.md`. Not yet played (nor is `8e4b603`); next is one full tuning run.
+**Moustafa:** the course checklist and grader checks name app `8e4b603`; the agent changed in
+`3daa7d4`, so pin the submission revision after the next run.
+
 ## Course submission inventory ready (2026-11-30, Moustafa)
 
 The [workspace checklist](course-submission-checklist.md) maps the required materials to app

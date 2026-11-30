@@ -62,6 +62,10 @@ owner the source, then draft general wording and apply only after approval. (2) 
 `benchmark_dataset.md`. (3) Test, commit and push both repos; ask before one full tuning run
 (about USD 0.70). No held-out plays read.
 
+Result: source shown to the owner (`case_agent_tuning_run_2.md`). Owner: "yes apply both". App
+`3daa7d4`: wording in `after_the_decision` and `kinds/delay`, In Return close fix, refund check.
+3,521 tests pass. Full tuning run waits for the owner's OK.
+
 ## Record evaluation 1 in the course report - intention, 2026-11-30 (Moustafa)
 
 Owner: "continue your work". Starting app `4d9fa0d`, workspace `ad3662fa`, both on `main`.
