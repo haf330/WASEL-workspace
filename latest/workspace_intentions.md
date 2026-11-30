@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Score WASEL against the course grading rubric - intention, 2026-11-30 (Moustafa)
+
+Owner: "we have the rubric of the project announced today ... this the highest priority right
+now". Read the EECE 503P rubric (application path, 13 criteria), estimate our score from existing
+evidence, list the gaps by points per hour in `latest/course_rubric_2026-11-30.md`. Planning only,
+no code, no paid calls.
+
 ## Replay the two stories changed by the rule split - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, replay them". `d5-delay-number-needs-change` and the draft
