@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Baselines checked once each (2026-11-30, Moustafa)
+
+Owner: "Yes, play them". `twin-wrong-entrance-address-change`, one try each, USD 0.010.
+**B (simple)**, run `559fd541`: asked driver and merchant, reported a branch-hold plan the manager
+could not approve; failed `ending`/`closed_on`. **A (manager-first)**, run `23418716`: relayed the
+manager's "I need the customer's new address first." as a decision and was not counted (no model
+to attribute). Both are correctness faults, fixed in app `5bca2ff`; disclosed here, not tuning.
+Rerun `7cc652fc`: counted, the request goes to staff, fails `ending`/`closed_on` (USD 0.0001).
+
 ## Two course baselines built (2026-11-30, Moustafa)
 
 Owner: "Yes, build both". App `22a4e0a`: `evaluation run --baseline manager-first` (today's
