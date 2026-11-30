@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Threat model and cost pages for the course rubric - intention, 2026-11-30 (Moustafa)
+
+Owner: "ok do the threat model then the cost". Rubric criteria 10 and 8. Write
+`WASEL/docs/threat-model.md` (each threat, the protected action or data, the control, the test
+with safe fixtures, trace or final-state proof, legitimate access, residual risk) and
+`WASEL/docs/cost.md` (cost per successful task counting failed tries, latency, usage, and how
+the parallel-play limit changed the result) from existing runs and tests. Documentation only, no
+paid calls.
+
 ## Deliver in a story only on a complete decision - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok see how you can handle this properly and fix it; be discriminating". Instead of the
