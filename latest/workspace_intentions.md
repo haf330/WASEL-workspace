@@ -187,6 +187,8 @@ charter people line and a "Knowing when to watch" example; "When to watch instea
 `finding_the_cause`; `kinds/delay` asks the manager only if branch staff cannot say; `reasons/postponed`
 watches a new agreed attempt after looking closer. Offline tests; no run without the owner's OK.
 
+Result: app `8e4b603`; 3,518 offline tests pass. Not yet played.
+
 ## All tuning stories once after the fixes - intention, 2026-11-30 (haf330)
 
 Owner: "yes run all 37 tuning stories once". Every tuning story (`--stories tuning`), one try, 11

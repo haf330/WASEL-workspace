@@ -472,3 +472,7 @@ fresh dispatch from the branch, and many postponements end delivered with no fur
 Who may arrange another attempt is still open with Talabetak (`questions_for_talabetak.md`,
 question 12, T009: "may a driver arrange another delivery attempt"). So the rule is a working
 assumption, not a verified company fact.
+
+Owner: "ok work with the rule as if it is real". App `8e4b603`: the five wording changes (charter people
+line and "Knowing when to watch" example, "When to watch instead" in `finding_the_cause`, `kinds/delay`
+manager only if staff cannot say, `reasons/postponed` watches a new agreed attempt). Not yet played.

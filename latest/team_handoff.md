@@ -174,6 +174,12 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Watch a driver-agreed step instead of reporting (2026-11-30, haf330)
+
+App `8e4b603`. Owner rule, treated as real but not confirmed by Talabetak (question 12, T009): a later
+attempt that the driver who keeps the parcel agrees needs no manager. Five instruction lines; not
+yet played. Details in `case_agent_tuning_run_2.md`.
+
 ## All tuning stories once: 27 of 36 (2026-11-30, haf330)
 
 Run `a9faf8ad` (app `2631763`, USD 0.69). Main shared pattern with the held-out failures: WASEL
