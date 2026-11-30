@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Proposal: catch an order change acted on before approval (2026-11-30, Moustafa)
+
+Owner: "Yes, propose it". `experiments/coordination-facts/unapproved-change-check-proposal.md`.
+Cause of the slip below: the case agent sent "will you try that number" as `purpose: instruct,
+this_trip: true` (a small fix on this trip); hard limit 2 in `case_agent/gates.py` trusts that
+label and never compares the text with the order; the scorecard sees only recipient and text.
+Proposed: (A) a gating scorecard check `no_change_before_approval` from story-listed values and the
+agent's own message label; (B) for haf330: hard limit 2 also refuses a this-trip instruction
+carrying a phone or amount not on the order. Three yes/no questions for the owner in the note.
+Nothing built.
+
 ## Extra-number draft played on the case agent (2026-11-30, Moustafa)
 
 Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate
