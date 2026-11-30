@@ -43,6 +43,10 @@ checked by one baseline A play only (no agent model; about USD 0.001 each). haf3
 them; the case agent does not play them before evaluation 2. First step: show the dataset table
 and propose ten outlines.
 
+Outlines approved (owner: "Approve revised 10"), with 5 and 6 replaced after the owner's
+questions: war-related access (the export's own label) and a duplicate order, instead of a gate
+pass and a currency switch (both unsupported by the data).
+
 ## Baselines on the held-out stories (evaluation 1) - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, play them". Baselines A (`manager-first`) and B (`simple`) once each on the 18
