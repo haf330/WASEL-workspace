@@ -14,6 +14,8 @@ now". Read the EECE 503P rubric (application path, 13 criteria), estimate our sc
 evidence, list the gaps by points per hour in `latest/course_rubric_2026-11-30.md`. Planning only,
 no code, no paid calls.
 
+Result: written; estimated 40/65 raw (about 34/55); the biggest gap is a baseline.
+
 ## Replay the two stories changed by the rule split - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, replay them". `d5-delay-number-needs-change` and the draft

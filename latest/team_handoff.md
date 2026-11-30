@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Course grading rubric read (2026-11-30, Moustafa)
+
+The EECE 503P rubric came out today; owner: highest priority. `latest/course_rubric_2026-11-30.md`:
+estimated 40/65 raw (about 34/55). Biggest gaps: no baseline on the same stories, no final
+held-out run, no technical report, no Failure Matrix. haf330: please read before the next run.
+
 ## Second-number story approved for tuning (2026-11-30, Moustafa)
 
 Owner: "Yes, for tuning". `delay-merchant-offers-second-number` moved to the app's stories (app
