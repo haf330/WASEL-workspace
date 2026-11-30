@@ -274,3 +274,26 @@ Most common failure (6 plays, 3 stories): the case ends at "reported" without a 
 decision. Some plays get stuck when the played people answer "I don't know" (one hands to staff);
 in two others WASEL passes an approval on, but the scorecard still sees no decision. Not yet read
 with the owner.
+
+## The failures of run `18dbd680`, read with the owner — 2026-11-30
+
+- **No decision (6 plays, 3 stories) — agent.** Asked to "agree the next attempt first", WASEL
+  asked the merchant whether the customer still wants it or agrees to the branch arranging it,
+  got "I don't know", and ended with staff. Owner: "apply". App `3794222`: one sentence in the
+  rejected-cancellation guide (a time the customer can receive it and a driver who can go then).
+- **Stalls (3 plays) — my wiring bug from `5fd73fd`.** Promise watches named the person as the
+  case file shows them ("driver Hadi Fakhoury"); the check only knew the contact id and refused
+  (20 refusals in 14 plays), and the lost steps used up the wake. App `efc4a50`: a shown name is
+  read as that person's id.
+- **complete-reason-fast-report (3/3) — agent, one story.** The merchant's rejection already gave
+  the reason and time; WASEL still asked the merchant once and the driver twice (limits 0 and 1).
+  The report and outcome were right.
+- **held-at-customer-request (3/3) — story check.** WASEL no longer hands to staff for want of a
+  driver; it reports at once. After approval the record shows a driver picking up, and WASEL tells
+  that driver the plan; the story forbids any driver contact. Question for the owner.
+- **merchant-no-time try 3 — played merchant.** It "checked with her" and gave a time the story
+  says nobody has; WASEL's play was sound.
+- **shop-guess-condition try 3 — wording, one play.** The report to the manager said "until the
+  Branch Manager decides".
+
+No new run yet (owner: see the failures first).

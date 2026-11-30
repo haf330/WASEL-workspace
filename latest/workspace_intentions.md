@@ -15,6 +15,9 @@ and a driver who can go then; don't ask whether she still wants it or whether so
 the branch arranging it. Seen in 6 plays of 3 stories (run `18dbd680`). Offline tests only; no
 run until the other failures are read with the owner.
 
+Result: app `3794222` (guide sentence) and `efc4a50` (a shown name is read as the person's id;
+found while reading the failures); 3,499 offline tests pass. Not yet played.
+
 ## Rerun of the three-try replay at 11 at once - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, rerun at 11". The same 33 plays (11 stories, 3 tries) on app `7534fd9`, 11 at once,

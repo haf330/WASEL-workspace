@@ -12,6 +12,13 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Two fixes from run 18dbd680, not yet played (2026-11-30, haf330)
+
+App `3794222`: the rejected-cancellation guide says settling a next attempt means a time the
+customer can receive it and a driver who can go then. App `efc4a50`: a person named as the case
+file shows them is read as their id (my `5fd73fd` broke promise watches and stalled wakes).
+Failures by cause in `case_agent_tuning_run_2.md`.
+
 ## Three-try replay at 11 at once: 17/33 (2026-11-30, haf330)
 
 Run `18dbd680` (app `7534fd9`, about USD 0.94), no provider failures. Most common failure: 6 plays
