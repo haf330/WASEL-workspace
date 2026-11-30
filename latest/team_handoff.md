@@ -193,6 +193,12 @@ full, target line, status word with icon); rings, dials and Health's lamp are go
 unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
 Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
 
+## Two story records fixed (2026-11-30, haf330)
+
+App `7534fd9` (owner: "fix the two stories"): `phone-label-wrong-nobody-answers` gets the driver's
+pickup step; in `rejected-cancel-complete-reason-fast-report` Dana wrote her time this morning, so
+"tomorrow" is Friday as the story expects. Details in `latest/benchmark_dataset.md`.
+
 ## Replay after the quote change (2026-11-30, haf330)
 
 Run `141506cd` (app `4c91bfe`): 5 of 11. No quote refused. Found: people are shown without the

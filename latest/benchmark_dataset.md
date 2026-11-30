@@ -16,6 +16,14 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Two story records fixed — 2026-11-30 (owner: "fix the two stories")
+
+App `7534fd9`. `phone-label-wrong-nobody-answers`: the record had no driver step, so no driver
+could be reached and the story plays no branch staff; added the driver's pickup ("Picked Up ...
+Out for delivery", yesterday 08:00) before the return. `rejected-cancel-complete-reason-fast-report`:
+Dana wrote "bring it tomorrow after 18:00" yesterday evening, which is Thursday, while the story
+expects Friday; she now wrote it this morning. Expected answers unchanged. Both tuning stories.
+
 ## Who was asked first — 2026-11-30 (owner)
 
 "idc who is contacted first, if that is the only failure, it should pass." Each story's

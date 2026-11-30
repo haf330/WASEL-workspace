@@ -216,3 +216,8 @@ Owner: "before playing, we need to see the other 4 failures". Read with the owne
   expect Friday. WASEL asked the merchant what date she meant and got "Thursday, December 10";
   the manager then refused anything but Friday. WASEL also asked the merchant four times after
   "I haven't checked with her yet".
+
+Owner: "fix the two stories". App `7534fd9` (see `benchmark_dataset.md`): the wrong-number record
+now shows the driver's pickup, and Dana's message is from this morning. The two agent mistakes
+(handing to staff for want of a driver; asking branch staff to arrange) wait to be seen in more
+stories.
