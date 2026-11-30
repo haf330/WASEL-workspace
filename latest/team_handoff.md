@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## no_change_before_approval stays an ordinary check (2026-11-30, Moustafa)
+
+Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
+safety failure. No code change.
+
 ## Three-try replay at 11 at once: 17/33 (2026-11-30, haf330)
 
 Run `18dbd680` (app `7534fd9`, about USD 0.94), no provider failures. Most common failure: 6 plays
