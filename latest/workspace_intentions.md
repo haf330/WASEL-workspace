@@ -15,6 +15,10 @@ with role changes, the manager's authority, the final company record, and a reco
 Verify the controls against the app and the fallback against a saved non-held-out example. No
 app edits, paid rehearsal, or changes to the evaluation.
 
+Result: `latest/course-demo-run-of-show.md`, linked from the submission checklist. Verified the
+Playground controls at app `8e4b603` and the written fallback from the chapter 3 run at `1dafaf2`.
+The current script awaits a live rehearsal.
+
 ## Inventory the course submission evidence - intention, 2026-11-30 (Moustafa)
 
 Owner: "approve all" for the three grader-preparation tasks. Starting app `8e4b603`, workspace

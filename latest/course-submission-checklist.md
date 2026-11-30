@@ -30,8 +30,8 @@ commit when the team freezes it. Paths in the app column are relative to the WAS
 - **Poster.** Name the owner. Cover the branch workflow, the agent's authority boundary, one
   measured result, and one limitation.
 - **Live demo or presentation.** Name the presenter and identify the exact demo revision and
-  agent. Prepare one invented delivery case and a recorded fallback. The instructor may try a
-  fresh case, so rehearse the setup and how to reset it.
+  agent. Use the [demo script and recorded fallback](course-demo-run-of-show.md). The instructor
+  may try a fresh case, so rehearse the setup and how to reset it.
 - **Individual defense.** Each member records one contribution, one decision they can explain,
   and the evidence and limitation behind it. A CI regression is optional bonus evidence if the
   team can show a specific failure CI caught.

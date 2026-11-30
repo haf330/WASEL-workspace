@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Course demo script drafted (2026-11-30, Moustafa)
+
+The [run of show](course-demo-run-of-show.md) stages the refused-cancel Playground chapter, names
+the points investigator, and gives a recorded fallback from `1dafaf2`. The controls were checked
+against app `8e4b603`. A live rehearsal of the current script is still pending.
+
 ## After the decision: watch the record (2026-11-30, haf330)
 
 Owner: "yes apply both". App `3daa7d4`: after the manager decides, the case agent watches the
