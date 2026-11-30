@@ -18,6 +18,11 @@ not confirmed goes back to the warehouse, then Picked Up), so from any other ste
 Picked Up by the same driver first. No invented "lift cancel" status. The agent's dropped
 customer number is not part of this. App base `1dafaf2`.
 
+Result: app `73c7dfd` (+ README `a978c0d`). 32 tests in the playground and test chat files pass
+(new: a refused cancel gets Picked Up then Delivered, by the same driver). Browser: "+1 hour"
+reads "Shop time moved 1 h. The agent took 0 waiting messages…"; the hint now looks only at the
+chapter's own order. No paid call. Ruff flags two long lines in older test files (not mine).
+
 ## Live play of playground chapter 3 - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, play it". One play of "A cancel the company refused" on the local demo with the

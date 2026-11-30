@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground chapter 3 faults fixed (2026-11-30, Moustafa)
+
+App `73c7dfd`, README `a978c0d`: the three page faults below are fixed. Shop time moves say no
+timer count; the Mark delivered hint looks only at the chapter's orders; Mark delivered on an
+order not out with the driver (e.g. a refused cancel) records `Picked Up` by the same driver
+first, since September's moves have Delivered only after Picked Up or Delayed. Open for the
+owner: the agent dropping the shop owner's other customer number (seen in 2 plays). Note: ruff
+flags two over-long lines in `test_evaluation_scorecard.py:93` and
+`test_investigation_points.py:941` (from earlier commits).
+
 ## Playground chapter 3 played live (2026-11-30, Moustafa)
 
 First real-agent play of "A cancel the company refused" (local demo, app `1dafaf2`, case cost
