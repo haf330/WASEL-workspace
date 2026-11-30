@@ -263,6 +263,19 @@ clock story whose expected answer is a report.
 | `delay-wants-to-open-sealed-earbuds` | app | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
 | `delay-no-whatsapp-second-number` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
 | `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
+| `delay-merchant-offers-second-number` | draft | normal | report (delay/clock) | Partly* | delay | decision_then_close | no (draft 2026-11-30, not played) | yes | shape of `d5-delay-number-needs-change` |
+
+## Volunteered fact gap — 2026-11-30 (Moustafa)
+
+Gap found in two live playground plays (handoff, "Why the agent dropped the shop owner's other
+number"): no story has someone **volunteer** an actionable fact WASEL did not ask for. The phone
+stories cover a wrong or mistyped number that WASEL asks about; `delay-no-whatsapp-second-number`
+covers a second number already on the order. Draft
+`experiments/scorecard/new_stories/delay-merchant-offers-second-number.json`: a No Answer delay;
+the merchant's first reply gives the customer's mobile, which is not on the order (the order's
+number is a work line she keeps off this week). WASEL should keep it, get the driver's yes, and
+ask the manager to approve using it; the manager approves, Delivered. Checked offline only (the
+sheet builds its order and passes the story checks). Side (tuning or held out) when approved.
 
 ## Changed decision after approval — 2026-11-29 (haf330)
 

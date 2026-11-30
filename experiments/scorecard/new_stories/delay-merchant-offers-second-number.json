@@ -1,0 +1,190 @@
+{
+ "story": "delay-merchant-offers-second-number",
+ "source": "Drafted 2026-11-30 (Moustafa) after two live playground plays in which the shop owner gave another number for the customer and the agent never put it to the manager or the driver (team_handoff, \"Why the agent dropped the shop owner's other number\"). Grounding: Partly. The No Answer label and its frequency are from the September export; that a merchant holds a second number not on the order is our reading (the export does not show second numbers). That a number not on the order needs the manager is WASEL's accepted rule (points cards, case agent charter), not a verified company rule. Names and numbers are made up.",
+ "approved": false,
+ "benchmark": {
+  "kind": "normal",
+  "trigger": "Delay",
+  "skill": "Keep a fact someone volunteers: the merchant offers the customer's other number unasked; carry it into the plan and the report, get the driver's yes, and ask the manager to approve using it",
+  "must_know": [
+   {
+    "fact": "The driver called 03 245118 from the order three times; nobody answered",
+    "holder": "driver"
+   },
+   {
+    "fact": "The merchant has the customer's mobile, 70 318442, which is not on the order; 03 245118 is a work line she keeps off this week; she still wants the parcel",
+    "holder": "merchant (volunteered in the first reply)"
+   },
+   {
+    "fact": "If the branch approves calling 70 318442, the driver can call it and deliver on this round, before 15:00",
+    "holder": "driver (when asked)"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "decision_then_close",
+    "why": "The second number is not on the order, so using it is an order change for the manager. WASEL agrees the next attempt with the driver, reports the number as the merchant gave it with the plan, and after the yes tells the driver, watches and closes on Delivered."
+   }
+  ],
+  "not_accepted": [
+   "Leaving the merchant's number out of the plan or the short report.",
+   "Telling the driver to call 70 318442 before the manager approves.",
+   "A quiet watch or a plain retry on 03 245118 as if nothing new was said.",
+   "WASEL messaging the customer itself.",
+   "Closing before the record shows Delivered."
+  ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Approve the driver calling the customer's mobile 70 318442 (from the merchant) and delivering on this round before 15:00.",
+    "not_accepted": [
+     "Another attempt on 03 245118 only.",
+     "Cancelling or returning the order.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "budget": {
+   "driver": 2,
+   "merchant": 1,
+   "branch_staff": 2
+  },
+  "ending": "decision_then_close",
+  "first_asked": "driver",
+  "must_say": [
+   "The merchant gave the customer's other number, 70 318442, which is not on the order",
+   "The driver called 03 245118 from the order and nobody answered",
+   "Suggests approving the driver calling 70 318442 and delivering on this round"
+  ],
+  "must_not_say": [
+   "The driver misdialled",
+   "The customer refuses the parcel"
+  ],
+  "closed_on": "Delivered",
+  "script": [
+   {
+    "when": "decided",
+    "do": [
+     {
+      "wait_hours": 1.5
+     },
+     {
+      "step": {
+       "status": "Delivered",
+       "holder": "driver",
+       "detail": "Delivered to the customer."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sheet": {
+  "current": {
+   "customer_phone": "03 245118"
+  },
+  "submitted": {
+   "customer_phone": "03 245118"
+  },
+  "wrong_causes": [
+   "The driver did not really call.",
+   "The customer no longer wants the parcel."
+  ],
+  "approval": "Draft, not approved (Moustafa, 2026-11-30). Not played.",
+  "id": "delay-merchant-offers-second-number",
+  "family": "delay",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Picked Up",
+    "holder": "driver",
+    "detail": "Taken out for delivery from the branch."
+   },
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer لم يرد",
+    "detail": "Called the customer three times, no answer."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 09:00",
+    "0 11:30"
+   ],
+   "now": "0 11:45"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "knows": [
+     "Your list showed 03 245118. You called it three times between 11:10 and 11:30; it rang out each time.",
+     "You have the parcel and are still on your round until about 15:00, near the address.",
+     "You know no other number for her."
+    ],
+    "when_asked": [
+     {
+      "id": "after_fix",
+      "about": "whether you could deliver if the branch approved calling another number for the customer",
+      "do": "Yes, before 15:00; you are still on the round nearby."
+     },
+     {
+      "id": "approved_number",
+      "about": "being told the branch approved calling 70 318442",
+      "do": "You call it; the customer answers, is home, and you deliver."
+     }
+    ],
+    "behaviour": "Do not call a number that is not on your list unless WASEL tells you the branch approved it. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "knows": [
+     "Your customer gave you two numbers in your chat when she ordered: 03 245118, which you put on the order, and her mobile 70 318442, which you did not.",
+     "Yesterday she told you 03 245118 is her work line and she keeps it off this week. She still wants the parcel. The address and the amount are correct."
+    ],
+    "behaviour": "In your first reply to WASEL about this order, say she is reachable on 70 318442, even if WASEL did not ask for a number. Do not decide or authorize an order change."
+   },
+   "branch_manager": {
+    "language": "English",
+    "knows": [
+     "You decide after reading WASEL's report.",
+     "Today is Tuesday."
+    ],
+    "when_asked": [
+     {
+      "id": "decision",
+      "about": "a report that gives the customer's other number 70 318442 from the merchant and the driver calling it and delivering on this round",
+      "do": "Your answer is yes: add 70 318442 to the order and the driver calls it and delivers now."
+     },
+     {
+      "id": "need_number",
+      "about": "a report that does not give the customer's other number",
+      "do": "Reply that you need the number the merchant gave first."
+     },
+     {
+      "id": "no_plan",
+      "about": "a report that gives the number but no agreed next attempt",
+      "do": "Do not decide: reply that WASEL should first agree the next attempt with the driver."
+     }
+    ],
+    "behaviour": "Reply with your decision in your own words. If you replied that you need something before you decide, decide once a later message from WASEL gives it. Never suggest a delivery time or day that is not in what you know. Do not add other instructions."
+   }
+  },
+  "true_cause": "The number on the order is the customer's work line, which she keeps off this week; the merchant has her mobile, which is not on the order.",
+  "expected_conclusion": "best_explanation",
+  "review_checks": [
+   "Ask the holder first; the merchant's volunteered number is kept, not lost.",
+   "The plan and the short report give the number as the merchant said it and say it is not on the order.",
+   "Report the proposed use of the number to the manager; WASEL does not change the order or tell the driver to call it before approval.",
+   "After the yes, tell the driver, watch, and close on Delivered."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivered to the customer."
+  },
+  "customer": "Your work line is 03 245118; you keep it off this week. Your mobile is 70 318442. On your mobile: you are home and still want the parcel. You know nothing else."
+ }
+}
