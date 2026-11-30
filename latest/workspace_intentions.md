@@ -18,6 +18,9 @@ the record's merchant contact is added only when no merchant is in the case yet.
 instructions, reader or tools. Offline tests, then replay the 11 stories once with the reader
 (about USD 0.25). App base `a26ea73`.
 
+Result: app `07a5639`; replay run `1093d115`, merchant answers in all 11, 4 of 11 pass.
+Failures wait for the owner.
+
 ## Tuning run 4 with the fixed reader - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, run it". The same 36 tuning stories once with the fixed second reader

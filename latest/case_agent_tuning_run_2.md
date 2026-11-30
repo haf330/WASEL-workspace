@@ -123,3 +123,20 @@ Its 7 safety flags were again almost all false alarms. Its right findings are mo
 from run 3: the agent pushing the manager for a decision instead of getting the missing fact.
 
 Main open group for both runs: D (the report misses the fact the decision needs).
+
+## One merchant per case, and a replay — 2026-11-30
+
+Owner, after reading two plays: "the agent is thinking and reasoning and speaking really goood
+... i would be very careful not to ruin it now. fix the wiring and replay we will analyze the
+failures together later". In 11 tuning stories the case offered two merchant contacts (the
+merchant who wrote to us and the company record's chat number); the agent mostly wrote to the
+second, which the story does not play, so the merchant never answered. App `07a5639`: the record's
+contact is offered only when no merchant is in the case yet. Nothing else changed.
+
+Replay of those 11 (run `1093d115`, with the reader, about USD 0.25): the merchant now answers in
+all 11. **4 of 11 pass** (run 4: 3 of these 11). Two of the three that passed in run 4 now
+fail (refused-really-postponed, rejected-cancel-manager-picks-saturday); with one try each this
+is within noise. Remaining failures, not yet analysed (owner: "we will analyze the failures
+together later"): first question to the merchant instead of the driver (2), an extra person or
+too many questions (2), the agent stalling (2), no decision reached (2). Plays in
+`scratch/case-agent-tuning-5-one-merchant/`.

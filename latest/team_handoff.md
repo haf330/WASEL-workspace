@@ -22,6 +22,14 @@ full, target line, status word with icon); rings, dials and Health's lamp are go
 unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
 Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
 
+## One merchant contact per case (2026-11-30, haf330)
+
+App `07a5639`: the case agent is offered the company record's merchant contact only when no
+merchant is in the case yet (11 tuning stories wrote to an unplayed second contact). Replay of
+those 11 (run `1093d115`): the merchant now answers in all 11; 4 of 11 pass. Owner judged the
+agent's reasoning and wording "really goood" and wants it kept; failures to be analysed with the
+owner. Details in `latest/case_agent_tuning_run_2.md`.
+
 ## Tuning run 4 with the fixed reader (2026-11-30, haf330)
 
 Run `3ef29318` (app `a26ea73`, about USD 0.67): **17 of 36** with the fixed reader against 18
