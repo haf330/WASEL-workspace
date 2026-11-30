@@ -15,6 +15,10 @@ intervals, decision under the pre-set threshold, and limits on verification. Ide
 a grader needs to recompute the comparison. Cross-check the intervals offline. Documentation only.
 Use aggregate evidence only and leave evaluation 2, tuning, and the held-out conversations alone.
 
+Result: app `cf5c833`, `docs/report.md`. Recalculated all three intervals with the app's Wilson
+implementation and checked the decision and run IDs against the recorded aggregates. The report
+gives an offline recomputation command and identifies the case-agent result record as pending.
+
 ## Package grader evidence for the delivery-trigger fix - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok now focus on what's next and push". Starting app `2631763`, workspace `18a712a6`,

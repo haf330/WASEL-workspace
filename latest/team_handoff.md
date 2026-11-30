@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Evaluation 1 added to the technical report (2026-11-30, Moustafa)
+
+App `cf5c833` on `main` now reports evaluation 1 with run IDs, Wilson intervals, the threshold
+decision, and an offline recomputation command. Verified intervals from the aggregate counts.
+The case-agent `results.json` is still needed through a private handoff to check failed checks
+and complete the independent comparison. No new evaluation was run.
+
 ## Grader walkthrough for the delivery-trigger fix (2026-11-30, Moustafa)
 
 App `4d9fa0d` on `main` links `docs/evaluation-evidence.md` from the course report. The walkthrough
