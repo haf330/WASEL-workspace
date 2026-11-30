@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## watch_then_close no longer needs a watch (2026-11-30, Moustafa)
+
+Owner: "Yes, relax it". The ending passes when the case closes on a company step with no report,
+watch or not (`checks.ending`, app bcad28c). The draft's last play (run `07c6c1e4`) failed only on this, so it
+would now pass. Other stories with this ending can only pass more often. 72 tests pass.
+
 ## Replay of the two stories changed by the rule split (2026-11-30, Moustafa)
 
 Replay (owner: "Yes, replay them"), case agent with the reader. First plays (runs `b336459b`,
