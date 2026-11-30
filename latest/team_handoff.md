@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground manager ideas fit a delivered report (2026-11-30, Moustafa)
+
+App `4bd6595` fixes fault 5 below: manager ideas in the late and cancel chapters add "I checked,
+it was delivered. Close it" and "details"; staff add "Checked, it's delivered. I'll mark it
+now". Page-only; not played live. Only the end card count (6) remains open.
+
 ## Testing page gives no verdict before the full story set (2026-11-30, Moustafa)
 
 App `5a4c720` fixes fault 7 below: like the release gate (AV6), the Testing page's rule list

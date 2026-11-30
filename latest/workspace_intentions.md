@@ -16,6 +16,9 @@ chapters' manager ideas also offer a delivered-and-close answer and a "send me t
 answer (the report's own "details" reply), and staff get a matching idea. Ideas stay editable
 suggestions; no agent change, no paid call. App base `5a4c720`.
 
+Result: app `4bd6595`; 23 playground tests pass; page loads with the new ideas (checked in the
+browser, no paid play). Staff idea says "I'll mark it now" since Mark delivered records it.
+
 ## Testing page pill follows the gate's full-set rule - intention, 2026-11-30 (Moustafa)
 
 Owner: "Testing page pill" (fault 7 of the chapter 2 play). The Testing page says "Meets the
