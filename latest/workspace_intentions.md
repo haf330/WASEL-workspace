@@ -98,6 +98,9 @@ that and what can be done". The fairness check (`--live`, one paid call per pers
 on the 4 failed plays of run `979bd33f`; then find where the two-update limit came from and
 propose options. No code change.
 
+Result: 2 of 4 plays unfair (played manager), USD 0.10; limit traced to plan section 6 (a
+starting value); options put to the owner.
+
 ## Replay after the two wording changes - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, replay". The 11 tuning stories, 3 tries, 11 at once, with the reader, about USD 1.00,

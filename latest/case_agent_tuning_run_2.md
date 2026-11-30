@@ -372,3 +372,17 @@ shop-guess 3/3 and wrong-hour 3/3 (both fixed by the wording). The 4 failures al
 played manager not deciding: parcel-never try 2 (warehouse fact vs the record's "Picked Up"),
 phone-label tries 1 and 3, complete-reason try 3 (manager asking for Dana's "exact" time). Not
 yet read with the owner; the fairness check can say whether the played manager kept to the sheet.
+
+Fairness check on the 4 failures of run `979bd33f` (owner: "yes check them"; USD 0.10):
+parcel-never try 2 **unfair** (the played manager asked for a branch check after WASEL gave what
+the sheet says to decide on; the played driver also told the held-back "I didn't call" at once);
+phone-label try 3 **unfair** (the played manager did not decide after WASEL gave the cause it had
+asked for); phone-label try 1 fair; complete-reason try 3 minor faults only (the merchant said
+"I haven't checked with Dana yet" after giving her time). Proposals until the owner confirms.
+
+**The manager's two-update limit** (`MANAGER_UPDATES = 2`, `case_agent/gates.py`, app `d238495`,
+2026-11-29). Source: the owner-approved rework plan, section 6 ("one report, then updates only if
+they change the decision, about 2 before a decision", a starting value to adjust after testing),
+from goal 7 ("A manager flooded with messages stops reading them"). It counts every
+`update_manager`, including answers to the manager's own question or task. It blocked WASEL in 7
+plays across runs 9-12, 6 of them failed.
