@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Baseline A on the tuning stories - intention, 2026-11-30 (Moustafa)
+
+Owner: "ok run A on the tuning stories". `--baseline manager-first` on the 37 tuning stories (55
+approved minus the 18 held out), one try each, 11 at once, app `5bca2ff`. No agent model; the
+played people cost about USD 0.2. Gives the "today's practice" floor for the rubric. The
+held-out stories, baseline B and the case agent wait for the final run. No code change.
+
 ## Build the two baselines - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, build both" (`baseline_design_2026-11-30.md`). In the app: baseline A (today's
