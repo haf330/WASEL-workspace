@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Pass/fail proposal and the held-at-customer driver rule - intention, 2026-11-30 (haf330)
+
+Owner: "write up the pass/fail proposal first, and then do the "held at customer" rule". (1) A
+proposal in `latest/` to sort scorecard checks into fail / note / play-not-counted; nothing
+changed in code until approved. (2) In `rejected-cancel-held-at-customer-request`, driver contact
+fails only before the decision (owner "ok" to allowing it after a pickup). Offline tests; no run.
+
 ## What "settle a next attempt" means - intention, 2026-11-30 (haf330)
 
 Owner: "apply, but we have to see the other failures before any new run". One sentence in the
