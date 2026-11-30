@@ -51,8 +51,8 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 
 **Progress, 2026-11-30:** baselines A and B built (A on tuning: 2 of 37); Failure Matrix, threat
 model and cost pages written (`WASEL/docs/failure-matrix.md`, `threat-model.md`, `cost.md`).
-Open: the final held-out run (one command ready, app `7fe5d70`), the technical report, live
-traces of the attack stories.
+Open: the final held-out run (one command ready, app `7fe5d70`), live traces of the attack
+stories, and the report's blanks (draft: `WASEL/docs/report.md`, app `4e6904d`).
 
 Team review risk: the instructor "tests a fresh case". The demo must handle a case nobody tuned
 for; the playground still runs the old investigator, so which agent we demo matters here.

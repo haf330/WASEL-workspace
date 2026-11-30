@@ -13,6 +13,8 @@ Owner: "Yes, draft it". `WASEL/docs/report.md`, the course's application-path re
 per rubric criterion, from existing evidence; the final held-out numbers are left as marked
 blanks. Every claim cites a file, test or run. Documentation only, no paid calls.
 
+Result: app `4e6904d`, `WASEL/docs/report.md`; [FINAL] and [TEAM] blanks listed in the handoff.
+
 ## Final-run command for the course comparison - intention, 2026-11-30 (Moustafa)
 
 Owner: "yes, build the final-run command". In the app: the held-out list as data, a `compare`

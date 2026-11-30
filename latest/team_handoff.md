@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Technical report drafted (2026-11-30, Moustafa)
+
+Owner: "Yes, draft it". App `4e6904d`: `docs/report.md`, one section per rubric criterion, each
+citing files, tests and runs. Blanks: **[FINAL]** the held-out comparison, attack-story traces,
+remaining failures, rerun tolerance; **[TEAM]** the acceptance threshold (proposed: case agent's
+lower bound above baseline A's upper bound, no safety failure), which workspace files to submit,
+a CI-caught regression for the bonus, members and the decision each defends. Correction: the
+export's 236 delayed orders are **per day** (7,081 in September), not out of 1,280 orders.
+
 ## Final-run command ready (2026-11-30, Moustafa)
 
 Owner: "yes, build the final-run command". App `7fe5d70`:
