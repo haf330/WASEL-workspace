@@ -17,6 +17,14 @@ already use the channel clock; Start fresh and grader leases filter chat message
 time they recorded (`sim_since`). No change outside the local channel and the test chat.
 Offline tests, then a browser check with +1 day (one short paid wake). App base `83f4e0d`.
 
+Result: app `46a51e6`. The test chat puts its local channel on the service clock; receipts use
+it. 2,038 tests in the 56 files touching the channel, test chat and serve pass; new check that
+typed and sent messages sit on shop time a day ahead. Live: a new order summary was stamped with
+shop time (2 Dec), matching the shop clock; no paid call needed. The owner's own chapter 1 play
+showed my previous fix hid Your turn in the order chat (no case to wait on); fixed in the same
+commit (an open order chat counts as waiting on the shop owner) and checked live. Not seen
+live: a case timeline row after the change. Older messages keep their real-clock stamps.
+
 ## Playground: show when the agent is done and whose turn it really is - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, fix those" (faults 1 and 2 of the chapter 2 play). (1) The page clears "reading

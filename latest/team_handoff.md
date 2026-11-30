@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground chats on the shop clock (2026-11-30, Moustafa)
+
+App `46a51e6` fixes fault 3 below: the test chat's local channel (and `serve`'s) uses the
+service clock, so sent messages, their receipts (case timeline "Sent" rows) and typed words show
+shop time; Start fresh and leases filter chats by `sim_since`. Also fixes a regression from
+`83f4e0d`: an open order chat now counts as waiting on the shop owner, so chapter 1 shows Your
+turn again. Checked live on a new order summary; a case timeline row after the change is not yet
+seen live. Messages saved before the change keep real-clock stamps (Start fresh hides them).
+
 ## Playground knows when the agent is done (2026-11-30, Moustafa)
 
 App `83f4e0d` fixes faults 1-2 below. `/test-chat/state` for a shop adds `agent`: `busy` (a held
