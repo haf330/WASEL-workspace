@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Final-run command for the course comparison - intention, 2026-11-30 (Moustafa)
+
+Owner: "yes, build the final-run command". In the app: the held-out list as data, a `compare`
+command that turns several runs' results into one table (pass rate with a 95% range, not counted,
+cost per success counting failed tries, failed checks), and a `final` command that plays the case
+agent and both baselines on the held-out stories, then compares. Tested offline on saved
+results; no paid calls, no held-out play.
+
 ## Threat model and cost pages for the course rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok do the threat model then the cost". Rubric criteria 10 and 8. Write
