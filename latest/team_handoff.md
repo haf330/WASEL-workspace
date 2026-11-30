@@ -22,6 +22,15 @@ full, target line, status word with icon); rings, dials and Health's lamp are go
 unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
 Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
 
+## Reader fixes and a run without the reader (2026-11-30, haf330)
+
+App `d05a551`: the second reader sees the agent's grounds and never hands cases to staff; reply
+waits also look again after 2 working hours; `--no-reader` switch. App `a26ea73`: an out-of-date
+plan is refreshed by a manager update (a second report crashed the first no-reader run). Run
+`2afd2848` without the reader: **18 of 36** (run 2: 12). Main remaining group: the report misses
+the fact the manager needs, then the agent asks the same person again and hands to staff (about
+12 stories). Details in `latest/case_agent_tuning_run_2.md`. The fixed reader is not yet played.
+
 ## Case-agent tuning run 2 (2026-11-30, haf330)
 
 All 36 tuning stories with the reworked agent and second reader (run `71e82376`, app `1abe60a`,

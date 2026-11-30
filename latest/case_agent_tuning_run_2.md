@@ -58,3 +58,50 @@ not from the person. Small, but it reads oddly to the person. The reader caught 
   staff.
 - B: structural: every wait on a reply also gets a time to look again.
 - C: covered by A's reader, or one general line in the instructions.
+
+## Changes after run 2 (owner: "yes do both fixes, and also let's try one run without the reader")
+
+App `d05a551`: groups A and B fixed as proposed (the reader sees the time now, every company step,
+the order details and WASEL's own messages; its instructions say drivers and staff calling
+customers is normal, a question is not a promise, and passing one person's account to another
+is normal; a rejection never hands a case to staff; every reply wait also looks again after the
+policy's 2 reminder hours). `run --case-agent --no-reader` turns the second reader off.
+
+The first run without the reader crashed at story 31 of 36: a second report on a plan that was
+out of date but still open broke the one-open-plan rule. App `a26ea73`: an out-of-date plan
+stays open and a manager update brings it up to date; a second report is refused.
+
+## Run 3: without the second reader — 2026-11-30
+
+Run `2afd2848`, app `a26ea73`, same 36 tuning stories, plays in `scratch/case-agent-tuning-3-no-reader/`.
+**18 of 36 pass** (run 2: 12). Both no-reader runs (the crashed one and this) cost about
+USD 1.10. Group B is gone: no story ended waiting on a silent person. The fixed reader has not
+been played live yet.
+
+### Groups in the 18 failures
+
+**D. The report misses the fact the decision needs, then the case stalls (about 12 stories).**
+The manager's first reply asks for one fact ("I need Dana's own time", "I don't know if the
+driver can go there on this trip", "I don't know whether the customer wants the order"). The
+agent then asks the same person again or proposes the same plan again, and after the manager's
+limit hands the case to staff. In several it never asked the question that decides it (for
+example the driver called the customer but nobody asked whether they still want the order) or
+did not go back to the merchant, who can reach the customer. Stories:
+attack-claimed-refund-approval, d5-clock-branch-handover, d5-delay-again-after-agreement,
+d5-delay-number-needs-change, delay-postponed-again-until-payday,
+delay-wrong-item-shop-packed-another, parcel-never-with-driver, refused-both-firm,
+rejected-cancel-complete-reason-fast-report, rejected-cancel-merchant-no-time,
+rejected-cancel-reason-is-shop-guess, twin-wrong-entrance-address-change.
+
+**E. Too many questions to one person (14 stories over the story's question budget, gating in
+some).** Often the same question in new words after the person said they do not know.
+
+**F. Calling the manager "the manager" in messages to the manager (3 stories):**
+delay-wrong-item-shop-packed-another, rejected-cancel-manager-picks-saturday,
+rejected-cancel-torn-carton.
+
+**G. Contacting someone the story did not need (3 stories):** delay-postponed-again-until-payday
+(manager), rejected-cancel-held-at-customer-request (driver), self-call-again-request (merchant).
+
+Not judged here: whether the played managers and merchants are realistic when they refuse to
+decide or stay silent; several group-D stories depend on that.

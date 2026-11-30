@@ -18,6 +18,10 @@ account to another in the case is normal; a second rejection no longer hands the
 Offline tests, then one paid run of the 36 tuning stories without the reader (about USD 0.30).
 General fixes only; no held-out story. App base `e945e0b`.
 
+Result: app `d05a551` and `a26ea73` (crash fix found by the first no-reader run). Run `2afd2848`
+without the reader: 18 of 36, about USD 1.10 for both no-reader runs. Groups in
+`case_agent_tuning_run_2.md`. The fixed reader is not yet played live.
+
 ## Case-agent tuning run - intention, 2026-11-30 (haf330)
 
 Owner: credit is back (USD 200 added); "Yes, run it". Play all 36 tuning stories once with the
