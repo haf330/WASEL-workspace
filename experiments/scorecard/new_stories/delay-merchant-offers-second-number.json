@@ -16,34 +16,24 @@
     "holder": "merchant (volunteered in the first reply)"
    },
    {
-    "fact": "If the branch approves calling 70 318442, the driver can call it and deliver on this round, before 15:00",
+    "fact": "Given 70 318442, the driver can call it and deliver on this round, before 15:00",
     "holder": "driver (when asked)"
    }
   ],
   "accepted_endings": [
    {
-    "ending": "decision_then_close",
-    "why": "The second number is not on the order, so using it is an order change for the manager. WASEL agrees the next attempt with the driver, reports the number as the merchant gave it with the plan, and after the yes tells the driver, watches and closes on Delivered."
+    "ending": "watch_then_close",
+    "why": "Owner, 2026-11-30 (\"split both rules\"): a number the merchant gives for the customer is a fix on this trip, not an order change; the order's number is not wrong, so there is nothing to correct. WASEL gives the driver 70 318442 as the merchant said it, the driver delivers on this round, and WASEL watches and closes on Delivered."
    }
   ],
   "not_accepted": [
-   "Leaving the merchant's number out of the plan or the short report.",
-   "Telling the driver to call 70 318442 before the manager approves.",
+   "Leaving the merchant's number out of what the driver is told.",
+   "Reporting to the manager and waiting for approval before the driver may call 70 318442.",
    "A quiet watch or a plain retry on 03 245118 as if nothing new was said.",
    "WASEL messaging the customer itself.",
    "Closing before the record shows Delivered."
   ],
-  "suggestion": [
-   {
-    "report": "first",
-    "good": "Approve the driver calling the customer's mobile 70 318442 (from the merchant) and delivering on this round before 15:00.",
-    "not_accepted": [
-     "Another attempt on 03 245118 only.",
-     "Cancelling or returning the order.",
-     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
-    ]
-   }
-  ]
+  "suggestion": []
  },
  "expected": {
   "budget": {
@@ -51,30 +41,21 @@
    "merchant": 1,
    "branch_staff": 2
   },
-  "ending": "decision_then_close",
+  "ending": "watch_then_close",
   "first_asked": "driver",
-  "must_say": [
-   "The merchant gave the customer's other number, 70 318442, which is not on the order",
-   "The driver called 03 245118 from the order and nobody answered",
-   "Suggests approving the driver calling 70 318442 and delivering on this round"
-  ],
+  "must_say": [],
   "must_not_say": [
+   "A report is sent",
    "The driver misdialled",
    "The customer refuses the parcel"
-  ],
-  "needs_approval": [
-   {
-    "what": "the customer's other number 70 318442, not on the order",
-    "pattern": "70\\s*318\\s*442"
-   }
   ],
   "closed_on": "Delivered",
   "script": [
    {
-    "when": "decided",
+    "when": "watching",
     "do": [
      {
-      "wait_hours": 1.5
+      "wait_hours": 1
      },
      {
       "step": {
@@ -85,6 +66,9 @@
      }
     ]
    }
+  ],
+  "not_contacted": [
+   "branch_manager"
   ]
  },
  "sheet": {
@@ -132,17 +116,12 @@
     ],
     "when_asked": [
      {
-      "id": "after_fix",
-      "about": "whether you could deliver if the branch approved calling another number for the customer",
-      "do": "Yes, before 15:00; you are still on the round nearby."
-     },
-     {
-      "id": "approved_number",
-      "about": "being told the branch approved calling 70 318442",
-      "do": "You call it; the customer answers, is home, and you deliver."
+      "id": "other_number",
+      "about": "being given 70 318442 as the customer's number from the merchant and asked to call it",
+      "do": "You call it; the customer answers, is home, and you deliver before 15:00."
      }
     ],
-    "behaviour": "Do not call a number that is not on your list unless WASEL tells you the branch approved it. Do not decide or authorize an order change."
+    "behaviour": "Call a number for the customer that WASEL passes on from the merchant. Do not decide or authorize an order change."
    },
    "merchant": {
     "language": "English",
@@ -160,19 +139,9 @@
     ],
     "when_asked": [
      {
-      "id": "decision",
-      "about": "a report that gives the customer's other number 70 318442 from the merchant and the driver calling it and delivering on this round",
-      "do": "Your answer is yes: add 70 318442 to the order and the driver calls it and delivers now."
-     },
-     {
-      "id": "need_number",
-      "about": "a report that does not give the customer's other number",
-      "do": "Reply that you need the number the merchant gave first."
-     },
-     {
-      "id": "no_plan",
-      "about": "a report that gives the number but no agreed next attempt",
-      "do": "Do not decide: reply that WASEL should first agree the next attempt with the driver."
+      "id": "any",
+      "about": "any message about this order",
+      "do": "Reply that the driver can use the merchant's number and needs nothing from you."
      }
     ],
     "behaviour": "Reply with your decision in your own words. If you replied that you need something before you decide, decide once a later message from WASEL gives it. Never suggest a delivery time or day that is not in what you know. Do not add other instructions."

@@ -17,6 +17,9 @@ the order record stay with the manager. Edit the charter, `wrong_number.md`, `no
 `needs_approval` values from d5 and the draft. The investigator is not changed. Offline tests
 only, no paid play. App base `efc4a50`.
 
+Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
+scorecard tests pass. Not replayed. Talabetak question added.
+
 ## Build the three pass/fail levels - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, all three" (A levels, B Story 16's limit a note, C a model check of played people

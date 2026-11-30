@@ -190,6 +190,12 @@ below do not treat those assumptions as confirmed company rules.
     *Answered by the September 2026 export, 2026-11-28:* phone corrections happen (a "Number Correct" tag on 368 orders).
     Who corrects and how is still open.
 
+    *Added 2026-11-30 (Moustafa):* WASEL now assumes a driver who still has the parcel may call a
+    number the merchant gives for the customer, or go to an address the merchant confirms in the
+    same area, without waiting for the Branch Manager; the manager is told so the record can be
+    corrected. Is that how your drivers and managers work, and who may agree an address in
+    another area?
+
 15. **Can you share examples of real follow-up work? (T009)**
     Please provide about a month of order histories with delay and cancellation
     counts and reasons, a few confirmed rejected-cancellation cases, and sample

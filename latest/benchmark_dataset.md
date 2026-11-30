@@ -243,7 +243,7 @@ clock story whose expected answer is a report.
 | `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
 | `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | yes |  |
 | `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | decision_then_close | yes | yes |  |
-| `d5-delay-number-needs-change` | app | edge | report (delay/clock) | Partly | delay | decision_then_close | yes | yes |  |
+| `d5-delay-number-needs-change` | app | edge | report (delay/clock) | Partly | delay | decision_then_close (driver gets the merchant's number on this trip; manager corrects the record; changed 2026-11-30, not replayed) | yes | yes |  |
 | `parcel-never-with-driver` | app | edge | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close | yes | yes |  |
 | `phone-company-record-wrong` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | yes | yes | D |
 | `phone-label-wrong-nobody-answers` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | yes | yes |  |
@@ -276,7 +276,7 @@ clock story whose expected answer is a report.
 | `delay-wants-to-open-sealed-earbuds` | app | edge | report (delay/clock) | Grounded* | delay | decision_then_close (return) | yes, 2026-11-29 (held out) | yes |  |
 | `delay-no-whatsapp-second-number` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
 | `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
-| `delay-merchant-offers-second-number` | draft | normal | report (delay/clock) | Partly* | delay | decision_then_close | no (draft 2026-11-30, not played) | yes | shape of `d5-delay-number-needs-change` |
+| `delay-merchant-offers-second-number` | draft | normal | report (delay/clock) | Partly* | delay | watch_then_close (changed 2026-11-30, not replayed) | no (draft 2026-11-30) | yes | shape of `d5-delay-number-needs-change` |
 
 ## Driver contact in held-at-customer only before the decision — 2026-11-30 (haf330)
 
@@ -304,6 +304,14 @@ build A": app `06e0e3b` adds the gating check `no_change_before_approval`; this 
 tuning story `d5-delay-number-needs-change` list their unapproved number in
 `expected.needs_approval` (held-out phone stories unchanged). Rescored offline, the saved try now
 fails on that message and passes the post-approval one.
+
+**Rule split, 2026-11-30 (owner: "yes, split both rules that way"; app `2df5c58`).** A number the
+merchant gives for the customer, and an address the merchant confirms in the same area, are now
+fixes on this trip in the case agent; correcting the record is still reported to the manager.
+So the slip above is now the right move: the draft ends `watch_then_close` (no report) and d5
+gives the driver the merchant's number at once, then reports the record correction. Both lost
+their `needs_approval` values; neither is replayed yet. `twin-wrong-entrance-address-change`
+(Gemmayzeh to Achrafieh, another area) still needs the manager.
 
 ## Changed decision after approval — 2026-11-29 (haf330)
 

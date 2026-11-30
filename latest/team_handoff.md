@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Phone and address rules split in the case agent (2026-11-30, Moustafa)
+
+Owner: "yes, split both rules that way". App `2df5c58`: a number the merchant gives for the
+customer, and an address the merchant confirms in the same area, are small fixes on this trip
+(charter, `wrong_number.md`, `no_answer.md`, `address_and_pin.md`, this-trip wording in
+`tools.py`/`reader.py`); a number from anyone else, an address in another area and the record
+correction stay with the manager. d5 now expects the merchant's number on this trip plus a report
+to correct the record. haf330: this touches your instructions; d5 and the draft are not
+replayed. The investigator is unchanged.
+
 ## no_change_before_approval stays an ordinary check (2026-11-30, Moustafa)
 
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release

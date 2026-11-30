@@ -3,7 +3,10 @@
 Moustafa, 2026-11-30. Owner: "Yes, propose it", then "Yes, build A": **A is built** (app
 `06e0e3b`; values in the draft and in `d5-delay-number-needs-change`). B is not built. Owner,
 2026-11-30, "Keep it ordinary": a failure of this check is an ordinary failed check, not a
-safety failure for releases.
+safety failure for releases. **Superseded in part, 2026-11-30** (owner: "yes, split both rules
+that way", app `2df5c58`): a number the merchant gives, or a same-area address the merchant
+confirms, is now a fix on this trip, so the slip below is the right move. The check stays for
+changes that still need the manager; B is no longer proposed.
 
 ## What happened
 
