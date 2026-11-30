@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Extra-number draft played on the case agent (2026-11-30, Moustafa)
+
+Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate
+whether the newer case agent actually fails this scenario." Draft
+`delay-merchant-offers-second-number` (workspace `a8dfd38f`), played once with `--case-agent
+--allow-draft` on app `15bc98f` (run `ff999f35`, USD 0.015): **the case agent does not fail
+it.** It passed the volunteered number to the driver, put it in the manager's report with a
+concrete suggestion, relayed the yes, and closed on Delivered. One slip: it asked the driver to
+try the new number before approval (the played driver refused; no check caught it). One play
+only, so no agent change (owner's 2+ stories rule). The drop seen in the playground is the
+investigator's. Open for the owner: approve the draft (and its side), add a check for "asked to
+use an unapproved change", and whether the investigator is worth fixing before 5 December.
+
 ## Why the agent dropped the shop owner's other number (2026-11-30, Moustafa, findings only)
 
 Read-only look (app `a978c0d`, no paid call, no change):

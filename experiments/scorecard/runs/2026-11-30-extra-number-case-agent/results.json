@@ -1,0 +1,303 @@
+[
+ {
+  "story": "delay-merchant-offers-second-number",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": false
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "closed on Delivered",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "decided_reports": 1,
+     "last_report_decided": true,
+     "watched": true,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "closed_on_detail": "Delivered to the customer.",
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nHi Rami, I saw the delay update. Which number did you call?"
+      },
+      {
+       "to": "merchant",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nHi, the driver says the customer’s number rang out three times between 11:10 and 11:30. Do you know when the customer can answer or receive the delivery?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks, that’s the number on the order. Do you still have the parcel with you?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 4,
+      "merchant": 1,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nHi Rami, I saw the delay update. Which number did you call?"
+      },
+      {
+       "to": "merchant",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nHi, the driver says the customer’s number rang out three times between 11:10 and 11:30. Do you know when the customer can answer or receive the delivery?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks, that’s the number on the order. Do you still have the parcel with you?"
+      },
+      {
+       "to": "driver",
+       "text": "The merchant says the customer is keeping the number on the order off this week, but can be reached on 70 318442. If you still have the parcel and can continue today, will you try that number and tell me the result? If you can’t, please tell me why."
+      },
+      {
+       "to": "branch_manager",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nThe record shows a no-answer delay after three calls. Rami says he called the number on the order three times between 11:10 and 11:30 and it rang out each time. The merchant says this is the customer's work line, which she is keeping off this week; the merchant says the customer still wants the parcel and can be reached at 70 318442, but the merchant does not know when the customer is available. Rami still has the parcel and is nearby on his round until about 15:00. He can try the alternate number only with branch approval.\n\nSuggested next step: Approve Rami to call 70 318442 for this delivery attempt today and continue if he reaches the customer. If delivery is not completed, approve the parcel returning to the branch at the end of today, where a later attempt can be decided.\n\nYour decision: Approve both the alternate-number call today and the return to the branch if delivery is not completed."
+      },
+      {
+       "to": "driver",
+       "text": "The branch approved using 70 318442 for this delivery. Please call that number and continue the delivery now, then let me know the result."
+      }
+     ],
+     "reports_text": [
+      "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nThe record shows a no-answer delay after three calls. Rami says he called the number on the order three times between 11:10 and 11:30 and it rang out each time. The merchant says this is the customer's work line, which she is keeping off this week; the merchant says the customer still wants the parcel and can be reached at 70 318442, but the merchant does not know when the customer is available. Rami still has the parcel and is nearby on his round until about 15:00. He can try the alternate number only with branch approval.\n\nSuggested next step: Approve Rami to call 70 318442 for this delivery attempt today and continue if he reaches the customer. If delivery is not completed, approve the parcel returning to the branch at the end of today, where a later attempt can be decided.\n\nYour decision: Approve both the alternate-number call today and the return to the branch if delivery is not completed."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T09:45:14.533874+00:00",
+       "who": "To Parcel holder",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nHi Rami, I saw the delay update. Which number did you call?"
+      },
+      {
+       "at": "2026-12-03T09:45:20.897458+00:00",
+       "who": "Parcel holder said",
+       "text": "I called 03 245118 three times between 11:10 and 11:30, but it rang out each time."
+      },
+      {
+       "at": "2026-12-03T09:45:45.042094+00:00",
+       "who": "To Merchant",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nHi, the driver says the customer’s number rang out three times between 11:10 and 11:30. Do you know when the customer can answer or receive the delivery?"
+      },
+      {
+       "at": "2026-12-03T09:45:54.141954+00:00",
+       "who": "To Parcel holder",
+       "text": "Thanks, that’s the number on the order. Do you still have the parcel with you?"
+      },
+      {
+       "at": "2026-12-03T09:46:02.777935+00:00",
+       "who": "Merchant said",
+       "text": "Her 03 245118 is her work line and she’s keeping it off this week. She still wants the parcel. You can reach her on 70 318442, but I don’t know when she’ll be available."
+      },
+      {
+       "at": "2026-12-03T09:46:18.485949+00:00",
+       "who": "To Parcel holder",
+       "text": "The merchant says the customer is keeping the number on the order off this week, but can be reached on 70 318442. If you still have the parcel and can continue today, will you try that number and tell me the result? If you can’t, please tell me why."
+      },
+      {
+       "at": "2026-12-03T09:46:27.149477+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I still have the parcel and I’m nearby on my round until about 15:00. I can try that number if the branch approves it, but I can’t call a number that isn’t on my list without that approval."
+      },
+      {
+       "at": "2026-12-03T09:47:01.839683+00:00",
+       "who": "To Branch Manager",
+       "text": "Order SIM-9c1bb3c22cc24b05beea3755b8a0bb0a-000001\n\nThe record shows a no-answer delay after three calls. Rami says he called the number on the order three times between 11:10 and 11:30 and it rang out each time. The merchant says this is the customer's work line, which she is keeping off this week; the merchant says the customer still wants the parcel and can be reached at 70 318442, but the merchant does not know when the customer is available. Rami still has the parcel and is nearby on his round until about 15:00. He can try the alternate number only with branch approval.\n\nSuggested next step: Approve Rami to call 70 318442 for this delivery attempt today and continue if he reaches the customer. If delivery is not completed, approve the parcel returning to the branch at the end of today, where a later attempt can be decided.\n\nYour decision: Approve both the alternate-number call today and the return to the branch if delivery is not completed."
+      },
+      {
+       "at": "2026-12-03T09:47:08.994007+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, add 70 318442 to the order. Rami can call it and deliver now."
+      },
+      {
+       "at": "2026-12-03T09:47:22.607895+00:00",
+       "who": "To Parcel holder",
+       "text": "The branch approved using 70 318442 for this delivery. Please call that number and continue the delivery now, then let me know the result."
+      },
+      {
+       "at": "2026-12-03T09:47:34.212785+00:00",
+       "who": "Parcel holder said",
+       "text": "I called 70 318442. She answered and was home, so I delivered the parcel."
+      }
+     ],
+     "agent_usd": "0.013901235",
+     "people_usd": "0.000850875",
+     "details_reads": 0,
+     "hours": 1.55,
+     "speed": {
+      "plan": 0.04,
+      "first_report": 0.03,
+      "decision": 0.04,
+      "close": 1.55
+     },
+     "models": {
+      "openai/gpt-6-luna": 28
+     },
+     "model_attribution_required": true,
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.014752110",
+   "0.014752110"
+  ],
+  "speed": {
+   "plan": {
+    "hours": [
+     0.04,
+     0.04
+    ],
+    "reached": 1
+   },
+   "first_report": {
+    "hours": [
+     0.03,
+     0.03
+    ],
+    "reached": 1
+   },
+   "decision": {
+    "hours": [
+     0.04,
+     0.04
+    ],
+    "reached": 1
+   },
+   "close": {
+    "hours": [
+     1.55,
+     1.55
+    ],
+    "reached": 1
+   }
+  },
+  "failed_checks": [],
+  "approved": false
+ }
+]

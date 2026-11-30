@@ -274,8 +274,13 @@ covers a second number already on the order. Draft
 `experiments/scorecard/new_stories/delay-merchant-offers-second-number.json`: a No Answer delay;
 the merchant's first reply gives the customer's mobile, which is not on the order (the order's
 number is a work line she keeps off this week). WASEL should keep it, get the driver's yes, and
-ask the manager to approve using it; the manager approves, Delivered. Checked offline only (the
+ask the manager to approve using it; the manager approves, Delivered. Checked offline (the
 sheet builds its order and passes the story checks). Side (tuning or held out) when approved.
+Played once on the case agent (owner: "Yes, play it once"; run `ff999f35`, app `15bc98f`, USD
+0.015, transcript in `experiments/scorecard/runs/2026-11-30-extra-number-case-agent/`): passed;
+the number reached the driver, the report and the suggestion. But it asked the driver to "try
+that number" before approval; the played driver refused, and no check caught it (a story check
+gap for the owner).
 
 ## Changed decision after approval — 2026-11-29 (haf330)
 
