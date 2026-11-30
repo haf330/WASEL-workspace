@@ -26,6 +26,12 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Three-try replay after the fixes - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, run 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader, about
+USD 1.00, on app `71169ba` (guide sentence, shown names read as ids, held-at-customer rule,
+three pass/fail levels; also Moustafa's `2df5c58`). No code change.
+
 ## Build the three pass/fail levels - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, all three" (A levels, B Story 16's limit a note, C a model check of played people
