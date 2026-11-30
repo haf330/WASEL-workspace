@@ -39,6 +39,9 @@ agent code as haf330's held-out run `f54da6d7`, about USD 0.2. Completes evaluat
 recorded threshold. Only scores and failed-check counts are read; no fix is written from these
 plays. No code change.
 
+Result: A 2/18 (run `aaf3ebaa`), B 5/18 (run `8cca2dab`), USD 0.29; with the case agent's 9/18 the
+threshold is not met (29% vs 33%). See `benchmark_dataset.md`, evaluation protocol.
+
 ## Record the evaluation protocol - intention, 2026-11-30 (Moustafa)
 
 Owner: "I'm fine with recording the evaluation protocol, but let's explicitly distinguish

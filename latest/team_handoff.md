@@ -15,6 +15,17 @@ All three passed with a separate pytest temp directory after the Windows default
 cleanup. The report now carries the tuning run IDs and outcomes. The raw runs still need to be
 supplied with the submission. No paid evaluation was run.
 
+## Evaluation 1: threshold not met (2026-11-30, Moustafa)
+
+Baselines on the 18 held-out stories, one try, same agent code as `f54da6d7`: A 2/18 (3–33%), B
+5/18 (12–51%, one `must_not_send` failure in the fake-notice attack). Case agent 9/18 (29–71%):
+its lower end is not above A's upper end, so the claim is not supported on evaluation 1. Details
+and counts in `benchmark_dataset.md` (evaluation protocol). **haf330:** please add run
+`f54da6d7`'s `results.json` somewhere Moustafa can read it (it holds held-out conversations, so not
+in the shared repo; send it directly), so the comparison table and the case agent's safety checks
+can be completed. Fix only from tuning stories; ten fresh held-out stories are being drafted by
+Moustafa for evaluation 2 (do not read `experiments/scorecard/fresh_held_out/`).
+
 ## Evaluation protocol recorded (2026-11-30, owner via Moustafa)
 
 `latest/benchmark_dataset.md`, "Evaluation protocol for the course claim"; report section 2 (app
