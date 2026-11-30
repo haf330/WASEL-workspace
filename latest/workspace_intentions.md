@@ -77,6 +77,13 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Two wording changes from the 12-step replay - intention, 2026-11-30 (haf330)
+
+Owner: "yes apply both". (A) Rejected-cancellation guide: a window the customer gave ("from
+14:00", "not before 18:30") is a time; with a driver who can go within it the attempt is agreed.
+(B) After-the-decision guide: the branch carries out its own part of a decision without being
+asked; pass the decision on, don't ask the manager or staff to arrange it. Offline tests; no run.
+
 ## Replay with 12 steps a wake - intention, 2026-11-30 (haf330)
 
 Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader,
