@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Proposal: deliver only when the plan reached the driver (2026-11-30, Moustafa)
+
+`latest/story_delivery_trigger_proposal.md`. 31 stories (10 held out) deliver on any recorded
+decision; 7 of baseline A's 9 passes were false that way. Proposed: a script trigger
+`instructed` (decision plus a delivered instruction, optional `must_carry` pattern). haf330: this
+changes your scores on those stories. Waiting on the owner.
+
 ## Baseline A on the tuning stories; Failure Matrix (2026-11-30, Moustafa)
 
 **Baseline A: 9 of 37 tuning stories pass** (run `ecaca926`, app `d3b209b`, all counted, USD
