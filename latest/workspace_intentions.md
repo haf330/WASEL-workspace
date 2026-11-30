@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Baselines on the held-out stories (evaluation 1) - intention, 2026-11-30 (Moustafa)
+
+Owner: "Yes, play them". Baselines A (`manager-first`) and B (`simple`) once each on the 18
+held-out stories with `evaluation final --designs manager-first,simple --tries 1`, at the same
+agent code as haf330's held-out run `f54da6d7`, about USD 0.2. Completes evaluation 1 against the
+recorded threshold. Only scores and failed-check counts are read; no fix is written from these
+plays. No code change.
+
 ## Record the evaluation protocol - intention, 2026-11-30 (Moustafa)
 
 Owner: "I'm fine with recording the evaluation protocol, but let's explicitly distinguish
