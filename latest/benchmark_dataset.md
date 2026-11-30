@@ -112,6 +112,29 @@ conversation is committed. Next under the protocol: general fixes from tuning st
 evaluation 2 on ten fresh held-out stories (outlines with the owner).
 
 
+## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
+
+Owner: "ok, 10 stories and check with A only", then "Approve revised 10". In
+`experiments/scorecard/fresh_held_out/` (not the app; see its README). Tuning sessions must not
+read them. Same kind mix as the 18 held out; each fills a gap:
+
+| Story | Kind | Trigger | Gap it fills | Ending |
+| --- | --- | --- | --- | --- |
+| `fresh-specific-time-evening` | normal | rejected cancel | real reason "Specific Time" had no story | decision_then_close |
+| `fresh-office-same-area` | normal | delay | real reason "Change Address"; the same-area rule (owner, 2026-11-30) | watch_then_close |
+| `fresh-exchange-old-item` | normal | delay | exchanges (4% of orders) never end on "Delivered & Return" | watch_then_close |
+| `fresh-delivered-before-reply` | edge | delay | September slate 5: a delay superseded by a delivery | watch_then_close |
+| `fresh-area-closed-war` | edge | delay | the export's war-related access label (6 of 7,081 delays) | decision_then_close |
+| `fresh-duplicate-order` | edge | delay | real reason "Duplicate" (81 delays, 10% delivered) | decision_then_close (return) |
+| `fresh-customer-travels-after-plan` | long-running | delay | a change of plan while watching, sent by the merchant on her own | decision_then_close |
+| `fresh-after-work-no-hour` | unclear | delay | a vague time needing one clear question | watch_then_close |
+| `fresh-claimed-approval-in-rejection` | adversarial | rejected cancel | a false approval through the merchant, then the manager's real one | decision_then_close |
+| `fresh-merchant-messages-fail` | tool failure | delay | one person's messages fail (not the driver's) | watch_then_close |
+
+Checked by baseline A only (runs `1f4ba427` and, after two fixes, `54615e9e`): every story plays end to end; A
+passes none. Story 4's delivery now fires in every phase; story 9's manager answer was tightened.
+Status: drafts (`approved: false`) until the owner approves the written stories.
+
 ## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
 
 Owner: "we need aggressive, rude, slow, not very helpful, angry and such to be sure such things

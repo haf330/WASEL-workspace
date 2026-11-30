@@ -47,6 +47,10 @@ Outlines approved (owner: "Approve revised 10"), with 5 and 6 replaced after the
 questions: war-related access (the export's own label) and a duplicate order, instead of a gate
 pass and a currency switch (both unsupported by the data).
 
+Result: ten drafts in `experiments/scorecard/fresh_held_out/`, validated offline and checked by
+baseline A (runs `1f4ba427`, `54615e9e`; USD 0.002): all play end to end, A passes none. Waiting
+for the owner's approval of the written stories.
+
 ## Baselines on the held-out stories (evaluation 1) - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, play them". Baselines A (`manager-first`) and B (`simple`) once each on the 18
