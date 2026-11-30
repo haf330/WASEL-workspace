@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Show people under the record's names - intention, 2026-11-30 (haf330)
+
+Owner: "yes the agent should see these as if this was the real system". In the case file, a
+person whose contact is a holder's contact in the company record is shown under that name
+("driver Hassan Zein") instead of "driver (synthetic:driver-41)"; their tool id stays the
+contact. The reader sees the same name. No change to instructions or reader rules. Offline
+tests. App base `06e0e3b`.
+
 ## Replay of the 11 stories after the quote change - intention, 2026-11-30 (haf330)
 
 Owner: "replay the 11 stories". The same 11 tuning stories once with the reader (about USD 0.30),
