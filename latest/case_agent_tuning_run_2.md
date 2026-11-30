@@ -511,3 +511,8 @@ Owner: "play first the failing ones we tuned for". App `3daa7d4`, about USD 0.12
 - delay-postponed-again-until-payday: fail. Rami will drop the parcel at the branch tonight and
   take it on Saturday "if the branch gives me the parcel"; WASEL read that as a branch handover and
   reported. Whether that counts as the driver's own attempt is the owner's call.
+
+Owner: "Yes, both". App `167cf83`: a clock case closes on the driver's new pickup after any
+promise watched while the parcel sat at the branch (the `branch_pickup` flag is removed); the
+charter's driver-arranged attempt holds when the parcel spends the nights between at the branch.
+3,521 tests pass. Not yet played.

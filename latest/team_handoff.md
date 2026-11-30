@@ -32,7 +32,8 @@ an approved return closes on In Return even with a later report waiting; the ref
 skips negated sentences (run `a9faf8ad` rescored 28 of 36). Details in
 `case_agent_tuning_run_2.md`. Not yet played (nor is `8e4b603`); next is one full tuning run.
 **Moustafa:** the course checklist and grader checks name app `8e4b603`; the agent changed in
-`3daa7d4`, so pin the submission revision after the next run.
+`3daa7d4`, so pin the submission revision after the next run. Five targeted stories (run
+`640df685`) 3 of 5; app `167cf83` fixes the clock close and the overnight-at-branch rule, not yet played.
 
 ## Course submission inventory ready (2026-11-30, Moustafa)
 
