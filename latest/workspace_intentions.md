@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Testing page pill follows the gate's full-set rule - intention, 2026-11-30 (Moustafa)
+
+Owner: "Testing page pill" (fault 7 of the chapter 2 play). The Testing page says "Meets the
+release rule" for 0.2 dev with 1 story played, 0 passing: with no production version only the
+safety half is checked. The real release gate (`releases.verdict`) first requires every
+owner-approved gate story to be played (AV6) and says "not tested" otherwise. Plan: the page's
+rule list gains "Every gate story played (n of N)" for the version in testing; while any is
+missing, the pill reads "Not fully tested" (too-few state), not met or missed. Rule meanings
+unchanged; the page still judges the latest tested version (which may differ from the running
+one, so it does not call `verdict`). Offline tests and a browser check; no model calls.
+App base `795b367`.
+
 ## Playground: Mark delivered - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, add it" (fault 4 of the chapter 2 play: a driver's "delivered" can never close the
