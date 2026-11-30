@@ -18,6 +18,12 @@ driver who held it, on its branch, then runs the service's work like the other c
 while a case waits on the company record. Simulator only; the agent and its rules unchanged.
 Offline tests, then one live check that the case closes (under USD 0.05). App base `46a51e6`.
 
+Result: app `795b367`. 31 tests in the two affected files pass (new: own order only, held by
+its driver, refused when already Delivered). Live: Mark delivered on #000002 recorded the step;
+the watching case closed at its next check after +1 day ("records the order as Delivered"),
+chapter 2 ended Done; closing check USD 0.0006. The case does not close the moment the step is
+recorded; the agent reads it at its next check, so the grader still presses +1 hour or +1 day.
+
 ## Playground: one clock for chats and case timeline - intention, 2026-11-30 (Moustafa)
 
 Owner: "Fix mixed times" (fault 3 of the chapter 2 play). Cause: the service runs on the shop

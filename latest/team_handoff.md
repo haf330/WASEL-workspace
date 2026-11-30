@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground Mark delivered (2026-11-30, Moustafa)
+
+App `795b367` fixes fault 4 below: "Your shop's orders" shows each order's latest company step
+and a **Mark delivered** button (playground control `delivered`, own shop's orders only; the
+step is held by the order's last driver, on its branch). Live: a watching case closed at its
+next check after +1 day and chapter 2 ended Done (closing check USD 0.0006). The agent sees the
+step only at its next check, not at once. Still open: manager reply ideas (5), end card count
+(6, it also counts order-chat messages), Testing pill (7).
+
 ## Playground chats on the shop clock (2026-11-30, Moustafa)
 
 App `46a51e6` fixes fault 3 below: the test chat's local channel (and `serve`'s) uses the
