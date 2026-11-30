@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Verify recovery from a mid-wake company read failure - intention, 2026-11-30 (Moustafa)
+
+Owner: "approve all" for the three proposed grader-preparation tasks. Starting app `8e4b603`,
+workspace `7dfed5a3`, both on `main`. Run the existing stale-record and recovery tests against a
+pinned isolated app snapshot. Write a short workspace evidence record with the tested actions,
+state changes, and limits. No app or test changes, paid calls, or held-out conversations.
+
 ## Verify the grader's clean-install path - intention, 2026-11-30 (Moustafa)
 
 Owner: "go ahead". Starting app `8e4b603`, workspace `c0a69148`, both on `main`. Export the pinned
