@@ -115,6 +115,12 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Held-out check after the tuning fixes - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, run them". The 18 held-out stories once each, 9 at once, with the reader, about
+USD 0.50, on app `7fe5d70`, to judge the finished changes. Score and each failure's kind are
+kept; no fix is written from reading these plays (owner's held-out rule).
+
 ## Replay with unprompted-update limit and complete-decision delivery - intention, 2026-11-30 (haf330)
 
 Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader,
