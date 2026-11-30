@@ -322,3 +322,14 @@ The 8 failures:
 - **shop-guess (2 plays) — agent reading.** The merchant relayed Dana's "not before 18:30 ...
   Tomorrow is fine too"; WASEL read 18:30 as today, asked for a separate time tomorrow, and told
   the manager there was none; the manager kept waiting for "Dana's own time".
+
+Step limit raised to 12 (owner: "ok raise to 12"), app `8f4a512`; not yet played.
+
+**shop-guess, read in full (try 1).** Merchant: "I checked with Dana. She said not before 18:30,
+as she's at the gym until 18:15. Tomorrow is fine too." WASEL tied 18:30 to today ("no earlier
+than 18:30 today"), the driver could not go today, and when the merchant said "She didn't say what
+time tomorrow", WASEL dropped the 18:30 altogether: the report said "she gave no time for
+tomorrow" and never quoted Dana. The manager answered "I need Dana's own time" three times. WASEL
+had that time; a gym hour holds for tomorrow too. It breaks an existing report rule ("A time the
+customer gave through the driver or merchant is known, as theirs"). One story, two plays: no new
+instruction yet.

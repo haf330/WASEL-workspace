@@ -42,6 +42,8 @@ scorecard tests pass. Not replayed. Talabetak question added.
 Owner: "ok raise to 12". `MAX_STEPS` in `case_agent/wake.py` from 8 to 12 model turns per wake
 (6 of 8 failures in run `17f77299` ran out of steps). Offline tests; no run.
 
+Result: app `8f4a512`; 3,502 offline tests pass. Not yet played.
+
 ## Three-try replay after the fixes - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, run 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader, about
