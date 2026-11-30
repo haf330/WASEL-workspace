@@ -333,3 +333,14 @@ tomorrow" and never quoted Dana. The manager answered "I need Dana's own time" t
 had that time; a gym hour holds for tomorrow too. It breaks an existing report rule ("A time the
 customer gave through the driver or merchant is known, as theirs"). One story, two plays: no new
 instruction yet.
+
+## Replay with 12 steps a wake (run `82fcb4e1`) — 2026-11-30
+
+Owner: "yes replay the 33 at 11". App `8f4a512`, about USD 0.78, no provider failures. **28 of 33
+tries pass** (25 before); 7 of 11 stories pass every try; every story passes at least once. No wake
+ran out of steps. The 5 failures all end without a manager decision:
+- parcel-never try 2, phone-label try 3: the manager asks to "agree the next attempt"; the merchant
+  cannot give a day or WASEL has used its two updates, and it hands to staff.
+- shop-guess tries 2 and 3: the manager keeps asking for "Dana's own time" (same reading as run 10).
+- wrong-hour try 3: the manager reaffirmed the approved attempt; WASEL asked them to arrange the
+  handover and lift the cancel request instead of taking the decision as given.

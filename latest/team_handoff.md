@@ -74,6 +74,11 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Replay with 12 steps a wake: 28/33 (2026-11-30, haf330)
+
+Run `82fcb4e1` (app `8f4a512`, about USD 0.78). No wake ran out of steps; all 5 failures end with no
+manager decision. Details in `case_agent_tuning_run_2.md`.
+
 ## Replay after the fixes: 25/33 (2026-11-30, haf330)
 
 Run `17f77299` (app `71169ba`, about USD 0.85). 6 of the 8 failures are wakes running out of their 8

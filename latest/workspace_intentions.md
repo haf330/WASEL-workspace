@@ -63,6 +63,8 @@ scorecard tests pass. Not replayed. Talabetak question added.
 Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader,
 about USD 1.00, on app `8f4a512`. No code change.
 
+Result: run `82fcb4e1`, 28/33, about USD 0.78; no wake ran out of steps.
+
 ## Raise the wake step limit to 12 - intention, 2026-11-30 (haf330)
 
 Owner: "ok raise to 12". `MAX_STEPS` in `case_agent/wake.py` from 8 to 12 model turns per wake
