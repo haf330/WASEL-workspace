@@ -13,6 +13,13 @@ App `db93229`: `ruff format` on three files and one wrapped comment; code unchan
 steps had been failing on `main`. **haf330:** run `uv run ruff format` and `uv run ruff check`
 before pushing. Workspace: 14 broken links in `latest/` fixed.
 
+## Course grader access checked (2026-11-30, Moustafa)
+
+The private app repo and report at 167cf83 open as Moustafa. GitHub hides collaborator settings
+from this account, so instructor access is open. The repo has no recorded grader URL and Azure
+requires sign-in. Four offline configuration and simulator checks passed; the Windows loopback
+stall blocked HTTP sign-in and case-start checks. No model calls or app changes for this check.
+
 ## Course traces packaged (2026-11-30, Moustafa)
 
 `experiments/course-traces/`: a success (the rehearsal, app `3daa7d4`, closed on Delivered) and a

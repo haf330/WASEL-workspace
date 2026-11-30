@@ -12,6 +12,9 @@ Check the grader URL and repository access. Starting app 167cf83, workspace e842
 Run the existing grader sign-in, fresh-shop and case-start checks on the committed app.
 Keep existing app edits and deployments intact. No model calls.
 
+Result: four offline configuration and simulator checks passed on app 167cf83. Windows
+blocked the HTTP checks at asyncio socket setup. See the handoff for live access blockers.
+
 ## Fix lint errors and broken links - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "fix the lint errors and broken links". Starting app `167cf83`, workspace `eeb9bac4`.
