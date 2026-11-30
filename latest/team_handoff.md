@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Evaluation dashboards design round (2026-11-30, haf330)
+
+App `e945e0b`: Testing, Production agent and Service health open with the page's question, a
+status pill and a folded "How to read this". Every target is now a tile (number, bar never past
+full, target line, status word with icon); rings, dials and Health's lamp are gone. Meanings
+unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
+Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
+
 ## Case-agent tuning run 2 (2026-11-30, haf330)
 
 All 36 tuning stories with the reworked agent and second reader (run `71e82376`, app `1abe60a`,

@@ -29,6 +29,9 @@ with the rules in a "How to read this" toggle, friendly empty states with comman
 to staff, money formatting and Health's status pill. Overview and System wait. Checked in the
 dashboard preview (invented data) at desktop and phone width.
 
+Result: done in app `e945e0b` as planned; full app suite passes (3,490). Not checked with
+real traffic. Overview and System still wait.
+
 ## Playground spotlight tutorial - intention, 2026-11-29 (haf330)
 
 Owner: a tutorial for whoever enters that dims the screen and lights what it explains, following
