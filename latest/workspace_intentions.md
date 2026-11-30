@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tuning run 4 with the fixed reader - intention, 2026-11-30 (haf330)
+
+Owner: "Yes, run it". The same 36 tuning stories once with the fixed second reader
+(`--case-agent --tries 1 --parallel 36`, about USD 0.60), to compare with run 3 without it
+(18 of 36). Then read the reader's verdicts and the failures. No code change, no held-out story.
+
 ## Reader and silent-wait fixes, and a run without the reader - intention, 2026-11-30 (haf330)
 
 Owner: "yes do both fixes, and also let's try one run without the reader". From tuning run 2
