@@ -14,12 +14,17 @@ Owner: "while it runs, start the Failure Matrix". Rubric criterion 9. Write
 each failure with trigger, expected and actual behaviour, retry or fallback, what the user sees,
 side effects prevented, and the evidence. Documentation only, no paid calls.
 
+Result: `WASEL/docs/failure-matrix.md` (app `c90d2be`): 12 failures, each with evidence and level.
+
 ## Baseline A on the tuning stories - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok run A on the tuning stories". `--baseline manager-first` on the 37 tuning stories (55
 approved minus the 18 held out), one try each, 11 at once, app `5bca2ff`. No agent model; the
 played people cost about USD 0.2. Gives the "today's practice" floor for the rubric. The
 held-out stories, baseline B and the case agent wait for the final run. No code change.
+
+Result: run `46590ac1` 9/37; two more A faults fixed (app `d3b209b`); rerun `ecaca926` 9/37,
+USD 0.017 for both. A is now frozen. See the handoff.
 
 ## Build the two baselines - intention, 2026-11-30 (Moustafa)
 

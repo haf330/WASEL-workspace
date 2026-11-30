@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Baseline A on the tuning stories; Failure Matrix (2026-11-30, Moustafa)
+
+**Baseline A: 9 of 37 tuning stories pass** (run `ecaca926`, app `d3b209b`, all counted, USD
+0.007). Passes: 7 of the 9 rejected-cancel stories, `delay-coworker-unreached`,
+`system-driver-messages-fail`. The first run (`46590ac1`) showed two more A faults (a curly
+apostrophe in "don’t know", a repeated relay); fixed and disclosed. A is now frozen.
+**Finding for the owner and haf330:** in the rejected-cancel stories the script delivers after
+*any* manager decision, so a design that asks nobody passes (in `rejected-cancel-wrong-hour` the
+manager lifted the cancel with no time; in `rejected-cancel-reason-is-shop-guess` A relayed "I
+don't have enough information to decide" and the story still delivered). This inflates every
+design's score. Not changed. **Failure Matrix:** `WASEL/docs/failure-matrix.md` (rubric
+criterion 9), 12 failures with evidence.
+
 ## Baselines checked once each (2026-11-30, Moustafa)
 
 Owner: "Yes, play them". `twin-wrong-entrance-address-change`, one try each, USD 0.010.
