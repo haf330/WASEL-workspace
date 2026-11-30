@@ -389,3 +389,16 @@ plays across runs 9-12, 6 of them failed.
 
 Owner: "yes change it". App `017d222`: an update answering the manager's latest message is traced
 `prompted` and does not count; unprompted updates stay limited to 2. Not yet played.
+
+## Replay with the unprompted-update limit (run `7eb57f63`) — 2026-11-30
+
+Owner: "yes replay the 33 at 11". App `e362ed6` (includes Moustafa's `46f1032`), about USD 0.83, no
+provider failures. **31 of 33 tries pass** (29 before); 9 of 11 stories pass every try, every
+story at least once. Failures: phone-label try 3 (the manager did not decide after three prompted
+answers), refused-really-postponed try 2 (the customer gave only "next Tuesday"; WASEL refused to
+call that agreed, and it recorded the manager's "Then we still don't have an agreed attempt" as a
+changed decision).
+
+Moustafa's check (complete-decision delivery): 31 plays had the manager's full yes and all 31
+were delivered. The one recorded decision without delivery is the misrecorded "changed" above:
+under the old scripts it would have delivered; now it does not, as intended.

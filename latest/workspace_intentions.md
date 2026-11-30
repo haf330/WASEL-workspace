@@ -118,6 +118,8 @@ Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, wi
 about USD 1.00, on app `e362ed6` (includes Moustafa's `46f1032`). Also check Moustafa's
 request: a full manager yes still delivers. No code change.
 
+Result: run `7eb57f63`, 31/33, about USD 0.83; every full yes delivered (31 of 31).
+
 ## Count only unprompted manager updates - intention, 2026-11-30 (haf330)
 
 Owner: "yes change it". An `update_manager` that answers the manager's latest message (they wrote

@@ -120,6 +120,12 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Replay with the new manager limit: 31/33; complete-decision delivery works (2026-11-30, haf330)
+
+Run `7eb57f63` (app `e362ed6`, about USD 0.83). **Moustafa:** every play with the manager's full yes
+was delivered (31 of 31). One recorded decision did not deliver: WASEL misrecorded "Then we still
+don't have an agreed attempt" as a changed decision, and your trigger correctly held the delivery.
+
 ## Manager update limit counts only unprompted updates (2026-11-30, haf330)
 
 App `017d222` (owner: "yes change it"): answering the manager's own question or task no longer uses
