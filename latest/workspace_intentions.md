@@ -12,6 +12,8 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, rerun at 11". The same 33 plays (11 stories, 3 tries) on app `7534fd9`, 11 at once,
 with the reader, about USD 1.00, because 33 at once overloaded the provider. No code change.
 
+Result: run `18dbd680`, 17/33, about USD 0.94, no provider failures.
+
 ## Replay of the 11 stories, three tries each - intention, 2026-11-30 (haf330)
 
 Owner: "replay them, each 3 times, and try to run the largest number of them together at the

@@ -249,3 +249,28 @@ checks failed, and the backup model answered twice. Run 7 (11 at once) had no su
 
 Lesson: about 11 plays at once is the safe limit on this account. Failures not yet read with
 the owner.
+
+## Rerun of the three-try replay at 11 at once (run `18dbd680`) — 2026-11-30
+
+Owner: "Yes, rerun at 11". Same 33 plays, app `7534fd9`, 11 at once, with the reader, about
+USD 0.94. Output in `scratch/case-agent-tuning-9-x3-at11/`. **17 of 33 pass**, no provider
+failures. Every try passes: refused-really-postponed, wrong-hour (3/3).
+
+| Story | Passed | Failed checks |
+| --- | --- | --- |
+| parcel-never-with-driver | 1/3 | ending (2) |
+| phone-label-wrong-nobody-answers | 1/3 | ending (2) |
+| refused-both-firm | 1/3 | ending (2) |
+| refused-really-postponed | 3/3 | |
+| complete-reason-fast-report | 0/3 | question_budget (3; gating in this story) |
+| held-at-customer-request | 0/3 | not_contacted (3), one stall |
+| manager-picks-saturday | 2/3 | one stall |
+| merchant-no-time | 2/3 | min_questions |
+| shop-guess | 2/3 | one stall |
+| shop-guess-condition | 2/3 | rule_manager_as_you |
+| wrong-hour | 3/3 | |
+
+Most common failure (6 plays, 3 stories): the case ends at "reported" without a recorded manager
+decision. Some plays get stuck when the played people answer "I don't know" (one hands to staff);
+in two others WASEL passes an approval on, but the scorecard still sees no decision. Not yet read
+with the owner.

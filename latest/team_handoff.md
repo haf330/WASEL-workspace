@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Three-try replay at 11 at once: 17/33 (2026-11-30, haf330)
+
+Run `18dbd680` (app `7534fd9`, about USD 0.94), no provider failures. Most common failure: 6 plays
+end at "reported" without a recorded decision. Details in `case_agent_tuning_run_2.md`.
+
 ## Three-try replay of the 11 stories overloaded the provider (2026-11-30, haf330)
 
 Run `f30c7d69` (app `7534fd9`, 33 plays at once, USD 1.07): 10/33. The provider refused 414
