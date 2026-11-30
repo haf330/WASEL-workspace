@@ -37,6 +37,9 @@ only; every number and control keeps its meaning and staff/grader rules stay. Pl
 shared header (question, status pill, "How to read this") and plain tiles to Overview and System,
 cut long lead text, check in the dashboard preview at desktop and phone width.
 
+Result: done in app `cbccf4b`; full app suite passes apart from one case-agent test that
+failed only while another session's unfinished case-agent edits were in the checkout.
+
 ## Evaluation dashboards design round - intention, 2026-11-30 (haf330)
 
 Owner: "start with those": Testing, Production agent and Service health, plus the Weekly report

@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Overview and System design round (2026-11-30, haf330)
+
+App `cbccf4b`: Overview and System now open like the evaluation pages (question, status pill,
+"How to read this"); the header and tile live in `wasel_runtime/tiles.py`. "Handled without
+staff" is a tile instead of a ring; System's groups are cards. Meanings and controls unchanged.
+Checked in the dashboard preview at desktop and phone. All five dashboards now share one look.
+
 ## Evaluation dashboards design round (2026-11-30, haf330)
 
 App `e945e0b`: Testing, Production agent and Service health open with the page's question, a
