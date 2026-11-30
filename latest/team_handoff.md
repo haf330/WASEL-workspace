@@ -19,6 +19,10 @@ with a one-block manager sheet unchanged (no evidence; their incomplete replies 
 requests). Guard test: every `used:` id exists. **Baseline A: 2/37** (run `87133bb0`, was 9).
 haf330: earlier case-agent scores on these stories are not comparable; a complete decision still
 delivers (tested offline), not yet seen live.
+**haf330, please check in your next replay** (owner, 2026-11-30: "skip it, wait for haf330's
+run"): in a play where the manager gives the full yes, does the parcel get delivered? If the
+manager says yes and no Delivered step follows, the played manager did not mark its answer;
+tell Moustafa.
 
 ## Proposal: deliver only when the plan reached the driver (2026-11-30, Moustafa)
 
