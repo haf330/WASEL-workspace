@@ -91,6 +91,12 @@ only, no paid play. App base `efc4a50`.
 Result: app `2df5c58`; d5 and the draft rewritten for the new rule; 293 case-agent and
 scorecard tests pass. Not replayed. Talabetak question added.
 
+## Count only unprompted manager updates - intention, 2026-11-30 (haf330)
+
+Owner: "yes change it". An `update_manager` that answers the manager's latest message (they wrote
+after WASEL's last message to them) no longer counts towards the two-update limit; unprompted
+updates stay limited to 2. Offline tests; no run. Also explain Moustafa's 25-story change.
+
 ## Played-people check on 4 failures and the manager update limit - intention, 2026-11-30 (haf330)
 
 Owner: "yes check them, also, the updates for the manager should be discussed why it was made like
