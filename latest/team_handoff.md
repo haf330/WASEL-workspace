@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Final-run command ready (2026-11-30, Moustafa)
+
+Owner: "yes, build the final-run command". App `7fe5d70`:
+`python -m wasel_runtime.evaluation final --live --stories held-out --tries 3 --parallel 11`
+plays case agent, baseline A and baseline B on the same stories, then writes `comparison.md`
+(pass rate with a 95% Wilson range, cost per successful try counting every try, failed checks,
+per story). `compare --run LABEL=FOLDER ...` does it from saved runs for free. The held-out list
+now also lives in `WASEL/src/wasel_runtime/evaluation/held_out.json` (18; a test checks the split);
+**haf330: change it together with `benchmark_dataset.md` if a story moves sides.** Estimated cost
+at 3 tries: about USD 2.5. Not played: it waits until tuning stops.
+
 ## Threat model and cost pages (2026-11-30, Moustafa)
 
 Owner: "ok do the threat model then the cost". App `b4c134e`: `docs/threat-model.md` (rubric 10:

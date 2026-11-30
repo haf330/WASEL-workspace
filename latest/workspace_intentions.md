@@ -15,6 +15,9 @@ cost per success counting failed tries, failed checks), and a `final` command th
 agent and both baselines on the held-out stories, then compares. Tested offline on saved
 results; no paid calls, no held-out play.
 
+Result: app `7fe5d70`; 7 new tests, 78 related tests pass; `compare` on two saved baseline A runs
+gives 9/37 (13%–40%) against 2/37 (1%–18%). No held-out story played.
+
 ## Threat model and cost pages for the course rubric - intention, 2026-11-30 (Moustafa)
 
 Owner: "ok do the threat model then the cost". Rubric criteria 10 and 8. Write
