@@ -158,3 +158,18 @@ fell from 4 to 1. The Tuesday story now ends with the manager approving once and
 it on. Three stories fail only because, in one turn, the merchant's message was sent a moment
 before the driver's ("first asked merchant"). One stalled on three watch_promise calls whose
 quote was not found.
+
+## "Who was asked first" no longer decides; the stalled quote — 2026-11-30
+
+Owner: "idc who is contacted first, if that is the only failure, it should pass". App `063b0a3`:
+`first_asked` is shown but never fails a story. Rescored, the wording replay (run `f52b0837`)
+is 6 of 11.
+
+The stall in rejected-cancel-reason-is-shop-guess: right after the manager approved, the agent
+set a check on the driver's promise three times with the same quote, "Yes, I can take it
+tomorrow and try after 18:30 if the branch gives it to me." The driver had written "...if the
+branch gives me the parcel." Code refused each one ("The quote is not in message 10") without
+showing the real words, so the agent repeated the same wrong quote; with one reader rejection
+that used all 8 steps of the wake. The next wake set the check on the driver's later message and
+the case closed on Delivered. Proposed (not decided): when a quote is not found, the refusal
+shows that message's exact words so the agent can copy them.

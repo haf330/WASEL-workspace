@@ -16,6 +16,9 @@ decides pass or fail; the benchmark notes record the decision. Then read the sta
 show the owner what was quoted and why it was refused, before any change to the agent. App
 base `15bc98f`.
 
+Result: app `063b0a3` (first_asked shown, not gating; 6 of 11 rescored). The stall: the
+agent quoted a paraphrase three times; proposal waits for the owner.
+
 ## Wording: no "call on the way", no pushing the manager, no driver assignment - intention, 2026-11-30 (haf330)
 
 Owner, after two plays: "i want to get rid of this 'call the customer on the way', that is the

@@ -16,6 +16,11 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Who was asked first — 2026-11-30 (owner)
+
+"idc who is contacted first, if that is the only failure, it should pass." Each story's
+`first_asked` is still shown on the scorecard but no longer fails a try (app `063b0a3`).
+
 ## Tuning and held-out stories — 2026-11-29 (owner: "Approve it")
 
 Why: owner, 2026-11-29, "this is us starting to loop back into the previous method we did

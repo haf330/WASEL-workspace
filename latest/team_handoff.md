@@ -172,6 +172,12 @@ full, target line, status word with icon); rings, dials and Health's lamp are go
 unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
 Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
 
+## Who was asked first no longer fails a story (2026-11-30, haf330)
+
+Owner: "idc who is contacted first". App `063b0a3`: `first_asked` is shown, never gating; the
+wording replay rescored is 6 of 11. The one stall came from the agent repeating a quote that
+paraphrased the driver; a fix (show the real words on refusal) waits for the owner.
+
 ## Wording: driver calls, manager decisions, driver assignment (2026-11-30, haf330)
 
 App `15bc98f` (wording only, owner's points): no telling drivers to call on the way, take the
