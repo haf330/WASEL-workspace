@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Replay of the 11 stories, three tries each - intention, 2026-11-30 (haf330)
+
+Owner: "replay them, each 3 times, and try to run the largest number of them together at the
+same time". The 11 tuning stories, 3 tries each, all 33 at once (`--tries 3 --parallel 33`),
+with the reader, about USD 1.00. Checks the record names, the quote refusal and the two fixed
+stories. No code change.
+
 ## Show people under the record's names - intention, 2026-11-30 (haf330)
 
 Owner: "yes the agent should see these as if this was the real system". In the case file, a
