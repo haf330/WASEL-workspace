@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Record the evaluation protocol - intention, 2026-11-30 (Moustafa)
+
+Owner: "I'm fine with recording the evaluation protocol, but let's explicitly distinguish
+experimental success from operational usefulness and deployment readiness ... Keep the protocol
+practical given our deadline." Add the protocol to `latest/benchmark_dataset.md` and the report's
+success section (`WASEL/docs/report.md`). Documentation only.
+
 ## Draft the technical report - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, draft it". `WASEL/docs/report.md`, the course's application-path report, one section
