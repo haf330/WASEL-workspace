@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## One merchant contact per case, and a replay - intention, 2026-11-30 (haf330)
+
+Owner, after reading two plays: "the agent is thinking and reasoning and speaking really goood
+... i would be very careful not to ruin it now. fix the wiring and replay we will analyze the
+failures together later". Bug: in 11 tuning stories the case has two merchant contacts (the one
+that wrote to us and the company record's chat number); the agent mostly wrote to the second,
+which the story does not play, so the merchant never answered. Fix only `case_agent/people.py`:
+the record's merchant contact is added only when no merchant is in the case yet. No change to
+instructions, reader or tools. Offline tests, then replay the 11 stories once with the reader
+(about USD 0.25). App base `a26ea73`.
+
 ## Tuning run 4 with the fixed reader - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, run it". The same 36 tuning stories once with the fixed second reader
