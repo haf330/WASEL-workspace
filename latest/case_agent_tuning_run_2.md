@@ -360,3 +360,6 @@ The 5 failures of run `82fcb4e1`, read with the owner:
 - **wrong-hour try 3 — agent, second story.** After a clear approval, WASEL asked branch staff to
   "prepare the parcel ... and lift the cancel request", then asked the manager three times to
   arrange it (same as merchant-no-time in run 6).
+
+Owner: "yes apply both". App `feae244`: a customer's window counts as an agreed time; the branch
+carries out its own part of a decision without being asked. Not yet played.

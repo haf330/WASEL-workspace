@@ -84,6 +84,8 @@ Owner: "yes apply both". (A) Rejected-cancellation guide: a window the customer 
 (B) After-the-decision guide: the branch carries out its own part of a decision without being
 asked; pass the decision on, don't ask the manager or staff to arrange it. Offline tests; no run.
 
+Result: app `feae244`; 3,507 offline tests pass. Not yet played.
+
 ## Replay with 12 steps a wake - intention, 2026-11-30 (haf330)
 
 Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader,
