@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Grader clean install verified (2026-11-30, Moustafa)
+
+An isolated export of app `8e4b603` installed successfully with `uv sync --locked` from an empty
+cache on Windows (Python 3.12.10, uv 0.13.6). WASEL imported from the export. The three selected
+checks from `docs/evaluation-evidence.md` passed without an OpenRouter key. Setting `TEMP` and
+`TMP` to a fresh scratch directory avoided the prior pytest cleanup failure. Verification covered
+the walkthrough checks. The app repository received no change for this task.
+
 ## Evaluation 1 added to the technical report (2026-11-30, Moustafa)
 
 App `cf5c833` on `main` now reports evaluation 1 with run IDs, Wilson intervals, the threshold

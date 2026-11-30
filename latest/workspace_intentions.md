@@ -14,6 +14,11 @@ app commit into ignored scratch, create a fresh environment from the README's lo
 run the three offline checks in the delivery-trigger walkthrough. Record the commands, environment,
 outcomes, and Windows setup issues. No application edits, paid calls, or held-out conversations.
 
+Result: app `8e4b603` passed the clean-install check on Windows with Python 3.12.10 and uv 0.13.6.
+`uv sync --locked` installed 39 packages from an initially empty cache into a fresh `.venv`. The
+two pytest commands in `WASEL/docs/evaluation-evidence.md` passed 2 and 1 tests respectively.
+The run used scratch-local `TEMP` and `TMP` to avoid the earlier Windows pytest cleanup error.
+
 ## Find why WASEL reports again after the manager's decision - intention, 2026-11-30
 
 Owner (via the top session): continue case-agent tuning. Starting app `8e4b603`, workspace
