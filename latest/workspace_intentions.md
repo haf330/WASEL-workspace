@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live play of playground chapter 2 - intention, 2026-11-30 (Moustafa)
+
+Owner: "Play chapter 2 live". One play of the playground's "A late parcel" chapter on the local
+demo (`examples/demo.toml`, port 8790) with the real agent, to see the guided journey (steps,
+Your move, reply ideas, Your turn, end card) with real replies; nobody has played it live yet.
+Expected cost about USD 0.01-0.05. No code change; findings go to the handoff. Also seen
+before play: the Testing page pill says "Meets the release rule" while 0 of 1 stories pass.
+App base `07a5639`, workspace base `f8c1d1ba`.
+
 ## One merchant contact per case, and a replay - intention, 2026-11-30 (haf330)
 
 Owner, after reading two plays: "the agent is thinking and reasoning and speaking really goood
