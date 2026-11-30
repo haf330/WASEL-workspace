@@ -34,6 +34,9 @@ Owner: "Yes, run 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the
 USD 1.00, on app `71169ba` (guide sentence, shown names read as ids, held-at-customer rule,
 three pass/fail levels; also Moustafa's `2df5c58`). No code change.
 
+Result: run `17f77299`, 25/33, about USD 0.85, no provider failures. 6 of 8 failures ran out
+of steps in a wake.
+
 ## Build the three pass/fail levels - intention, 2026-11-30 (haf330)
 
 Owner: "Yes, all three" (A levels, B Story 16's limit a note, C a model check of played people

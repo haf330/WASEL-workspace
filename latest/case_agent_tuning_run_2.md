@@ -304,3 +304,21 @@ App `71169ba`, `python -m wasel_runtime.evaluation.rescore` (no model calls, tod
 including the held-at-customer rule). Run `18dbd680`: **24 of 33** tries pass (was 17). Still
 failing: the no-decision plays (6; agent, fixed in `3794222`, not played) and 3 stalls (fixed in
 `efc4a50`, not played). Run `f30c7d69`: 6 of 9 counted; 24 not counted (provider failures).
+
+## Three-try replay after the fixes (run `17f77299`) — 2026-11-30
+
+Owner: "Yes, run 33 at 11". App `71169ba` (guide sentence, shown names read as ids, held rule,
+three pass/fail levels, Moustafa's `2df5c58`), 11 at once, about USD 0.85, no provider failures.
+**25 of 33 tries pass** (run 9 rescored: 24). Stories passing every try: 4 of 11 (refused-both-firm,
+complete-reason, held-at-customer, shop-guess-condition). The no-decision stall from run 9 is gone
+in refused-both-firm (3/3) and the name refusals are gone (one left).
+
+The 8 failures:
+- **Out of steps (6 plays, 6 stories).** A wake used its 8 model turns and the case stalled or
+  never got its report through: 4 `not_stuck` (picks-saturday, merchant-no-time, wrong-hour,
+  really-postponed) and 2 endings (parcel-never, phone-label) where the report was rejected by
+  the reader twice in the same wake. Refusals (reader rejections, `bad_time` on watch times,
+  `screened`) use turns; the wake often ends on `write_note` before `wake_me`.
+- **shop-guess (2 plays) — agent reading.** The merchant relayed Dana's "not before 18:30 ...
+  Tomorrow is fine too"; WASEL read 18:30 as today, asked for a separate time tomorrow, and told
+  the manager there was none; the manager kept waiting for "Dana's own time".

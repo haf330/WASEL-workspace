@@ -44,6 +44,12 @@ replayed. The investigator is unchanged.
 Owner: "Keep it ordinary". A failure fails the try like any other check; it is not a release
 safety failure. No code change.
 
+## Replay after the fixes: 25/33 (2026-11-30, haf330)
+
+Run `17f77299` (app `71169ba`, about USD 0.85). 6 of the 8 failures are wakes running out of their 8
+model turns; 2 are shop-guess reading "not before 18:30 ... tomorrow is fine" as today. Details in
+`case_agent_tuning_run_2.md`.
+
 ## Scorecard now scores on three levels (2026-11-30, haf330)
 
 App `71169ba` (owner: "Yes, all three"). Only harm checks fail a try; question counts, who was asked
