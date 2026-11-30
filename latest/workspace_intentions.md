@@ -19,6 +19,11 @@ unchanged; the page still judges the latest tested version (which may differ fro
 one, so it does not call `verdict`). Offline tests and a browser check; no model calls.
 App base `795b367`.
 
+Result: app `5a4c720`. 58 tests in the five page test files pass (full set with a safety
+failure: "Does not meet"; one approved story unplayed: "Not fully tested"). Demo page now reads
+"Not fully tested: 1 of 54 gate stories played". The page still does not mirror the gate's
+"needs re-play" state for newly failing stories.
+
 ## Playground: Mark delivered - intention, 2026-11-30 (Moustafa)
 
 Owner: "Yes, add it" (fault 4 of the chapter 2 play: a driver's "delivered" can never close the

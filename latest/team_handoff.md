@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Testing page gives no verdict before the full story set (2026-11-30, Moustafa)
+
+App `5a4c720` fixes fault 7 below: like the release gate (AV6), the Testing page's rule list
+starts with "Every gate story played (n of N)" and, while any approved story is unplayed on the
+version in testing, the pill reads "Not fully tested" (too-few state) instead of "Meets the
+release rule". Rule meanings otherwise unchanged; the page does not show the gate's "needs
+re-play" state. Still open: manager reply ideas (5), end card count (6).
+
 ## Playground Mark delivered (2026-11-30, Moustafa)
 
 App `795b367` fixes fault 4 below: "Your shop's orders" shows each order's latest company step
