@@ -159,6 +159,14 @@ full, target line, status word with icon); rings, dials and Health's lamp are go
 unchanged. Weekly report's command is staff-only; Ratings' "?" is now "How to read this".
 Checked in the dashboard preview (invented data) at desktop and phone. Overview and System wait.
 
+## Wording: driver calls, manager decisions, driver assignment (2026-11-30, haf330)
+
+App `15bc98f` (wording only, owner's points): no telling drivers to call on the way, take the
+manager's decision as given, later-day driver assignment is the branch's, reader less literal.
+Replay of the 11 (run `f52b0837`): 3 of 11 pass; manager pressure and step-limit stalls fell
+sharply; 3 stories fail only on the order of two messages sent in the same turn. Details in
+`latest/case_agent_tuning_run_2.md`.
+
 ## One merchant contact per case (2026-11-30, haf330)
 
 App `07a5639`: the case agent is offered the company record's merchant contact only when no

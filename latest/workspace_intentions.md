@@ -21,6 +21,9 @@ branch's); the reader's plan-matching rule loosened (leaving out or loosely sayi
 fine; adding one is not). Tools, gates and other instructions unchanged. Offline tests, then
 replay the same 11 stories with the reader (about USD 0.35). App base `07a5639`.
 
+Result: app `15bc98f`; replay run `f52b0837`, 3 of 11 pass; 3 more fail only on the order of
+two same-turn messages. Findings in `case_agent_tuning_run_2.md`.
+
 ## Draft story: the shop owner offers another number in a No Answer delay - intention, 2026-11-30 (Moustafa)
 
 Owner: "Proceed with drafting the new benchmark story. Before modifying the agent, evaluate

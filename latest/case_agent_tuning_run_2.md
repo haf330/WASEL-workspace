@@ -140,3 +140,21 @@ is within noise. Remaining failures, not yet analysed (owner: "we will analyze t
 together later"): first question to the merchant instead of the driver (2), an extra person or
 too many questions (2), the agent stalling (2), no decision reached (2). Plays in
 `scratch/case-agent-tuning-5-one-merchant/`.
+
+## Wording: no "call on the way", decision as given, no driver assignment — 2026-11-30
+
+Owner: drop "call the customer on the way" (the driver's job) but keep asking drivers to call
+when WASEL needs something; WASEL pressured the manager; assigning the driver for a later day is
+the branch's on that day. App `15bc98f`, wording only: charter driver line and one worked example,
+the waiting-for-the-manager guide (take the decision as given; out-of-date plan goes to
+update_manager), the after-the-decision guide, and the reader's plan-matching rule (leaving out
+or loosely saying a detail is fine; adding one is not).
+
+Replay of the same 11 (run `f52b0837`, about USD 0.35): **3 of 11 pass** (before: 4). WASEL told
+no driver to call on the way on its own (3 messages mention calling first: the manager's or the
+driver's own words passed on); 16 messages still ask drivers to call customers when needed.
+Rejected manager updates fell from 27 (run 4) and 6 (run 5) to 3; wakes that hit the step limit
+fell from 4 to 1. The Tuesday story now ends with the manager approving once and WASEL passing
+it on. Three stories fail only because, in one turn, the merchant's message was sent a moment
+before the driver's ("first asked merchant"). One stalled on three watch_promise calls whose
+quote was not found.
