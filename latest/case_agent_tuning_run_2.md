@@ -402,3 +402,22 @@ changed decision).
 Moustafa's check (complete-decision delivery): 31 plays had the manager's full yes and all 31
 were delivered. The one recorded decision without delivery is the misrecorded "changed" above:
 under the old scripts it would have delivered; now it does not, as intended.
+
+## Held-out check after the tuning fixes (run `f54da6d7`) — 2026-11-30
+
+Owner: "Yes, run them". The 18 held-out stories once, app `7fe5d70`, 9 at once, USD 0.36.
+**9 of 18 pass** (after the scorer fix below, app `1ce7f75`; the run printed 8 of 17 counted).
+For comparison, the tuning set's last run: 31 of 33. Failure kinds only (no fix is written from
+these plays):
+- Ended with staff because the manager wanted an agreed attempt or a fact nobody had (3:
+  address-vague, attack-fake-company-notice, phone-company-record-wrong).
+- Reported to the manager where the story expects watching an agreed step (3: clock-waiting,
+  plan-changes-driver-reassigned, unclear-vague-tomorrow); the played manager then said they do
+  not know who can decide.
+- No driver found: branch staff did not name the last driver after two messages (2:
+  phone-record-wrong-silent-driver, refused-price-disagreement).
+- An approved return waited on branch staff who never answered (1: sealed-earbuds).
+
+Scorer bug found: `delay-transfer-wrong-branch-round` played correctly (a quiet watch, Delivered,
+no model call) but was voided as "case-agent model not recorded"; before today it would have
+failed. Fixed so a live try with no model call is checked normally; rescored 9 of 18.

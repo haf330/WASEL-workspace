@@ -129,6 +129,9 @@ Owner: "Yes, run them". The 18 held-out stories once each, 9 at once, with the r
 USD 0.50, on app `7fe5d70`, to judge the finished changes. Score and each failure's kind are
 kept; no fix is written from reading these plays (owner's held-out rule).
 
+Result: run `f54da6d7`, 9 of 18 (USD 0.36) after a scorer fix (app `1ce7f75`: a live try with no model
+call is no longer voided). Tuning set: 31 of 33. Failure kinds recorded, no fixes.
+
 ## Replay with unprompted-update limit and complete-decision delivery - intention, 2026-11-30 (haf330)
 
 Owner: "yes replay the 33 at 11". The 11 tuning stories, 3 tries, 11 at once, with the reader,
