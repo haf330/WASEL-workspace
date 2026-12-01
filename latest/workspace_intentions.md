@@ -17,6 +17,11 @@ staff names per branch, README wording for Surprise me, no "did its due work" wh
 off. Playground files, the pretend-company build and their tests; offline tests and a browser
 check, no model calls.
 
+Result: app `a258d7f`. All four fixed. Four new assertions fail before the fix; 54 affected tests,
+7 README/demo checks and ruff pass. Browser check on the graders' copy: created line beside the
+pickup, extra clock clicks ignored, "1 order", offline sentence shown and cleared, agent-off note.
+Only Nadine Yammine was renamed (Rana Yammine); no other name moved. No model calls.
+
 ## Fix playground Arabic direction and cancel history - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, fix both". Starting app `d773043`, workspace `dc3bf8ee`. (1) Chat bubbles and log

@@ -40,13 +40,13 @@ or investigator).
    (`playground.events`, `limit=20`). A cancel story's earlier steps are dated yesterday, so they
    are cut first. After a few situations, a newly started refused cancel shows only "created"
    and "refused" (seen on #000006 and #000007).
-3. **"Order created" is dated after its own pickup.** In the cancel story, the order is created
+3. **Fixed in app `a258d7f`.** **"Order created" is dated after its own pickup.** In the cancel story, the order is created
    now, but its Picked Up step is dated yesterday.
-4. **The clock buttons stay clickable while the clock moves.** Fast clicks overlap, and the
+4. **Fixed in app `a258d7f`.** **The clock buttons stay clickable while the clock moves.** Fast clicks overlap, and the
    notice under them can describe the earlier click ("moved 1 h" after +1 day).
-5. **A raw "Failed to fetch" shows when the service is down.** It should be a plain sentence,
+5. **Fixed in app `a258d7f`.** **A raw "Failed to fetch" shows when the service is down.** It should be a plain sentence,
    such as "Can't reach the service; try again in a moment."
-6. **Small wording points.**
+6. **Fixed in app `a258d7f`.** **Small wording points.** (Beirut Moto's staff member is now Rana Yammine.)
    - "1 orders" in the company line.
    - The branch manager and branch staff are both called Nadine on Beirut Moto.
    - Surprise me treats only finished situations as played, but the README says "one you have

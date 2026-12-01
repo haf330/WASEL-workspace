@@ -7,7 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## For haf330: two answers before the case agent goes in the playground (2026-12-01, Moustafa)
+## Last four playground findings fixed (2026-12-01, Moustafa)
+
+App `a258d7f`: the cancel story's order shows as created with its pickup; the time buttons lock
+while a move runs; a plain sentence replaces "Failed to fetch"; "1 order"; Beirut Moto's staff
+member is Rana Yammine (no two Nadines; `deploy/playground-company.json` regenerated, no other
+name moved); the agent-off note no longer claims case work. Offline tests and browser-checked.
+All six [findings](playground_qa_2026-12-01.md) are now fixed. Hosted service needs a redeploy.
+
+
 
 Moustafa asked to put the case agent in the playground now. Not done: your rule (2026-11-28) is to
 switch only once it beats the investigator on the same stories, and that hasn't been compared.
