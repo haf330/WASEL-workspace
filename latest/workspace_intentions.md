@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix case closure after reopening and align evaluation 2 with its protocol (2026-12-02, Moustafa)
+
+Starting app `ee0c8c0`, workspace `d3a6db08`, both on `main`. Reserve the case-agent
+closure gate, its regression tests and the report's fresh-evaluation command. Verify the
+reopened-order cases and the existing closing paths offline. The fresh stories stay unplayed.
+
 ## Look into six partly failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `ee0c8c0`, workspace `9439e25f`. From the three-try run `fa80d29f`: find what we can
