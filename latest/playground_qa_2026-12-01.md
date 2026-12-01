@@ -52,3 +52,22 @@ situations, case pages, the twists, how cases end. The owner selected the case a
      not played".
    - With the agent off, the notice still says "the agent … did its due work". This is local
      only; the hosted service always runs the agent.
+
+## Operations pages pass (2026-12-01, later)
+
+Local copy, agent off, no model calls. Overview (rows and cards), System (staff queues, release
+controls, company connection, spending), Testing, Production agent, Service health, Weekly report,
+Ratings and the case page were all checked at desktop width for stray "undefined"/"NaN"/raw codes,
+long order numbers, sideways overflow and broken links. None found. Case page staff actions "Take
+over" and "Clear the flag" work and show their result; the paid "Check now" was not pressed. Case
+page, System and Testing have no sideways scroll at phone width.
+
+Fixed in this pass (app `990d5d9`): a held case's page repeating "Waiting on" and "Next check";
+the playground's 4px overflow (an order chip that did not
+wrap, and the closed More situations panel still taking space), and Open cases breaking "Delivery"
+mid-word (Kind column now 5.5rem).
+
+Small points left, not fixed:
+- System's "Recent failed turns" shows times in UTC and as `2026-12-02 10:04`; other pages use
+  Beirut time and `02 Dec`. The Weekly report heading also uses `2026-11-23`.
+- On a phone, that table's Reason column is one word per line (it scrolls inside its box).

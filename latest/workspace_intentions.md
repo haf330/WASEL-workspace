@@ -32,6 +32,10 @@ fixes), workspace `a6ae8b8e`. While staff hold a case, the held summary already 
 "Next check"; the general lines below repeat them. Show only Flags below while held. Case page
 only; affected tests and a browser check, no model calls.
 
+Result: app `990d5d9`. While held, only Flags shows below the summary. The new check fails before
+the fix; 73 tests in the five affected files pass on the final code; browser-checked. No model
+calls.
+
 ## Full suite, operations pages pass and two layout leftovers - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, go ahead". Starting app `95f4d7b`, workspace `cf6fe762`. Run the full app suite in the
@@ -39,6 +43,13 @@ background (session-end check). Meanwhile, browser pass over the operations page
 (overview, staff queues, case page staff actions, Testing, Production agent and the other menu
 pages) on a local copy with the agent off; report problems. Fix the playground's 4px phone
 overflow and the Open cases Kind column breaking "Delivery" mid-word. No model calls.
+
+Result: app `990d5d9` (with the held-page fix). Playground: an order chip now wraps and the closed
+More situations panel takes no space, so no sideways scroll at 375 or 1024 px; Kind column
+5.5rem. Operations pages pass: findings in `latest/playground_qa_2026-12-01.md`. Full suite:
+3,522 passed, 9 errors and 1 failure, all in `test_sign_in.py`, because app `ab1a477` (case agent
+in the grader playground, another session) changed `deploy/playground.toml` mid-run; that file
+and the other affected files pass on the final code (73 tests). A clean full rerun was not done.
 
 ## Short order numbers on the operations pages - intention, 2026-12-01 (Moustafa)
 

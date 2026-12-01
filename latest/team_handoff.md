@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Layout leftovers fixed, operations pages checked (2026-12-01, Moustafa)
+
+App `990d5d9`: no sideways scroll in the playground (order chip wraps; closed More situations
+panel hidden); Open cases keeps "Delivery" whole; a held case's page says Waiting on and Next check
+once. All operations menu pages passed a browser check ([notes](playground_qa_2026-12-01.md); three
+small points left). Full suite: 3,522 passed; the 10 bad results in `test_sign_in.py` came from
+`ab1a477` landing mid-run and pass on the final code. The earlier question to haf330 is overtaken:
+the case agent is now in the grader playground (`ab1a477`, pushed at Moustafa's request).
+
 ## Case agent selected for the grader playground (2026-12-01, Moustafa)
 
 App `ab1a477` selects the case agent in the generated grader configuration and uses its pending reply wait for **Your turn**. Signed-in late-parcel HTTP walkthrough with scripted decisions reached delivery and closure. Ruff and 46 targeted tests passed. Live wording, reply ideas in the browser and deployment remain unverified.
