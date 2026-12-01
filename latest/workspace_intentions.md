@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Stale summary, held-out mentions and test counts in the report - intention, 2026-12-01 (Moustafa)
+
+Owner: "fix the stale summary and test counts too". Starting app `b10e1f3`, workspace `0bc835dd`. In
+`WASEL/docs/report.md`: the Summary and every place that still treats the old 18 stories as the
+held-out set (the 10 fresh stories are now), the refused `--stories held-out` command, and the
+test counts in §12 and §13 from a full `pytest` run. Facts only; the pass-bar wording stays with
+haf330's current work. No paid calls.
+
 ## Whole system and team contributions in the report - intention, 2026-12-01 (Moustafa)
 
 Owner: "why is our old work missing from the report", then "Yes, add both". Starting app `7c74bb9`,
