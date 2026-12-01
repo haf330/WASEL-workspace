@@ -16,6 +16,11 @@ browser: chapters and More situations as far as they go without the agent, the t
 fresh, shop time and Mark delivered, widths, dark mode, Arabic labels, blocked storage, reload
 and service restart. Report mismatches with the README; no app changes in this task.
 
+Result: done on a local demo copy and a local copy of the graders' setup, no model calls. Most
+things match the README; six problems listed in `latest/playground_qa_2026-12-01.md` (Arabic
+punctuation in chat bubbles, a cancel story's history cut by the 20-event log limit, among
+others). Anything that needs the agent is not checked yet.
+
 ## Verify course grader access - intention, 2026-11-30 (Moustafa)
 Check the grader URL and repository access. Starting app 167cf83, workspace e842b412.
 Run the existing grader sign-in, fresh-shop and case-start checks on the committed app.

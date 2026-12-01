@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground checked in a browser, no model calls (2026-12-01, Moustafa)
+
+App `d773043`, agent off, invalid key, local copies only. [Findings](playground_qa_2026-12-01.md):
+Arabic periods land on the wrong side in chat bubbles (no `dir="auto"`); a cancel story's
+earlier steps drop out of "What happened" once it passes 20 events; plus four smaller points. No
+app changes yet. Steps ticking, Your turn and reply ideas need the agent and wait for the
+case-agent vs investigator decision.
+
 ## Ruff checks green again (2026-11-30, Moustafa)
 
 App `db93229`: `ruff format` on three files and one wrapped comment; code unchanged. CI's ruff
