@@ -647,3 +647,29 @@ merged: **12 of 18** (44–84%). Details in `benchmark_dataset.md`.
 Owner: "yes, the driver's yes is enough". App `e48bcad`: when the customer gave no time, the
 driver's yes settles the attempt. All 18 held-out replayed once (run `9a2b7b27`): **11 of 18**
 (39–80%); details and the held-out-use note in `benchmark_dataset.md`.
+
+## Ten failures grouped, and the daily-routine change — 2026-12-01
+
+The old 18 held-out stories became tuning on 2026-12-01, so their seven failures in run
+`9a2b7b27` were read with the three of tuning run `1f86c2bf`. Agent patterns:
+
+- **Routine treated as a manager decision (5):** postponed-again ("if the branch gives me the
+  parcel"), scheduled transfer (staff gave cause and next step, still reported), reassigned
+  driver ("I'm off tomorrow"), phone record wrong and price disagreement ("conditional on the
+  handover").
+- **After the decision, not watching calmly (2):** sealed earbuds (reported "no In Return yet"
+  twice though no time was given), customer picks up himself (asked "which warehouse" twice after
+  the yes, then handed off).
+- **Record over people when the manager asks a fact (1):** parcel never with the driver.
+- **Extra person asked (1):** driver to call again (merchant).
+
+Story problems (not fixed yet, need the owner): the manager's "agree the next attempt with the
+driver and the merchant" in 8 stories contradicts the driver's-yes rule; scripted record steps
+run only on the expected path, so the record freezes on another one (fake-notice: the driver
+delivers at once, the record waits for a decision).
+
+Change (owner: "apply it but do not initiate a run"; app `1ca2e62`): a charter paragraph "the
+company's daily routine needs no decision"; the roles rule and the approval limit cover only
+branch actions outside it; "a different driver" left the manager's list; `kinds/delay`,
+`reasons/transfer` and the second reader say the same. Repeated lines trimmed to keep the charter
+under 2,200 words. 3,535 tests and ruff pass. **Not replayed yet.**

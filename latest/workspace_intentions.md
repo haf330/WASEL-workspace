@@ -16,6 +16,10 @@ price disagreement) went to the manager for the company's daily routine. Add one
 the limit to those outside the routine, drop "a different driver" from the manager's list, add the
 routine to the delay and transfer guides and the second reader. Offline tests only; no play run.
 
+Result: app `1ca2e62` (charter, delay and transfer guides, second reader, coordination and
+threat-model docs; repeated charter lines trimmed to stay under the 2,200-word test). 3,535 tests
+and ruff pass. Not replayed (owner). Grouped failures in `case_agent_tuning_run_2.md`.
+
 ## Case agent for the grader playground (2026-12-01, Moustafa)
 
 Owner selected the case agent for graders. From app 95f4d7b and workspace 07b8d71b, wire the grader simulator to the case agent, exercise an existing situation, and record what was verified.
