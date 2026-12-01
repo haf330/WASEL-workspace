@@ -12,6 +12,8 @@ before substantive work, then add a short result to that entry when it finishes.
 User request: UI polish for a better experience. Starting app `60b8f7a`, workspace `5ab6574c`, both main.
 Scope: the grader Playground in `playground_page.py`. Keep reply controls stable during background refreshes, take the player to the active message box, and improve the responsive guidance and chat layout. Verify with scripted UI checks and a local browser using invented data. Presentation only, with no model calls or deployment.
 
+Result: app `cc1a617`. Local verification completed. The workspace reservation and application increment are local because automatic review rejected publishing the reservation to the shared main branch.
+
 ## UI polish: Beirut dates on System and Weekly report, wider mobile failure reason - intention, 2026-12-01 (Moustafa)
 
 User request: fix the remaining UI polish leftovers from `latest/playground_qa_2026-12-01.md` and refresh the stale playground line in `latest/implementation_plan.md`. Starting app `a2b76b3`, workspace `ff62d307`.
