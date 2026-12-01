@@ -17,6 +17,13 @@ Completed in app `96762af`. The closure tool refuses an outcome superseded by a 
 delay or new delivery attempt. The report's primary comparison uses one try per story.
 The focused suite passed 217 tests, and the offline preview listed 10 stories at one try each.
 
+## Look into the four always-failing tuning stories - intention, 2026-12-02 (haf330)
+
+Starting app `3c6eace`, workspace `d0f47dba`. Owner: "now let's look at the fail every try and try
+to figure out what went wrong there". From run `fa80d29f`: `clock-waiting-scheduled-transfer`,
+`d5-delay-holder-silent`, `d5-delay-number-needs-change`, `rejected-cancel-torn-carton`. Reading
+run records and code only; no product change or paid run.
+
 ## Fix four partly failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `ee0c8c0`, workspace after `d3a6db08`. Owner: "ok on (6)", "fix 3,4 and 7 too, but
