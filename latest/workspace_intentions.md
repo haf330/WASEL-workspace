@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Look into six partly failing tuning stories - intention, 2026-12-02 (haf330)
+
+Starting app `ee0c8c0`, workspace `9439e25f`. From the three-try run `fa80d29f`: find what we can
+fix for "Ok, sort it out" refused by the decision check, the driver not told after the manager's
+approval (`phone-company-record-wrong`), and repeated questions to a reassigned driver; and explain
+where the missed reason (`phone-label-wrong-nobody-answers`), the instant hand-off on failed
+messages and the return wait come from. Reading code and run records only; no product change or
+paid run until the owner agrees. The Saturday story is Moustafa's and is left alone.
+
 ## Keep watching after correcting a retry date - intention, 2026-12-01 (Moustafa)
 
 Starting app `2f241f8`, workspace `53304c22`. The Saturday replay relayed the manager's decision
