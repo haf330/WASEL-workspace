@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Check the approved retry message - intention, 2026-12-01 (Moustafa)
+
+Starting app `5c93785`, workspace `8fac8046`. Strengthen the existing scripted approval test
+to check the driver and the text in the recording adapter. Run the targeted test offline.
+No runtime changes, paid calls, or use of the held-out set.
+
 ## Security and human control evidence review - intention, 2026-12-01 (Moustafa)
 
 Starting app `5c93785`, workspace `870f2297`. Review criterion 10 from the instructor's
