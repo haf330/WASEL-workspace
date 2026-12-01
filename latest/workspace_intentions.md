@@ -21,6 +21,9 @@ Moustafa: "Yes, fix README". Starting app `db93229`, workspace `924c42da`. The R
 3,000 tests in a few minutes; the full run on 2026-11-30 was 3,522 passed in 49 min 41 s
 (Windows, one process). Update both README mentions; README only.
 
+Result: app `d773043`. Both mentions say about 3,500 tests; the setup step says to allow up to an
+hour and shows how to run one test file. README examples check passes.
+
 ## Fix lint errors and broken links - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "fix the lint errors and broken links". Starting app `167cf83`, workspace `eeb9bac4`.
