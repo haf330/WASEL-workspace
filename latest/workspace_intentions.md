@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## One decision table for the case's life - intention, 2026-12-01 (haf330)
+
+Owner: "it seems like we confused when wasel reports, when it doesn't, when it waits, when it
+closes the case", then "go on". Starting app `754260c`, workspace `3eb2d3a7`. Collect every rule now
+spread over the charter, guides, second reader, code checks and story endings; draft one page
+(situation -> what WASEL does) with the conflicts and the choices only the owner can make.
+Planning only: no app change until the owner approves the table.
+
 ## Story fixes after the grouped failures - 2026-12-01 (haf330)
 
 Recorded when the work finished (no separate intention entry). Owner: "yes fix the stories".
