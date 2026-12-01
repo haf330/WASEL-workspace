@@ -15,6 +15,12 @@ Keep existing app edits and deployments intact. No model calls.
 Result: four offline configuration and simulator checks passed on app 167cf83. Windows
 blocked the HTTP checks at asyncio socket setup. See the handoff for live access blockers.
 
+## Correct the README's test count and time - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, fix README". Starting app `db93229`, workspace `924c42da`. The README says about
+3,000 tests in a few minutes; the full run on 2026-11-30 was 3,522 passed in 49 min 41 s
+(Windows, one process). Update both README mentions; README only.
+
 ## Fix lint errors and broken links - intention, 2026-11-30 (Moustafa)
 
 Moustafa: "fix the lint errors and broken links". Starting app `167cf83`, workspace `eeb9bac4`.
