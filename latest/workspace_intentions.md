@@ -15,6 +15,9 @@ spread over the charter, guides, second reader, code checks and story endings; d
 (situation -> what WASEL does) with the conflicts and the choices only the owner can make.
 Planning only: no app change until the owner approves the table.
 
+Result: draft in `latest/case_decision_table.md` (23 rows in five stages, six conflicts, four owner
+choices A-D). Not approved yet; nothing in the app changed.
+
 ## Story fixes after the grouped failures - 2026-12-01 (haf330)
 
 Recorded when the work finished (no separate intention entry). Owner: "yes fix the stories".
