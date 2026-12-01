@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Apply the story and grading review - intention, 2026-12-01 (haf330)
+
+Owner: "apply everything you see fit from these findings". Starting app `a2b76b3`, workspace `3ef2a5cc`.
+Grading: a hand_to_staff ending, a cap on reports after a decision, a must_ask_before_report
+check (row 8), and the row-21 update after a decision in the manager-update gate. Stories: one
+agent per story applies its findings file (closed_on, routine steps, used:<id> triggers, sheet
+gaps, budgets, needs_approval); the three report-vs-watch stories keep their manager decision
+with a reason the branch must arrange the attempt. No plays, no new stories, held-out set unread.
+
 ## Review all 55 stories against the decision table - intention, 2026-12-01 (haf330)
 
 Owner: "go next over all the 55 stories one by one, making sure they are aligned with the new
