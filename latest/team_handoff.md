@@ -6072,6 +6072,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Playground reply and layout polish | Moustafa's Codex session | Playground reply controls, focus and responsive presentation. | Both main, app `60b8f7a`, workspace `5ab6574c` | In progress |
 | M191 confirmed pin relay | Moustafa's Codex session | Points agent driver and manager sends, attributed case-message URL, offline outbound verification. Benchmark stories, scorecard, simulator, prompt changes and paid replay excluded. | Both `main`, app `7d12073`, workspace `2846900` | Complete offline at app `7a50fcb`; live citation selection open |
 | M191 static pin intake | Moustafa | Meta test bridge plus offline and approved live-model verification | Both main, app 63cbf51, workspace fead7ee | Offline intake complete at 9aacbaf. Two live tries recorded. See the confirmed pin relay increment for offline sends. Short-link point fidelity remains open. |
 | M191 ask where the driver went | Moustafa | Points prompt and existing old-pin replay | Both main, app a728730, workspace 2096dac | Complete at 34aecc9. Fallback gap recorded |
