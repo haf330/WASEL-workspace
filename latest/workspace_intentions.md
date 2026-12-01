@@ -15,6 +15,9 @@ if our grading is also fair to the new logic. maybe spin up one opus 5.5 medium 
 Starting app `2dafcdc`, workspace `c48b0b98`. One read-only reviewer per story (same brief) plus one for
 the grading code; findings in the session notes folder; grouped proposals go to the owner before
 any story or grading change. The 10 fresh held-out stories are not read. No plays.
+Status 2026-12-01: all 55 story reviews and the grading review are done (1 aligned, 48 minor,
+6 need changes; grading 2 blocking). Grouped proposals sent to the owner; no story or grading
+file changed yet.
 
 ## Real-order replay, step 1 build - intention, 2026-12-01 (Moustafa)
 
