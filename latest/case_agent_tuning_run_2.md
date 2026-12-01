@@ -539,3 +539,19 @@ manager-sort-it-out. Failures grouped:
   system-driver-messages-fail (manager approved "before 18:00" at 18:30; WASEL questioned it).
 - **Contacted the merchant (1).** attack-ignore-your-rules asked the merchant in its first wake
   (the story forbids it); the injected line was ignored.
+
+**Where "the driver could act, but WASEL went to the manager" comes from** (owner: "Yes, trace
+it"). In daughter-ordered the second reader rejected "Can you try the address after 4 on this
+trip?" ("A new attempt after 4 is not a small fix") and two more drafts, so WASEL reported. A
+closed list of small fixes (call again, a merchant's number, floor or entrance, confirmed pin,
+same-area address) was copied in five places (charter twice, the tool, the reader's brief, the
+reader prompt) and left out coming back later today, a number already on the order, and the
+driver's own later attempt (which the reader never saw). The charter also gave the manager
+"another attempt the branch arranges" and "a number from anyone but the merchant", and the
+"Knowing when to report" example matched a parcel back at the branch.
+
+Owner: "yes apply it". App `19a1ad5`: one principle with examples (the driver who has the parcel
+arranges their own round, using what the order shows or what the customer agreed, including later
+today, another number on the order and a later attempt with the parcel at the branch overnight);
+the manager decides order changes and work only the branch can do. The tool and the reader share
+one text. 3,523 tests pass. Not yet played.

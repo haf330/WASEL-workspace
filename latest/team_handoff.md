@@ -63,7 +63,8 @@ skips negated sentences (run `a9faf8ad` rescored 28 of 36). Details in
 `3daa7d4`, so pin the submission revision after the next run. Five targeted stories (run
 `640df685`) 3 of 5; app `167cf83` fixes the clock close and the overnight-at-branch rule. Full tuning run `73b5d531`:
 30 of 37. App `0256920`: each scorecard try is saved as it ends; a crash no longer ends the run
-(`--resume` replays unfinished tries).
+(`--resume` replays unfinished tries). App `19a1ad5`: the driver who has the parcel arranges their
+own round without the manager (agent and second reader share one text); not yet played.
 
 ## Course submission inventory ready (2026-11-30, Moustafa)
 
