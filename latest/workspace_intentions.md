@@ -39,6 +39,8 @@ routine to the delay and transfer guides and the second reader. Offline tests on
 Result: app `1ca2e62` (charter, delay and transfer guides, second reader, coordination and
 threat-model docs; repeated charter lines trimmed to stay under the 2,200-word test). 3,535 tests
 and ruff pass. Not replayed (owner). Grouped failures in `case_agent_tuning_run_2.md`.
+Reworded as a principle with one example, no story wording (owner: "Yes, reword it"; app
+`e06133a`); 3,536 tests pass.
 
 ## Case agent for the grader playground (2026-12-01, Moustafa)
 

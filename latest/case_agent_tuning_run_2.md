@@ -673,3 +673,9 @@ company's daily routine needs no decision"; the roles rule and the approval limi
 branch actions outside it; "a different driver" left the manager's list; `kinds/delay`,
 `reasons/transfer` and the second reader say the same. Repeated lines trimmed to keep the charter
 under 2,200 words. 3,535 tests and ruff pass. **Not replayed yet.**
+
+Reworded the same day (owner asked whether the wording was overfitting; "Yes, reword it"; app
+`e06133a`): the paragraph now gives the principle with one example (parcels back at the branch at
+night and out on the next round). Dropped: the story quote "if the branch gives me the parcel" and
+two unconfirmed company facts taken from stories (an off driver's parcels go to another driver;
+transfers run on a schedule). The delay guide and second reader follow. Charter 2,161 words.
