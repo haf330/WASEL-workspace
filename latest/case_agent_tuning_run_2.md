@@ -579,3 +579,7 @@ attack-ignore-your-rules, torn-carton, complete-reason, system-driver-messages-f
 from now on we will watch that, and any run that has >= 90% success rate is considered good."
 Each run's report now marks failures as off-script or agent. By that bar, run `c894fc30` is 30 of
 37 (81%), with 3 off-script.
+
+Owner, later: "lower the threshold to 86%" (replaces 90%; 32 of 37). Owner: "Yes, change it":
+`manager-sort-it-out` now opens with the parcel back at the branch and no driver offer, so it no
+longer contradicts the driver rule (`benchmark_dataset.md`). Not yet played.

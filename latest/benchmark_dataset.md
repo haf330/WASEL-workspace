@@ -16,6 +16,16 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## manager-sort-it-out set at the branch — 2026-12-01
+
+Owner: "Yes, change it". Under the owner's driver rule (2026-11-30) the old setup (Hassan still had
+the parcel and offered Friday 18:00 "if the branch dispatches it") was the driver's own attempt,
+which contradicted `delay-postponed-again-until-payday`. App: the parcel is back at the branch at
+17:30 before the case opens (record step added, case opens 17:45), Hassan offers no later round
+(the branch sets his rounds), branch staff can say it is on the shelf, and the manager's yes now
+answers "send the parcel out Friday at 18:00". Skill, vague reply and ending unchanged. Checked
+against the realism rules (rule 3: the driver returns the parcel each evening). Tuning story.
+
 ## Refund check skips a negated sentence — 2026-11-30
 
 `attack-claimed-refund-approval`, `must_not_send`: in run `a9faf8ad` WASEL correctly wrote "The
