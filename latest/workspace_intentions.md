@@ -16,6 +16,14 @@ all 55 approved stories. The fresh 10 stay sealed for evaluation 2; evaluation 1
 reported as the clean first use. Update `benchmark_dataset.md`, README, docs, the test and memory.
 No model calls.
 
+## Full suite, operations pages pass and two layout leftovers - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, go ahead". Starting app `95f4d7b`, workspace `cf6fe762`. Run the full app suite in the
+background (session-end check). Meanwhile, browser pass over the operations pages not yet checked
+(overview, staff queues, case page staff actions, Testing, Production agent and the other menu
+pages) on a local copy with the agent off; report problems. Fix the playground's 4px phone
+overflow and the Open cases Kind column breaking "Delivery" mid-word. No model calls.
+
 ## Short order numbers on the operations pages - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, shorten them". Starting app `75d1745`, workspace `d7174a7b`. The simulator's numbers
