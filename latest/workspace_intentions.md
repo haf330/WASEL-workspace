@@ -16,6 +16,16 @@ where the missed reason (`phone-label-wrong-nobody-answers`), the instant hand-o
 messages and the return wait come from. Reading code and run records only; no product change or
 paid run until the owner agrees. The Saturday story is Moustafa's and is left alone.
 
+Result (reading only, nothing changed): "sort it out" — the decision check refuses delegation
+words even after a one-plan report, and the reader then blocks the clarifying question as already
+answered. Record-wrong — "agree the attempt with Rami first" was saved as a changed decision, so
+the later yes could not be saved and the reader judged driver messages against the wrong plan.
+Reassigned driver — the charter's "the driver's time fits it" made an 11:30 slip on an 11:00 time
+look like a change. Missed reason — the reader rejected six report drafts over "record error"
+wording and the rewrite dropped the night-shift reason. Failed messages — the reader cannot see
+that sends failed and rejected the honest report; the other try handed off directly. Return —
+the manager's yes was saved as "changed" and code closes on In Return only for "approved".
+
 ## Reviewer check of the case-agent design (2026-12-01, Moustafa)
 
 Starting app `ee0c8c0`, workspace `9439e25f`. Review the decisions and evidence a course
