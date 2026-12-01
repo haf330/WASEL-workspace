@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Whole system and team contributions in the report - intention, 2026-12-01 (Moustafa)
+
+Owner: "why is our old work missing from the report", then "Yes, add both". Starting app `7c74bb9`,
+workspace `8891c459`. In `WASEL/docs/report.md`: a short "The whole system" section (each older
+component, what it does, status, evidence, link to its doc) and the Team section's "who built what"
+from git history; the decision each member defends stays **[TEAM]**. Documentation only, no paid calls.
+
 ## Playground reply and layout polish - intention, 2026-12-01 (Moustafa)
 
 User request: UI polish for a better experience. Starting app `60b8f7a`, workspace `5ab6574c`, both main.
