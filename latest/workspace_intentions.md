@@ -13,6 +13,16 @@ Starting app `ee0c8c0`, workspace `d3a6db08`, both on `main`. Reserve the case-a
 closure gate, its regression tests and the report's fresh-evaluation command. Verify the
 reopened-order cases and the existing closing paths offline. The fresh stories stay unplayed.
 
+## Fix four partly failing tuning stories - intention, 2026-12-02 (haf330)
+
+Starting app `ee0c8c0`, workspace after `d3a6db08`. Owner: "ok on (6)", "fix 3,4 and 7 too, but
+please try to not overfit". General fixes only: (6) a driver who calls first may settle a small
+shift from the customer's time; (7) close an approved-or-changed return on In Return; (4) show the
+reader which messages failed and say an unreachable actor is a reason to report, not hand off;
+(3) make the reader accept a reasoned conclusion drawn from the record and accounts, and have the
+agent answer the manager from saved facts first. Fixes 1 and 2 wait for the owner's answers.
+Checks: unit tests, then one paid replay of each affected story (owner to approve the cost).
+
 ## Look into six partly failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `ee0c8c0`, workspace `9439e25f`. From the three-try run `fa80d29f`: find what we can
