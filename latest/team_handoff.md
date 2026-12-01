@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The 18 held-out stories are now tuning stories (2026-12-01, haf330)
+
+App `4982899`: owner approved tuning on the old 18 held-out stories; all 55 app stories are
+tuning and `--stories held-out` refuses. Moustafa's 10 fresh stories are the only held-out set:
+keep them unread and play them once at evaluation 2 (needs 6 of 10). The open question about
+playing the investigator on the 18 held-out stories no longer applies.
+
 ## Short order numbers on operations pages (2026-12-01, Moustafa)
 
 App `95f4d7b`: the simulator's `SIM-<run>-<sequence>` numbers now read `#<sequence>` in the case

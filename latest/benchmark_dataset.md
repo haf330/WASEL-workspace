@@ -49,6 +49,16 @@ expects Friday; she now wrote it this morning. Expected answers unchanged. Both 
 
 ## Tuning and held-out stories — 2026-11-29 (owner: "Approve it")
 
+**Revised 2026-12-01 (owner: "is it okay to tune on the original 18 held out?", then "Yes,
+record it"; app `4982899`).** The 18 stories below joined tuning: they had been played three
+times and one rule (the driver's yes) was shaped by their results, so they no longer gave an
+independent check. All 55 app stories are now tuning (`--stories tuning`; `--stories held-out`
+refuses). The held-out set is Moustafa's 10 fresh stories (section "Fresh held-out set for
+evaluation 2"), still unread and unplayed on the case agent; play them once, at evaluation 2.
+Evaluation 1 (9 of 18) stays the clean first use of the old set. With baseline A at 0 of 10
+(95% range up to 28%), the case agent needs at least 6 of 10 (lower end 31%) to meet the threshold.
+The rules below now apply to the fresh set; the lists record the split as it was.
+
 Why: owner, 2026-11-29, "this is us starting to loop back into the previous method we did
 before, overfitting to the stories" (research in `agent_tuning_practice.md`). Of the 47 approved
 stories, **16 are held out** and the other 31 are for tuning.

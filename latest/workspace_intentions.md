@@ -16,6 +16,9 @@ all 55 approved stories. The fresh 10 stay sealed for evaluation 2; evaluation 1
 reported as the clean first use. Update `benchmark_dataset.md`, README, docs, the test and memory.
 No model calls.
 
+Result: app `4982899` (empty `held_out.json`, refusal and test; README, operations and threat-model
+docs). 3,532 tests and ruff pass. `benchmark_dataset.md` records the revision and the 6-of-10 bar.
+
 ## Full suite, operations pages pass and two layout leftovers - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, go ahead". Starting app `95f4d7b`, workspace `cf6fe762`. Run the full app suite in the
