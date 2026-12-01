@@ -28,8 +28,8 @@ USD 1.05, with the owner's OK).
 
 App `5c93785`: the Summary, §2, §4, §5, §9 and Limitations no longer treat the old 18 stories as
 held out; evaluation 2 (10 fresh stories, at least 6 of 10) is stated; §5 shows the 45-of-55 tuning
-run and the later plays of the 18 as progress checks. Full suite: one unidentified failure in 3,555;
-rerun pending.
+run and the later plays of the 18 as progress checks. Full suite: one unidentified failure in 3,555 at
+`b10e1f3`; the rerun at `5c93785` passed all 3,556 (46 min), so it was intermittent.
 
 ## The whole system and the team in the report (2026-12-01, Moustafa)
 

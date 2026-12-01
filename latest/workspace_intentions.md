@@ -43,7 +43,7 @@ haf330's current work. No paid calls.
 Result: app `5c93785` (report Summary, §2, §4, §5, §9, Limitations, header; Failure Matrix row 2).
 The test count and §13 command were fixed meanwhile by another session in `bb55d7b` (3,556
 collected). Full suite at `b10e1f3`: 3,554 passed, 1 failed (test not identified; pytest crashed
-on its temp folder at the end); a second full run is under way to name it.
+on its temp folder at the end). Rerun at `5c93785`: 3,556 passed in 46 min.
 
 ## Whole system and team contributions in the report - intention, 2026-12-01 (Moustafa)
 
