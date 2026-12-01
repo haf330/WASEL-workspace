@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Keep watching after correcting a retry date - intention, 2026-12-01 (Moustafa)
+
+Starting app `2f241f8`, workspace `53304c22`. The Saturday replay relayed the manager's decision
+but handed off before the approved time, relying on a note about a date error after the check
+had already been scheduled successfully. Clarify that the corrected watch takes precedence in
+the case agent's after-decision guide. Check the guide loads and replay the same approved story
+once. Approval checks, the staff handoff tool, and the story stay as they are.
+
 ## Replay the manager's switch to Saturday - intention, 2026-12-01 (Moustafa)
 
 Starting app `2f241f8`, workspace `a26c63fb`. Play the approved synthetic tuning story
@@ -14,6 +22,11 @@ Starting app `2f241f8`, workspace `a26c63fb`. Play the approved synthetic tuning
 Check the manager's actual reply, the stored decision, messages to the driver, and case closure.
 Use the run to find an improvement if one is warranted. Keep the run isolated from release results
 and leave the held-out stories alone.
+
+Result: run `saturday-approval-ab8674a3`, app `2f241f8`, USD 0.024847815. The manager's reply
+changed the plan from a weekday evening to Saturday 09:00–12:00. The case trace records the change
+before the exact Saturday instruction sent to the driver. The record stayed at Request Cancel:
+the agent handed off on Thursday even though the Saturday watch was already scheduled.
 
 ## Check the approved retry message - intention, 2026-12-01 (Moustafa)
 
