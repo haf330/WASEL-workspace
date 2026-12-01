@@ -16,7 +16,11 @@ spread over the charter, guides, second reader, code checks and story endings; d
 Planning only: no app change until the owner approves the table.
 
 Result: draft in `latest/case_decision_table.md` (23 rows in five stages, six conflicts, four owner
-choices A-D). Not approved yet; nothing in the app changed.
+choices A-D). Owner: "Yes, all three". Applied in app `2dafcdc`: one charter section (own step,
+routine, order change defined once; rows per stage), duplicates removed from the stage, kind and
+reason guides, second reader and shared own-step text aligned, long-wait close on the step after
+the watched one (choice A, with a test), reassigned-driver story gaps fixed. Charter 2,342 words
+(limit raised to 2,400); longest wake 3,469 words (was 3,358). 3,540 tests and ruff pass. Not played.
 
 ## Story fixes after the grouped failures - 2026-12-01 (haf330)
 

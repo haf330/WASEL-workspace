@@ -2,8 +2,9 @@
 
 Status: **approved** (owner, 2026-12-01: "it seems like we confused when wasel reports, when it
 doesn't, when it waits, when it closes the case", "go on", then "Yes, all three" for choices A-C
-as recommended). Once approved, the charter, the guides, the second reader, the code checks and every story's
-expected ending are rewritten from this page, and the scattered lines are removed.
+as recommended). Applied in app `2dafcdc`: the charter's "When you watch, report, close or hand
+off" section; guides point to it; code closes a long wait on the step after the watched one. The charter, the guides, the second reader and the code checks follow this page; story endings
+are checked against it as they are played.
 
 **The one idea.** Get the parcel moving with the fewest people and the least of the manager's
 time. People who can act settle what they can; the manager decides only what nobody else can.

@@ -35,6 +35,12 @@ the case agent is now in the grader playground (`ab1a477`, pushed at Moustafa's 
 
 App `ab1a477` selects the case agent in the generated grader configuration and uses its pending reply wait for **Your turn**. Signed-in late-parcel HTTP walkthrough with scripted decisions reached delivery and closure. Ruff and 46 targeted tests passed. Live wording, reply ideas in the browser and deployment remain unverified.
 
+## One decision table for the case agent (2026-12-01, haf330)
+
+Owner approved `latest/case_decision_table.md`: when the case agent watches, reports, closes or
+hands to staff, in one place. App `2dafcdc` follows it (charter section; guides trimmed; long-wait
+close on the step staff said). Not played yet. Change these rules in the table first.
+
 ## Story fixes: manager wording and routine record steps (2026-12-01, haf330)
 
 App `eb814a5`: 17 story files changed (see `benchmark_dataset.md`); a new `routine` list in a
