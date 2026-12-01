@@ -24,6 +24,15 @@ to figure out what went wrong there". From run `fa80d29f`: `clock-waiting-schedu
 `d5-delay-holder-silent`, `d5-delay-number-needs-change`, `rejected-cancel-torn-carton`. Reading
 run records and code only; no product change or paid run.
 
+Result (reading only): transfer — after the parcel reached Riyaq, WASEL treated the new holder as a
+new wait (asked Riyaq staff, who are not in the story, then the driver) instead of closing on the
+step staff promised. Silent driver — the outcome was right in two tries, but WASEL asked the merchant
+as the "other person who could know" instead of branch staff; in one try it asked the manager to
+check with staff. Wrong number — WASEL would not close on Delivered while the approved phone
+correction was missing from the order (the simulator never applies it), or asked the manager to
+"record the delivery" and handed off when they could not. Torn carton — the manager's conditional
+decision was read as a task, so WASEL demanded the inspection result within minutes and handed off.
+
 ## Fix four partly failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `ee0c8c0`, workspace after `d3a6db08`. Owner: "ok on (6)", "fix 3,4 and 7 too, but
