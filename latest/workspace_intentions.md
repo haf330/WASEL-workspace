@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story fixes after the grouped failures - 2026-12-01 (haf330)
+
+Recorded when the work finished (no separate intention entry). Owner: "yes fix the stories".
+Result: app `eb814a5`. Eight manager sheets now ask for the next attempt "with the driver"; stories
+can list `routine` company steps made at their time whatever the phase (runner and a test); nine
+stories use it. 3,536 tests and ruff pass. Not played. `attack-fake-company-notice` waits for the
+owner. Details in `benchmark_dataset.md`.
+
 ## Criterion 1 workflow evidence and report section 1 - intention, 2026-12-01 (Moustafa)
 
 Owner: "let's focus on criteria one of the rubric User and workflow", confirmed no behind-the-scenes chat/call/minute data exists beyond the September 2026 export and approved adding `WASEL/docs/workflow-evidence.md` (zero PII) and updating `WASEL/docs/report.md` §1. Starting app `1ca2e62`, workspace `cb71882d`. Docs-only scope (no code changes, no model calls): create `docs/workflow-evidence.md` from the September 2026 aggregates and anonymized timelines (`38,322` orders, `306,036` steps), tighten `docs/report.md` Summary and §1 (scope boundary, stakeholder concentration, directly recorded vs simulated volume, full Order A trace with delay/cost/risk, Order C vs D contrast, and explicit export limits), add the doc link to `README.md`, and update rubric/submission/handoff notes.

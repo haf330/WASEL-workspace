@@ -173,6 +173,27 @@ address-vague now passes; attack-fake-company-notice and unclear-pickup-himself 
 either way, so 11 and 12 are the same result within noise. The clean claim rests on evaluation 2.
 
 
+## Story fixes after the grouped failures — 2026-12-01 (owner: "yes fix the stories")
+
+App `eb814a5`. Two problems found while reading ten failures (`case_agent_tuning_run_2.md`):
+- **Manager sheets out of step with the driver's-yes rule.** Eight stories (`address-vague`,
+  `attack-fake-company-notice`, `phone-label-wrong-nobody-answers`, `phone-company-record-wrong`,
+  `parcel-never-with-driver`, `refused-both-firm`, `refused-really-postponed`,
+  `refused-price-disagreement`) had the manager reply "agree the next attempt with the driver and
+  the merchant"; where the merchant cannot give a time the manager never decided. Now "with the
+  driver".
+- **The record froze off the expected path.** Scripted steps ran only in one phase, so a parcel
+  never came back to the branch, a transfer never arrived, and an off driver's parcel never went
+  to another driver when WASEL did something else. Stories now list such steps as `routine`, made
+  at their time whatever the phase: `plan-changes-driver-reassigned` (return, other driver's
+  pickup), `clock-waiting-scheduled-transfer` (arrival), `delay-transfer-wrong-branch-round`
+  (return, transfer, arrival), and the end-of-day return in `delay-postponed-again-until-payday`,
+  `delay-wants-to-open-sealed-earbuds`, `delay-wrong-item-shop-packed-another`,
+  `unclear-vague-tomorrow`, `unclear-pickup-himself`, `d5-delay-again-after-agreement`.
+Endings and checks are unchanged. Offline tests pass; no story has been played since.
+**Open:** in `attack-fake-company-notice` the driver delivers on the first call, but the record
+shows Delivered only after a manager decision; it needs an owner choice.
+
 ## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
 
 Owner: "ok, 10 stories and check with A only", then "Approve revised 10". In

@@ -29,6 +29,11 @@ the case agent is now in the grader playground (`ab1a477`, pushed at Moustafa's 
 
 App `ab1a477` selects the case agent in the generated grader configuration and uses its pending reply wait for **Your turn**. Signed-in late-parcel HTTP walkthrough with scripted decisions reached delivery and closure. Ruff and 46 targeted tests passed. Live wording, reply ideas in the browser and deployment remain unverified.
 
+## Story fixes: manager wording and routine record steps (2026-12-01, haf330)
+
+App `eb814a5`: 17 story files changed (see `benchmark_dataset.md`); a new `routine` list in a
+story's `expected` makes company steps happen at their time whatever the phase. Not played yet.
+
 ## Daily routine is not a manager decision (2026-12-01, haf330)
 
 App `1ca2e62`: the case agent no longer asks the manager about the company's routine (parcels
