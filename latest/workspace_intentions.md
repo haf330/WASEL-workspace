@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## The 18 held-out stories join tuning - intention, 2026-12-01 (haf330)
+
+Owner: "is it okay to tune on the original 18 held out?" (now that Moustafa's 10 fresh stories
+exist), then "Yes, record it". Starting app `95f4d7b`, workspace `f7e0f17d`. Move the 18 into tuning
+(`held_out.json` empty, `--stories held-out` refuses with a pointer to the fresh set), so tuning is
+all 55 approved stories. The fresh 10 stay sealed for evaluation 2; evaluation 1 (9 of 18) stays
+reported as the clean first use. Update `benchmark_dataset.md`, README, docs, the test and memory.
+No model calls.
+
 ## Short order numbers on the operations pages - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, shorten them". Starting app `75d1745`, workspace `d7174a7b`. The simulator's numbers
