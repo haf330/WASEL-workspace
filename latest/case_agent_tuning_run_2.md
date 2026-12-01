@@ -679,3 +679,18 @@ Reworded the same day (owner asked whether the wording was overfitting; "Yes, re
 night and out on the next round). Dropped: the story quote "if the branch gives me the parcel" and
 two unconfirmed company facts taken from stories (an off driver's parcels go to another driver;
 transfers run on a schedule). The delay guide and second reader follow. Charter 2,161 words.
+
+## The ten earlier failures once after the routine and story fixes (run `d83ffdc1`) — 2026-12-01
+
+Owner: "first run all those who failed". App `16f3e35`-era main (routine rule `e06133a`, stories
+`eb814a5`, fake notice). 7 of 10 pass: postponed-again, parcel-never, self-call-again, phone
+record wrong, price disagreement, fake notice, customer picks up himself. Still failing:
+- `plan-changes-driver-reassigned`: still reported at once on "I'm off tomorrow" (pattern A). Story
+  gaps too: Rami's sheet never says he still has the parcel ("I don't know where the parcel is"),
+  and the delivery after Walid's yes waits on the "watching" phase, so it never came.
+- `delay-wants-to-open-sealed-earbuds`: after the approved return, reported again when the parcel
+  reached the branch at 18:00 (pattern B).
+- `clock-waiting-scheduled-transfer`: did not report (fixed), watched, but on the arrival step asked
+  Riyaq staff (not in the story) and handed off. The story expects a close on arrival; the charter
+  and code allow a clock close only on a driver's pickup, so story and rule disagree.
+About USD 0.21.
