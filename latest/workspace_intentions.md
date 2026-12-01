@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Short order numbers on the operations pages - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, shorten them". Starting app `75d1745`, workspace `d7174a7b`. The simulator's numbers
+(`SIM-<epoch>-<sequence>`) fill four lines in the case list. Show them as `#<sequence>`, as the
+playground does, in the case list and cards, the case route, the Activity panel, the case page and
+the evaluation spaces' case links; the full number stays in the link's label and hover. Other
+numbers (the real company's) are unchanged. Display only; offline tests and a browser check.
+
 ## Short handoff flag on the case list - intention, 2026-12-01 (Moustafa)
 
 Moustafa, with a screenshot of Open cases: "Let's address the flag (this is definitely not going to
