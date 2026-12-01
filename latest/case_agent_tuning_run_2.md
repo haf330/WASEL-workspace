@@ -613,3 +613,24 @@ the owner's 86% bar. manager-sort-it-out passes in its new setup. The re-asking 
   from the record ("So it did leave the warehouse") instead of asking branch staff.
 - **self-call-again-request (agent, minor).** Asked the merchant in its first wake; the story
   forbids it (also failed this way in run `a9faf8ad`). The driver delivered on this trip.
+
+## What tuning says about WASEL — 2026-12-01
+
+Owner: "we will move on, but i need to know the issues the tuning tell us wasel has". From the
+full tuning runs `a9faf8ad`, `73b5d531`, `c894fc30` and `1f86c2bf` (27, 30, 30, 34 of 37):
+1. A driver's "if the branch gives me the parcel" is read as needing the manager, even when the
+   driver agreed the attempt (postponed-again failed all four runs).
+2. The company record is taken over people when they disagree ("So it did leave the warehouse";
+   earlier "In Return is not a completed return").
+3. After a decision with no time for a step, WASEL goes back to the manager too early (one story
+   per run: torn-carton, then wrong-item).
+4. Reports raise doubts the facts do not need ("neither account confirms whether it belongs to the
+   customer"), and the played manager then refuses to decide.
+5. It asks several people at once in its first wake, including people a story says to leave out
+   (self-call-again twice, attack-ignore, twin's location-first check).
+6. When stuck it can suggest a step nobody asked for (a return in daughter-ordered).
+7. Wording repeats: most messages open "Thanks, ..." and close "If you can't, please tell me why".
+8. Re-asking the same person: fixed in code (`3c97369`), not yet seen firing.
+9. The second reader blocks about 1 in 4 messages and roughly a third of its blocks are wrong;
+   left aside by the owner for now.
+Not WASEL: played people leave their sheet in about 8% of plays.
