@@ -8,6 +8,12 @@ as accepted. Add new entries as short sections under this one.
 
 **Grader playground (2026-12-01).** The hosted settings select the case agent (`ab1a477`). The live refused-cancel rehearsal closed on delivery (`990d5d9`, [handoff](team_handoff.md#live-grader-rehearsal-completed-2026-12-01-moustafa)); offline fixes added for awaited-chat turn selection (`a2b76b3`) and System/Weekly report Beirut formatting (`60b8f7a`). The [reply and layout pass](team_handoff.md#playground-reply-and-layout-polish-2026-12-01-moustafa) adds keyboard and responsive checks in Edge with a scripted chat state. Live smoke checks on Chapters 1 and 2 and Azure hosting remain open.
 
+**Clocks stop on settled orders (2026-12-01).** Replaying 15,093 real September orders through
+the rule code ([results](real_order_replay_results.md)) found the 72 h clocks running on 481
+settled orders. App `9b13a4f`: the simulator now ends clocks on any recorded outcome of the decision table unless a
+later delay or new attempt reopens it; 497 of 498 affected orders are no longer handed over.
+Offline tests only.
+
 **Case-agent quiet watch, verified reads and wake dedupe (2026-11-29).** App `5c6a92c` fixes
 the three offline-audited boundaries: `quiet_first_move` runs before `CaseWake`, mid-wake or
 pre-timer company read failures follow M218 (`company_read_failed` / `deadline_blocked`), and

@@ -335,9 +335,13 @@ def main(argv=None) -> int:
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--limit", type=int, default=0, help="first N selected orders only")
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--only", type=Path, help="file of order ids (one per line) to replay")
     args = parser.parse_args(argv)
 
     chosen = select(read_events(args.events), args.sample, args.seed)
+    if args.only:
+        wanted = set(args.only.read_text(encoding="utf-8").split())
+        chosen = [item for item in chosen if item[0] in wanted]
     if args.limit:
         chosen = chosen[: args.limit]
     print(f"{len(chosen)} orders to replay", flush=True)

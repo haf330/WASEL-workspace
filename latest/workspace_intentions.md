@@ -49,6 +49,10 @@ already settled, `Delivered & Return` or `Cancel Confirmed`). Starting app `c53f
 `cd1577e8`. Make the simulator's active-order list treat the decision table's outcomes as finished,
 add a test, run affected offline tests, replay the affected real orders again. No model calls.
 
+Result: app `9b13a4f`. 36 active-order tests (new cases), 300 clock and trigger tests and 288
+story, evaluation, playground and simulator tests pass; ruff clean. Replay of the 498 affected
+real orders: 497 no longer handed over (the one left is reopened by a later delay). No story replayed.
+
 ## Customer service and WASEL note - 2026-12-01 (Moustafa)
 
 Recorded when the work finished (no separate intention entry). Moustafa: "yes go ahead, add the

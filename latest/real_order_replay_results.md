@@ -47,6 +47,12 @@ cancels already confirmed, 8 delivered orders with later return steps. The list 
 (the simulator's today, a real company feed later) treats only Delivered, Returned and Canceled as
 finished. Whether a return that sits for 72 hours is WASEL's business is an owner choice.
 
+*Fixed 2026-12-01 (Moustafa: "let's fix the bug !"; app `9b13a4f`):* the simulator now treats any recorded outcome
+from the decision table as finished unless a later delay or new attempt reopens it. Replaying the
+498 affected orders (481 problem + 17 ordinary) with the fix: 497 are no longer handed over; the one
+left had a new delay after its cancel was confirmed, which reopens it. The numbers above are from
+before the fix.
+
 **3. Asking when the record already shows progress: mostly fair.** 935 hand-overs (12%) happen with
 a new delivery attempt as the latest step. 806 are a driver holding the parcel for 72 hours with no
 update, which is a fair reason to check. 129 are quiet watches that ran out while a new attempt was
@@ -80,7 +86,7 @@ study; 3,032 were watched (the other 171 arrived while a clock case was already 
 
 ## Next (each needs an owner yes)
 
-1. Decide whether clocks stop at `Delivered & Return` and `Cancel Confirmed` (481 hand-overs).
+1. ~~Decide whether clocks stop at `Delivered & Return` and `Cancel Confirmed`~~ fixed (above).
 2. Rerun with other timer values (e.g. no-action 96 h, quiet watch 72 h) and compare noise against
    attention on cancelled orders. No AI calls, about 1.5 hours each.
 3. Step 2: the AI's first move on a sample of these real hand-overs (paid; needs its own yes).
