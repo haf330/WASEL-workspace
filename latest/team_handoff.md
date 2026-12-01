@@ -7,6 +7,23 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## For haf330: two answers before the case agent goes in the playground (2026-12-01, Moustafa)
+
+Moustafa asked to put the case agent in the playground now. Not done: your rule (2026-11-28) is to
+switch only once it beats the investigator on the same stories, and that hasn't been compared.
+It also isn't a one-line swap. The playground's "Your turn" and Your move read the case page's
+"Waiting on" list (`case_views.py:94-121`, investigator asks, silence deadlines, commitments).
+The case agent records its waits as a plain time check with no chat (`case_agent/act.py:288-305`),
+so graders would mostly not be told whose turn it is. **haf330, please answer:**
+1. Yes or no to playing the investigator once on the 18 held-out stories (fixed records, app
+   `514d47b`+; `evaluation final --live --designs investigator --stories held-out --tries 1`,
+   about USD 0.3) to compare with the case agent's 12 of 18. The investigator is frozen, so this
+   result stays valid while tuning goes on.
+2. OK for Moustafa to add an opt-in service setting (investigator stays the default) and make the
+   case page read the case agent's waits, tested offline with scripted models, no paid runs? It
+   touches what the case agent records or how the case page reads it, so say if you'd rather do it
+   or wait until tuning settles.
+
 ## Playground Arabic direction and cancel history fixed (2026-12-01, Moustafa)
 
 Moustafa: "Yes, fix both". App `7932fa0`: Arabic lines in playground chats read right to left with
