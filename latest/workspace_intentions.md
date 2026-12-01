@@ -15,6 +15,10 @@ playground does, in the case list and cards, the case route, the Activity panel,
 the evaluation spaces' case links; the full number stays in the link's label and hover. Other
 numbers (the real company's) are unchanged. Display only; offline tests and a browser check.
 
+Result: app `95f4d7b`. Pages show `#000004`; the full number is on hover and under the case page
+heading ("Company number ..."). New test fails before the fix; 200 tests in the 16 files that
+render operations pages and ruff pass; browser-checked on a local copy. No model calls.
+
 ## Short handoff flag on the case list - intention, 2026-12-01 (Moustafa)
 
 Moustafa, with a screenshot of Open cases: "Let's address the flag (this is definitely not going to

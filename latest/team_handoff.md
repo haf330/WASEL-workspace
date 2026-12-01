@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Short order numbers on operations pages (2026-12-01, Moustafa)
+
+App `95f4d7b`: the simulator's `SIM-<run>-<sequence>` numbers now read `#<sequence>` in the case
+list and cards, case route, Activity, case page and evaluation spaces, as in the playground. The
+full number is on hover and under the case page heading. Real company numbers are unchanged.
+
 ## Long handoff flag shortened on Open cases (2026-12-01, Moustafa)
 
 App `75d1745`: a handoff in the agent's own words (up to 300 characters) filled the Flags column
