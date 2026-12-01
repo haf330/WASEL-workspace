@@ -50,6 +50,9 @@ Starting app `7c74bb9`, workspace `0d4064ea`. (1) restating to the manager inste
 and code line, show the wording before applying. (2) the transfer story accepts not closing on arrival.
 Research the pass bar (simulated-user noise, sample size, published agent benchmarks) into a sourced
 workspace note; set the bar from it. No plays.
+Result (owner: "apply all"): app `d62b6ed`; charter, `after_the_decision`, gates (`manager_nothing_new`),
+case file (failed messages left out of the pace), the transfer story; bar set to 80% of counted plays
+with the sourced note. Full test suite passes; not yet played. Key had USD 16.75 left.
 
 ## Full tuning run after the review - intention, 2026-12-01 (haf330)
 

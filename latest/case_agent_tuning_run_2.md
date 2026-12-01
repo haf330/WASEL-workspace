@@ -734,3 +734,26 @@ cap now counts only reports after the first approval. Rescored with the five pla
 (`not_counted.json`): **46 of 50 counted** (92%). Remaining failures are the agent's: restating to the
 manager instead of finding out (2-3 stories), not closing on the named arrival, the return route, and
 waiting on a failed message (one story each), plus the milder holder-silent miss.
+
+## Agent fixes and the pass bar — 2026-12-01
+
+Owner: "let's deal with 1,3 and 4 ... i wouldn't consider 2 a failure", then "apply all".
+- (1) Restating to the manager: charter "While the manager decides" now says to ask whoever could find
+  out (the merchant can ask the customer), answer once, or say once that nobody can find out. Code:
+  one answer per manager message (`manager_nothing_new`).
+- (3) Returns: `after_the_decision` lists a return to the merchant among the branch's own parts; the
+  driver brings it back to the branch as usual and is not asked to take it to the shop.
+- (4) Failed messages: charter line "A message that failed to send was not received"; code leaves
+  failed messages out of the pace counters and the waiting state.
+- (2) `clock-waiting-scheduled-transfer` now accepts closing on the arrival or watching on to the next
+  morning's delivery (routine Picked Up 09:00 and Delivered 12:30 on day 1; staff learn the arrival
+  at 19:10).
+
+**Pass bar: 80% of counted plays** (owner: "lower the threshold of passing to 80% ... back it up with
+research"; replaces 86%). Reasons, with sources in `pass_threshold_research_2026-12-01.md`: no
+published benchmark sets a universal bar; with 55 stories played once the 95% range is about ±10
+points, so an 86% bar fails a truly 86% agent about half the time while 80% passes it about 92% of
+the time; the ~8% off-script rate matches tau2-bench's 6-13% critical simulator errors. Rules: report
+counted and all-plays rates together; decide "not counted" before looking at the agent's result and
+write why; if more than about 10% of plays are excluded, fix the stories instead; treat changes under
+about 10 points between two single runs as noise and compare story by story.
