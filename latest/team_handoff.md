@@ -19,6 +19,13 @@ App `60b8f7a`: closed the remaining UI polish points from [playground_qa_2026-12
 
 App `a2b76b3`: fixed `playground_page.py` (`waiting(d, only)` and `journey()`) to filter for chats the case is waiting on (`agent.awaited`) first before choosing the newest unanswered message, so a newer message to another person (such as the shop owner) no longer hides the awaited person's **Your turn** marker and reply ideas. Falls back to `waiting(d)` only when no awaited chat is matched, so scheduled checks show no reply prompt and still nudge advancing time (`+1 hour` / `Handle now`). Verified offline with real backend `TestChat.state` / `case_views` snapshots and the rendered `<script>` executed in Node across all three cases (newer shop-owner message vs driver turn, manager approval reply ideas, scheduled check); 35 tests (`test_sign_in.py` and `test_operations_case_views.py` pre-rebase) and `test_playground_picks_turn_from_awaited_chats_first` (post-rebase), `ruff check`, and `ruff format --check` passed; no model calls. Distinct second issue untouched: when the case agent asks multiple people, `wake_me` still records only one `waiting_for` recipient.
 
+## Customer service and WASEL: open, not presented (2026-12-01, Moustafa)
+
+[Note](customer_service_and_wasel.md): WASEL keeps acting on its own; how it shares orders with
+Talabetak's customer service (double contact with the same driver) waits on Talabetak's Frinzo
+setup (T009 Q1–2). Suggestion-only mode dropped (about 247 suggestions a day for staff). App
+`c53f27e` adds it to the report's Limitations.
+
 ## Real-order replay, step 1 done (2026-12-01, Moustafa)
 
 [Results](real_order_replay_results.md): 15,093 real September orders through the app's rule code

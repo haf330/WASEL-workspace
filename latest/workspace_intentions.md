@@ -42,6 +42,12 @@ Status 2026-12-01: all 55 story reviews and the grading review are done (1 align
 6 need changes; grading 2 blocking). Grouped proposals sent to the owner; no story or grading
 file changed yet.
 
+## Customer service and WASEL note - 2026-12-01 (Moustafa)
+
+Recorded when the work finished (no separate intention entry). Moustafa: "yes go ahead, add the
+report line too". Result: `latest/customer_service_and_wasel.md` (open question, not presented)
+and one Limitations line in `WASEL/docs/report.md` (app `c53f27e`). No code change.
+
 ## Real-order replay, step 1 build - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, build step 1 with both" (assumed 72 h clock limits; code in the workspace).
