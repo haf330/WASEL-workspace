@@ -16,6 +16,13 @@ the next morning's delivery. Pass bar now 80% of counted plays, with reasons and
 `pass_threshold_research_2026-12-01.md`. Tests pass; not yet played (next: one tuning run, about
 USD 1.05, with the owner's OK).
 
+## Report brought up to date (2026-12-01, Moustafa)
+
+App `5c93785`: the Summary, §2, §4, §5, §9 and Limitations no longer treat the old 18 stories as
+held out; evaluation 2 (10 fresh stories, at least 6 of 10) is stated; §5 shows the 45-of-55 tuning
+run and the later plays of the 18 as progress checks. Full suite: one unidentified failure in 3,555;
+rerun pending.
+
 ## The whole system and the team in the report (2026-12-01, Moustafa)
 
 App `b10e1f3`, `docs/report.md`: the report covered only delivery coordination. New section "The

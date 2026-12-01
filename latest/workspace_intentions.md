@@ -15,6 +15,11 @@ held-out set (the 10 fresh stories are now), the refused `--stories held-out` co
 test counts in §12 and §13 from a full `pytest` run. Facts only; the pass-bar wording stays with
 haf330's current work. No paid calls.
 
+Result: app `5c93785` (report Summary, §2, §4, §5, §9, Limitations, header; Failure Matrix row 2).
+The test count and §13 command were fixed meanwhile by another session in `bb55d7b` (3,556
+collected). Full suite at `b10e1f3`: 3,554 passed, 1 failed (test not identified; pytest crashed
+on its temp folder at the end); a second full run is under way to name it.
+
 ## Whole system and team contributions in the report - intention, 2026-12-01 (Moustafa)
 
 Owner: "why is our old work missing from the report", then "Yes, add both". Starting app `7c74bb9`,
