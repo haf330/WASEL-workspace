@@ -12,6 +12,9 @@ before substantive work, then add a short result to that entry when it finishes.
 Starting app `ee0c8c0`, workspace `9439e25f`. Review the decisions and evidence a course
 reviewer can challenge. Check one fresh variation offline and document consequential findings.
 
+Completed four closure checks and a synthetic comparison of one versus three tries.
+The [review](agent_design_reviewer_check_2026-12-01.md) records the outcomes and the two decisions.
+
 ## Keep watching after correcting a retry date - intention, 2026-12-01 (Moustafa)
 
 Starting app `2f241f8`, workspace `53304c22`. The Saturday replay relayed the manager's decision
