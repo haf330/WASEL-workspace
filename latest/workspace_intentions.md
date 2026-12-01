@@ -7,6 +7,10 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live grader rehearsal with the case agent (2026-12-01, Moustafa)
+
+Owner: "go ahead" for one local live rehearsal. Starting app `990d5d9` and workspace `3ef64b0e`. Use a fresh invented shop with the grader configuration and play the refused-cancel scenario. Verify whose turn it is, reply ideas, the manager decision relay and closure on delivery. Keep the fresh evaluation stories sealed.
+
 ## Case agent for the grader playground (2026-12-01, Moustafa)
 
 Owner selected the case agent for graders. From app 95f4d7b and workspace 07b8d71b, wire the grader simulator to the case agent, exercise an existing situation, and record what was verified.
