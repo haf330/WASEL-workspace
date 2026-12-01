@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Short handoff flag on the case list - intention, 2026-12-01 (Moustafa)
+
+Moustafa, with a screenshot of Open cases: "Let's address the flag (this is definitely not going to
+stay like this)". The Flags column prints the agent's whole free-text handoff reason (up to 300
+characters), so one row fills the screen. Starting app `9af7f47`, workspace `5b42c1fc`. Show a short chip
+("Handed to staff") in the list with the full reason on hover and in full on the case page; coded
+reasons keep their labels. Display only: stored flags and agent behaviour unchanged. Case-view
+files and tests; offline tests and a browser check, no model calls.
+
 ## Fix the other four playground findings - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "fix the other four playground findings". Starting app `e48bcad`, workspace `82248568`. From
