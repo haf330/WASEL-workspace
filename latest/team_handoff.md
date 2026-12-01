@@ -14,7 +14,10 @@ refusals does not count), a decision story fails on more reports than it expects
 `must_ask_before_report` (row 8), and a manager update is allowed on a decided plan (row 21). Stories:
 the review's findings applied to 52 of 55 (three needed none) (see `benchmark_dataset.md`). Tests updated; no plays. Next:
 a full tuning run (about USD 0.70) with the owner's OK. Table gaps the reviewers found are listed there,
-not applied.
+not applied. Follow-up: table rows 0, 5b, 10b and 21b added; app `12fcfd1` and `f664ddb` add the
+record-fix check, make location order a note, tell the agent about changed decisions and that branch
+pickups are not offered (owner's working rule; T009 open), and rework the pickup story.
+
 ## Playground reply and layout polish (2026-12-01, Moustafa)
 
 App `cc1a617` keeps chat shortcuts and reply suggestions stable while polling. Both actions focus the correct message box, and Enter during text composition leaves the draft unsent. Chapter cards reflow by width, chat names wrap, and message boxes are larger and resizable. The sign-in integration suite passed all 26 tests, Ruff passed, and Edge passed interaction and overflow checks with invented data at 360, 834 and 1280 px. No model calls. Local commits only.
