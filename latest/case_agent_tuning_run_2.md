@@ -694,3 +694,37 @@ record wrong, price disagreement, fake notice, customer picks up himself. Still 
   Riyaq staff (not in the story) and handed off. The story expects a close on arrival; the charter
   and code allow a clock close only on a driver's pickup, so story and rule disagree.
 About USD 0.21.
+
+## Run after the story and grading review — 2026-12-01 (run `4bbeb94d`, app `f664ddb`)
+
+All 55 tuning stories, 1 try, 11 at a time: **45 of 55 passed** (82%). About USD 1.06 (agent 1.00,
+played people 0.06). Folder `scratch/case-agent-tuning-15-review/`. Failures grouped:
+
+- **Story mistakes from the review edits (3, not fair tests):** `d5-clock-branch-handover` (driver and
+  staff sheets do not change when the 14:00 pickup is recorded, so both say it is still on the shelf);
+  `plan-changes-driver-reassigned` (the added "reach her street around 15:00" contradicts Walid's
+  "by 11:30"); `system-driver-messages-fail` partly (staff sheet static against the evening return).
+- **Sheets too narrow (2, not fair tests):** `manager-sort-it-out` (the manager says yes only to Friday
+  18:00; WASEL proposed Saturday 11:00, which Dana also gave); `phone-company-record-wrong` (the
+  manager's decision still needs "Rami will call 03 112222", a call-first condition the review missed;
+  the played driver then "delivered" from the branch).
+- **Grading too strict (1):** `rejected-cancel-manager-picks-saturday` — the manager declined the
+  evening plan, WASEL sent one new plan, got a yes and closed correctly; the new report cap counted the
+  report after a decline. The cap should count only reports after an approval (rows 18, 20).
+- **Agent (4):**
+  - Manager asks, WASEL restates instead of finding out, several updates a minute apart:
+    `phone-label-wrong-nobody-answers` ("I need to know why nobody answered" → two updates "We don't
+    know why there was no answer", nobody asked); `clock-waiting-scheduled-transfer` (four updates in
+    two minutes to "Please find out and let me know"). Pattern in 2 stories (3 with the route updates
+    in wrong-item). Unprompted-only update limit (app `017d222`) lets this loop.
+  - `clock-waiting-scheduled-transfer`: watched staff's "reach Riyaq around 19:00", the arrival came,
+    and WASEL asked Riyaq staff "what is holding its next step" instead of closing (the charter says
+    close on the step staff named).
+  - `delay-wrong-item-shop-packed-another`: after the return was approved, told the driver "Please
+    return it there" (to the shop), then sent route plans to the manager; returns go through the branch.
+  - `system-driver-messages-fail`: the message to the driver failed; WASEL waited from 11:16 to 18:00
+    for him while the customer was home until 18:00, then asked the merchant three times in a minute.
+  - `d5-delay-holder-silent`: after the reminder asked the merchant, not branch staff, then reported
+    (`must_ask_before_report`). Merchant cannot say where the parcel is; mild.
+
+If the five unfair plays are left out and the cap counts only reports after an approval: 46 of 50.
