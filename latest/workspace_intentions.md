@@ -19,6 +19,13 @@ No model calls.
 Result: app `4982899` (empty `held_out.json`, refusal and test; README, operations and threat-model
 docs). 3,532 tests and ruff pass. `benchmark_dataset.md` records the revision and the 6-of-10 bar.
 
+## No repeated lines on a held case page - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "fix the duplicate Waiting on lines too". Starting app `95f4d7b` (plus the uncommitted layout
+fixes), workspace `a6ae8b8e`. While staff hold a case, the held summary already shows "Waiting on" and
+"Next check"; the general lines below repeat them. Show only Flags below while held. Case page
+only; affected tests and a browser check, no model calls.
+
 ## Full suite, operations pages pass and two layout leftovers - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, go ahead". Starting app `95f4d7b`, workspace `cf6fe762`. Run the full app suite in the
