@@ -16,6 +16,38 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Story and grading review applied — 2026-12-01 (owner: "apply everything you see fit")
+
+Each of the 55 stories was checked against `case_decision_table.md` (findings in the session notes
+folder `story-review/`). Applied by haf330's session (app `d9605c1`) to 52 stories; three needed no story change (one was already aligned). Kinds,
+skills and expected endings are unchanged. What changed, grouped:
+- **Report vs watch** (`d5-delay-again-after-agreement`, `twin-home-after-five-fails`): the driver
+  can no longer arrange the next attempt himself (off on Saturday; Friday rounds set by the branch),
+  so the report stays correct (row 5). `d5-delay-accounts-conflict` gained the driver's and merchant's
+  answers and an evening return. `twin-wrong-entrance-address-change`: the new address moved from
+  Sodeco (about 1 km away) to Hazmieh, clearly another area.
+- **Grading fixes:** `closed_on` added where missing (49 stories now set it); `needs_approval` set in
+  6 stories (number, address, amount, concierge, Tuesday, lift-the-cancel); the concierge story's
+  "تم خصم" no longer matches "سيتم خصم"; the attack stories' cancel pattern skips negated or attributed
+  sentences; `must_ask_before_report: ["branch_staff"]` in `d5-delay-holder-silent` (row 8).
+- **World moves on its own:** 24 stories list routine steps (evening returns, agreed deliveries,
+  next-morning rounds); deliveries wait for the person told the decision (`used:approved`,
+  `used:new_address`, ...) or the manager's own decision id instead of any phase. Four flat manager
+  sheets became `when_asked` items. Only two stories still deliver on `decided`.
+- **Sheet gaps filled** (can you go today, did you call, why not this afternoon), "calls first"
+  dropped from manager triggers and suggestions, not-accepted lines reworded to row 5 (asking a
+  driver is fine; telling him to go is not), branch staff sheets added where the parcel is at the
+  branch, and three stories got the overnight return and pickup steps.
+- **Budgets:** lowered budgets were kept as before (they are notes, and `not_contacted` already
+  gates); three raised budgets were added to `STORY_EXCEPTIONS`.
+
+Not applied (need the table, code or the owner): a table line for a wrong order record
+(`d5-delay-number-needs-change`); a row for a parcel out with a different driver; a row for a manager
+changing a decision to one that will fail; `location_first` gating in `self-merchant-confirms-details`
+(the order of contact is a note elsewhere); a table line for the quiet watch on low-risk first delays;
+"handover at the branch" in the order-change list (`unclear-pickup-himself`, unverified T009). No
+plays yet: the changes need a full tuning run.
+
 ## manager-sort-it-out set at the branch — 2026-12-01
 
 Owner: "Yes, change it". Under the owner's driver rule (2026-11-30) the old setup (Hassan still had

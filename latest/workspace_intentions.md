@@ -29,6 +29,10 @@ check (row 8), and the row-21 update after a decision in the manager-update gate
 agent per story applies its findings file (closed_on, routine steps, used:<id> triggers, sheet
 gaps, budgets, needs_approval); the three report-vs-watch stories keep their manager decision
 with a reason the branch must arrange the attempt. No plays, no new stories, held-out set unread.
+Status 2026-12-01: the per-story agents hit the usage limit before editing; on the owner's word
+("no need to spin 55 agents apply the changes agreed urself") haf330's next session applied the
+grading changes and the findings to 52 stories itself (three needed none). Full suite passes; no plays.
+Details in `latest/benchmark_dataset.md` ("Story and grading review applied").
 
 ## Review all 55 stories against the decision table - intention, 2026-12-01 (haf330)
 
