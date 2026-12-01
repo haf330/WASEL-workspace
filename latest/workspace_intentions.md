@@ -11,6 +11,19 @@ before substantive work, then add a short result to that entry when it finishes.
 
 Owner: "go ahead" for one local live rehearsal. Starting app `990d5d9` and workspace `3ef64b0e`. Use a fresh invented shop with the grader configuration and play the refused-cancel scenario. Verify whose turn it is, reply ideas, the manager decision relay and closure on delivery. Keep the fresh evaluation stories sealed.
 
+## Routine is not a decision - intention, 2026-12-01 (haf330)
+
+Owner: "Yes, draft it", then "apply it but do not initiate a run". Starting app `990d5d9`, workspace
+`3ef64b0e`. Five stories (postponed-again, scheduled transfer, reassigned driver, phone record wrong,
+price disagreement) went to the manager for the company's daily routine. Add one charter paragraph
+("the company's daily routine needs no decision"), narrow "branch actions" in the roles rule and
+the limit to those outside the routine, drop "a different driver" from the manager's list, add the
+routine to the delay and transfer guides and the second reader. Offline tests only; no play run.
+
+Result: app `1ca2e62` (charter, delay and transfer guides, second reader, coordination and
+threat-model docs; repeated charter lines trimmed to stay under the 2,200-word test). 3,535 tests
+and ruff pass. Not replayed (owner). Grouped failures in `case_agent_tuning_run_2.md`.
+
 ## Case agent for the grader playground (2026-12-01, Moustafa)
 
 Owner selected the case agent for graders. From app 95f4d7b and workspace 07b8d71b, wire the grader simulator to the case agent, exercise an existing situation, and record what was verified.

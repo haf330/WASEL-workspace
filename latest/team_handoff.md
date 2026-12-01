@@ -20,6 +20,13 @@ the case agent is now in the grader playground (`ab1a477`, pushed at Moustafa's 
 
 App `ab1a477` selects the case agent in the generated grader configuration and uses its pending reply wait for **Your turn**. Signed-in late-parcel HTTP walkthrough with scripted decisions reached delivery and closure. Ruff and 46 targeted tests passed. Live wording, reply ideas in the browser and deployment remain unverified.
 
+## Daily routine is not a manager decision (2026-12-01, haf330)
+
+App `1ca2e62`: the case agent no longer asks the manager about the company's routine (parcels
+back at the branch at night and out next round, an off driver's parcels given to another,
+scheduled transfers). Offline tests pass; not replayed yet. Two story problems are listed in
+`case_agent_tuning_run_2.md` and wait for the owner.
+
 ## The 18 held-out stories are now tuning stories (2026-12-01, haf330)
 
 App `4982899`: owner approved tuning on the old 18 held-out stories; all 55 app stories are
