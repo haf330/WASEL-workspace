@@ -51,6 +51,10 @@ stand-in for the AI (no model calls, USD 0), tests on invented orders, then the 
 export (kept outside both repos; per-order output in ignored `scratch/real-order-replay/`). No app
 change.
 
+Result: built and run. 6 invented-order tests and ruff pass; 15,093 real orders replayed, 0 errors,
+0 messages, USD 0. Findings in `latest/real_order_replay_results.md` (timers drive most probable
+noise; 481 hand-overs from clocks on already-settled orders). Next steps wait for the owner.
+
 ## Real-order replay, step 1 plan - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, plan step 1" of the real-order replay test (show WASEL a real September order's

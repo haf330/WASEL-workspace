@@ -49,6 +49,9 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 5. **Cost per successful task (criterion 8; about +1).** From saved run results, no new plays.
 6. **Threat model page (criterion 10; about +1).** Link attacks to code limits and trace proof.
 
+**Progress, 2026-12-01 (real orders):** the rules ran on 15,093 real September orders (criteria 4
+and 11: real distribution, failures grouped by cause; [results](real_order_replay_results.md)).
+
 **Progress, 2026-12-01:** Criterion 1 workflow evidence packaged inside the app repo (`WASEL/docs/workflow-evidence.md` and rewritten `docs/report.md` §1, app `d6fc73b`), grounded strictly in the September 2026 export with no behind-the-scenes chat/minute claims.
 
 **Progress, 2026-11-30:** baselines A and B built (A on tuning: 2 of 37); Failure Matrix, threat
