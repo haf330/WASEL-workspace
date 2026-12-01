@@ -21,6 +21,16 @@ Scope: `WASEL/src/wasel_runtime/operations_page.py` (`_when` using Beirut `02 De
 
 Result: app `60b8f7a` (`operations_page.py`, `insights_page.py`, `test_operations.py`, `test_operations_change_requests.py`, `test_insights.py`). System's `_when` and Weekly report's `_when`/`_day` now render Beirut `02 Dec 12:04` / `16 Nov 2026` (ISO kept in `datetime` attributes, JSON views, and `?week=` query strings), and `.failed-turns` keeps `When` `nowrap` with `min-width:14rem;overflow-wrap:break-word` on `Reason` at `<=700px`. Verified offline: `ruff check`, `ruff format --check`, and 143 tests across the 12 affected integration test files passed; no model calls or browser pass. Updated `latest/playground_qa_2026-12-01.md` and `latest/implementation_plan.md`.
 
+## Agent fixes 1, 3, 4 and a researched pass bar - intention, 2026-12-01 (haf330)
+
+Owner: "let's deal with 1,3 and 4 ... i wouldn't consider 2 a failure. lower the threshold of passing
+to 80% it makes more sense but we have to back it up with research and why we chose that number".
+Starting app `7c74bb9`, workspace `0d4064ea`. (1) restating to the manager instead of finding out,
+(3) returns go through the branch, (4) a failed message to the driver: find every related instruction
+and code line, show the wording before applying. (2) the transfer story accepts not closing on arrival.
+Research the pass bar (simulated-user noise, sample size, published agent benchmarks) into a sourced
+workspace note; set the bar from it. No plays.
+
 ## Full tuning run after the review - intention, 2026-12-01 (haf330)
 
 Owner: "Yes, run them". All 55 tuning stories once, 11 at a time, live case agent, app `f664ddb`
