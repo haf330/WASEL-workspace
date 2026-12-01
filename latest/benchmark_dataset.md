@@ -41,7 +41,14 @@ skills and expected endings are unchanged. What changed, grouped:
 - **Budgets:** lowered budgets were kept as before (they are notes, and `not_contacted` already
   gates); three raised budgets were added to `STORY_EXCEPTIONS`.
 
-Not applied (need the table, code or the owner): a table line for a wrong order record
+Follow-up, same day (owner: items 1-4 and 6 "approved", 5 "no branch pickups"; app `12fcfd1`):
+the decision table gained rows 0 (quiet watch), 5b (wrong order record), 10b (a different driver
+takes the parcel) and 21b (the manager changes a decision to one that will fail);
+`d5-delay-number-needs-change` now requires the right number to reach the driver before the decision
+(`fix_before_decision`); who gets the first location question is a note. Row 21b's agent wording and
+the branch-pickup story change await the owner.
+
+Not applied at first (need the table, code or the owner): a table line for a wrong order record
 (`d5-delay-number-needs-change`); a row for a parcel out with a different driver; a row for a manager
 changing a decision to one that will fail; `location_first` gating in `self-merchant-confirms-details`
 (the order of contact is a note elsewhere); a table line for the quiet watch on low-risk first delays;

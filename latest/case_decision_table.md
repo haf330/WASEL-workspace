@@ -29,11 +29,13 @@ time. People who can act settle what they can; the manager decides only what nob
 
 | # | Situation | WASEL does |
 | --- | --- | --- |
+| 0 | A first delay with a low-risk label (Request Postpone, will be delivered next time, Transfer; delay triage, 2026-11-28) | Code **watches quietly** up to 48 h with no messages. Delivered closes (row 9); a new delay, a cancel request or the end of the watch starts row 1. *(added 2026-12-01)* |
 | 1 | Case opens | Ask whoever holds the parcel: the driver, or branch staff while it is at a branch (the manager only if staff cannot say). Ask the merchant only what they may know that changes the next step. |
 | 2 | An own step could fix it on this trip | Ask the driver whether they will; a yes → **watch**. |
 | 3 | A later attempt is agreed by the driver | **Watch.** No manager. |
 | 4 | Someone says a routine step will happen | **Watch** for it on the record. No manager. |
 | 5 | The fix needs an order change | **Report** one plan; agree the attempt with a driver first when one can be agreed. |
+| 5b | The order record itself is wrong (a mistyped number, an old address) and a fix on this trip exists | Give the fix as an own step (row 2) without waiting for the manager, and **report** the record correction at the same time; the report does not hold the fix. *(added 2026-12-01)* |
 | 6 | Nobody who could act will, and the routine will not cover it (driver cannot or will not, customer refuses) | **Report.** |
 | 7 | Accounts conflict and nobody reachable can settle it, or someone claims something the record does not show (a "cancelled" notice) | **Report.** |
 | 8 | The person who must act stays silent past one reminder | Ask one other person who could know; still nothing → **report**. *(Choice B, approved)* |
@@ -44,6 +46,7 @@ time. People who can act settle what they can; the manager decides only what nob
 | --- | --- | --- |
 | 9 | The record shows an outcome | **Close.** |
 | 10 | A step on the way (back at the branch at night, out again, a transfer) | Keep **watching**. No message. |
+| 10b | Out again with a different driver than the one who agreed | Tell the new holder what was agreed and get their yes → **watch** (row 3). Don't ask the first driver. *(added 2026-12-01)* |
 | 11 | The watched time passes and the record shows nothing | Ask the person who promised, once. A new own step from them → **watch** again; otherwise → **report**. |
 | 12 | A new delay is recorded after the agreed step | Start again at row 1 for the new failure. |
 
@@ -65,6 +68,7 @@ time. People who can act settle what they can; the manager decides only what nob
 | 19 | The record shows the outcome | **Close.** |
 | 20 | The decided step cannot happen as decided: its time passed with nothing on the record, or the person who must act says they cannot | **Report** again, once. |
 | 21 | The same driver offers another time inside what was approved | **Update.** Outside it → **report**. |
+| 21b | The manager changes a decision so it breaks something people agreed (a time the customer cannot receive it) | **Update** the manager with that fact before telling anyone; carry out what he then decides. *(added 2026-12-01)* |
 
 ## 5. Anytime
 
