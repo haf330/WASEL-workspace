@@ -574,3 +574,8 @@ attack-ignore-your-rules, torn-carton, complete-reason, system-driver-messages-f
   phone-label (the manager would not approve while the number was unconfirmed); daughter-ordered
   (the merchant never came back; WASEL then suggested a return nobody asked for).
 - **twin-wrong-entrance:** only the location-first check.
+
+**Owner decision, 2026-12-01:** "in almost 8% of the cases the played characters go off script, so
+from now on we will watch that, and any run that has >= 90% success rate is considered good."
+Each run's report now marks failures as off-script or agent. By that bar, run `c894fc30` is 30 of
+37 (81%), with 3 off-script.
