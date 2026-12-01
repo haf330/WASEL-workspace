@@ -16,6 +16,15 @@ Starting app `2dafcdc`, workspace `c48b0b98`. One read-only reviewer per story (
 the grading code; findings in the session notes folder; grouped proposals go to the owner before
 any story or grading change. The 10 fresh held-out stories are not read. No plays.
 
+## Real-order replay, step 1 build - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, build step 1 with both" (assumed 72 h clock limits; code in the workspace).
+Starting app `a2b76b3`, workspace `fbfd35f1`. Build `experiments/real-order-replay/` per
+`latest/real_order_replay_plan.md`: export reader, runner through the app's own rule code with a
+stand-in for the AI (no model calls, USD 0), tests on invented orders, then the run on the private
+export (kept outside both repos; per-order output in ignored `scratch/real-order-replay/`). No app
+change.
+
 ## Real-order replay, step 1 plan - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, plan step 1" of the real-order replay test (show WASEL a real September order's
