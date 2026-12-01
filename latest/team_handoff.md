@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground Arabic direction and cancel history fixed (2026-12-01, Moustafa)
+
+Moustafa: "Yes, fix both". App `7932fa0`: Arabic lines in playground chats read right to left with
+the period in place, and a refused cancel started after other stories keeps yesterday's steps in
+"What happened". Offline tests and browser-checked; no model calls. The other four points in the
+[findings](playground_qa_2026-12-01.md) stay open.
+
 ## Playground checked in a browser, no model calls (2026-12-01, Moustafa)
 
 App `d773043`, agent off, invalid key, local copies only. [Findings](playground_qa_2026-12-01.md):

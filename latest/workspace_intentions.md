@@ -15,6 +15,12 @@ lines lay out each paragraph by its own language, so Arabic periods sit on the r
 yesterday) instead of cutting them at the 20-event limit. App playground files and their tests
 only; affected tests, an offline browser check, no model calls.
 
+Result: app `7932fa0`. Bubbles use `unicode-bidi: plaintext` and message boxes `dir="auto"`;
+the event log ranks a story order's earlier steps from when the order appeared. One new test
+(fails before the fix), 25 sign-in/playground and 29 related tests and ruff pass; browser check
+on a local copy of the graders' setup: an Arabic driver line sits right-aligned with its period
+in place, and a cancel started after five situations shows all its steps. No model calls.
+
 ## Playground browser QA, no model calls - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, start items 1-4" and "if the new agent isn't ready see what you can do". The

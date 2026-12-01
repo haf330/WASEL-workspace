@@ -32,11 +32,11 @@ or investigator).
 
 ## Problems found
 
-1. **Arabic lines show their period on the wrong side.** Chat bubbles (`.pg-msg`) have no
+1. **Fixed in app `7932fa0`.** **Arabic lines show their period on the wrong side.** Chat bubbles (`.pg-msg`) have no
    `dir="auto"`, so the Arabic half of the bilingual slow note is left-aligned, and
    "قريباً." shows as ".قريباً". Any Arabic a grader types will look the same. Fix: give each
    paragraph `dir="auto"` (or `unicode-bidi: plaintext`).
-2. **A cancel story can lose its own history.** "What happened" shows only the newest 20 events
+2. **Fixed in app `7932fa0`.** **A cancel story can lose its own history.** "What happened" shows only the newest 20 events
    (`playground.events`, `limit=20`). A cancel story's earlier steps are dated yesterday, so they
    are cut first. After a few situations, a newly started refused cancel shows only "created"
    and "refused" (seen on #000006 and #000007).
