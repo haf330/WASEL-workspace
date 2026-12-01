@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Verify who gets the approved retry instruction (2026-12-01, Moustafa)
+
+App `2f241f8` strengthens the scripted approval test. Nine cases passed offline, including
+rejecting old approval and checking the exact recipient and text after valid approval. An
+[older live run](../experiments/scorecard/runs/2026-11-27-story15-manager-picks-saturday/notes.md)
+already relayed the manager's switch to Saturday on app `5ea7f65`. The same behavior on the
+current app has yet to be checked live.
+
 ## Agent fixes for the manager loop, returns and failed messages; 80% bar (2026-12-01, haf330)
 
 App `d62b6ed`: one answer per manager message (code refuses `manager_nothing_new`), the agent finds

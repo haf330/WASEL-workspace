@@ -13,6 +13,9 @@ Starting app `5c93785`, workspace `8fac8046`. Strengthen the existing scripted a
 to check the driver and the text in the recording adapter. Run the targeted test offline.
 No runtime changes, paid calls, or use of the held-out set.
 
+Result: app `2f241f8`. All nine approval cases passed. The accepted cases now check exactly one
+message to the fixture driver with the expected text. The rejected cases check zero messages.
+
 ## Security and human control evidence review - intention, 2026-12-01 (Moustafa)
 
 Starting app `5c93785`, workspace `870f2297`. Review criterion 10 from the instructor's
