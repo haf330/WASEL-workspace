@@ -6,7 +6,7 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
-**Grader playground (2026-12-01).** The hosted settings select the case agent. The signed-in late-parcel workflow passed with scripted model decisions. The live walkthrough remains open.
+**Grader playground (2026-12-01).** The hosted settings select the case agent (`ab1a477`). The live refused-cancel rehearsal closed on delivery (`990d5d9`, [handoff](team_handoff.md#live-grader-rehearsal-completed-2026-12-01-moustafa)); offline fixes added for awaited-chat turn selection (`a2b76b3`) and System/Weekly report Beirut formatting (`60b8f7a`). Live smoke checks on Chapters 1 and 2 and Azure hosting remain open.
 
 **Case-agent quiet watch, verified reads and wake dedupe (2026-11-29).** App `5c6a92c` fixes
 the three offline-audited boundaries: `quiet_first_move` runs before `CaseWake`, mid-wake or

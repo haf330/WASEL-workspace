@@ -67,7 +67,9 @@ the playground's 4px overflow (an order chip that did not
 wrap, and the closed More situations panel still taking space), and Open cases breaking "Delivery"
 mid-word (Kind column now 5.5rem).
 
-Small points left, not fixed:
-- System's "Recent failed turns" shows times in UTC and as `2026-12-02 10:04`; other pages use
-  Beirut time and `02 Dec`. The Weekly report heading also uses `2026-11-23`.
-- On a phone, that table's Reason column is one word per line (it scrolls inside its box).
+Fixed in app `60b8f7a` (offline tests only, no browser pass yet):
+- System's `_when` (including "Recent failed turns") and the Weekly report's `_when` now show
+  Beirut time as `02 Dec 12:04` (with full Beirut time on hover), and the Weekly report heading
+  and earlier-weeks links show `16 Nov 2026`.
+- On a phone (`<=700px`), the "Recent failed turns" table (`.failed-turns`) gives the Reason
+  column `min-width:14rem;overflow-wrap:break-word` and keeps `When` on one line.

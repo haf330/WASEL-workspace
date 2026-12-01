@@ -12,6 +12,8 @@ before substantive work, then add a short result to that entry when it finishes.
 User request: fix the remaining UI polish leftovers from `latest/playground_qa_2026-12-01.md` and refresh the stale playground line in `latest/implementation_plan.md`. Starting app `a2b76b3`, workspace `ff62d307`.
 Scope: `WASEL/src/wasel_runtime/operations_page.py` (`_when` using Beirut `02 Dec 12:04` via `case_pages._time`/`_full`, `failed-turns` table class with `white-space:nowrap` on `When` and `min-width:14rem;overflow-wrap:break-word` on `Reason` at mobile width), `WASEL/src/wasel_runtime/insights_page.py` (`_when` and `_day` for Weekly report headings/links), offline tests in `WASEL/tests/integration/`, plus `latest/playground_qa_2026-12-01.md` and `latest/implementation_plan.md`. Offline checks only; no model calls.
 
+Result: app `60b8f7a` (`operations_page.py`, `insights_page.py`, `test_operations.py`, `test_operations_change_requests.py`, `test_insights.py`). System's `_when` and Weekly report's `_when`/`_day` now render Beirut `02 Dec 12:04` / `16 Nov 2026` (ISO kept in `datetime` attributes, JSON views, and `?week=` query strings), and `.failed-turns` keeps `When` `nowrap` with `min-width:14rem;overflow-wrap:break-word` on `Reason` at `<=700px`. Verified offline: `ruff check`, `ruff format --check`, and 143 tests across the 12 affected integration test files passed; no model calls or browser pass. Updated `latest/playground_qa_2026-12-01.md` and `latest/implementation_plan.md`.
+
 ## Apply the story and grading review - intention, 2026-12-01 (haf330)
 
 Owner: "apply everything you see fit from these findings". Starting app `a2b76b3`, workspace `3ef2a5cc`.
