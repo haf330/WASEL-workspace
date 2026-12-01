@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix playground Arabic direction and cancel history - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, fix both". Starting app `d773043`, workspace `dc3bf8ee`. (1) Chat bubbles and log
+lines lay out each paragraph by its own language, so Arabic periods sit on the right side.
+(2) "What happened in your shop" keeps a story order's earlier steps (the cancel story's
+yesterday) instead of cutting them at the 20-event limit. App playground files and their tests
+only; affected tests, an offline browser check, no model calls.
+
 ## Playground browser QA, no model calls - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, start items 1-4" and "if the new agent isn't ready see what you can do". The
