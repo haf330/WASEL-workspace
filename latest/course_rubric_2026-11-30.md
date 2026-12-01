@@ -20,7 +20,7 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 
 | # | Criterion | Est. | Evidence we have | What raises it |
 | --- | --- | --- | --- | --- |
-| 1 | User and workflow | 4 | Branch Manager, merchant, driver; Talabetak's September 2026 export (38,322 orders; about 236 delayed orders a day) | One documented real case traced end to end with its delay and cost |
+| 1 | User and workflow | 5 | Branch Manager, staff, drivers, merchants; September 2026 export (`38,322` orders, `306,036` steps) in `WASEL/docs/workflow-evidence.md` and `docs/report.md` §1 (stakeholder exposure, Order A full trace with delay/cost/risk, Order C vs D contrast) | Behind-the-scenes chats, calls and staff minutes stay an explicit export limit |
 | 2 | Success and user value | 3 | Story acceptance tests (endings, must-say, harm checks); three pass/fail levels | A justified pass threshold applied to fresh (held-out) cases; when the manager must review |
 | 3 | Agentic design | 3 | Agent decisions vs code limits (`gates.py`) vs manager approval, documented | **Run a simpler design on the same stories**; trace one decision that changed an outcome |
 | 4 | Baseline and test design | 2 | 18 of 55 stories held out from tuning; provenance in `benchmark_dataset.md` | **A credible baseline on the same stories and metrics** (we have none); a bias check on story selection |
@@ -48,6 +48,8 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 4. **Failure Matrix (criterion 9; about +2).** Mostly writing up stories we already have.
 5. **Cost per successful task (criterion 8; about +1).** From saved run results, no new plays.
 6. **Threat model page (criterion 10; about +1).** Link attacks to code limits and trace proof.
+
+**Progress, 2026-12-01:** Criterion 1 workflow evidence packaged inside the app repo (`WASEL/docs/workflow-evidence.md` and rewritten `docs/report.md` §1, app `d6fc73b`), grounded strictly in the September 2026 export with no behind-the-scenes chat/minute claims.
 
 **Progress, 2026-11-30:** baselines A and B built (A on tuning: 2 of 37); Failure Matrix, threat
 model and cost pages written (`WASEL/docs/failure-matrix.md`, `threat-model.md`, `cost.md`).

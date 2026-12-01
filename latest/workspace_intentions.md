@@ -11,6 +11,8 @@ before substantive work, then add a short result to that entry when it finishes.
 
 Owner: "let's focus on criteria one of the rubric User and workflow", confirmed no behind-the-scenes chat/call/minute data exists beyond the September 2026 export and approved adding `WASEL/docs/workflow-evidence.md` (zero PII) and updating `WASEL/docs/report.md` §1. Starting app `1ca2e62`, workspace `cb71882d`. Docs-only scope (no code changes, no model calls): create `docs/workflow-evidence.md` from the September 2026 aggregates and anonymized timelines (`38,322` orders, `306,036` steps), tighten `docs/report.md` Summary and §1 (scope boundary, stakeholder concentration, directly recorded vs simulated volume, full Order A trace with delay/cost/risk, Order C vs D contrast, and explicit export limits), add the doc link to `README.md`, and update rubric/submission/handoff notes.
 
+Result: app `d6fc73b` (`docs/workflow-evidence.md`, `docs/report.md` Summary & §1, `README.md`). Checked zero PII, relative links inside `WASEL`, `check_readme_examples.py` (11 pass), `ruff check`, and `ruff format --check` (454 files). Behind-the-scenes chats, calls and staff minutes stay explicitly noted as absent. No code or model calls.
+
 ## Live grader rehearsal with the case agent (2026-12-01, Moustafa)
 
 Owner: "go ahead" for one local live rehearsal. Starting app `990d5d9` and workspace `3ef64b0e`. Use a fresh invented shop with the grader configuration and play the refused-cancel scenario. Verify whose turn it is, reply ideas, the manager decision relay and closure on delivery. Keep the fresh evaluation stories sealed.

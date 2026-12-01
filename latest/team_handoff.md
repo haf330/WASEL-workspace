@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Criterion 1 workflow evidence added to app docs (2026-12-01, Moustafa)
+
+App `d6fc73b`: added `docs/workflow-evidence.md` (sanitized September 2026 export aggregates and
+anonymized cases, zero PII), rewrote `docs/report.md` Summary opening and §1 to keep Criterion 1
+self-contained inside `WASEL` (stakeholder exposure, recorded vs simulated volume, full Order A
+trace with delay/cost/risk, Order C vs D contrast, and explicit export limits), and linked it in
+`README.md`. `check_readme_examples.py`, `ruff check`, `ruff format --check` and link/PII checks
+passed; no code or model calls. Behind-the-scenes chats, calls and staff minutes remain unmeasured.
+
 ## Layout leftovers fixed, operations pages checked (2026-12-01, Moustafa)
 
 App `990d5d9`: no sideways scroll in the playground (order chip wraps; closed More situations

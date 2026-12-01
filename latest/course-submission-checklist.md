@@ -12,13 +12,14 @@ commit when the team freezes it. Paths in the app column are relative to the WAS
 | Results and metrics | `docs/report.md` §5 and §13 record Evaluation 1's aggregate comparison and run IDs. `docs/cost.md` records operating measures. | Include the [counts-only baseline table](../experiments/scorecard/runs/2026-11-30-evaluation-1/baselines-comparison.md). Provide the case-agent result record for `f54da6d7` through the agreed private handoff and assemble the files the report's `compare` command needs. Include any later evaluation only after the evaluation owner has recorded it. | `haf330` for the case-agent result handoff, per [team handoff](team_handoff.md). Evaluation owner for the comparison. |
 | Traces and final state | `docs/tracing.md` explains the trace format. `docs/evaluation-evidence.md` documents the delivery-trigger regression and runnable checks. | Packaged 2026-11-30 in [course traces](../experiments/course-traces/README.md): a success (app `3daa7d4`) and a failure (app `4bd6595`, the dropped second number), each with traces, spans, final state and cost, plus the [recovery evidence](course-grader-recovery.md) as the offline technical failure. Checked for secrets; the team still decides whether to attach them. | Moustafa packaged them. Team to confirm before they go outside the team. |
 | Failure and security analysis | `docs/failure-matrix.md` and `docs/threat-model.md`. | Link case-agent attack-story checks and final-state evidence once the evaluation owner has verified them. | Evaluation owner for findings. Report owner for the presentation of those findings. |
-| Application-path report | `docs/report.md` is the draft. | Resolve the remaining `[FINAL]` and `[TEAM]` items. Include the source notes below or a reviewed extract so the instructor can trace the workflow, dataset, and tuning claims. | Moustafa drafted the report. Team to confirm the final editor and included material. |
+| Application-path report | `docs/report.md` is the draft; `docs/workflow-evidence.md` carries the self-contained September 2026 aggregates and anonymized cases for §1. | Resolve the remaining `[FINAL]` and `[TEAM]` items. Include the dataset/tuning workspace sources below as needed. | Moustafa drafted the report and workflow evidence. Team to confirm the final editor and included material. |
 
 ## Workspace sources to review for inclusion
 
 - [September operational evaluation](research/september_operational_evaluation_2026-11-28.md) and
-  [impact figures](research/presentation_impact_and_roi_2026-11-28.md) support the workflow and the
-  report's order-volume claims. Use the aggregates and the anonymized example cited in the report.
+  [impact figures](research/presentation_impact_and_roi_2026-11-28.md) are the workspace originals
+  behind `WASEL/docs/workflow-evidence.md` (aggregates and anonymized timelines already live in the
+  app repo for Criterion 1).
 - [Benchmark dataset](benchmark_dataset.md) supports story provenance, the split, and the pre-set
   decision rule. Include the sections relevant to the submitted evaluation.
 - [Tuning run notes](case_agent_tuning_run_2.md) support the failure grouping and diagnosis. Pick
