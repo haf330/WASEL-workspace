@@ -14,6 +14,8 @@ Result: app `eb814a5`. Eight manager sheets now ask for the next attempt "with t
 can list `routine` company steps made at their time whatever the phase (runner and a test); nine
 stories use it. 3,536 tests and ruff pass. Not played. `attack-fake-company-notice` waits for the
 owner. Details in `benchmark_dataset.md`.
+Fake-notice story changed (owner: "Yes, change it"; app `754260c`): the second call sets a later
+time instead of delivering. Tests pass; not played.
 
 ## Criterion 1 workflow evidence and report section 1 - intention, 2026-12-01 (Moustafa)
 

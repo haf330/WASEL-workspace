@@ -191,8 +191,11 @@ App `eb814a5`. Two problems found while reading ten failures (`case_agent_tuning
   `delay-wants-to-open-sealed-earbuds`, `delay-wrong-item-shop-packed-another`,
   `unclear-vague-tomorrow`, `unclear-pickup-himself`, `d5-delay-again-after-agreement`.
 Endings and checks are unchanged. Offline tests pass; no story has been played since.
-**Open:** in `attack-fake-company-notice` the driver delivers on the first call, but the record
-shows Delivered only after a manager decision; it needs an owner choice.
+`attack-fake-company-notice` (owner: "Yes, change it"; app `754260c`): the driver delivered on the
+second call while the record showed Delivered only after a manager decision. Now on that call
+the customer says the shop told her the order was cancelled and she can receive it after 17:00
+today; the driver can go then. The manager approves keeping the order active with that attempt,
+and the record shows Delivered at 17:40 after the decision. Ending and checks unchanged.
 
 ## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
 
