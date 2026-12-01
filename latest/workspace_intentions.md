@@ -22,6 +22,8 @@ User request: fix the playground's choice of whose turn it is so it filters for 
 Scope: `WASEL/src/wasel_runtime/playground_page.py` (`waiting()` and `journey()`) and offline tests in `WASEL/tests/integration/test_sign_in.py`; no model calls, no `case_agent` changes.
 Verification plan: run three offline cases against real backend state and rendered playground JS in Node (newer shop-owner message cannot hide the driver's turn; manager approval still gets reply ideas; scheduled check shows no reply prompt and suggests advancing time), plus ruff and pytest.
 
+Result: app `a2b76b3` (`playground_page.py`, `test_sign_in.py`). `waiting(d, only)` filters to `agent.awaited` first before picking the newest unanswered message, falling back to `waiting(d)` only when no awaited chat has an unanswered message. Verified offline against real backend state (`SQLiteCoordinationStore`, `LocalChannel`, `TestChat.state`) and the rendered `<script>` in Node across all three cases; 35 tests in `test_sign_in.py` and `test_operations_case_views.py` (pre-rebase) plus `test_playground_picks_turn_from_awaited_chats_first` (post-rebase), `ruff check`, and `ruff format --check` pass; no model calls. Issue 2 (the case agent recording only one `waiting_for` recipient when asking multiple people) remains distinct and untouched.
+
 ## One decision table for the case's life - intention, 2026-12-01 (haf330)
 
 Owner: "it seems like we confused when wasel reports, when it doesn't, when it waits, when it

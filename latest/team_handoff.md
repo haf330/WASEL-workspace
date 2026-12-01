@@ -7,6 +7,10 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground turn selection filtered to awaited chats first (2026-12-01, Moustafa)
+
+App `a2b76b3`: fixed `playground_page.py` (`waiting(d, only)` and `journey()`) to filter for chats the case is waiting on (`agent.awaited`) first before choosing the newest unanswered message, so a newer message to another person (such as the shop owner) no longer hides the awaited person's **Your turn** marker and reply ideas. Falls back to `waiting(d)` only when no awaited chat is matched, so scheduled checks show no reply prompt and still nudge advancing time (`+1 hour` / `Handle now`). Verified offline with real backend `TestChat.state` / `case_views` snapshots and the rendered `<script>` executed in Node across all three cases (newer shop-owner message vs driver turn, manager approval reply ideas, scheduled check); 35 tests (`test_sign_in.py` and `test_operations_case_views.py` pre-rebase) and `test_playground_picks_turn_from_awaited_chats_first` (post-rebase), `ruff check`, and `ruff format --check` passed; no model calls. Distinct second issue untouched: when the case agent asks multiple people, `wake_me` still records only one `waiting_for` recipient.
+
 ## Criterion 1 workflow evidence added to app docs (2026-12-01, Moustafa)
 
 App `d6fc73b`: added `docs/workflow-evidence.md` (sanitized September 2026 export aggregates and
