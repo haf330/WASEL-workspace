@@ -21,6 +21,15 @@ Scope: `WASEL/src/wasel_runtime/operations_page.py` (`_when` using Beirut `02 De
 
 Result: app `60b8f7a` (`operations_page.py`, `insights_page.py`, `test_operations.py`, `test_operations_change_requests.py`, `test_insights.py`). System's `_when` and Weekly report's `_when`/`_day` now render Beirut `02 Dec 12:04` / `16 Nov 2026` (ISO kept in `datetime` attributes, JSON views, and `?week=` query strings), and `.failed-turns` keeps `When` `nowrap` with `min-width:14rem;overflow-wrap:break-word` on `Reason` at `<=700px`. Verified offline: `ruff check`, `ruff format --check`, and 143 tests across the 12 affected integration test files passed; no model calls or browser pass. Updated `latest/playground_qa_2026-12-01.md` and `latest/implementation_plan.md`.
 
+## Close the review's table gaps - intention, 2026-12-01 (haf330)
+
+Owner, on the six items left open: "1) approved 2) approved 3) approved 4) approved 5) no branch
+pickups 6) approved". Starting app `d9605c1`, workspace `a9879b42`. Table lines for a wrong order
+record, a different driver taking the parcel, a manager changing a decision to one that will fail,
+and the quiet watch; a check that the driver gets a fix before the decision when the story says so;
+location order becomes a note. Item 3's agent wording and the branch-pickup story change go to the
+owner first. No plays.
+
 ## Apply the story and grading review - intention, 2026-12-01 (haf330)
 
 Owner: "apply everything you see fit from these findings". Starting app `a2b76b3`, workspace `3ef2a5cc`.
