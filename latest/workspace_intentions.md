@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Real-order replay, step 1 plan - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, plan step 1" of the real-order replay test (show WASEL a real September order's
+history step by step, compare its rule decisions with what really happened). Starting app
+`origin/main` `2dafcdc` (local app checkout has unrelated uncommitted playground edits, untouched),
+workspace `1d1df754`. Planning only: read the triage, watch and clock code and the September study,
+write the plan in `latest/real_order_replay_plan.md`. No app change, no model calls, no real data
+committed.
+
 ## Playground turn selection from awaited chats - intention, 2026-12-01 (Moustafa)
 
 User request: fix the playground's choice of whose turn it is so it filters for chats the case is waiting on (`agent.awaited`) first before picking the newest unanswered message among them, while keeping the case-agent multi-wait issue separate. Starting app `754260c`, workspace `651f3277`.
