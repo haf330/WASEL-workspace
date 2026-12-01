@@ -20,7 +20,7 @@ audit. Moustafa and the owner should correct any row.
 
 Owner: "Yes, change it". Under the owner's driver rule (2026-11-30) the old setup (Hassan still had
 the parcel and offered Friday 18:00 "if the branch dispatches it") was the driver's own attempt,
-which contradicted `delay-postponed-again-until-payday`. App: the parcel is back at the branch at
+which contradicted `delay-postponed-again-until-payday`. App `a52ca18`: the parcel is back at the branch at
 17:30 before the case opens (record step added, case opens 17:45), Hassan offers no later round
 (the branch sets his rounds), branch staff can say it is on the shelf, and the manager's yes now
 answers "send the parcel out Friday at 18:00". Skill, vague reply and ending unchanged. Checked
