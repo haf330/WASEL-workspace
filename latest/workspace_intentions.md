@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## UI polish: Beirut dates on System and Weekly report, wider mobile failure reason - intention, 2026-12-01 (Moustafa)
+
+User request: fix the remaining UI polish leftovers from `latest/playground_qa_2026-12-01.md` and refresh the stale playground line in `latest/implementation_plan.md`. Starting app `a2b76b3`, workspace `ff62d307`.
+Scope: `WASEL/src/wasel_runtime/operations_page.py` (`_when` using Beirut `02 Dec 12:04` via `case_pages._time`/`_full`, `failed-turns` table class with `white-space:nowrap` on `When` and `min-width:14rem;overflow-wrap:break-word` on `Reason` at mobile width), `WASEL/src/wasel_runtime/insights_page.py` (`_when` and `_day` for Weekly report headings/links), offline tests in `WASEL/tests/integration/`, plus `latest/playground_qa_2026-12-01.md` and `latest/implementation_plan.md`. Offline checks only; no model calls.
+
 ## Apply the story and grading review - intention, 2026-12-01 (haf330)
 
 Owner: "apply everything you see fit from these findings". Starting app `a2b76b3`, workspace `3ef2a5cc`.
