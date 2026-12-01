@@ -67,7 +67,9 @@ skips negated sentences (run `a9faf8ad` rescored 28 of 36). Details in
 own round without the manager (agent and second reader share one text). Full tuning run
 `c894fc30`: 30 of 37. App `a52ca18` sets `manager-sort-it-out` at the branch; app `3c97369` stops
 a third question after two replies with no new fact. Owner's bar: a run at >= 86% is good. Full tuning run `1f86c2bf`:
-34 of 37 (92%).
+34 of 37 (92%). Held-out check `38e8b621`: 11 of 18 (39–80%), the set's second use, not
+evaluation 2 (`benchmark_dataset.md`). **Moustafa:** `results.json` for both held-out runs is with
+haf330, not in the repo.
 
 ## Course submission inventory ready (2026-11-30, Moustafa)
 

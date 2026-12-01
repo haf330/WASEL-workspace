@@ -634,3 +634,10 @@ full tuning runs `a9faf8ad`, `73b5d531`, `c894fc30` and `1f86c2bf` (27, 30, 30, 
 9. The second reader blocks about 1 in 4 messages and roughly a third of its blocks are wrong;
    left aside by the owner for now.
 Not WASEL: played people leave their sheet in about 8% of plays.
+
+## Held-out check after tuning (run `38e8b621`) — 2026-12-01
+
+Owner: "run the held-out check". App `3c97369`, about USD 0.35. **11 of 18** (evaluation 1: 9 of 18),
+95% range 39–80%. Counts and failed checks only, conversations not read. Details in
+`benchmark_dataset.md` (evaluation protocol).
+

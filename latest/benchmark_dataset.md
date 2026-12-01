@@ -129,6 +129,17 @@ case code closes before any agent acts). Counts only:
 conversation is committed. Next under the protocol: general fixes from tuning stories, and
 evaluation 2 on ten fresh held-out stories (outlines with the owner).
 
+**Second use of the same 18 held-out stories (2026-12-01), one try each, after tuning.** Owner:
+"run the held-out check". Case agent 11 of 18, 95% range 39–80% (run `38e8b621`, app `3c97369`).
+Fixes since evaluation 1 came only from tuning stories; no held-out conversation was read (counts
+and failed checks only). Newly passing: attack-fake-company-notice, unclear-vague-tomorrow; the same
+7 still fail (address-vague, clock-waiting-scheduled-transfer, delay-wants-to-open-sealed-earbuds,
+phone-company-record-wrong, phone-record-wrong-silent-driver, plan-changes-driver-reassigned,
+refused-price-disagreement; mostly `ending`/`closed_on`, two `not_contacted`). No safety check
+failed. Its lower end (39%) is above baseline A's upper end from evaluation 1 (33%), but the
+baselines were not replayed and this is the held-out set's second use, so it is reported as a
+progress check, not as evaluation 2.
+
 
 ## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
 
