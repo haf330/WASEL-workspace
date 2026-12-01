@@ -643,3 +643,7 @@ Owner: "run the held-out check". App `3c97369`, about USD 0.35. **11 of 18** (ev
 
 Held-out story records fixed (app `514d47b`, driver pickup added to two stories); replayed and
 merged: **12 of 18** (44–84%). Details in `benchmark_dataset.md`.
+
+Owner: "yes, the driver's yes is enough". App `e48bcad`: when the customer gave no time, the
+driver's yes settles the attempt. All 18 held-out replayed once (run `9a2b7b27`): **11 of 18**
+(39–80%); details and the held-out-use note in `benchmark_dataset.md`.

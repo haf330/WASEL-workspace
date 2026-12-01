@@ -108,7 +108,8 @@ own round without the manager (agent and second reader share one text). Full tun
 `c894fc30`: 30 of 37. App `a52ca18` sets `manager-sort-it-out` at the branch; app `3c97369` stops
 a third question after two replies with no new fact. Owner's bar: a run at >= 86% is good. Full tuning run `1f86c2bf`:
 34 of 37 (92%). Held-out check `38e8b621`, with two story records fixed (app `514d47b`) and
-replayed: 12 of 18 (44–84%), the set's second use, not
+replayed: 12 of 18 (44–84%); after app `e48bcad` (driver's yes settles an attempt with no
+customer time) a full held-out replay `9a2b7b27`: 11 of 18 (39–80%), not independent, the set's second use, not
 evaluation 2 (`benchmark_dataset.md`). **Moustafa:** `results.json` for both held-out runs is with
 haf330, not in the repo.
 

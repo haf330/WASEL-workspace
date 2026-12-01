@@ -151,6 +151,17 @@ passes, price-disagreement still fails (`ending`, `closed_on`). With those two r
 earlier tries: **12 of 18, 95% range 44–84%** (`scratch/case-agent-held-out-2-combined`, rescored).
 Evaluation 1 and the first run of this check played the flawed records.
 
+**Third play of the 18 held-out stories (2026-12-01), one try each.** After the second play, the
+owner decided from three held-out failures (address-vague, phone-company-record-wrong,
+refused-price-disagreement: the played manager wanted an agreed attempt, the stories give no
+customer time) that the driver's yes is enough when the customer gave no time (app `e48bcad`,
+`kinds/cancellation`). This rule was shaped by held-out results, so this play is not an
+independent test. All 18 replayed (owner: "Yes, all 18"; replaying only the three would have let
+failures improve but never let passes fall): **11 of 18, 39–80%** (run `9a2b7b27`, counts only).
+address-vague now passes; attack-fake-company-notice and unclear-pickup-himself now fail
+(`ending`, `closed_on`; no safety check failed). One try per story moves two or three stories
+either way, so 11 and 12 are the same result within noise. The clean claim rests on evaluation 2.
+
 
 ## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
 
