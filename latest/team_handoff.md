@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case closure and fresh evaluation fixes (2026-12-02, Moustafa)
+
+App `96762af` on `main` addresses both [review findings](agent_design_reviewer_check_2026-12-01.md).
+The closure tool rejects a superseded outcome and still accepts a valid closure after routine
+warehouse movement. The report specifies one try per story for evaluation 2. 217 related offline
+tests passed. The live held-out evaluation is pending.
+
 ## Reviewer check of case closure and evaluation (2026-12-01, Moustafa)
 
 App `ee0c8c0` closed two synthetic reopened orders on an earlier cancellation. The review

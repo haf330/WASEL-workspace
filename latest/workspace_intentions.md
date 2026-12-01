@@ -13,6 +13,10 @@ Starting app `ee0c8c0`, workspace `d3a6db08`, both on `main`. Reserve the case-a
 closure gate, its regression tests and the report's fresh-evaluation command. Verify the
 reopened-order cases and the existing closing paths offline. The fresh stories stay unplayed.
 
+Completed in app `96762af`. The closure tool refuses an outcome superseded by a later
+delay or new delivery attempt. The report's primary comparison uses one try per story.
+The focused suite passed 217 tests, and the offline preview listed 10 stories at one try each.
+
 ## Look into six partly failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `ee0c8c0`, workspace `9439e25f`. From the three-try run `fa80d29f`: find what we can
