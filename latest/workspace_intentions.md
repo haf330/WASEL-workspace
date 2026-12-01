@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix the other four playground findings - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "fix the other four playground findings". Starting app `e48bcad`, workspace `82248568`. From
+`latest/playground_qa_2026-12-01.md`: (3) the cancel story's "Order created" line dated before its
+pickup (display only; the order's real creation time stays); (4) clock buttons locked while the
+clock moves; (5) a plain sentence instead of "Failed to fetch"; (6) "1 order", distinct manager and
+staff names per branch, README wording for Surprise me, no "did its due work" when the agent is
+off. Playground files, the pretend-company build and their tests; offline tests and a browser
+check, no model calls.
+
 ## Fix playground Arabic direction and cancel history - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, fix both". Starting app `d773043`, workspace `dc3bf8ee`. (1) Chat bubbles and log
