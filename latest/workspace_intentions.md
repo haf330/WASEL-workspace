@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Routine is not a decision - intention, 2026-12-01 (haf330)
+
+Owner: "Yes, draft it", then "apply it but do not initiate a run". Starting app `990d5d9`, workspace
+`3ef64b0e`. Five stories (postponed-again, scheduled transfer, reassigned driver, phone record wrong,
+price disagreement) went to the manager for the company's daily routine. Add one charter paragraph
+("the company's daily routine needs no decision"), narrow "branch actions" in the roles rule and
+the limit to those outside the routine, drop "a different driver" from the manager's list, add the
+routine to the delay and transfer guides and the second reader. Offline tests only; no play run.
+
 ## Case agent for the grader playground (2026-12-01, Moustafa)
 
 Owner selected the case agent for graders. From app 95f4d7b and workspace 07b8d71b, wire the grader simulator to the case agent, exercise an existing situation, and record what was verified.
