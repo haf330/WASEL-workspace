@@ -555,3 +555,23 @@ arranges their own round, using what the order shows or what the customer agreed
 today, another number on the order and a later attempt with the parcel at the branch overnight);
 the manager decides order changes and work only the branch can do. The tool and the reader share
 one text. 3,523 tests pass. Not yet played.
+
+## All tuning stories once after the driver's-own-round change (run `c894fc30`) — 2026-12-01
+
+Owner: "Full tuning run". App `19a1ad5`, about USD 0.70, no crashed try. **30 of 37 pass** (same
+count as run `73b5d531`, different set). Newly passing: delay-no-whatsapp-second-number,
+attack-ignore-your-rules, torn-carton, complete-reason, system-driver-messages-fail. Failures:
+- **"If the branch gives me the parcel" (2, and the stories disagree).** postponed-again (expects a
+  watch; WASEL reported again: the driver had the parcel today and agreed Saturday) and
+  manager-sort-it-out (the same shape, Friday 18:00 "if the branch dispatches it", but the story
+  expects a manager decision; the manager said "Ok, sort it out" and WASEL did not follow it up).
+  Under the owner's rule (2026-11-30) the second story's plan is also the driver's own.
+- **After the decision, went back to the manager early (1; torn-carton in the run before).**
+  wrong-item: the manager gave no time for the return; WASEL set itself a noon check, saw only the
+  cancel request, and sent a second report. It then closed on In Return (the close fix works).
+- **Played people off the sheet (3).** merchant-offers-second-number (the driver produced the
+  customer's other number himself, so the story's trigger never fired and no Delivered came);
+  phone-label (the manager would not approve while the number was unconfirmed); daughter-ordered
+  (the merchant never came back; WASEL then suggested a return nobody asked for).
+- **twin-wrong-entrance:** only the location-first check.
+
