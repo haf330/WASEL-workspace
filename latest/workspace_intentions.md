@@ -29,6 +29,8 @@ record, a different driver taking the parcel, a manager changing a decision to o
 and the quiet watch; a check that the driver gets a fix before the decision when the story says so;
 location order becomes a note. Item 3's agent wording and the branch-pickup story change go to the
 owner first. No plays.
+Result: app `12fcfd1` (table rows' check and note) and `f664ddb` (row 21b guide line, charter fact
+"no branch pickups", pickup story reworked), owner-approved wording. Full suite passes; no plays.
 
 ## Apply the story and grading review - intention, 2026-12-01 (haf330)
 

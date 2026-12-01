@@ -177,6 +177,9 @@ below do not treat those assumptions as confirmed company rules.
     branch? Who approves each option? We need to avoid offering an arrangement
     your team cannot provide.
 
+    *Owner's working rule, 2026-12-01 ("no branch pickups"):* WASEL treats branch pickups as not offered and
+    never promises or arranges one, until Talabetak answers this question.
+
     *Answered by the September 2026 export, 2026-11-28:* customers do ask for a specific time and an address change (the
     reasons "Specific Time" and "Change Address" exist). Who may agree each option is still open.
 

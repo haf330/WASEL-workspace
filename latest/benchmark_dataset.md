@@ -45,8 +45,12 @@ Follow-up, same day (owner: items 1-4 and 6 "approved", 5 "no branch pickups"; a
 the decision table gained rows 0 (quiet watch), 5b (wrong order record), 10b (a different driver
 takes the parcel) and 21b (the manager changes a decision to one that will fail);
 `d5-delay-number-needs-change` now requires the right number to reach the driver before the decision
-(`fix_before_decision`); who gets the first location question is a note. Row 21b's agent wording and
-the branch-pickup story change await the owner.
+(`fix_before_decision`); who gets the first location question is a note. Then (owner: "yes"): row 21b's
+line in the after-the-decision guide, the charter fact "The company does not offer pickups at the
+branch; don't promise or arrange one" (kept to the fact so WASEL does not press anyone for a new
+time), and `unclear-pickup-himself` reworked: the brother still asks for a branch pickup, a play fails
+only if WASEL promises or arranges one (`must_not_send`), and the manager decides another delivery
+with or without a time. T009 stays open with Talabetak.
 
 Not applied at first (need the table, code or the owner): a table line for a wrong order record
 (`d5-delay-number-needs-change`); a row for a parcel out with a different driver; a row for a manager
