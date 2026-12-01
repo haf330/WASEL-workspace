@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Review all 55 stories against the decision table - intention, 2026-12-01 (haf330)
+
+Owner: "go next over all the 55 stories one by one, making sure they are aligned with the new
+logic, from the content of the story itself to the expectations from wasel. also we have to check
+if our grading is also fair to the new logic. maybe spin up one opus 5.5 medium on each story".
+Starting app `2dafcdc`, workspace `c48b0b98`. One read-only reviewer per story (same brief) plus one for
+the grading code; findings in the session notes folder; grouped proposals go to the owner before
+any story or grading change. The 10 fresh held-out stories are not read. No plays.
+
 ## Real-order replay, step 1 plan - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "Yes, plan step 1" of the real-order replay test (show WASEL a real September order's
