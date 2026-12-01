@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Four always-failing stories aligned with the decision table (2026-12-02, haf330)
+
+App `e576f56`: long wait asks the holder once (a new holder is a step on the way); correcting the
+order record is the branch's own part; a silent holder → ask branch staff yourself; a reply that
+says what happens to the parcel is a decision even with an "if". Table rows 8, 10, 13, 18 changed
+(owner chose 3 and 4). Offline tests only; together with `3c6eace`, ten unreplayed changes.
+
 ## Six stall fixes from the three-try run (2026-12-02, haf330)
 
 App `3c6eace`: "sort it out" approves a one-plan report; a later manager reply replaces a decision

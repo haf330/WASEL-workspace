@@ -797,3 +797,11 @@ see failed sends; a return yes saved as changed could not close on In Return; an
 time fits it" made an 11:30 arrival on an 11:00 request look like a change. Owner: "just do the
 fixes and do not overfit". App `3c6eace` fixes all six with general rules (see the handoff).
 Not replayed yet.
+
+## The four always-failing stories — 2026-12-02
+
+Transfer: after arrival WASEL chased the new holder (the long-wait line said "ask the current
+holder"). Silent driver: asked the merchant, not branch staff. Wrong number: would not close on
+Delivered while the phone correction was missing, or asked the manager to record the delivery.
+Torn carton: a conditional decision read as a task. Fixed against the decision table in app
+`e576f56` (owner: "ok do 3 and 4"; 1 and 2 restore rows the table already had). Not replayed.

@@ -26,6 +26,9 @@ long-wait line asks the holder once and treats a new holder as a step on the way
 the order record joins the branch's own parts of a decision. Rows 8 and 13 of the decision table
 change with them. Offline tests only; no paid replay.
 
+Result: app `e576f56`; decision table rows 8, 10, 13 and 18 updated. 3,571 offline tests pass;
+the charter stays under its word limit by dropping a closing sentence it said twice. Not replayed.
+
 ## Look into the four always-failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `3c6eace`, workspace `d0f47dba`. Owner: "now let's look at the fail every try and try
