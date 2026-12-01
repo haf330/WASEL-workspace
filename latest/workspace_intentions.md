@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground browser QA, no model calls - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "Yes, start items 1-4" and "if the new agent isn't ready see what you can do". The
+playground still builds only the old points investigator, so no paid plays. Starting app `d773043`,
+workspace `a77ff6fd`. Run the playground locally with the agent off and no keys, in the built-in
+browser: chapters and More situations as far as they go without the agent, the tour, Start
+fresh, shop time and Mark delivered, widths, dark mode, Arabic labels, blocked storage, reload
+and service restart. Report mismatches with the README; no app changes in this task.
+
 ## Verify course grader access - intention, 2026-11-30 (Moustafa)
 Check the grader URL and repository access. Starting app 167cf83, workspace e842b412.
 Run the existing grader sign-in, fresh-shop and case-start checks on the committed app.
