@@ -16,11 +16,11 @@ trace with delay/cost/risk, Order C vs D contrast, and explicit export limits), 
 `README.md`. `check_readme_examples.py`, `ruff check`, `ruff format --check` and link/PII checks
 passed; no code or model calls. Behind-the-scenes chats, calls and staff minutes remain unmeasured.
 
-## Live grader rehearsal paused at manager approval (2026-12-01, Moustafa)
+## Live grader rehearsal completed (2026-12-01, Moustafa)
 
 App `990d5d9`, local signed-in grader playground, live models and fresh invented data. In **A cancel the company refused**, the agent asked the driver and shop owner direct questions. When the first turn settled, **Your move** said nobody was waiting for a reply and offered no reply ideas. Both people replied manually. After the driver confirmed the customer's availability, the agent proposed a 6 pm retry. **Your turn** correctly marked the manager, and the **Approve one more try** idea filled an editable draft. The manager explicitly approved lifting the cancellation and retrying at 6 pm. The agent relayed that decision to the driver.
 
-Paused before **Mark delivered** at Moustafa's request. Local case `4e80ce59-d71b-461d-8c53-b3723becd1c5`, shop `shop-01`, order `#000001`. Saved simulator, app and trace databases are in the ignored local `scratch/live-grader-rehearsal-a6010d92/` directory. Resume from the saved case and verify the Delivered event and case closure. Hosted deployment and the fresh evaluation stories were outside this run.
+Resumed the same saved case and app revision with a local staff test login because a new grader login leases a different shop. **Mark delivered** wrote the simulator record. After +1 day and two +1 hour moves crossed the 18:30 Beirut check, the browser showed **Closed** on company step 6 (Delivered) and zero open cases. The database identified `case_agent` as the closer. The case page showed no flags and USD 0.012702850 in model cost. Saved case `4e80ce59-d71b-461d-8c53-b3723becd1c5` (shop `shop-01`, order `#000001`) and traces are in local `scratch/live-grader-rehearsal-a6010d92/`.
 
 ## Layout leftovers fixed, operations pages checked (2026-12-01, Moustafa)
 

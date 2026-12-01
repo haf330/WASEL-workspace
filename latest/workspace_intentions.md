@@ -27,7 +27,7 @@ Result: app `d6fc73b` (`docs/workflow-evidence.md`, `docs/report.md` Summary & Â
 
 Owner: "go ahead" for one local live rehearsal. Starting app `990d5d9` and workspace `3ef64b0e`. Use a fresh invented shop with the grader configuration and play the refused-cancel scenario. Verify whose turn it is, reply ideas, the manager decision relay and closure on delivery. Keep the fresh evaluation stories sealed.
 
-Checkpoint: paused at the owner's request after the live case agent relayed the manager's approval to the driver. The manager's Your turn and editable reply idea worked. The first two questions appeared with no reply guidance. Delivery and closure remain to check. See the team handoff to resume.
+Result: completed the local live refused-cancel case on app `990d5d9`. Approval reached the driver and the agent closed on the simulator's Delivered step. The manager's Your turn marker and editable reply idea worked. The first driver and shop-owner questions did not show reply guidance. See the team handoff for the restart and case evidence.
 
 ## Routine is not a decision - intention, 2026-12-01 (haf330)
 

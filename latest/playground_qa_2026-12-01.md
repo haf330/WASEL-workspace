@@ -8,7 +8,7 @@ copies are in ignored `scratch/playground-qa/`.
 ## Not checked (needs the agent)
 
 Steps ticking as the agent works, Your turn moving between people, reply ideas inside
-situations, case pages, the twists, how cases end. The owner selected the case agent. A scripted HTTP walkthrough verified the driver turn and closure after delivery. The live browser walkthrough remains open.
+situations, case pages, the twists, how cases end. The owner selected the case agent. A scripted HTTP walkthrough verified the driver turn and closure after delivery. The [live refused-cancel walkthrough](team_handoff.md#live-grader-rehearsal-completed-2026-12-01-moustafa) reached closure on Delivered. The manager got reply ideas, while the initial driver and shop-owner questions did not show reply guidance.
 
 ## Works as the README says
 
