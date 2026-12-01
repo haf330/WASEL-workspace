@@ -7,13 +7,21 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Saturday approval replay and retry watch (2026-12-01, Moustafa)
+
+App `2f241f8` relayed the approved Saturday slot but handed the case to staff after relying on an
+old date error. App `ee0c8c0` clarifies how to keep a corrected check, and the follow-up closed on
+Delivered. Both plays used the approved tuning story. The follow-up still raised an automatic
+flag after date refusals and sent a duplicate driver instruction. See the
+[comparison](../experiments/scorecard/runs/2026-12-01-saturday-approval/notes.md).
+
 ## Verify who gets the approved retry instruction (2026-12-01, Moustafa)
 
 App `2f241f8` strengthens the scripted approval test. Nine cases passed offline, including
 rejecting old approval and checking the exact recipient and text after valid approval. An
 [older live run](../experiments/scorecard/runs/2026-11-27-story15-manager-picks-saturday/notes.md)
 already relayed the manager's switch to Saturday on app `5ea7f65`. The same behavior on the
-current app has yet to be checked live.
+current app is covered by the Saturday approval replay above.
 
 ## Tuning set three times after the fixes (2026-12-01, haf330)
 
@@ -6158,7 +6166,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Keep the corrected retry watch | Moustafa's Codex session | Case agent after-decision guide and one approved Saturday replay. Approval gates and story excluded. | Both `main`, app `2f241f8`, workspace `53304c22` | Reserved |
+| Keep the corrected retry watch | Moustafa's Codex session | Case agent after-decision guide and one approved Saturday replay. Approval gates and story excluded. | Both `main`, app `2f241f8`, workspace `53304c22` | Verified at `ee0c8c0`; date retries and duplicate instruction remain |
 | Playground reply and layout polish | Moustafa's Codex session | Playground reply controls, focus and responsive presentation. | Both main, app `60b8f7a`, workspace `5ab6574c` | Verified locally at app `cc1a617` |
 | M191 confirmed pin relay | Moustafa's Codex session | Points agent driver and manager sends, attributed case-message URL, offline outbound verification. Benchmark stories, scorecard, simulator, prompt changes and paid replay excluded. | Both `main`, app `7d12073`, workspace `2846900` | Complete offline at app `7a50fcb`; live citation selection open |
 | M191 static pin intake | Moustafa | Meta test bridge plus offline and approved live-model verification | Both main, app 63cbf51, workspace fead7ee | Offline intake complete at 9aacbaf. Two live tries recorded. See the confirmed pin relay increment for offline sends. Short-link point fidelity remains open. |

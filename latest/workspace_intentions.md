@@ -15,6 +15,11 @@ had already been scheduled successfully. Clarify that the corrected watch takes 
 the case agent's after-decision guide. Check the guide loads and replay the same approved story
 once. Approval checks, the staff handoff tool, and the story stay as they are.
 
+Result: app `ee0c8c0`, 53 unit checks passed. Follow-up `saturday-approval-followup-9dff0b5f`
+closed on Delivered. The date error still occurred and triggered an automatic staff flag, and
+the driver received the same approved instruction twice. See the
+[two-run evidence](../experiments/scorecard/runs/2026-12-01-saturday-approval/notes.md).
+
 ## Replay the manager's switch to Saturday - intention, 2026-12-01 (Moustafa)
 
 Starting app `2f241f8`, workspace `a26c63fb`. Play the approved synthetic tuning story
