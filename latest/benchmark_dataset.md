@@ -140,6 +140,17 @@ failed. Its lower end (39%) is above baseline A's upper end from evaluation 1 (3
 baselines were not replayed and this is the held-out set's second use, so it is reported as a
 progress check, not as evaluation 2.
 
+**Two held-out story records fixed (2026-12-01).** Owner: "how is the last driver can't be found
+exactly?? i don't feel that's realistic", then "yes, add the pickup step to both and then run them
+and replace the result in the score". `phone-record-wrong-silent-driver` and
+`refused-price-disagreement` had no step naming the driver, so the case agent (which reaches a
+driver only through a holder step) had nobody to ask; a real record shows the pickup (same bug as
+`phone-label` on 2026-11-30). App `514d47b` adds "Picked Up, driver, yesterday 08:00"; expected
+answers and people unchanged. Replayed once (run `8b179bf5`, counts only): silent-driver now
+passes, price-disagreement still fails (`ending`, `closed_on`). With those two replacing their
+earlier tries: **12 of 18, 95% range 44–84%** (`scratch/case-agent-held-out-2-combined`, rescored).
+Evaluation 1 and the first run of this check played the flawed records.
+
 
 ## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
 

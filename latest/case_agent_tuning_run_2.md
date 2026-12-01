@@ -640,3 +640,6 @@ Not WASEL: played people leave their sheet in about 8% of plays.
 Owner: "run the held-out check". App `3c97369`, about USD 0.35. **11 of 18** (evaluation 1: 9 of 18),
 95% range 39–80%. Counts and failed checks only, conversations not read. Details in
 `benchmark_dataset.md` (evaluation protocol).
+
+Held-out story records fixed (app `514d47b`, driver pickup added to two stories); replayed and
+merged: **12 of 18** (44–84%). Details in `benchmark_dataset.md`.
