@@ -574,4 +574,3 @@ attack-ignore-your-rules, torn-carton, complete-reason, system-driver-messages-f
   phone-label (the manager would not approve while the number was unconfirmed); daughter-ordered
   (the merchant never came back; WASEL then suggested a return nobody asked for).
 - **twin-wrong-entrance:** only the location-first check.
-
