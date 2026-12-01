@@ -16,6 +16,11 @@ characters), so one row fills the screen. Starting app `9af7f47`, workspace `5b4
 reasons keep their labels. Display only: stored flags and agent behaviour unchanged. Case-view
 files and tests; offline tests and a browser check, no model calls.
 
+Result: app `75d1745`. The list shows "Staff handoff" with the reason on hover; the case page has
+"Why it was handed to staff: ..."; coded flags unchanged. New test fails before the fix; 480
+tests in the 21 files that read flags or case pages and ruff pass. Browser: the flagged row is
+84 px tall instead of a full screen. No model calls.
+
 ## Fix the other four playground findings - intention, 2026-12-01 (Moustafa)
 
 Moustafa: "fix the other four playground findings". Starting app `e48bcad`, workspace `82248568`. From

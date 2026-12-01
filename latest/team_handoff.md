@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Long handoff flag shortened on Open cases (2026-12-01, Moustafa)
+
+App `75d1745`: a handoff in the agent's own words (up to 300 characters) filled the Flags column
+of a row. It is now a "Staff handoff" chip with the reason on hover, and in full on the case
+page. Display only; stored flags unchanged. Offline tests and browser-checked.
+
 ## Last four playground findings fixed (2026-12-01, Moustafa)
 
 App `a258d7f`: the cancel story's order shows as created with its pickup; the time buttons lock
