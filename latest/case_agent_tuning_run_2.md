@@ -598,3 +598,18 @@ question or this-trip request to that person (refusal `nothing_new`) until they 
 record moves or the manager decides. Charter line under "Limits code holds". 3,527 tests pass.
 Not yet played. The owner asked to leave the second reader aside for now (sample of 28 blocks in
 run `c894fc30`: about 12 right, 8 wrong, 8 debatable).
+
+## All tuning stories once after the re-asking limit (run `1f86c2bf`) — 2026-12-01
+
+Owner: "Yes, run it". App `3c97369`, about USD 0.70, no crashed try. **34 of 37 pass (92%)**, above
+the owner's 86% bar. manager-sort-it-out passes in its new setup. The re-asking limit never fired
+(no `nothing_new` refusal). Failures:
+- **delay-postponed-again-until-payday (agent, fourth run in a row).** Rami: "Yes, Gemmayzeh is on
+  my Saturday afternoon round, after 14:00, if the branch gives me the parcel." WASEL waited until
+  the record showed the parcel back at the branch, then reported a branch handover; once Rami
+  picked it up on Saturday it told the manager the handover "is no longer needed".
+- **parcel-never-with-driver (mixed).** The played driver said "No answer. I didn't call her or
+  dial the number"; the manager asked whether the parcel ever left the warehouse and WASEL answered
+  from the record ("So it did leave the warehouse") instead of asking branch staff.
+- **self-call-again-request (agent, minor).** Asked the merchant in its first wake; the story
+  forbids it (also failed this way in run `a9faf8ad`). The driver delivered on this trip.
