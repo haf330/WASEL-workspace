@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Replay the manager's switch to Saturday - intention, 2026-12-01 (Moustafa)
+
+Starting app `2f241f8`, workspace `a26c63fb`. Play the approved synthetic tuning story
+`rejected-cancel-manager-picks-saturday` once using the current case agent, with its reader on.
+Check the manager's actual reply, the stored decision, messages to the driver, and case closure.
+Use the run to find an improvement if one is warranted. Keep the run isolated from release results
+and leave the held-out stories alone.
+
 ## Check the approved retry message - intention, 2026-12-01 (Moustafa)
 
 Starting app `5c93785`, workspace `8fac8046`. Strengthen the existing scripted approval test
