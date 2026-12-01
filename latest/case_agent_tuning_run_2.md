@@ -778,3 +778,11 @@ Failed tries grouped (first reading, not yet confirmed play by play):
   `delay-wrong-item-shop-packed-another` 1 (did not close on In Return; another try still told the
   driver to take it to the shop, then corrected).
 - The new `manager_nothing_new` check fired in 6 tries, blocking repeated updates as intended.
+
+Rescored (owner: "yes"): 16 tries marked not counted (`not_counted.json`; judged after seeing the
+results, 4 borderline): played drivers who did not know their own round 10, played managers off their
+sheet 4, a record step missing 1, the pickup check matching WASEL repeating the merchant 1. **130 of 149
+counted (87%; 95% range 81-92%)**, all plays 79%, 16 of 165 excluded (9.7%, just under the 10% limit).
+43 of 55 stories pass every counted try. The 19 counted failures sit in 11 stories: hand-offs too fast,
+not closing on the outcome, needless messages, two decision checks blocking a clear yes, and not asking
+staff before reporting a silent holder.

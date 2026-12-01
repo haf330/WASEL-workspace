@@ -90,7 +90,7 @@ Owner: "run the 55 3 times each". All 55 tuning stories, 3 tries each, 11 at a t
 agent, app `d62b6ed` (about USD 3.15; key had USD 16.75 left). Output in ignored
 `scratch/case-agent-tuning-16-fixes-x3/`. Judge against the 80% bar on counted plays; group
 failures across stories before proposing fixes; held-out set not played.
-Result: run `fa80d29f`, 130 of 165 (79%), USD 2.97; grouped in `case_agent_tuning_run_2.md`.
+Result: run `fa80d29f`, 130 of 165 (79%), USD 2.97; 16 not counted (owner), 130 of 149 (87%); grouped in `case_agent_tuning_run_2.md`.
 
 ## Agent fixes 1, 3, 4 and a researched pass bar - intention, 2026-12-01 (haf330)
 
