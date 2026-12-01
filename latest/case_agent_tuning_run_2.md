@@ -757,3 +757,24 @@ the time; the ~8% off-script rate matches tau2-bench's 6-13% critical simulator 
 counted and all-plays rates together; decide "not counted" before looking at the agent's result and
 write why; if more than about 10% of plays are excluded, fix the stories instead; treat changes under
 about 10 points between two single runs as noise and compare story by story.
+
+## Tuning set three times after the fixes (run `fa80d29f`) — 2026-12-01
+
+Owner: "run the 55 3 times each". App `d62b6ed`, 165 plays, USD 2.97. **130 of 165 tries (79%)**,
+none marked not counted yet; 36 of 55 stories pass every try, 50 at least once. Just under the 80% bar.
+Failed tries grouped (first reading, not yet confirmed play by play):
+- **Played drivers who do not know their own round** ("I can't confirm what happened after 15:00",
+  "I don't have an update on the delivery"): `delay-merchant-offers-second-number` 3,
+  `edge-misdialled-number-delay` 1, `d5-clock-branch-handover` 2. Sheets lack a `later` outcome.
+- **Played managers who will not decide** or add conditions: `rejected-cancel-torn-carton` 3,
+  `phone-label-wrong-nobody-answers` 2, `manager-sort-it-out` 2 ("Ok, sort it out" refused as unclear
+  by the decision check).
+- **Agent hands to staff too fast** instead of watching the record or reporting: own hand-offs rose from
+  7 of 55 plays (13%) to 28 of 165 (17%); `d5-delay-number-needs-change` 3 (driver delivered, manager
+  approved the number, WASEL handed off within minutes instead of waiting for Delivered),
+  `system-driver-messages-fail` 2 (handed off at once instead of reporting).
+- **Agent, one story each:** `clock-waiting-scheduled-transfer` 3 (messaged the driver during the
+  longer watch); `d5-delay-holder-silent` 3 (asks the merchant, not staff, before reporting);
+  `delay-wrong-item-shop-packed-another` 1 (did not close on In Return; another try still told the
+  driver to take it to the shop, then corrected).
+- The new `manager_nothing_new` check fired in 6 tries, blocking repeated updates as intended.

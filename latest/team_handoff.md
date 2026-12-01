@@ -15,6 +15,12 @@ rejecting old approval and checking the exact recipient and text after valid app
 already relayed the manager's switch to Saturday on app `5ea7f65`. The same behavior on the
 current app has yet to be checked live.
 
+## Tuning set three times after the fixes (2026-12-01, haf330)
+
+Run `fa80d29f` (app `d62b6ed`, 165 plays, USD 2.97): 130 of 165 (79%), just under the 80% bar,
+none marked not counted yet. Main groups: played drivers who do not know their own round, managers
+who will not decide, and WASEL handing to staff too fast. Details in `case_agent_tuning_run_2.md`.
+
 ## Agent fixes for the manager loop, returns and failed messages; 80% bar (2026-12-01, haf330)
 
 App `d62b6ed`: one answer per manager message (code refuses `manager_nothing_new`), the agent finds
