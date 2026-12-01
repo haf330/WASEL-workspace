@@ -17,6 +17,15 @@ Completed in app `96762af`. The closure tool refuses an outcome superseded by a 
 delay or new delivery attempt. The report's primary comparison uses one try per story.
 The focused suite passed 217 tests, and the offline preview listed 10 stories at one try each.
 
+## Fix the four always-failing stories against the decision table - intention, 2026-12-02 (haf330)
+
+Starting app `3c6eace`, workspace `f6f32793`. Owner: "ok do 3 and 4" (branch staff are the other
+person to ask when the holder is silent; a reply that says what happens to the parcel, even with a
+condition, is a decision), and asked why not 1 and 2 (they were proposed; doing them too). (1) the
+long-wait line asks the holder once and treats a new holder as a step on the way; (2) correcting
+the order record joins the branch's own parts of a decision. Rows 8 and 13 of the decision table
+change with them. Offline tests only; no paid replay.
+
 ## Look into the four always-failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `3c6eace`, workspace `d0f47dba`. Owner: "now let's look at the fail every try and try
