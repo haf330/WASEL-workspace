@@ -49,6 +49,9 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 5. **Cost per successful task (criterion 8; about +1).** From saved run results, no new plays.
 6. **Threat model page (criterion 10; about +1).** Link attacks to code limits and trace proof.
 
+**Progress, 2026-12-01 (report scope):** the report now shows the whole system and each member's
+work (team review and individual defense; app `b10e1f3`).
+
 **Progress, 2026-12-01 (real orders):** the rules ran on 15,093 real September orders (criteria 4
 and 11: real distribution, failures grouped by cause; [results](real_order_replay_results.md)).
 

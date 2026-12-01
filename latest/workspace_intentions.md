@@ -14,6 +14,11 @@ workspace `8891c459`. In `WASEL/docs/report.md`: a short "The whole system" sect
 component, what it does, status, evidence, link to its doc) and the Team section's "who built what"
 from git history; the decision each member defends stays **[TEAM]**. Documentation only, no paid calls.
 
+Result: app `b10e1f3`. "The whole system" (after the Summary): eight parts with what each does, how
+far it is checked and links; §1's scope line points to it. Team: each member's areas by commit
+author, no commit counts; full names and defended decisions stay **[TEAM]**. All 21 new links and
+anchors resolve; README examples check passes. No code or model calls.
+
 ## Playground reply and layout polish - intention, 2026-12-01 (Moustafa)
 
 User request: UI polish for a better experience. Starting app `60b8f7a`, workspace `5ab6574c`, both main.

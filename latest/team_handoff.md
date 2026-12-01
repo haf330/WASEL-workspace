@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The whole system and the team in the report (2026-12-01, Moustafa)
+
+App `b10e1f3`, `docs/report.md`: the report covered only delivery coordination. New section "The
+whole system" lists the order chat, geography (138 vs 24 of 150; later 148 and 146), the order path
+after the yes, order changes, pickups, the front door, running the service and quality tools, each
+with its checks and limits. Team section: each member's areas from commit authors. **haf330:**
+please correct your list if anything is missing or wrong; full names and the decision each member
+defends are still **[TEAM]**. Documentation only.
+
 ## Tuning run after the review (2026-12-01, haf330)
 
 Run `4bbeb94d` (55 tuning stories, app `f664ddb`, about USD 1.06): 45 of 55. Five failures were story
