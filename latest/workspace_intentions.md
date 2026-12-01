@@ -26,6 +26,8 @@ Result: app `60b8f7a` (`operations_page.py`, `insights_page.py`, `test_operation
 Owner: "Yes, run them". All 55 tuning stories once, 11 at a time, live case agent, app `f664ddb`
 (about USD 1.05; key had USD 17.81 left). Output in ignored `scratch/case-agent-tuning-15-review/`.
 Read and group failures across stories before proposing any fix; held-out set not played.
+Result: 45 of 55 (run `4bbeb94d`); five story mistakes and the report cap fixed (app `7c74bb9`);
+rescored 46 of 50 counted. Details in `case_agent_tuning_run_2.md`.
 
 ## Close the review's table gaps - intention, 2026-12-01 (haf330)
 

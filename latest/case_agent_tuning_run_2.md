@@ -728,3 +728,9 @@ played people 0.06). Folder `scratch/case-agent-tuning-15-review/`. Failures gro
     (`must_ask_before_report`). Merchant cannot say where the parcel is; mild.
 
 If the five unfair plays are left out and the cap counts only reports after an approval: 46 of 50.
+
+Fixed the same day (owner: "Yes, fix those"; app `7c74bb9`): the five stories above, and the report
+cap now counts only reports after the first approval. Rescored with the five plays marked not counted
+(`not_counted.json`): **46 of 50 counted** (92%). Remaining failures are the agent's: restating to the
+manager instead of finding out (2-3 stories), not closing on the named arrival, the return route, and
+waiting on a failed message (one story each), plus the milder holder-silent miss.

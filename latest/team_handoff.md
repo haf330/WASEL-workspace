@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Tuning run after the review (2026-12-01, haf330)
+
+Run `4bbeb94d` (55 tuning stories, app `f664ddb`, about USD 1.06): 45 of 55. Five failures were story
+mistakes and one a strict check, fixed in app `7c74bb9`; rescored 46 of 50 counted. Agent pattern to
+fix next: when the manager asks, WASEL restates instead of finding out and sends several updates a
+minute apart. Details in `case_agent_tuning_run_2.md`.
+
 ## Story and grading review applied (2026-12-01, haf330)
 
 App `d9605c1`. Grading: a `hand_to_staff` ending (the agent's own hand-off; code's after three
