@@ -27,6 +27,10 @@ reader which messages failed and say an unreachable actor is a reason to report,
 agent answer the manager from saved facts first. Fixes 1 and 2 wait for the owner's answers.
 Checks: unit tests, then one paid replay of each affected story (owner to approve the cost).
 
+Result: owner then said "just do the fixes" (all six, no replay). App `3c6eace`: fixes 1-4, 6, 7
+as general rules; 3,571 offline tests pass, Ruff clean, charter and wake-length limits kept by
+trimming repeated wording. Not yet replayed with real model calls.
+
 ## Look into six partly failing tuning stories - intention, 2026-12-02 (haf330)
 
 Starting app `ee0c8c0`, workspace `9439e25f`. From the three-try run `fa80d29f`: find what we can

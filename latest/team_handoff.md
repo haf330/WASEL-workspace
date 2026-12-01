@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Six stall fixes from the three-try run (2026-12-02, haf330)
+
+App `3c6eace`: "sort it out" approves a one-plan report; a later manager reply replaces a decision
+saved as changed; a changed return closes on In Return; the reader sees failed sends; four short
+charter lines (small time shift, hand off only if the manager cannot help, answer from saved
+facts, keep the cause in a redraft). Offline tests only; no replay yet.
+Causes: [tuning run 2](case_agent_tuning_run_2.md).
+
 ## Case closure and fresh evaluation fixes (2026-12-02, Moustafa)
 
 App `96762af` on `main` addresses both [review findings](agent_design_reviewer_check_2026-12-01.md).

@@ -786,3 +786,14 @@ counted (87%; 95% range 81-92%)**, all plays 79%, 16 of 165 excluded (9.7%, just
 43 of 55 stories pass every counted try. The 19 counted failures sit in 11 stories: hand-offs too fast,
 not closing on the outcome, needless messages, two decision checks blocking a clear yes, and not asking
 staff before reporting a silent holder.
+
+## Stalls in partly failing stories and their fixes — 2026-12-02
+
+Owner asked whether any failed try stalled or harmed. None harmed; four stalled. Causes:
+"sort it out" was always refused while the reader blocked the clarifying question; a manager's task
+("agree it with Rami first") saved as changed blocked the later yes, so Rami was never told; a
+reader too strict on "record error" made WASEL drop the night-shift reason; the reader could not
+see failed sends; a return yes saved as changed could not close on In Return; and "the driver's
+time fits it" made an 11:30 arrival on an 11:00 request look like a change. Owner: "just do the
+fixes and do not overfit". App `3c6eace` fixes all six with general rules (see the handoff).
+Not replayed yet.
