@@ -583,3 +583,7 @@ Each run's report now marks failures as off-script or agent. By that bar, run `c
 Owner, later: "lower the threshold to 86%" (replaces 90%; 32 of 37). Owner: "Yes, change it":
 `manager-sort-it-out` now opens with the parcel back at the branch and no driver offer, so it no
 longer contradicts the driver rule (`benchmark_dataset.md`). Not yet played.
+
+Owner, on the other five failures of run `c894fc30` (wrong-item, merchant-offers, phone-label,
+daughter-ordered, twin-wrong-entrance): "i do not see issues with WASEL, it is solving the issues".
+No wording change for them.
