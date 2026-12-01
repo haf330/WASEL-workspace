@@ -15,7 +15,7 @@ member is Rana Yammine (no two Nadines; `deploy/playground-company.json` regener
 name moved); the agent-off note no longer claims case work. Offline tests and browser-checked.
 All six [findings](playground_qa_2026-12-01.md) are now fixed. Hosted service needs a redeploy.
 
-
+## For haf330: two answers before the case agent goes in the playground (2026-12-01, Moustafa)
 
 Moustafa asked to put the case agent in the playground now. Not done: your rule (2026-11-28) is to
 switch only once it beats the investigator on the same stories, and that hasn't been compared.
