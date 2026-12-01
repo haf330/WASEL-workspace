@@ -682,7 +682,7 @@ transfers run on a schedule). The delay guide and second reader follow. Charter 
 
 ## The ten earlier failures once after the routine and story fixes (run `d83ffdc1`) — 2026-12-01
 
-Owner: "first run all those who failed". App `16f3e35`-era main (routine rule `e06133a`, stories
+Owner: "first run all those who failed". App `754260c` (routine rule `e06133a`, stories
 `eb814a5`, fake notice). 7 of 10 pass: postponed-again, parcel-never, self-call-again, phone
 record wrong, price disagreement, fake notice, customer picks up himself. Still failing:
 - `plan-changes-driver-reassigned`: still reported at once on "I'm off tomorrow" (pattern A). Story
