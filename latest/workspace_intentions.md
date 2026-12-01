@@ -42,6 +42,13 @@ Status 2026-12-01: all 55 story reviews and the grading review are done (1 align
 6 need changes; grading 2 blocking). Grouped proposals sent to the owner; no story or grading
 file changed yet.
 
+## Clocks stop on settled orders - intention, 2026-12-01 (Moustafa)
+
+Moustafa: "let's fix the bug !" (real-order replay: 481 hand-overs from the 72 h clocks on orders
+already settled, `Delivered & Return` or `Cancel Confirmed`). Starting app `c53f27e`, workspace
+`cd1577e8`. Make the simulator's active-order list treat the decision table's outcomes as finished,
+add a test, run affected offline tests, replay the affected real orders again. No model calls.
+
 ## Customer service and WASEL note - 2026-12-01 (Moustafa)
 
 Recorded when the work finished (no separate intention entry). Moustafa: "yes go ahead, add the
