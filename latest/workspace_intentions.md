@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground turn selection from awaited chats - intention, 2026-12-01 (Moustafa)
+
+User request: fix the playground's choice of whose turn it is so it filters for chats the case is waiting on (`agent.awaited`) first before picking the newest unanswered message among them, while keeping the case-agent multi-wait issue separate. Starting app `754260c`, workspace `651f3277`.
+Scope: `WASEL/src/wasel_runtime/playground_page.py` (`waiting()` and `journey()`) and offline tests in `WASEL/tests/integration/test_sign_in.py`; no model calls, no `case_agent` changes.
+Verification plan: run three offline cases against real backend state and rendered playground JS in Node (newer shop-owner message cannot hide the driver's turn; manager approval still gets reply ideas; scheduled check shows no reply prompt and suggests advancing time), plus ruff and pytest.
+
 ## One decision table for the case's life - intention, 2026-12-01 (haf330)
 
 Owner: "it seems like we confused when wasel reports, when it doesn't, when it waits, when it
