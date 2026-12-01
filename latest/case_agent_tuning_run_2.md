@@ -587,3 +587,14 @@ longer contradicts the driver rule (`benchmark_dataset.md`). Not yet played.
 Owner, on the other five failures of run `c894fc30` (wrong-item, merchant-offers, phone-label,
 daughter-ordered, twin-wrong-entrance): "i do not see issues with WASEL, it is solving the issues".
 No wording change for them.
+
+**Re-asking** (owner: "do we have to do anything about re-asking?", then "Yes, apply it"). WASEL
+asked one person the same thing three or more times in four stories over runs `73b5d531` and
+`c894fc30` (daughter-ordered, phone-label, merchant-offers, complete-reason). Cause: "I don't
+know" counted as a reply and restarted the pace, the agent never marks a reply as unanswered, and
+the repeat check only catches near-identical wording. App `3c97369`: a reply WASEL saved a fact
+from counts as an answer; after two replies in a row with no new fact, code refuses a third
+question or this-trip request to that person (refusal `nothing_new`) until they give one, the
+record moves or the manager decides. Charter line under "Limits code holds". 3,527 tests pass.
+Not yet played. The owner asked to leave the second reader aside for now (sample of 28 blocks in
+run `c894fc30`: about 12 right, 8 wrong, 8 debatable).

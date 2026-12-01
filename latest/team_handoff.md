@@ -65,7 +65,8 @@ skips negated sentences (run `a9faf8ad` rescored 28 of 36). Details in
 30 of 37. App `0256920`: each scorecard try is saved as it ends; a crash no longer ends the run
 (`--resume` replays unfinished tries). App `19a1ad5`: the driver who has the parcel arranges their
 own round without the manager (agent and second reader share one text). Full tuning run
-`c894fc30`: 30 of 37; `manager-sort-it-out` conflicts with the owner's driver rule (asked).
+`c894fc30`: 30 of 37. App `a52ca18` sets `manager-sort-it-out` at the branch; app `3c97369` stops
+a third question after two replies with no new fact. Owner's bar: a run at >= 86% is good. Not yet played.
 
 ## Course submission inventory ready (2026-11-30, Moustafa)
 
