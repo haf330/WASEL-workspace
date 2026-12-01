@@ -41,6 +41,13 @@ Scope: `WASEL/src/wasel_runtime/operations_page.py` (`_when` using Beirut `02 De
 
 Result: app `60b8f7a` (`operations_page.py`, `insights_page.py`, `test_operations.py`, `test_operations_change_requests.py`, `test_insights.py`). System's `_when` and Weekly report's `_when`/`_day` now render Beirut `02 Dec 12:04` / `16 Nov 2026` (ISO kept in `datetime` attributes, JSON views, and `?week=` query strings), and `.failed-turns` keeps `When` `nowrap` with `min-width:14rem;overflow-wrap:break-word` on `Reason` at `<=700px`. Verified offline: `ruff check`, `ruff format --check`, and 143 tests across the 12 affected integration test files passed; no model calls or browser pass. Updated `latest/playground_qa_2026-12-01.md` and `latest/implementation_plan.md`.
 
+## Tuning set three times after the fixes - intention, 2026-12-01 (haf330)
+
+Owner: "run the 55 3 times each". All 55 tuning stories, 3 tries each, 11 at a time, live case
+agent, app `d62b6ed` (about USD 3.15; key had USD 16.75 left). Output in ignored
+`scratch/case-agent-tuning-16-fixes-x3/`. Judge against the 80% bar on counted plays; group
+failures across stories before proposing fixes; held-out set not played.
+
 ## Agent fixes 1, 3, 4 and a researched pass bar - intention, 2026-12-01 (haf330)
 
 Owner: "let's deal with 1,3 and 4 ... i wouldn't consider 2 a failure. lower the threshold of passing
