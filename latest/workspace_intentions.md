@@ -16,6 +16,9 @@ workspace `1d1df754`. Planning only: read the triage, watch and clock code and t
 write the plan in `latest/real_order_replay_plan.md`. No app change, no model calls, no real data
 committed.
 
+Result: plan written (seven checks, cross-check against the study, invented test orders first, two
+owner choices). The export Moustafa supplied matches the study's fingerprint. Nothing built yet.
+
 ## Playground turn selection from awaited chats - intention, 2026-12-01 (Moustafa)
 
 User request: fix the playground's choice of whose turn it is so it filters for chats the case is waiting on (`agent.awaited`) first before picking the newest unanswered message among them, while keeping the case-agent multi-wait issue separate. Starting app `754260c`, workspace `651f3277`.

@@ -11,6 +11,13 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 App `a2b76b3`: fixed `playground_page.py` (`waiting(d, only)` and `journey()`) to filter for chats the case is waiting on (`agent.awaited`) first before choosing the newest unanswered message, so a newer message to another person (such as the shop owner) no longer hides the awaited person's **Your turn** marker and reply ideas. Falls back to `waiting(d)` only when no awaited chat is matched, so scheduled checks show no reply prompt and still nudge advancing time (`+1 hour` / `Handle now`). Verified offline with real backend `TestChat.state` / `case_views` snapshots and the rendered `<script>` executed in Node across all three cases (newer shop-owner message vs driver turn, manager approval reply ideas, scheduled check); 35 tests (`test_sign_in.py` and `test_operations_case_views.py` pre-rebase) and `test_playground_picks_turn_from_awaited_chats_first` (post-rebase), `ruff check`, and `ruff format --check` passed; no model calls. Distinct second issue untouched: when the case agent asks multiple people, `wake_me` still records only one `waiting_for` recipient.
 
+## Real-order replay, step 1 planned (2026-12-01, Moustafa)
+
+[Plan](real_order_replay_plan.md): play real September orders step by step through WASEL's own rule
+code (case opening, quiet watch, clocks, closing) and compare with how each order really ended. No
+AI calls, USD 0. Not built yet; two owner choices (assumed 72 h clock limits, code in workspace
+`experiments/`).
+
 ## Criterion 1 workflow evidence added to app docs (2026-12-01, Moustafa)
 
 App `d6fc73b`: added `docs/workflow-evidence.md` (sanitized September 2026 export aggregates and
