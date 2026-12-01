@@ -1,8 +1,8 @@
 # When WASEL watches, reports, closes or hands off — draft, 2026-12-01
 
-Status: **draft for the owner** (owner: "it seems like we confused when wasel reports, when it
-doesn't, when it waits, when it closes the case", then "go on"). Nothing in the app follows it
-yet. Once approved, the charter, the guides, the second reader, the code checks and every story's
+Status: **approved** (owner, 2026-12-01: "it seems like we confused when wasel reports, when it
+doesn't, when it waits, when it closes the case", "go on", then "Yes, all three" for choices A-C
+as recommended). Once approved, the charter, the guides, the second reader, the code checks and every story's
 expected ending are rewritten from this page, and the scattered lines are removed.
 
 **The one idea.** Get the parcel moving with the fewest people and the least of the manager's
@@ -35,7 +35,7 @@ time. People who can act settle what they can; the manager decides only what nob
 | 5 | The fix needs an order change | **Report** one plan; agree the attempt with a driver first when one can be agreed. |
 | 6 | Nobody who could act will, and the routine will not cover it (driver cannot or will not, customer refuses) | **Report.** |
 | 7 | Accounts conflict and nobody reachable can settle it, or someone claims something the record does not show (a "cancelled" notice) | **Report.** |
-| 8 | The person who must act stays silent past one reminder | Ask one other person who could know; still nothing → **report**. *(Choice B)* |
+| 8 | The person who must act stays silent past one reminder | Ask one other person who could know; still nothing → **report**. *(Choice B, approved)* |
 
 ## 2. Watching (no decision)
 
@@ -53,7 +53,7 @@ time. People who can act settle what they can; the manager decides only what nob
 | 13 | The manager asks a question or gives a task | Do it, contacting only who they named; **update**. Not a decision. |
 | 14 | News that would change their decision | **Update** (at most two unasked). |
 | 15 | The manager decides | Record it; tell each person their part once. |
-| 16 | The manager will not decide (asks for what nobody can give, or stays silent) | One update asking yes or no on one plan; still nothing → **hand to staff**. *(Choice C)* |
+| 16 | The manager will not decide (asks for what nobody can give, or stays silent) | One update asking yes or no on one plan; still nothing → **hand to staff**. *(Choice C, approved)* |
 
 ## 4. After the decision
 
@@ -86,11 +86,10 @@ time. People who can act settle what they can; the manager decides only what nob
 ## Choices only the owner can make
 
 - **A. A long-wait (clock) case closes on:** the step branch staff said would happen (such as
-  arrival at the delivery branch), or only on a driver's pickup? Recommended: the step staff said,
-  since the case was about the parcel not moving.
+  arrival at the delivery branch). **Approved.**
 - **B. Silence of the person who must act (row 8):** report at once, or first ask one other person
-  who could know? Recommended: ask one other first.
+  who could know? **Approved: ask one other first.**
 - **C. A manager who will not decide (row 16):** hand to staff after one yes-or-no update, or keep
-  waiting? Recommended: hand to staff.
+  waiting? **Approved: hand to staff.**
 - **D. Not ours to decide:** whether an off driver's parcels always go to another driver, and how
   transfers run, are Talabetak facts; add them to `questions_for_talabetak.md` rather than rules.

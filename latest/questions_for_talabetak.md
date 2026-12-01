@@ -719,3 +719,14 @@ them today. Could your order API return, for one order:
 3. the merchant's share of orders with a cancel request over a recent period you choose?
 
 If only some exist, which ones, and may WASEL show them to the Branch Manager?
+
+### Off drivers and branch transfers — 2026-12-01
+
+Two story assumptions WASEL now treats as company facts to confirm, not rules (owner, 2026-12-01,
+decision table choice D):
+
+1. When a driver is off the next day, does the branch always give their parcels to another
+   driver that morning, and does that driver learn any time the first driver agreed with the
+   customer?
+2. Do parcels to another branch go on scheduled transfers (which days and hours), and can branch
+   staff see when a parcel is loaded and when it arrives?
