@@ -11,6 +11,8 @@ before substantive work, then add a short result to that entry when it finishes.
 
 Owner selected the case agent for graders. From app 95f4d7b and workspace 07b8d71b, wire the grader simulator to the case agent, exercise an existing situation, and record what was verified.
 
+Result: app `ab1a477`. Scripted walkthrough and 46 focused tests passed. Live OpenRouter walkthrough awaits explicit authorization.
+
 ## The 18 held-out stories join tuning - intention, 2026-12-01 (haf330)
 
 Owner: "is it okay to tune on the original 18 held out?" (now that Moustafa's 10 fresh stories

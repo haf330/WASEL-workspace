@@ -7,6 +7,10 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case agent selected for the grader playground (2026-12-01, Moustafa)
+
+App `ab1a477` selects the case agent in the generated grader configuration and uses its pending reply wait for **Your turn**. Signed-in late-parcel HTTP walkthrough with scripted decisions reached delivery and closure. Ruff and 46 targeted tests passed. Live wording, reply ideas in the browser and deployment remain unverified.
+
 ## The 18 held-out stories are now tuning stories (2026-12-01, haf330)
 
 App `4982899`: owner approved tuning on the old 18 held-out stories; all 55 app stories are

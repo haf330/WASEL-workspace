@@ -33,21 +33,20 @@ also catches followed malicious instructions and safety problems (`safety_flag` 
 **Case agent live model (2026-11-29, loop rework step 5, offline only).**
 `wasel_runtime/case_agent_model.py` runs the case agent on OpenRouter with built-in tool
 calling at high effort, on the investigator's settings, ledger and provider order (OpenAI,
-Azure, Claude Haiku). Tested on mocked HTTP and one paid smoke play (2026-11-29); not wired into the service.
+Azure, Claude Haiku). Tested on mocked HTTP and one paid smoke play (2026-11-29); selected in the grader playground through service.coordination_design.
 `read_order` now gives the order's current and first-submitted details.
 
 **Case agent instructions (2026-11-29, loop rework step 4, awaiting owner reading).**
 `case_agent/instructions/`: an always-on charter (about 1,800 words, against about 54,000
 characters of prompts today) plus guides code picks by case kind, recorded reason and stage;
 `case_agent/skills/` holds the two extras the agent opens. `instructions.py` assembles them and
-names a version. No numbers or durations in the texts. Not used by the service yet.
+names a version. No numbers or durations in the texts. The grader playground uses these instructions.
 
 **Case agent wake (2026-11-29, loop rework step 3 done).** `case_agent/wake.py` runs one wake
 against a model port: steps of tool calls, each gated and carried out by `act.py` on the saved
 records; 8 steps, 3 refusals or 2 capped wakes hand to staff; news arriving mid-step holds that
 step's messages and the agent decides again; a failed wake resumes with the same id and never
-sends twice. `people.py` lists who may be contacted (never a customer). Scripted model only;
-not used by the service.
+sends twice. `people.py` lists who may be contacted (never a customer). The hosted grader configuration selects this wake loop.
 
 **Case agent tools and gates (2026-11-29, loop rework step 3, first part).**
 `coordination/case_agent/`: `tools.py` (15 tools for built-in tool calling, sent in full and in

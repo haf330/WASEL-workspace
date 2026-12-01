@@ -8,8 +8,7 @@ copies are in ignored `scratch/playground-qa/`.
 ## Not checked (needs the agent)
 
 Steps ticking as the agent works, Your turn moving between people, reply ideas inside
-situations, case pages, the twists, how cases end. This waits for the agent decision (case agent
-or investigator).
+situations, case pages, the twists, how cases end. The owner selected the case agent. A scripted HTTP walkthrough verified the driver turn and closure after delivery. The live browser walkthrough remains open.
 
 ## Works as the README says
 

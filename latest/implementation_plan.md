@@ -6,6 +6,8 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Grader playground (2026-12-01).** The hosted settings select the case agent. The signed-in late-parcel workflow passed with scripted model decisions. The live walkthrough remains open.
+
 **Case-agent quiet watch, verified reads and wake dedupe (2026-11-29).** App `5c6a92c` fixes
 the three offline-audited boundaries: `quiet_first_move` runs before `CaseWake`, mid-wake or
 pre-timer company read failures follow M218 (`company_read_failed` / `deadline_blocked`), and
