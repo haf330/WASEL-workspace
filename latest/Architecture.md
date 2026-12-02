@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Playground delivery reply (2026-12-02).** The driver can say they delivered and will mark it
+in the app. A hint points to the existing Mark delivered action after that reply. The chat
+and simulator actions remain separate, so the case agent closes on the recorded company step.
+
 **Handling instructions in order reads (2026-12-02).** App `1ea0a1c`: `OrderDetails` carries
 optional `special_instructions` (excluded when empty); the simulator's submitted-order projection
 fills it, so the case agent's `read_order_details` shows exchange or no-opening instructions.

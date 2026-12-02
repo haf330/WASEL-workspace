@@ -14,11 +14,13 @@ timed delivery and that the manager's scripted answer can lead the company recor
 30-minute watch used the existing quiet-watch path. [Evidence and probes](research/eval2_delivery_before_reply_2026-12-02.md).
 The next shared policy decision is which recent delays should qualify for such a watch.
 
-## Playground reply ideas review ready for approval (2026-12-02, Moustafa)
+## Approved playground reply ideas implemented (2026-12-02, Moustafa)
 
-[Review table](research/playground_reply_ideas_review_2026-12-02.md) for app `347e895`, including
-both button types, all four roles and all eleven starts. Waiting for Moustafa's decisions on
-delivery wording, scope and unproven ideas before editing the playground.
+App `fc6d715` updates both types of reply idea across all four roles from the
+[approved review](research/playground_reply_ideas_review_2026-12-02.md). The driver's claim
+leads to a hint for the existing Mark delivered control. Chromium verified the separate chat
+and company steps at desktop and phone widths with a scripted case agent. All 51 affected
+tests passed. Azure deployment is pending.
 
 ## Driver delivery updates in the real export (2026-12-02, Moustafa)
 
@@ -6556,7 +6558,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Ground playground reply ideas | Moustafa's Codex session | All four roles' normal and challenge buttons, a delivery-claim hint pointing to Mark delivered, and playground verification. | Both `main`, app `347e895`, workspace `259a2c63` | Approved, reserved |
+| Ground playground reply ideas | Moustafa's Codex session | All four roles' normal and challenge buttons, a delivery-claim hint pointing to Mark delivered, and playground verification. | Both `main`, app `347e895`, workspace `259a2c63` | Verified at app `fc6d715` |
 | Case summary live refresh | Moustafa's Codex session | Refresh the case badge, stage bar and Now card with the timeline. Verify a second-session closure without reloading. | Both `main`, app `901e143`, workspace `044643a1` | Verified at app `347e895` |
 | Keep the corrected retry watch | Moustafa's Codex session | Case agent after-decision guide and one approved Saturday replay. Approval gates and story excluded. | Both `main`, app `2f241f8`, workspace `53304c22` | Verified at `ee0c8c0`; date retries and duplicate instruction remain |
 | Playground reply and layout polish | Moustafa's Codex session | Playground reply controls, focus and responsive presentation. | Both main, app `60b8f7a`, workspace `5ab6574c` | Verified locally at app `cc1a617` |

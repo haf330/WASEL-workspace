@@ -17,6 +17,10 @@ Verify playground tests and the driver turn locally. Both branches `main`, app `
 workspace `259a2c63`. Playground presentation and tests only. The pending evaluation review,
 agent instructions, stories, chapter goals and twists, Azure and haf330's rulebook are excluded.
 
+Done at app `fc6d715`. All 51 playground, sign-in and case-agent boundary tests passed. Local
+Chromium at 1440 and 390 px verified the driver claim, the open case before recording, and
+closure after Mark delivered and the scheduled check with scripted case-agent responses.
+
 ## Investigate delivery before the reply in Evaluation 2 (2026-12-02, Moustafa)
 
 Scope: `fresh-delivered-before-reply` (0/3). First use saved run evidence and an offline replay to

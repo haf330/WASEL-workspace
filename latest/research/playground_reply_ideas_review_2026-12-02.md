@@ -126,3 +126,7 @@ The order chapter's stored opening and base text repeats strings in the table. `
 3. **Unproven ideas.** Replace with a supported reply that fits the question and exercises one behavior. Drop the individual idea when no such reply fits. For example, a fee-waiver claim can become a report of an old retry approval if the current turn gives that history, testing current-plan authority. A customer calling the branch can become a staff custody observation if the case calls for one.
 
 **After approval.** Check the existing playground tests and a local driver delivery-question turn, including the button text and the case staying open until a Delivered company step. Questions that already have reply buttons suppress these typed ideas.
+
+**Approved (2026-12-02).** Moustafa accepted all three decisions and the follow-up hint. The
+playground uses the untimed delivery claim because it has no recorded handover time when the
+button is suggested. The hint points to the existing Mark delivered button after the chat reply.

@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground reply ideas (2026-12-02).** App `fc6d715` updates reply buttons for all four roles from the
+[Talabetak evidence review](research/playground_reply_ideas_review_2026-12-02.md). The driver
+can claim delivery in chat, then use Mark delivered under the order. Local checks covered
+the open case before the company step and closure on the next scheduled check.
+
 **Case page live refresh (2026-12-02).** App `347e895` refreshes the status badge, stage bar,
 Now card and timeline from the same response. A Chromium regression closes the case from a
 second session and checks all four parts on the next poll without reloading.
