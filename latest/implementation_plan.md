@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground turn after delivery (2026-12-02).** App `c2c88e7` clears the turn and reply
+ideas when the company records delivery for the chapter's case. An open case shows how to
+advance to its next check.
+
 **Playground reply ideas (2026-12-02).** App `fc6d715` updates reply buttons for all four roles from the
 [Talabetak evidence review](research/playground_reply_ideas_review_2026-12-02.md). The driver
 can claim delivery in chat, then use Mark delivered under the order. Local checks covered

@@ -42,8 +42,9 @@ page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
 `playground-company.json`;
 `tests/integration/test_sign_in.py`.
 The local course demo uses `examples/demo.toml` with `serve --coordination-design case-agent`.
-`playground_page.py` matches reply ideas to the role and current question. `test_sign_in.py`
-checks the driver reply and the separate simulated Delivered step through the case agent.
+`playground_page.py` matches reply ideas to the role and current question and clears the turn
+for a recorded delivery. `test_sign_in.py` checks the driver reply, the simulated Delivered
+step while the case still awaits a reply, and closure at the scheduled check.
 The staff case view is in `wasel_runtime/case_views.py` and `case_pages.py`.
 
 Space pages (2026-11-25, EV19): `wasel_runtime/spaces.py` (numbers), `space_pages.py` (pages),

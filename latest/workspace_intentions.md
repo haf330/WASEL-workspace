@@ -14,6 +14,10 @@ and reply cues clear as soon as the order is recorded, even while the case await
 check. Verify with a regression and push. Both branches main, app `fc6d715`, workspace
 `d15e554e`. Scope is the playground display and its tests.
 
+Done at app `c2c88e7`. The regression reproduced the stale driver turn on the previous
+revision. The fix passed 69 affected tests and local Edge at 390 and 1440 px with a
+scripted case agent. The hosted deployment is still at the previous revision.
+
 ## Handoff note to haf330 on the hosted daily-limit play (2026-12-02, Moustafa)
 
 Moustafa asked for a note to haf330 from a read-only look at hosted order #000142 (Azure, app
