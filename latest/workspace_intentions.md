@@ -17,6 +17,12 @@ Completed in app `96762af`. The closure tool refuses an outcome superseded by a 
 delay or new delivery attempt. The report's primary comparison uses one try per story.
 The focused suite passed 217 tests, and the offline preview listed 10 stories at one try each.
 
+## Let the case agent reach branch staff while a driver holds the parcel - intention, 2026-12-02 (haf330)
+
+Owner: "Fix the contact." Run `fc5f94e1` showed `case_agent/people.py` offers branch staff only for
+a parcel at a branch, so the decision table's row 8 (ask branch staff when the holder is silent)
+cannot be followed. Add the staff of the branch the parcel belongs to. Offline tests; no replay.
+
 ## Tuning set once before the held-out evaluation - intention, 2026-12-02 (haf330)
 
 Owner: "Ok make the one tuning replay before." All 55 tuning stories, 1 try each, 11 at a time,
