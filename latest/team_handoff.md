@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Full suite after the intake fixes (2026-12-02, Moustafa)
+
+App `1ea0a1c`: 3,609 passed, 3 failed (45 min, Windows). The 3 failures were playground script
+tests reading Node output as cp1252 (Arabic could not be decoded), unrelated to the intake
+fixes; app `65f87dc` reads it as UTF-8 and `test_sign_in.py` passes 29/29. `main` at `65f87dc`
+has no further full run. CI status not checked (no `gh` on this machine).
+
 ## Handling instructions in the case agent's order read (2026-12-02, Moustafa)
 
 App `1ea0a1c` ([review finding 3](intake_reviewer_check_2026-12-02.md)): `OrderDetails` has an

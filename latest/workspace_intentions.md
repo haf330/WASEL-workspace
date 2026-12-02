@@ -22,6 +22,10 @@ Run the whole application suite once on app `1ea0a1c` (phone quote check and han
 instructions), in the background, and fix only failures these two changes caused. Others are
 reported, not fixed. Workspace `e2d32bb1`.
 
+Done: 3,609 passed, 3 failed in 45 min. The 3 were the Windows decoding fault in the playground
+script test (entry above), not today's intake changes; fixed in `65f87dc`, where that file
+passes 29 of 29.
+
 ## Pass handling instructions to the case agent's order read (2026-12-02, Moustafa)
 
 Owner, while away: "inspect the repo and work and fix what needs to fixed", intention before
