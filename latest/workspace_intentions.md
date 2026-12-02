@@ -7,6 +7,22 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit and verify rubric criterion 6: tools, state, and interface (2026-12-02, Moustafa)
+
+Owner requested focusing on course rubric Criterion 6 (tools, state, and interface) from
+the reviewer's perspective, pushing an intention before the task and a record after it,
+and documenting safely while other coding agents work concurrently. Bases on `main`: app
+`f51b6e4`, workspace `145bfa14`. Scope and non-overlap: add offline `$0` real-interface
+tests (`WASEL/tests/integration/test_tools_state_interface.py`) and contract/state/interface
+documentation (`WASEL/docs/tools-state-interface.md`, `WASEL/docs/report.md` §6 and header,
+`WASEL/docs/failure-matrix.md`), plus workspace reviewer check and rubric/handoff updates
+(`latest/tools_state_interface_reviewer_check_2026-12-02.md`, `latest/course_rubric_2026-11-30.md`,
+`latest/course-submission-checklist.md`, `latest/workspace_intentions.md`,
+`latest/team_handoff.md`). Leave frozen `WASEL/src/` and the concurrent case-page edits
+(`case_pages.py`, `lively.js`, existing operations/staff tests) untouched. Checks: offline
+pytest on the new integration suite and related case-agent tests, plus ruff check/format on
+our test file only; zero paid model calls.
+
 ## Hunt odd reasoning in the saved plays (2026-12-02, haf330)
 
 Owner: "there are still some weird interpretations ... for example the call and address relation,
