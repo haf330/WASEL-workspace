@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Redeploy the Azure playground with the new-player fixes (2026-12-02, Moustafa)
+
+Owner: "Yes, redeploy". `scripts/deploy-azure.sh` to `wasel-demo.denmarkeast.cloudapp.azure.com`,
+from `aa8c712` to app `6225b53` (themed scrollbars `1c86129`, four playground fixes). The script
+backs up the databases first and keeps the data volume. Check CI first, then `/health`,
+`/sign-in`, `/operations` gated and the running commit. No paid model run.
+
 ## Four playground fixes for new players (2026-12-02, Moustafa)
 
 Owner: "Yes, fix 1 to 4". App base `1c86129`, workspace base `07fa5e5a`. Playground page only,
