@@ -28,7 +28,8 @@ pickup three days later; in `fresh-exchange-old-item` it shows no evening return
 before Delivered & Return. The folder README still says `--tries 3`; the report says one try.
 
 Fixed (owner: "we have to address the gaps"): both stories now record the evening return to the
-branch, and the exchange the next day's pickup; the README says one try. Stories load in the runner.
+branch, and the exchange the next day's pickup. Stories load in the runner. Owner then set three
+tries per story (README and the app report's command updated); recheck: all ten meet rules 1-3.
 
 ## Let the case agent reach branch staff while a driver holds the parcel - intention, 2026-12-02 (haf330)
 
