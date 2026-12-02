@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit simulated manager record access and first-delay timing (2026-12-02, Moustafa)
+
+Trace the held-out manager's delivery claim through the simulator prompt and saved evidence.
+Use the September shipment export to compare short windows after a first recorded delay by
+reason, including delivery before a new exception and early escalation signals. Record observed
+timing and policy limits. Staff handoff stays terminal. Scope is offline evidence only, with no
+runner, policy, fixture, or evaluation-score edits and no paid calls. Bases: workspace
+`31055c56`, app `fc6d715`, frozen Evaluation 2 `3ddaefb`.
+
 ## Deploy the verified playground update to Azure (2026-12-02, Moustafa)
 
 Moustafa authorized the hosted update. Deploy app `fc6d715` (workspace base `31055c56`)
