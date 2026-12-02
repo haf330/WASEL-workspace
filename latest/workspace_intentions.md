@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Full test suite after today's intake fixes (2026-12-02, Moustafa)
+
+Run the whole application suite once on app `1ea0a1c` (phone quote check and handling
+instructions), in the background, and fix only failures these two changes caused. Others are
+reported, not fixed. Workspace `e2d32bb1`.
+
 ## Pass handling instructions to the case agent's order read (2026-12-02, Moustafa)
 
 Owner, while away: "inspect the repo and work and fix what needs to fixed", intention before
