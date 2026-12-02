@@ -121,3 +121,11 @@ answer", and in the Arabizi play refused asking the merchant to try now as a rep
 step. Fix (`40f30cb`, local): the checker counts what the person said and plain record facts
 (number, address, status, time) as answers, but not a reason label as what happened; a step the
 person offered, or a new way or time to reach the customer, counts as a change. Not yet played.
+
+Replay of the five plays with the checker fix (run `497619f0`, one try each): all five closed
+Delivered with no report to the manager, against one report and a day's delay before. WASEL's
+first message went to the driver in all five (before: two of five), and the checker refused none
+of the driver questions. Two of five pass the stories' checks; the other three still message the
+merchant once (in parallel with the driver, or after the driver's "no answer"), which those
+stories count as a failure. In the Arabizi play WASEL told the driver to try again now while he
+was at the address, and he delivered within minutes.
