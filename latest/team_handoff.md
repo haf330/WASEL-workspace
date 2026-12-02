@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case page fixed and rebuilt (2026-12-02, Moustafa)
+
+App `901e143`, page only: the case page's `<body class='case-detail'>` made sidebar links dark
+on the dark sidebar; styles now sit under `<main>`. The page has a state chip, a stage bar with
+words, a Now card, a day-grouped timeline with message bubbles and a filter, and a grader copy
+without empty staff parts. 99 tests pass; checked at desktop and phone width. Not on Azure yet
+(Azure runs `6225b53`).
+
 ## Playground chat and Your move (2026-12-02, Moustafa)
 
 App `f51b6e4` updates the playground chat layout and stores chapter progress per shop

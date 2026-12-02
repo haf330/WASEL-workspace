@@ -98,6 +98,14 @@ traces); a timeline grouped by day with message, company, agent and alert entrie
 and a filter; graders no longer see empty staff-action and rating parts. Same data, no service
 change, no model calls. Check with tests and the local playground; redeploy only if asked.
 
+Done: app `901e143`. Body class removed (styles under `<main>`), Open cases highlighted, state
+chip, stage bar with words, handoff callout, Now and Behind the scenes cards, day-grouped
+timeline with bubbles, marks and a filter (in `lively.js`, kept through live refreshes), staff
+actions as tiles, grader copy without empty staff or rating parts. 99 operations and case tests
+pass (71 after the last CSS tweaks); a new test covers sidebar scope, stage bar, timeline groups
+and the grader copy. Checked in the browser: the local case page (sidebar readable), and a sample
+case at 1440 px and 375 px (no overflow; filter shows 15/9/3/5 entries). Not on Azure yet.
+
 ## Redeploy the Azure playground with the new-player fixes (2026-12-02, Moustafa)
 
 Owner: "Yes, redeploy". `scripts/deploy-azure.sh` to `wasel-demo.denmarkeast.cloudapp.azure.com`,
