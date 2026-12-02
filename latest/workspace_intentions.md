@@ -7,6 +7,10 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Turn-aware playground reply ideas and live evidence (2026-12-02, Moustafa)
+
+Local edits already in the `WASEL/` working tree on app `51ddae8` (workspace `31054a78`, both on `main`) add read-only `live_state` (`view["live"]`), turn-aware non-repeating Reply ideas with assumption challenges, `AddressConclusion` / `semantic_findings` handling, and a live evidence/trace bar in `/operations/playground` (preserving `view["agent"]` and leaving the frozen case agent untouched). Reserve completing offline checks, running one cost-effective live verification (Chapter 1 `order` + Chapter 2 `late` on an isolated `--coordination-design case-agent` instance, owner-approved paid calls capped at USD 0.10), fixing any live friction discovered, and publishing the verified app commit and completion record.
+
 ## Check a saved phone against the number the merchant wrote (2026-12-02, Moustafa)
 
 Owner: "Yes, build it" (first contribution of the [intake review](intake_reviewer_check_2026-12-02.md)).
