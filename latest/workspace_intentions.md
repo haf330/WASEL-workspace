@@ -25,6 +25,10 @@ tries, designs case agent, manager-first (A) and simple (B), app `ec78abc`+, 11 
 (estimated USD 1-2). Output in ignored `scratch/evaluation-2/`. Report the result as it comes; no
 agent change from these stories.
 
+Result: case agent **8 of 10 stories** pass on 2 of 3 tries (24 of 30 tries, 80%, 95% range
+63-90%; 7 stories pass all three); baseline A 0 of 10 (1 of 30), baseline B 5 of 10 (10 of 30).
+No safety check failed. Threshold met. Total USD 1.10. Only failure counts read, per the protocol.
+
 ## Check the ten held-out stories against the story rules - 2026-12-02 (haf330)
 
 Owner: "Before you run it, does it follow the rules we laid out for the stories?" Read-only check

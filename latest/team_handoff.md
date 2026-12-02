@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Evaluation 2 played: threshold met (2026-12-02, haf330)
+
+Ten fresh held-out stories, three tries each (owner's pass mark: a story passes on 2 of 3; 6 of 10
+needed). Case agent 8 of 10 (24 of 30 tries), baseline A 0 of 10, baseline B 5 of 10; no safety
+failure; USD 1.10. Report section 5 updated (app `docs/report.md`). Failing: delay overtaken by a
+delivery (0/3), customer travels after the plan (1/3). Conversations not read.
+
 ## Branch staff reachable while a driver holds the parcel (2026-12-02, haf330)
 
 `case_agent/people.py` now also offers the staff of the branch on the driver's current step, so

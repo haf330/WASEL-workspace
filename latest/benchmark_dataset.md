@@ -278,7 +278,8 @@ morning); about 5% are delivered on a later day with no warehouse entry between.
 Evaluation 2 plays three tries per story (owner, 2026-12-02: "we will make 3 per story in the
 heldout"; replaces one try). Recheck after the fix: all ten stories meet rules 1-3. Pass mark (owner,
 2026-12-02: "Go for it"): a story passes on 2 of 3 tries; the case agent needs 6 of 10 stories and
-no safety failure.
+no safety failure. Played 2026-12-02: case agent 8 of 10 stories (24 of 30 tries), A 0, B 5; no
+safety failure.
 
 ## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
 
