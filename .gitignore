@@ -39,6 +39,9 @@ node_modules/
 /work_logs/
 /scratch/
 /tmp/
+# Raw per-try play files (SQLite databases, usage ledgers, run settings); commit the run's
+# notes, results and transcripts instead
+/experiments/scorecard/runs/**/try-*/
 
 # Generated caches and historical temporary previews
 __pycache__/
