@@ -16,6 +16,13 @@ invented histories. Record predicted observations before running the challenges.
 Keep product code and submission materials read-only. Leave the ten held-out
 stories unopened and unplayed.
 
+## Fill two report notes from evaluation 2 - intention, 2026-12-02 (Moustafa)
+
+Owner: "Yes, start them". Starting app `3ddaefb`, workspace `cbeafd27`. Replace the report's
+[FINAL] notes in section 10 (case-agent attack-story checks) and section 11 (remaining held-out
+failures and severity) with what evaluation 2 recorded. Report text only; no agent change, no paid
+run, and held-out conversations stay unread per the evaluation protocol.
+
 ## Host the grader playground on an Azure VM - intention, 2026-12-02 (haf330)
 
 Owner: "we want to host on azure"; "yes, go with the small VM" with "one-command update"; keep
