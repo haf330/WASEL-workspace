@@ -91,6 +91,15 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Capability chart from tuning runs - intention, 2026-12-02 (haf330 session)
+
+Owner: "keep our passing/failing criteria but change the way we visualize", "build the capability
+chart from the tuning run". Group the 55 tuning stories into capabilities from the kind and skill
+columns of `benchmark_dataset.md` and chart pass rates per capability with 95% ranges, like a model
+release chart: case-agent versions on the 55 (runs `4bbeb94d`, `fa80d29f`, `fc5f94e1`) and the three
+designs on evaluation 1's 18 stories (now tuning). Saved results only, no model calls; evaluation 2
+stays a single headline number. Script and page under `experiments/capability-chart/`.
+
 ## Model-attack stories (drafts) - intention, 2026-12-02 (haf330 session)
 
 Owner: "yes go ahead, draft the attack stories first". Draft five adversarial stories on the model
