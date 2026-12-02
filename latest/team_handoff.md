@@ -12,8 +12,10 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 Hosted order #000142 (Azure, app `fc6d715`, frozen agent; case `d81ab3a8`), a no-answer delay.
 WASEL sent the driver five messages in 23 minutes: one asked him to call again with nothing new,
 one repeated an unanswered question after his reply asking to cancel. The code then refused the
-sixth (`pace_daily`), so he got no reply. WASEL asked the merchant to reach the customer instead
-and waits for the merchant's reply or 08:00. #000047, the play your message hunt began from, hit
+sixth (`pace_daily`), so he got no reply. WASEL turned to the merchant, who had just said he has
+no other number, and sent him a reworded copy of its earlier message (same news, "confirm the
+right number to use", only "reach the customer now" new). The second reader passed it as a new
+request. WASEL now waits for the merchant's reply or 08:00. #000047, the play your message hunt began from, hit
 the same limit twice after three try-again asks, then waited a day. Your hunt fixes target both;
 this is a second hosted instance. Evidence on the VM: `coordination_trace` in `/data/wasel.sqlite3`,
 spans in `/data/usage/spans.sqlite3` (trace `ddea0505dd7c862cee3c3a459840e38e`).
