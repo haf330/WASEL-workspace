@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Nest operations sidebar section links (2026-12-02, Moustafa)
+
+Nest Open cases under Overview and the four System section links under System. Verify
+that Staff queues reaches its section and is highlighted on desktop and mobile, including
+direct links and browser history. Scope is navigation and its tests. Both branches main,
+app `4a98568`, workspace `8545e0a3`.
+
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 
 Fix the playground's glowing Your turn badge after Mark delivered. Check that the badge
