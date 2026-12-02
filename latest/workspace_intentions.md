@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Four playground fixes for new players (2026-12-02, Moustafa)
+
+Owner: "Yes, fix 1 to 4". App base `1c86129`, workspace base `07fa5e5a`. Playground page only,
+no service rule change, no model calls: (1) explain the unknown-sender and nothing-open replies
+in staff chats and say the agent writes first; (2) "Your move" treats an agent question with
+buttons as waiting; (3) event lines drop the internal "handoff:" tag and show one sentence;
+(4) chat logs grow with the window. Check with tests and the local no-model playground.
+
 ## Themed scrollbars on the operations pages (2026-12-02, Moustafa)
 
 Owner: "fix the scrollbar to be more appealing (should fit the experience)". App base
