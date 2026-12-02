@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## C9 measures counted from tuning runs (2026-12-02, haf330)
+
+No model calls, tuning plays only. `experiments/course-metrics/count_metrics.py` counts the C9
+deck's reliability, groundedness and memory measures from saved plays: on the 3-try run
+`fa80d29f` pass@3 50/55, pass^3 43/55, 7 stories mixed, retries 0.28% of model calls, recovery
+after a refusal to fix 65%, outages 6/6 recovered, timeouts 4/165 plays, hand-offs 18%; quote
+refusals 2% of facts, reader rejected 28% of drafts (139 unsupported, 109 repeated questions).
+Latest run `fc5f94e1`: recovery 81%, hand-offs 13%. Caveats in the folder README. Report may cite
+them (Moustafa). Next proposed: model-attack stories (instruction extraction, data leak, injection
+in the company record, cost flooding, Arabic injection), paid, awaiting owner.
+
 ## Active task — host the grader playground on Azure (2026-12-02, Moustafa)
 
 Workspace base `0cec1720`, application base `dcc0a41`, `main` in both. Scope:

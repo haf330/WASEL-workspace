@@ -90,6 +90,9 @@ retry, recovery, timeout (step cap) and escalation (hand to staff) rates; ground
 from quote refusals and second-reader findings. Script under `experiments/course-metrics/`. Per-step
 grading (C9 Level 2) is out of scope (owner). No agent change; held-out plays stay unread.
 
+Done: counts and caveats in `experiments/course-metrics/` (two result files and README); rubric map
+and handoff updated. No model calls.
+
 ## Case-agent traces and course evidence refresh - intention, 2026-12-02 (haf330 session)
 
 Starting workspace `9acfacf8`, app `e8d6f48`. Export one case-agent success and one failure from

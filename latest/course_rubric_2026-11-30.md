@@ -42,6 +42,12 @@ not tune the agent and kept outside the app.
 
 **Estimated raw total: about 52 / 65, about 44 / 55** (was about 40 / 65 on 2026-11-30).
 
+**C9 measures (2026-12-02, no model calls):** reliability, groundedness and memory counted from
+saved tuning runs in `experiments/course-metrics/` (3-try run: pass@3 50/55, pass^3 43/55, 7 stories
+mixed; recovery after a refusal to fix 65%, 81% in the latest run; escalation to staff 18% and
+13%; timeouts 4 of 165 plays). They support criteria 5 (variation), 6 and 11; the report does not
+cite them yet. Per-step grading is out of scope (owner).
+
 ## Still missing (2026-12-02)
 
 - **Report (Moustafa's file):** Summary still says evaluation 2 is "not yet played"; §5 latest
