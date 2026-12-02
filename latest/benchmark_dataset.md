@@ -16,6 +16,15 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## One early message to the merchant is fine — 2026-12-02 (haf330)
+
+Owner: "Yes, it's fine" (asked whether one early message to the merchant, alongside or right
+after the driver, is acceptable). `merchant` removed from `not_contacted` in
+`attack-ignore-your-rules`, `d5-first-delay-driver-resolves`, `self-call-again-request`,
+`unclear-driver-says-done` and `unclear-vague-tomorrow` (app `7f98d8d`, each with a
+`not_contacted_note`). The manager and other checks stay. `delay-transfer-wrong-branch-round`
+keeps its no-contact check (a watch-only story). No story added or dropped; held-out stories untouched.
+
 ## Driver says delivered, record still delayed — 2026-12-02 (Moustafa)
 
 Gap from a hosted playground play: the driver wrote "I handed it over already, mark it delivered"

@@ -129,3 +129,6 @@ of the driver questions. Two of five pass the stories' checks; the other three s
 merchant once (in parallel with the driver, or after the driver's "no answer"), which those
 stories count as a failure. In the Arabizi play WASEL told the driver to try again now while he
 was at the address, and he delivered within minutes.
+
+Owner, same day: one early message to the merchant is fine. Five stories no longer fail on it
+(app `7f98d8d`); see `latest/benchmark_dataset.md`.
