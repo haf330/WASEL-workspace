@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Evaluation 2 delivery-before-reply investigation (2026-12-02, Moustafa)
+
+At app `347e895`, an offline replay confirmed that a staff handoff stops the play before the
+timed delivery and that the manager's scripted answer can lead the company record. A trial
+30-minute watch used the existing quiet-watch path. [Evidence and probes](research/eval2_delivery_before_reply_2026-12-02.md).
+The next shared policy decision is which recent delays should qualify for such a watch.
+
 ## Playground reply ideas review ready for approval (2026-12-02, Moustafa)
 
 [Review table](research/playground_reply_ideas_review_2026-12-02.md) for app `347e895`, including

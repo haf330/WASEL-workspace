@@ -31,6 +31,12 @@ scratch work and offline checks. Coordinate any shared agent change with haf330'
 and handoff tuning. Preserve the held-out story, scorer, archived results and frozen submission.
 This checkpoint records intent only. No app edit or paid replay is part of this commit.
 
+Result at app `347e895`: the scorecard stops on handoff before the timed delivery, and the
+manager's scripted reply can claim delivery while WASEL reads `Delayed`. Four offline probes
+reproduced the mismatch and verified delivery closure, timeout escalation and the fresh-read
+hold on a draft report. The 30-minute watch remains an experiment. See the
+[evidence and reproduction steps](research/eval2_delivery_before_reply_2026-12-02.md).
+
 ## Review playground reply ideas against Talabetak evidence (2026-12-02, Moustafa)
 
 Starting from the latest handoff, inventory the playground's normal and challenge ideas by
