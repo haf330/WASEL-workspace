@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## WASEL version frozen for the final project (2026-12-02, haf330)
+
+Owner: "we will use this version of wasel to finish everything for the project". The case agent
+at app `3ddaefb` (agent code as played in evaluation 2) is the submitted version. Next work is
+finalizing the course deliverables (report [FINAL]/[TEAM] markers, submission checklist, demo);
+agent improvements only if time remains, and then only from tuning stories.
+
 ## Evaluation 2 played: threshold met (2026-12-02, haf330)
 
 Ten fresh held-out stories, three tries each (owner's pass mark: a story passes on 2 of 3; 6 of 10
