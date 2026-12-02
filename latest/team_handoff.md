@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Branch staff reachable while a driver holds the parcel (2026-12-02, haf330)
+
+`case_agent/people.py` now also offers the staff of the branch on the driver's current step, so
+decision table row 8 can be followed. Offline tests only.
+
 ## Tuning replay after the ten fixes (2026-12-02, haf330)
 
 Run `fc5f94e1` on app `e576f56`: 47 of 55 (85%), USD about 1. Details and the eight failures in
