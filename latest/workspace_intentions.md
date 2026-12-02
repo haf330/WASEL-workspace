@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Instructor review of the grader path and evidence (2026-12-02, Moustafa)
+
+Starting workspace `cbeafd2751870e128c28779b3c57a15d65e4dd15`, app
+`3ddaefb1203f33be05793600724cd26d47a92993`. Review the fresh grader workflow,
+Evaluation 1 evidence and Evaluation 2 counting, and persisted case closure on
+invented histories. Record predicted observations before running the challenges.
+Keep product code and submission materials read-only. Leave the ten held-out
+stories unopened and unplayed.
+
 ## Host the grader playground on an Azure VM - intention, 2026-12-02 (haf330)
 
 Owner: "we want to host on azure"; "yes, go with the small VM" with "one-command update"; keep
