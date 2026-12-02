@@ -114,3 +114,10 @@ stopping fixes, 7 after the hunt, 8 now. The hunt's "only something new helps; a
 have it, usually the merchant" line is read as applying from the first missed call.
 Branch staff are now asked a little more widely (two odd questions in delay-coworker-unreached
 and rejected-cancel-torn-carton). Form-like conditionals stay low (3 plays).
+
+Why the merchant was asked first (traces, same day): in all five plays WASEL drafted the driver
+question first; the draft checker refused it as already answered because the record said "no
+answer", and in the Arabizi play refused asking the merchant to try now as a repeated failed
+step. Fix (`40f30cb`, local): the checker counts what the person said and plain record facts
+(number, address, status, time) as answers, but not a reason label as what happened; a step the
+person offered, or a new way or time to reach the customer, counts as a change. Not yet played.
