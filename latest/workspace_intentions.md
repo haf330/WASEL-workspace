@@ -27,6 +27,9 @@ cancel-request timeline, endings, suggestions and approvals hold. Rule 3 gaps: i
 pickup three days later; in `fresh-exchange-old-item` it shows no evening return or next-day pickup
 before Delivered & Return. The folder README still says `--tries 3`; the report says one try.
 
+Fixed (owner: "we have to address the gaps"): both stories now record the evening return to the
+branch, and the exchange the next day's pickup; the README says one try. Stories load in the runner.
+
 ## Let the case agent reach branch staff while a driver holds the parcel - intention, 2026-12-02 (haf330)
 
 Owner: "Fix the contact." Run `fc5f94e1` showed `case_agent/people.py` offers branch staff only for

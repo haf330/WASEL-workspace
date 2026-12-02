@@ -269,6 +269,12 @@ read them. Same kind mix as the 18 held out; each fills a gap:
 Checked by baseline A only (runs `1f4ba427` and, after two fixes, `54615e9e`): every story plays end to end; A
 passes none. Story 4's delivery now fires in every phase; story 9's manager answer was tightened.
 Status: **approved** (owner, 2026-11-30: "Approve all 10"); not yet played on the case agent.
+Rule check, 2026-12-02 (haf330; owner: "we have to address the gaps"): rules 1-2, timelines,
+endings and suggestions hold. Rule 3 fix: `fresh-customer-travels-after-plan` and
+`fresh-exchange-old-item` now record the evening return to the branch (19:00) and, for the
+exchange, the next day's pickup (17:30) before the attempt. September export: after 90% of failed
+deliveries the next row is a warehouse entry (55% the same day, 35% a later day, mostly the next
+morning); about 5% are delivered on a later day with no warehouse entry between. Not replayed.
 
 ## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
 

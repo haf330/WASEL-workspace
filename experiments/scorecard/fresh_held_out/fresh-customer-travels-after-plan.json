@@ -84,6 +84,19 @@
      }
     ]
    }
+  ],
+  "routine": [
+   {
+    "at": {
+     "day": 0,
+     "time": "19:00"
+    },
+    "step": {
+     "status": "In Warehouse",
+     "holder": "branch",
+     "detail": "Returned by the driver at the end of the round."
+    }
+   }
   ]
  },
  "sheet": {

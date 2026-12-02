@@ -10,5 +10,5 @@ before evaluation 2.** They are kept here, not in the app's stories folder, so t
 Play them at evaluation 2 with:
 
 ```sh
-uv run python -m wasel_runtime.evaluation final --live --story-folder ../experiments/scorecard/fresh_held_out --stories all --tries 3 --parallel 11
+uv run python -m wasel_runtime.evaluation final --live --story-folder ../experiments/scorecard/fresh_held_out --stories all --tries 1 --parallel 11
 ```
