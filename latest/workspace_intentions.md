@@ -108,6 +108,10 @@ other session's playground chat restyle `f51b6e4` and docs/tests `79cdc91`). CI 
 `901e143` (run 46921410866). Backup first, data volume kept; check `/health`, `/sign-in`,
 `/operations` gated and the running commit. No paid model run.
 
+Done: deployed. Backup `/data/backups/20261202T163443Z-before-901e143`. `/health` 200 with no
+errors, `/sign-in` 200, `/operations` 401; VM `WASEL_COMMIT` is `901e143` and the new case page
+is in the running image. No signed-in check of the case page.
+
 ## Fix and improve the case page (2026-12-02, Moustafa)
 
 Owner: "fix this page" and "make the experience in this page much much better" (Azure case

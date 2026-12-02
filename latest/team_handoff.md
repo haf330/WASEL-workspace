@@ -24,13 +24,21 @@ and updates `course_rubric_2026-11-30.md` (Criterion 6 -> 5; ~54/65) and
 Talabetak/WhatsApp outages; `case_views.py` timeline omits recovered case-agent trace events;
 `TestChat._typed` is in-process only.
 
+## Azure playground on the case page rebuild (2026-12-02, Moustafa)
+
+`https://wasel-demo.denmarkeast.cloudapp.azure.com` now runs app `901e143` (was `6225b53`):
+case page rebuild plus the playground chat restyle `f51b6e4`. CI green. Backup
+`/data/backups/20261202T163443Z-before-901e143`; data volume kept. `/health` 200, `/sign-in` 200,
+`/operations` 401. Not checked: the case page while signed in. Roll back with
+`scripts/deploy-azure.sh wasel@<host> --ref 6225b53`.
+
 ## Case page fixed and rebuilt (2026-12-02, Moustafa)
 
 App `901e143`, page only: the case page's `<body class='case-detail'>` made sidebar links dark
 on the dark sidebar; styles now sit under `<main>`. The page has a state chip, a stage bar with
 words, a Now card, a day-grouped timeline with message bubbles and a filter, and a grader copy
-without empty staff parts. 99 tests pass; checked at desktop and phone width. Not on Azure yet
-(Azure runs `6225b53`).
+without empty staff parts. 99 tests pass; checked at desktop and phone width. On Azure since
+`901e143` was deployed (entry above).
 
 ## Playground chat and Your move (2026-12-02, Moustafa)
 
