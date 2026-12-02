@@ -75,3 +75,9 @@ Five stories that passed every earlier try failed:
   send the parcel out; WASEL handed the case to staff. Mostly the played people.
 - delay-postponed-again-until-payday: WASEL proposed a return to the merchant while the customer
   still wanted the item and the parcel's place was unknown, against the new report rule.
+
+Follow-up (2026-12-02, app `4990890` and the next commit, local): the manager-stage guidance now says
+that anything the manager asks WASEL to find out or settle before deciding is WASEL's work. In
+refused-price-disagreement WASEL did try, but the code refused both messages to the driver after
+his two "I don't know" replies. Now a manager message while the plan waits lifts that block; a
+recorded "no" still does not. Not yet replayed.
