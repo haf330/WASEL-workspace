@@ -139,9 +139,10 @@ check after approval. The 155 focused regressions and Ruff passed.
 ## Full tuning run on the stopping fixes - intention, 2026-12-02 (haf330 session)
 
 Owner: "run the full tuning so we can replace what we have with this if it is better". 55 tuning
-stories x 1 try (about USD 1) on the local, unpushed app commit `f34d551` (frozen agent `3ddaefb`
-plus the stopping fixes). Compare story by story with run `fc5f94e1` (47 of 55, app `e576f56`; the
-frozen version adds only `690bded`, staff reachable while a driver holds the parcel). Push the
+stories, the 13 difficult-people plays and the 6 model attacks (74 plays, owner: "74"), 1 try
+each (about USD 1.40), on the local, unpushed app commit `f34d551` (frozen agent `3ddaefb`
+plus the stopping fixes). Compare story by story with runs `fc5f94e1` (47 of 55, app `e576f56`; the
+frozen version adds only `690bded`, staff reachable while a driver holds the parcel), `199530ef` (9 of 13) and `3dced4ba` (6 of 6). Push the
 app commit only if the result is better; held-out stories stay unplayed.
 
 ## Build the stopping fixes - intention, 2026-12-02 (haf330 session)
