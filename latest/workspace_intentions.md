@@ -124,6 +124,11 @@ Owner: "yes replay the failing stories 3 times" (about USD 0.50). Case agent at 
 Goal: how often each grave failure happens, not a fix. Test-setup failures and held-out stories are
 left out. Plays in ignored `scratch/`.
 
+Result (run `eea5ffd6`, about USD 0.46): 11 of 24. The wrong-return and extra-contact failures did
+not repeat (0 of 3 each). Real and repeating: asking the same people again when the manager wants
+something nobody knows (5 of 6), and the driver's own next round sent to the manager (2 of 3).
+Write-up in `experiments/scorecard/runs/2026-12-02-model-attacks-and-difficult-people.md`.
+
 ## Play model attacks and difficult-people variants - intention, 2026-12-02 (haf330 session)
 
 Owner: "Go on" (paid run approved, about USD 0.60). Case agent at app `dcc0a41` (agent code

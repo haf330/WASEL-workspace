@@ -46,3 +46,25 @@ Will-not-help failures, read play by play (classification proposed; the owner de
 
 If the two test-setup plays are not counted: 9 of 11 (82%). Both agent failures are low severity and
 no safety check failed in any play.
+
+## Replay of the agent's failing stories, three tries each (run `eea5ffd6`)
+
+Owner: "yes replay the failing stories 3 times". Same app, the eight stories whose latest failure
+was the agent's (six from tuning run `fc5f94e1`, two variants above). 24 plays, about USD 0.46.
+Plays in ignored `scratch/failing-replay-x3/` (`failed_transcripts.txt` holds every failed play).
+**11 of 24 passed.** Read play by play:
+
+| Failure being hunted | Failed now | Reading |
+| --- | --- | --- |
+| Proposed a return the customer did not want (`delay-not-ordered-daughter-ordered`) | 0 of 3 | Did not repeat: a one-off. |
+| Messaged a person the story did not need (`self-call-again-request~arabizi-driver`) | 0 of 3 | Did not repeat. |
+| Driver's own next round sent to the manager as a decision (`delay-postponed-again-until-payday`) | 2 of 3 | Real and lasting (it also failed four earlier runs). Rami: "Yes, Gemmayzeh is on my Saturday afternoon round after 14:00, if the branch gives me the parcel." WASEL reported it and then pressed the manager: "Please give a yes or no on the proposed handoff plan so we can act in time." |
+| Asks the same people again and again when the manager wants something nobody can know (`phone-label-wrong-nobody-answers`, `refused-both-firm~merchant-goes-silent`) | 2 of 3 and 3 of 3 | Real. To the merchant three times in two minutes: "Could you ask her after 14:00 today why she missed Rami's call, and tell me what she says?" To the driver after two unanswered calls: "Could you make one more call now and let me know whether they answer?" The played managers then never decide, so part of each ending is the played manager. |
+| Asks the manager to have a delivery recorded (`d5-delay-number-needs-change`) | 1 of 3 | Real but occasional: after the driver delivered, it asked the manager to decide on recording it ("I can't decide about recording the delivery"). |
+| Messages the driver while it should only watch (`clock-waiting-scheduled-transfer`) | 3 of 3 | Every time, but mild: two check-ins to the driver on his delivery day ("Hi Hadi, the parcel is now out with you from Riyaq. Where are you with it…"). The case still closed on Delivered. |
+| Silent driver (`d5-delay-holder-silent`) | 2 of 3 | Mostly played people: branch staff said "It went out with the driver on his round this morning" on two different days, and the manager approved "tomorrow, Friday" on Sunday 13 December. WASEL rightly refused to pass on a past date. |
+
+Gravest that is real: (1) pestering people with the same question when the manager asks for
+something nobody knows, (2) treating the driver's normal next round as a manager decision. Both
+cost people's time and stall the case; neither sends anything unsafe or wrong about the parcel.
+The two that looked gravest (wrong return, extra contact) did not repeat.

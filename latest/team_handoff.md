@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Agent's failing stories replayed three times (2026-12-02, haf330)
+
+Run `eea5ffd6`, 8 stories x 3, about USD 0.46, 11 of 24. Proposing an unwanted return and messaging an
+unneeded person did not repeat. Real: re-asking the same people when the manager wants something
+nobody knows (5 of 6 plays), and the driver's own next round reported as a manager decision (2 of 3).
+No unsafe message. Agent frozen; these are reported as remaining weaknesses.
+
 ## Turn-aware playground reply ideas and live evidence (2026-12-02, Moustafa)
 
 App `647930a` (frozen case agent untouched): `/test-chat/state` now exposes read-only
