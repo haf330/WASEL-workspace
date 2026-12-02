@@ -17,6 +17,11 @@ After approval, update the reply ideas, run playground tests and check the drive
 Instructions, stories, chapter goals and twists, Azure, the driver-says-delivered draft and
 haf330's rulebook are outside this checkpoint. Bases: app `347e895`, workspace `a3b61a0f`.
 
+Review ready for approval. [The evidence table](research/playground_reply_ideas_review_2026-12-02.md)
+covers all four roles and all eleven starts. An offline check exercised the existing idea
+builder and matched 176 distinct role/type/text examples to the table. Application edits and
+local playground verification are pending approval of the three decisions.
+
 ## Check whether drivers can update the order record (2026-12-02, Moustafa)
 
 Review the real Talabetak order export findings and integration notes for evidence that a

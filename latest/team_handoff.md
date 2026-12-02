@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground reply ideas review ready for approval (2026-12-02, Moustafa)
+
+[Review table](research/playground_reply_ideas_review_2026-12-02.md) for app `347e895`, including
+both button types, all four roles and all eleven starts. Waiting for Moustafa's decisions on
+delivery wording, scope and unproven ideas before editing the playground.
+
 ## Driver delivery updates in the real export (2026-12-02, Moustafa)
 
 The September export supports driver-recorded delivery, including direct `Delayed` to
