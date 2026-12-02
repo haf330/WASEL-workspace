@@ -17,6 +17,11 @@ the stale Evaluation 2 report prose and counting label. Verify the staff status
 with a regression and one invented playground case. Keep the evaluated agent,
 held-out stories and Azure provisioning outside this increment.
 
+Completed in app `983f73c`. Updated the local case-agent launch, staff status,
+run of show, and Evaluation 2 summary. One live invented order closed on the
+simulator's Delivered step. The staff page showed its actor and scheduled
+check after approval. The 155 focused regressions and Ruff passed.
+
 ## Case-agent traces and course evidence refresh - intention, 2026-12-02 (haf330 session)
 
 Starting workspace `9acfacf8`, app `e8d6f48`. Export one case-agent success and one failure from

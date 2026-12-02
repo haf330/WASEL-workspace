@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case-agent course demo and staff status (2026-12-02).** The local playground can select the
+frozen case agent through the service launcher. The case view reads the latest approved or
+changed plan, the sent instruction, and the pending check to show the agreed step and its owner.
+
 **Case-agent quiet watch, verified reads and wake dedupe (2026-11-29).** App `5c6a92c`:
 `CaseAgentLoop` now runs `quiet_first_move` for low-risk first delays before waking the model;
 failed or mismatched `read_order_history` calls raise `company_read_failed` (M218 retry/flag)

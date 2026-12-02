@@ -41,6 +41,8 @@ page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
 `deploy/playground.toml`, `playground-accounts.json`, `playground-geography.json` and
 `playground-company.json`;
 `tests/integration/test_sign_in.py`.
+The local course demo uses `examples/demo.toml` with `serve --coordination-design case-agent`.
+The staff case view is in `wasel_runtime/case_views.py` and `case_pages.py`.
 
 Space pages (2026-11-25, EV19): `wasel_runtime/spaces.py` (numbers), `space_pages.py` (pages),
 `charts.py` (server-drawn SVG charts), routes `/operations/testing`, `/production`, `/health`;

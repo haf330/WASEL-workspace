@@ -7,11 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Active task — frozen case-agent local demo and staff status (2026-12-02, Moustafa)
+## Frozen case-agent local demo verified (2026-12-02, Moustafa)
 
-Workspace base `c39a940e`, application base `e8d6f48`, main in both. Scope:
-local demo entry point and run of show, approved-retry status in the staff view,
-and Evaluation 2 report alignment. Azure deployment remains with haf330.
+App `983f73ccaeadfe732d4d774e37cdf2a69d5de29f` on main. The local demo command
+selects the frozen case agent. In a live late-parcel rehearsal, the manager
+changed a 6 pm proposal to 7 pm. The driver got one 7 pm instruction. The
+case page showed Watching agreed step, the parcel holder as next to act, and
+a 7:30 pm company check. The case closed on simulator step 2 (Delivered).
+The report distinguishes the story result from the counted-try interval.
+155 focused tests and Ruff passed. See [run of show](course-demo-run-of-show.md).
+Hosted grader access and the Evaluation 1 per-try records still need handoff.
 
 ## Case-agent traces and course evidence refreshed (2026-12-02, haf330)
 

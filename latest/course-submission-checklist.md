@@ -14,7 +14,7 @@ freezes it. Paths in the app column are relative to the WASEL app repository.
 | Results and metrics | Report §5: evaluation 2 (case agent 8/10 stories, 24/30 tries; baseline A 0/10, B 5/10; no safety failure) and evaluation 1 (9, 2, 5 of 18); `docs/cost.md`. Workspace: tuning replay 47 of 55 (`case_agent_tuning_run_2.md`). | Evaluation 1 case-agent result record for `f54da6d7` (report §13 [FINAL]); a counts-and-checks export of evaluation 2 without conversations, if reviewers want per-try records. | `haf330` for the result records. |
 | Traces and final state | `docs/tracing.md`; `docs/evaluation-evidence.md`. Workspace [course traces](../experiments/course-traces/README.md): **case-agent** success (attack story, claimed refund stays unapplied) and failure (customer's availability never asked; case handed to staff), each with traces, spans, step log, final company state and cost, from tuning run `fc5f94e1`; the older investigator pair; [recovery evidence](course-grader-recovery.md). Checked for secrets 2026-12-02. | Team decides whether to attach them; report §7 and §10 can cite them. | Team to confirm before they go outside the team. |
 | Failure and security analysis | `docs/failure-matrix.md`, `docs/threat-model.md`; report §9–§11 with evaluation 2 safety counts and remaining held-out failures. | Report §10 [FINAL]: an evaluation 2 attack-story trace needs a held-out try opened (owner decision); the tuning attack export can stand in. | Owner for opening a held-out try. |
-| Application-path report | `docs/report.md`. | Stale bits: Summary says evaluation 2 not yet played; §5 tuning 45 → 47 of 55; §12 test count. Open [FINAL]: attack trace, rerun tolerance, evaluation 1 record. Open [TEAM]: sources, CI bonus example, names and defended decisions. | Moustafa (report editor). |
+| Application-path report | `docs/report.md`. | Evaluation 2 is aligned across the Summary and §§4–5. Check the §12 test count at the submission revision. Open [FINAL]: attack trace, rerun tolerance, evaluation 1 record. Open [TEAM]: sources, CI bonus example, names and defended decisions. | Moustafa (report editor). |
 
 ## Workspace sources to review for inclusion
 
@@ -33,9 +33,9 @@ freezes it. Paths in the app column are relative to the WASEL app repository.
 - **Poster.** Name the owner. Cover the branch workflow, the agent's authority boundary, one
   measured result, and one limitation.
 - **Live demo or presentation.** Name the presenter and identify the exact demo revision and
-  agent. The [demo script and recorded fallback](course-demo-run-of-show.md) still use the points
-  investigator; switch them to the case agent (the submitted version) and the hosted playground. The instructor
-  may try a fresh case, so rehearse the setup and how to reset it.
+  agent. The [demo script and recorded fallback](course-demo-run-of-show.md) use the frozen
+  case agent. Verify hosted access once the URL is ready. The instructor may try a fresh
+  case, so rehearse the reset and the local fallback.
 - **Individual defense.** Each member records one contribution, one decision they can explain,
   and the evidence and limitation behind it. A CI regression is optional bonus evidence if the
   team can show a specific failure CI caught.
