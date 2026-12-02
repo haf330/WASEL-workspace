@@ -24,6 +24,15 @@ live case agent, app `e576f56` (about USD 1). Output in ignored
 `scratch/case-agent-tuning-17-table-fixes/`. Check that today's ten changes broke nothing; compare
 story by story with run `fa80d29f`. No fixes from this run without the owner; held-out not played.
 
+Result: run `fc5f94e1`, **47 of 55 (85%)**, none marked not counted (run `fa80d29f`: 79% of all
+plays, 87% counted). All six partly failing stories fixed today passed. Failing: transfer (still
+messages the driver when it goes out), silent driver (code offers no branch-staff contact while a
+driver holds the parcel, so the new rule cannot be followed), wrong number (still asks the manager
+to have the delivery recorded, then hands off), payday (did not take the driver's Saturday round as
+his own step), nobody answers (never asked the customer's time, so no reason), daughter ordered
+(recommended a return for an order the customer wants), and two with played people off their
+sheets (branch handover driver; torn carton staff and manager).
+
 ## Fix the four always-failing stories against the decision table - intention, 2026-12-02 (haf330)
 
 Starting app `3c6eace`, workspace `f6f32793`. Owner: "ok do 3 and 4" (branch staff are the other

@@ -805,3 +805,17 @@ holder"). Silent driver: asked the merchant, not branch staff. Wrong number: wou
 Delivered while the phone correction was missing, or asked the manager to record the delivery.
 Torn carton: a conditional decision read as a task. Fixed against the decision table in app
 `e576f56` (owner: "ok do 3 and 4"; 1 and 2 restore rows the table already had). Not replayed.
+
+## Tuning set once after the ten fixes (run `fc5f94e1`) — 2026-12-02
+
+Owner: "Ok make the one tuning replay before." App `e576f56`, 55 plays, **47 of 55 (85%)** with
+nothing marked not counted. The six partly failing stories fixed today passed. Agent failures:
+`clock-waiting-scheduled-transfer` (messages the driver at pickup), `d5-delay-holder-silent`
+(branch staff are not reachable while the driver holds the parcel: `case_agent/people.py` adds
+staff only for a parcel at a branch), `d5-delay-number-needs-change` (asks the manager to have the
+delivery recorded), `delay-postponed-again-until-payday` (driver's "on my Saturday round if the
+branch gives me the parcel" not taken as his own step), `phone-label-wrong-nobody-answers`
+(customer's time never asked), `delay-not-ordered-daughter-ordered` (proposed a return although
+the merchant said the customer wants it after 16:00). Played people off their sheets:
+`d5-clock-branch-handover` (driver does not know his round), `rejected-cancel-torn-carton` (staff
+refuse to open; manager adds "don't send it out").

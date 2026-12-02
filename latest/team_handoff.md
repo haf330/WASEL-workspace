@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Tuning replay after the ten fixes (2026-12-02, haf330)
+
+Run `fc5f94e1` on app `e576f56`: 47 of 55 (85%), USD about 1. Details and the eight failures in
+[tuning run 2](case_agent_tuning_run_2.md). Code gap found: branch staff are not reachable while a
+driver holds the parcel. Held-out evaluation not yet played.
+
 ## Four always-failing stories aligned with the decision table (2026-12-02, haf330)
 
 App `e576f56`: long wait asks the holder once (a new holder is a step on the way); correcting the
