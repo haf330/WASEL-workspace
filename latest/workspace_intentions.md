@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Play the hunt fixes on the tuning set (2026-12-02, haf330)
+
+Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent at app `17b9a67`
+(local: stopping fixes plus both hunt rounds), about USD 1.2, output `scratch/hunt-tuning/`.
+Compare with the stopping-fix runs (44/55 one try; 134/165 over three) and read new failures.
+
 ## Audit and verify rubric criterion 6: tools, state, and interface (2026-12-02, Moustafa)
 
 Owner requested focusing on course rubric Criterion 6 (tools, state, and interface) from
