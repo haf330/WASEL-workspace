@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Pointless retries and form-like messages (2026-12-02, haf330)
+
+From a hosted play: WASEL asked the driver to call the same number again with nothing new and
+stalled a day after the merchant had nothing. Hunt over 222 saved plays (no model calls,
+`experiments/message-hunt/`) found it common. App `958197b`, local, after the frozen `3ddaefb`:
+retry a failed step only when something changed, otherwise tell whoever waits and agree a later
+attempt or report; plain requests; people named by role. Offline tests pass; not yet played.
+
 ## Azure playground on the new-player fixes (2026-12-02, Moustafa)
 
 `https://wasel-demo.denmarkeast.cloudapp.azure.com` now runs app `6225b53` (was `aa8c712`):

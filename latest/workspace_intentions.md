@@ -21,6 +21,12 @@ tuning run only after the owner's go-ahead. The agent stays frozen for the submi
 `3ddaefb`; this is later work and will be labelled so. Workspace `9e122bfb`, app `71513ae`
 (local, stopping fixes not pushed).
 
+Done (offline): hunt in `experiments/message-hunt/` (222 plays): blind retries in 71 plays,
+driver named to the merchant without role in 64, form-like conditionals in 36. App `958197b`
+(local): charter, finding-the-cause stage and reader prompt; charter and longest wake stay under
+their word limits (a duplicate worked example folded into its rule). 1,475 coordination tests
+pass. Not played; the paid tuning run awaits the owner.
+
 ## Scaling note in the report (2026-12-02, haf330)
 
 Owner: "add this to the report as a scaling note". Add a short paragraph to section 8 of
