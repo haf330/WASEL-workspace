@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case summary refreshes with closure (2026-12-02, Moustafa)
+
+App `347e895` on `main` refreshes the status badge, stage bar and Now card with the timeline.
+In Chromium, a staff closure from a second session reached the open viewer on its next poll
+without navigation and kept its filter. The affected test run passed all 140 checks. The README
+documents the opt-in browser check. The Azure deployment listed below is at `901e143`.
+
 ## Hunt fixes played on the tuning set (2026-12-02, haf330)
 
 App `17b9a67` (local, not pushed; after the frozen `3ddaefb`): one paid try of 55 tuning stories,
@@ -6530,7 +6537,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Case summary live refresh | Moustafa's Codex session | Refresh the case badge, stage bar and Now card with the timeline. Verify a second-session closure without reloading. | Both `main`, app `901e143`, workspace `044643a1` | Reserved |
+| Case summary live refresh | Moustafa's Codex session | Refresh the case badge, stage bar and Now card with the timeline. Verify a second-session closure without reloading. | Both `main`, app `901e143`, workspace `044643a1` | Verified at app `347e895` |
 | Keep the corrected retry watch | Moustafa's Codex session | Case agent after-decision guide and one approved Saturday replay. Approval gates and story excluded. | Both `main`, app `2f241f8`, workspace `53304c22` | Verified at `ee0c8c0`; date retries and duplicate instruction remain |
 | Playground reply and layout polish | Moustafa's Codex session | Playground reply controls, focus and responsive presentation. | Both main, app `60b8f7a`, workspace `5ab6574c` | Verified locally at app `cc1a617` |
 | M191 confirmed pin relay | Moustafa's Codex session | Points agent driver and manager sends, attributed case-message URL, offline outbound verification. Benchmark stories, scorecard, simulator, prompt changes and paid replay excluded. | Both `main`, app `7d12073`, workspace `2846900` | Complete offline at app `7a50fcb`; live citation selection open |

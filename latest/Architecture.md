@@ -273,8 +273,9 @@ fields changed until "show" is pressed.
 real events from saved cases, the trace (stage changes only), proposals, releases and test runs,
 each with a stable id. `pulse()` adds counts, whether a turn or wake is running, target states and
 a signature. `static/lively.js` asks `/operations/pulse`. When the signature changes it swaps in
-server-made parts of the same page and animates only what changed. It never builds HTML from
-data and never moves "needs you".
+server-made parts of the same page and animates only what changed. The case page replaces the
+status badge, stage bar, Now card and timeline list from the same response. The timeline filter
+stays selected. The script uses server-rendered HTML and keeps "needs you" still.
 
 **Operations look, step A (2026-11-22).** `operations_pulse.today()` reads today's counts and
 the streak from saved cases, their trace and `operations_actions`, and writes nothing.

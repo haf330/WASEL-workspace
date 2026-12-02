@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Case page live refresh (2026-12-02).** App `347e895` refreshes the status badge, stage bar,
+Now card and timeline from the same response. A Chromium regression closes the case from a
+second session and checks all four parts on the next poll without reloading.
+
 **Playground chat (2026-12-02).** App `f51b6e4` updates the chat layout and restores
 the active chapter and current turn after navigating back to the playground. See the
 [handoff](team_handoff.md#playground-chat-and-your-move-2026-12-02-moustafa).
@@ -692,7 +696,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 74 of 114 tracked items. Item counts are not estimates of effort or production
+count is 74 of 116 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

@@ -14,6 +14,10 @@ timeline together. Keep the timeline filter selection. Verify closure from a sec
 without reloading the viewing page. Scope is the operations case page and its regression test.
 Both branches are `main`. Bases: app `901e143`, workspace `044643a1`.
 
+Done at app `347e895`. The Chromium test reproduced the stale badge before the fix and verified
+closure across the timeline and summary after it. All 140 affected tests passed. The browser
+check is opt-in and runs locally with the Playwright setup in the application README.
+
 ## Draft a story: driver says delivered, record still delayed (2026-12-02, Moustafa)
 
 From a hosted playground play: the driver said "I handed it over already, mark it delivered",
