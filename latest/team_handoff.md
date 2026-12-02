@@ -79,6 +79,14 @@ In Chromium, a staff closure from a second session reached the open viewer on it
 without navigation and kept its filter. The affected test run passed all 140 checks. The README
 documents the opt-in browser check. The Azure deployment listed below is at `901e143`.
 
+## Case-agent fixes pushed (2026-12-02, haf330)
+
+Owner: "Yes, push them". Twelve app commits `04aaa9d`..`4a98568`, rebased onto Moustafa's
+`c2c88e7` (no conflicts; 3,634 tests pass): stopping fixes, both message-hunt rounds,
+manager-request reset, refusal rule, trace limit, role review and reason labels, draft-checker
+fix, five stories accepting one early merchant message. Local hashes named in earlier notes
+changed on the rebase. These come after the frozen evaluated `3ddaefb`. Azure not redeployed.
+
 ## Role review played on all 74 stories (2026-12-02, haf330)
 
 App `f85d109` (local, not pushed): manager-request reset, refusal rule, trace limit, role review,
