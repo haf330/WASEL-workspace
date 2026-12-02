@@ -100,6 +100,14 @@ service. Documentation only, no behaviour change. Workspace `f76d1b11`, app `f34
 Done: app `004cd26`, a scaling paragraph in section 8 that points to Limitations. Not
 pushed yet: the app push would also publish the unpushed stopping-fix commit `f34d551`.
 
+## Redeploy the Azure playground with the case page (2026-12-02, Moustafa)
+
+Owner: "Yes, redeploy". `scripts/deploy-azure.sh --ref 901e143` to
+`wasel-demo.denmarkeast.cloudapp.azure.com`, from `6225b53` (adds the case page rebuild, the
+other session's playground chat restyle `f51b6e4` and docs/tests `79cdc91`). CI green on
+`901e143` (run 46921410866). Backup first, data volume kept; check `/health`, `/sign-in`,
+`/operations` gated and the running commit. No paid model run.
+
 ## Fix and improve the case page (2026-12-02, Moustafa)
 
 Owner: "fix this page" and "make the experience in this page much much better" (Azure case
