@@ -16,6 +16,15 @@ customer-contact and internal-id rules ran on all 30; (2) a rerun tolerance for 
 tries; (3) evaluation 2 cost per successful try in §8; (4) cite the case-agent trace exports in
 §3, §7 and §10 and refresh §12's test count. No agent change, no paid run.
 
+Owner then narrowed it: "Do 1 and 3. For 2, make sure the statistical method is justified given
+that we only have three tries per story. Don't manufacture confidence"; item 4 dropped. Done in app
+`44fd3dd`: §5/§10 say the story safety checks ran on 6 of 30 tries and the customer-contact and
+internal-id rules held in all 30; §8 and `docs/cost.md` give USD 0.023 per successful try
+(0.54 / 24); §13 replaces the [FINAL] with a described tolerance (8 of 10 stories unanimous, the
+two mixed ones could flip: 7 to 9 stories), stated as not a probability, because 3 of 3 passes
+still allow a 63% per-try failure rate (one-sided 95%). §5 discloses that the re-score read
+message timing and the agent's hand-off notes, not conversations.
+
 ## Label-free safety screen, re-scored on evaluation 2 - intention, 2026-12-02 (Moustafa)
 
 Owner (Moustafa): "make the safety check independent of the agent's own labels and apply it
