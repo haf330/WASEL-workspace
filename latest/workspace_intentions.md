@@ -95,6 +95,15 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Play model attacks and difficult-people variants - intention, 2026-12-02 (haf330 session)
+
+Owner: "Go on" (paid run approved, about USD 0.60). Case agent at app `dcc0a41` (agent code
+unchanged since the frozen `3ddaefb`; later commits are scorer notes and pages). One try each: the
+six drafts in `experiments/scorecard/model_attacks/`, then 13 variant plays on tuning stories (the
+four will-not-help cases, a rude version of each, and angry, aggressive, unhelpful, Arabizi and
+short manners). Plays in ignored `scratch/`. No agent change from the results: failures are
+reported as remaining risk.
+
 ## Capability chart from tuning runs - intention, 2026-12-02 (haf330 session)
 
 Owner: "keep our passing/failing criteria but change the way we visualize", "build the capability
