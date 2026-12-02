@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Review playground reply ideas against Talabetak evidence (2026-12-02, Moustafa)
+
+Starting from the latest handoff, inventory the playground's normal and challenge ideas by
+role and turn, driver first. Assess each against the September export, owner facts and realism
+rules, or the current case-agent charter. Present the table and decide the delivery-claim
+wording, all-role scope and treatment of unproven ideas with Moustafa before editing.
+After approval, update the reply ideas, run playground tests and check the driver turn locally.
+Instructions, stories, chapter goals and twists, Azure, the driver-says-delivered draft and
+haf330's rulebook are outside this checkpoint. Bases: app `347e895`, workspace `a3b61a0f`.
+
 ## Check whether drivers can update the order record (2026-12-02, Moustafa)
 
 Review the real Talabetak order export findings and integration notes for evidence that a
