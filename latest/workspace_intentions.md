@@ -126,6 +126,14 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Why WASEL re-asks and sends routine to the manager - intention, 2026-12-02 (haf330 session)
+
+Owner: "pull the agents' thoughts from the runs, analyze our instructions and code and figure out
+what is going south". No model calls, no product change in this step: read the case agent's
+reasoning in the failed plays of run `eea5ffd6`, the charter, guides and code on asking, the daily
+routine, stopping and decisions, and how others prevent repeated questions; write the causes and
+proposed fixes. The agent stays frozen unless the owner decides otherwise.
+
 ## Replay the agent's failing stories three times - intention, 2026-12-02 (haf330 session)
 
 Owner: "yes replay the failing stories 3 times" (about USD 0.50). Case agent at app `dcc0a41`
