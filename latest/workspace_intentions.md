@@ -82,6 +82,14 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Course metrics from saved tuning runs (C9 reliability, groundedness, memory) - intention, 2026-12-02 (haf330 session)
+
+Owner: "yes start with 2 and 4" (C9 slides 15, 17, 18). Count from saved tuning plays only (runs
+`fc5f94e1` and the three-try `fa80d29f`), no model calls: pass@3 and pass^3, success variance,
+retry, recovery, timeout (step cap) and escalation (hand to staff) rates; groundedness and memory
+from quote refusals and second-reader findings. Script under `experiments/course-metrics/`. Per-step
+grading (C9 Level 2) is out of scope (owner). No agent change; held-out plays stay unread.
+
 ## Case-agent traces and course evidence refresh - intention, 2026-12-02 (haf330 session)
 
 Starting workspace `9acfacf8`, app `e8d6f48`. Export one case-agent success and one failure from
