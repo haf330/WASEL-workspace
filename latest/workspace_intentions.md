@@ -14,6 +14,8 @@ Moustafa asked for a note to haf330 from a read-only look at hosted order #00014
 #000047. Add one handoff entry with the evidence and two questions (the plan's hold-and-flag
 rule, and where the local fixes go). No app, policy or Azure changes. Base workspace `fc318092`.
 
+Done: handoff entry "For haf330: a second hosted play cut off by the daily message limit".
+
 ## Audit simulated manager record access and first-delay timing (2026-12-02, Moustafa)
 
 Trace the held-out manager's delivery claim through the simulator prompt and saved evidence.

@@ -7,6 +7,25 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## For haf330: a second hosted play cut off by the daily message limit (2026-12-02, Moustafa)
+
+Hosted order #000142 (Azure, app `fc6d715`, frozen agent; case `d81ab3a8`), a no-answer delay.
+WASEL sent the driver five messages in 23 minutes: one asked him to call again with nothing new,
+one repeated an unanswered question after his reply asking to cancel. The code then refused the
+sixth (`pace_daily`), so he got no reply. WASEL asked the merchant to reach the customer instead
+and waits for the merchant's reply or 08:00. #000047, the play your message hunt began from, hit
+the same limit twice after three try-again asks, then waited a day. Your hunt fixes target both;
+this is a second hosted instance. Evidence on the VM: `coordination_trace` in `/data/wasel.sqlite3`,
+spans in `/data/usage/spans.sqlite3` (trace `ddea0505dd7c862cee3c3a459840e38e`).
+
+No change to the limit itself is proposed: it is the only hard per-person cap, and instructions
+under an approved plan already pass it. Two questions for you:
+1. `agent_loop_rework_plan.md` §6 says that past about five a day "the message is held and staff
+   flagged". The code only refuses; nothing is held or flagged. Build that, or correct the plan?
+2. Your local fixes (to `f85d109`, 59 of 74) would replace the agent frozen at `3ddaefb` if they
+   reached `main` or Azure. Do they become the submitted version (then evaluation 2 and the report
+   need redoing), or wait on a separate branch?
+
 ## Manager record and first-delay timing audited (2026-12-02, Moustafa)
 
 The manager in the Evaluation 2 delivery-before-reply fixture gets an unconditional delivery
