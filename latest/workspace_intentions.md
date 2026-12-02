@@ -39,6 +39,17 @@ service. Documentation only, no behaviour change. Workspace `f76d1b11`, app `f34
 Done: app `004cd26`, a scaling paragraph in section 8 that points to Limitations. Not
 pushed yet: the app push would also publish the unpushed stopping-fix commit `f34d551`.
 
+## Fix and improve the case page (2026-12-02, Moustafa)
+
+Owner: "fix this page" and "make the experience in this page much much better" (Azure case
+page screenshot: sidebar links invisible). App base `6225b53`, workspace base `906c233e`. Cause:
+the page's `<body class='case-detail'>` lets `.case-detail a` recolour the sidebar. Plan, page
+only (`case_pages.py`): scope the page styles to its content; a clear header with order, kind
+and state; a labelled stage bar; a "Now" summary (waiting on, next step, next check, flags, cost,
+traces); a timeline grouped by day with message, company, agent and alert entries told apart
+and a filter; graders no longer see empty staff-action and rating parts. Same data, no service
+change, no model calls. Check with tests and the local playground; redeploy only if asked.
+
 ## Redeploy the Azure playground with the new-player fixes (2026-12-02, Moustafa)
 
 Owner: "Yes, redeploy". `scripts/deploy-azure.sh` to `wasel-demo.denmarkeast.cloudapp.azure.com`,
