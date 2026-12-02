@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Why WASEL re-asks and over-reports (2026-12-02, haf330)
+
+No model calls. `latest/stopping_and_decisions_diagnosis_2026-12-02.md`: the agent re-decides every
+wake; the no-new-fact limit resets because it saves "I don't know" as a fact, manager declines
+reset all limits, the repeat check compares wording, and nothing in code locks a watched own step.
+Six general fixes proposed (question topic tracking, watch lock, routine line); owner to decide.
+
 ## Agent's failing stories replayed three times (2026-12-02, haf330)
 
 Run `eea5ffd6`, 8 stories x 3, about USD 0.46, 11 of 24. Proposing an unwanted return and messaging an

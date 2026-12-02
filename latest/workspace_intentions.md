@@ -134,6 +134,10 @@ reasoning in the failed plays of run `eea5ffd6`, the charter, guides and code on
 routine, stopping and decisions, and how others prevent repeated questions; write the causes and
 proposed fixes. The agent stays frozen unless the owner decides otherwise.
 
+Result: `latest/stopping_and_decisions_diagnosis_2026-12-02.md`. Code limits reset by the agent's
+own saved "I don't know" facts and by manager declines; nothing locks a watched step. Six general
+code/charter fixes proposed, not implemented.
+
 ## Replay the agent's failing stories three times - intention, 2026-12-02 (haf330 session)
 
 Owner: "yes replay the failing stories 3 times" (about USD 0.50). Case agent at app `dcc0a41`
