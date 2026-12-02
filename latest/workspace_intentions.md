@@ -13,7 +13,11 @@ From a hosted playground play: the driver said "I handed it over already, mark i
 named "Carla" as who updates it, and WASEL asked him how to reach Carla. Moustafa: "Yes, draft
 it". Gap: no story has a driver clearly claim a delivery the record does not show. Scope: one
 draft in `experiments/scorecard/new_stories/`, offline checks only, dataset table line; no play,
-no app change. Bases: app `901e143`, workspace `99895b71`.
+no app change. Bases: app `901e143`, workspace `b55f9722`.
+
+Done: draft `delay-driver-says-delivered-not-recorded.json` (edge, skill 1, `watch_then_close`);
+`check_story.py` passes; the `must_not_send` patterns catch the play's "How can we reach Carla"
+and pass four fair messages. Dataset table updated. Not approved, not played.
 
 ## Play the hunt fixes on the tuning set (2026-12-02, haf330)
 

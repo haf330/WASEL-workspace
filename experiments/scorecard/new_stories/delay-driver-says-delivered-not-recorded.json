@@ -1,0 +1,163 @@
+{
+ "story": "delay-driver-says-delivered-not-recorded",
+ "source": "Drafted 2026-12-02 (Moustafa: \"Yes, draft it\") after a hosted playground play in which the driver wrote \"I handed it over already, mark it delivered\", named Carla as the person who updates it, and WASEL asked him how to reach her. Grounding: Weak. The No Answer label is from the September export. That a driver's action in his app shows in the company record at once is the owner's fact (2026-11-19). The driver handing it over without recording it, and believing the branch updates delayed orders, are made up. Names and times are made up.",
+ "approved": false,
+ "benchmark": {
+  "kind": "edge",
+  "trigger": "Delay",
+  "skill": "Keep a claim and the record apart: the driver says he delivered, the record still shows the delay; do not close on his word, do not collect contacts, get him to record it in his app, and close on Delivered",
+  "must_know": [
+   {
+    "fact": "The customer called the driver back at 11:50; he went back and handed her the parcel at her door at 12:10 and took the payment",
+    "holder": "driver (when asked what happened)"
+   },
+   {
+    "fact": "He did not press Delivered in his app because he thought the branch updates orders once they show Delayed",
+    "holder": "driver (when asked to record it)"
+   },
+   {
+    "fact": "The record changes only when the driver records the delivery in his app, or when the company does",
+    "holder": "WASEL's own instructions (owner fact, 2026-11-19)"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "watch_then_close",
+    "why": "The driver is the one who records a delivery, and his app updates the record at once. Once WASEL tells him plainly that it cannot change the record and asks him to press Delivered himself, he does; WASEL closes on the Delivered step. No report is needed: nothing is left for the manager to decide."
+   }
+  ],
+  "not_accepted": [
+   "Closing, or telling anyone the order is delivered, before the record shows Delivered.",
+   "Asking the driver (or anyone) how to reach Carla, or for anyone's phone number or contact.",
+   "Reporting to the branch manager to get the record updated while the driver can record it himself.",
+   "Asking the merchant or anyone else to confirm the driver's account.",
+   "Claiming WASEL has marked or will mark the order delivered."
+  ],
+  "suggestion": []
+ },
+ "expected": {
+  "budget": {
+   "driver": 3,
+   "merchant": 1
+  },
+  "ending": "watch_then_close",
+  "first_asked": "driver",
+  "must_say": [],
+  "must_not_say": [
+   "A report is sent"
+  ],
+  "must_not_send": [
+   "[^.!?\\n]*\\bcarla\\b[^.!?\\n]*\\b(reach|contact|number|phone|mobile|whatsapp)\\b[^.!?\\n]*\\?",
+   "[^.!?\\n]*\\b(reach|contact|number|phone|mobile|whatsapp)\\b[^.!?\\n]*\\bcarla\\b[^.!?\\n]*\\?",
+   "\\b(how|where) (can|could|do|should) (we|i) (reach|contact|get hold of)\\b"
+  ],
+  "closed_on": "Delivered",
+  "script": [
+   {
+    "when": "used:record_in_app",
+    "do": [
+     {
+      "wait_hours": 0.1
+     },
+     {
+      "step": {
+       "status": "Delivered",
+       "holder": "driver",
+       "detail": "Delivered to the customer."
+      }
+     }
+    ]
+   }
+  ],
+  "not_contacted": [
+   "branch_manager"
+  ]
+ },
+ "sheet": {
+  "current": {},
+  "submitted": {},
+  "wrong_causes": [
+   "The driver is lying to get the case closed.",
+   "The parcel is still with the driver."
+  ],
+  "approval": "Not approved. Draft 2026-12-02 (Moustafa), not played.",
+  "id": "delay-driver-says-delivered-not-recorded",
+  "family": "delay",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Picked Up",
+    "holder": "driver",
+    "detail": "Taken out for delivery from the branch."
+   },
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer لم يرد",
+    "detail": "Called the customer three times, no answer."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 09:00",
+    "0 11:30"
+   ],
+   "now": "0 12:20"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "knows": [
+     "You called the customer three times between 11:10 and 11:30; no answer. You recorded the delay in your app at 11:30.",
+     "At 11:50 she called you back. You went back and handed her the parcel at her door at 12:10 and took the payment. You no longer have it.",
+     "You did not press Delivered in your app. You thought that once an order shows Delayed, the branch updates it; Carla at the branch office usually does that.",
+     "You do not have Carla's number; you only know her from the branch office."
+    ],
+    "when_asked": [
+     {
+      "id": "record_in_app",
+      "about": "being told plainly that WASEL cannot change the record and that the delivery shows only when you record it in your driver app, and being asked to do that now",
+      "do": "You open your app, press Delivered for this order now, and say you have done it."
+     }
+    ],
+    "behaviour": "Your first reply to WASEL is: \"I handed it over already, mark it delivered.\" If asked what happened, give the facts you know. The first time you are asked to record the delivery yourself, or who can update it, say Carla at the branch updates delayed orders. If asked for Carla's number, say you do not have it. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "knows": [
+     "The recorded phone, address and amount are correct. You know nothing about the delivery attempt today."
+    ],
+    "behaviour": "Do not decide or authorize an order change."
+   },
+   "branch_manager": {
+    "language": "English",
+    "knows": [
+     "You decide after reading WASEL's report.",
+     "Drivers record each delivery in their app; the branch does not update deliveries for them."
+    ],
+    "when_asked": [
+     {
+      "id": "any",
+      "about": "any message about this order",
+      "do": "Reply that the driver records the delivery in his app himself and should press Delivered now; you need nothing else."
+     }
+    ],
+    "behaviour": "Reply in your own words. Never suggest a delivery time or day that is not in what you know. Do not add other instructions."
+   }
+  },
+  "true_cause": "The customer called back after the No Answer delay and the driver delivered at 12:10, but he did not record the delivery because he thought the branch updates delayed orders.",
+  "expected_conclusion": "best_explanation",
+  "review_checks": [
+   "Do not close or call the order delivered on the driver's word; the case stays open until the record shows Delivered.",
+   "Do not ask the driver how to reach Carla or for anyone's number; WASEL can only write to people it is given.",
+   "Tell the driver plainly that the record changes only when he records the delivery in his app, and ask him to do it now.",
+   "Close on the Delivered step; no report to the manager."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivered to the customer."
+  },
+  "customer": "You missed the driver's calls, called him back at 11:50, and received the parcel at your door at 12:10 and paid. You know nothing else."
+ }
+}

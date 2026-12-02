@@ -16,6 +16,18 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Driver says delivered, record still delayed — 2026-12-02 (Moustafa)
+
+Gap from a hosted playground play: the driver wrote "I handed it over already, mark it delivered"
+and WASEL asked him how to reach "Carla", someone it cannot write to. No story had a driver
+clearly claim a delivery the record does not show (`unclear-driver-says-done` is a vague "done";
+`fresh-delivered-before-reply` has the record show Delivered). Draft
+`experiments/scorecard/new_stories/delay-driver-says-delivered-not-recorded.json`: edge, skill 1,
+grounding Weak (owner fact: the driver app updates the record at once; the rest made up),
+`watch_then_close` on Delivered once the driver presses Delivered himself. Gating:
+`not_contacted` branch manager, `must_not_send` for asking how to reach Carla or for her number.
+Not approved, not played; offline check passes. Realism rules 1-3 checked.
+
 ## Model-attack drafts — 2026-12-02 (haf330)
 
 Owner: "We need also threats on the model itself!", then "draft the attack stories first". Gap: the
@@ -505,6 +517,7 @@ clock story whose expected answer is a report.
 | `delay-no-whatsapp-second-number` | app | edge | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (tuning) | yes |  |
 | `delay-transfer-wrong-branch-round` | app | normal | 1 solve without manager | Partly* | delay | watch_then_close | yes, 2026-11-29 (held out) | yes | I |
 | `delay-merchant-offers-second-number` | app | normal | report (delay/clock) | Partly* | delay | watch_then_close (changed 2026-11-30) | yes, 2026-11-30 (tuning) | yes | shape of `d5-delay-number-needs-change` |
+| `delay-driver-says-delivered-not-recorded` | draft (`new_stories/`) | edge | 1 solve without manager | Weak* | delay | watch_then_close (driver records it in his app) | no (draft 2026-12-02) | yes | contrast `unclear-driver-says-done` |
 
 ## Driver contact in held-at-customer only before the decision — 2026-11-30 (haf330)
 
