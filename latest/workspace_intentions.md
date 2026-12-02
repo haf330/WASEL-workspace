@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Resolve report [TEAM] markers from project records (2026-12-02, Moustafa)
+
+Starting from workspace `9e37e25f` and app `48fccca`, both on `main`. Docs-only increment to
+resolve all four `[TEAM]` markers in `WASEL/docs/report.md` (submission sources inventory at
+lines 5/7, CI-caught bug evidence in §12, and member full names plus recovered primary technical
+decisions with contemporaneous recorded reasoning in `## Team`) using verified project docs,
+decision ledgers, and git history without retrospective invention. Update
+`latest/course_rubric_2026-11-30.md`, `latest/course-submission-checklist.md`, and
+`latest/team_handoff.md`, and flag separately what genuinely cannot be established from existing
+evidence (submission delivery method for sibling workspace sources, final submission SHA,
+instructor access confirmation, poster owner, live demo presenter, and explicit oral-defense
+roster). Frozen agent (`3ddaefb` agent code) untouched; zero paid calls; `[FINAL]` Evaluation 1
+`f54da6d7` marker preserved.
+
 ## Strengthen report section 11 error analysis and evaluation 2 evidence (2026-12-02, Moustafa)
 
 Starting from workspace `9600b6d7` and app `1143549`, both on `main`. Docs-only increment to
