@@ -22,6 +22,10 @@ Moustafa authorized the hosted update. Deploy app `fc6d715` (workspace base `310
 to the existing Azure playground with the standard backup and update script. GitHub checks
 passed in run `46953845621`. Verify the running revision, HTTPS health and sign-in boundary.
 
+Done. The Azure VM runs app `fc6d715` from the existing data volume. Backup
+`/data/backups/20261202T200457Z-before-fc6d715` exists. HTTPS health and sign-in returned 200,
+and the unsigned playground request redirected to sign-in. Prior release was `901e143`.
+
 ## Update playground reply ideas after approval (2026-12-02, Moustafa)
 
 Moustafa approved the three decisions in the [reply review](research/playground_reply_ideas_review_2026-12-02.md)

@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Azure playground updated with grounded replies (2026-12-02, Moustafa)
+
+The [hosted playground](https://wasel-demo.denmarkeast.cloudapp.azure.com/operations/playground)
+runs app `fc6d715` (previously `901e143`), with grounded reply ideas and the case summary refresh.
+CI passed in run `46953845621`. The update backed up the existing data volume to
+`/data/backups/20261202T200457Z-before-fc6d715`. Verified the container revision, `/health` and
+`/sign-in` at 200, and the playground's 303 sign-in redirect. Signed-in play was not repeated.
+
 ## Evaluation 2 delivery-before-reply investigation (2026-12-02, Moustafa)
 
 At app `347e895`, an offline replay confirmed that a staff handoff stops the play before the
@@ -20,7 +28,7 @@ App `fc6d715` updates both types of reply idea across all four roles from the
 [approved review](research/playground_reply_ideas_review_2026-12-02.md). The driver's claim
 leads to a hint for the existing Mark delivered control. Chromium verified the separate chat
 and company steps at desktop and phone widths with a scripted case agent. All 51 affected
-tests passed. Azure deployment is pending.
+tests passed. Deployed to Azure as recorded above.
 
 ## Driver delivery updates in the real export (2026-12-02, Moustafa)
 
