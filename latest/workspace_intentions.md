@@ -16,6 +16,9 @@ alone; the ceiling is one process per SQLite database and the model provider's c
 machine the next step is a database server and several copies, and only then a separate intake
 service. Documentation only, no behaviour change. Workspace `f76d1b11`, app `f34d551` (local).
 
+Done: app `004cd26`, a scaling paragraph in section 8 that points to Limitations. Not
+pushed yet: the app push would also publish the unpushed stopping-fix commit `f34d551`.
+
 ## Redeploy the Azure playground with the new-player fixes (2026-12-02, Moustafa)
 
 Owner: "Yes, redeploy". `scripts/deploy-azure.sh` to `wasel-demo.denmarkeast.cloudapp.azure.com`,
