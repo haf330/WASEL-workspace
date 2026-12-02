@@ -15,6 +15,10 @@ the theme colours for the page, the dark sidebar and the playground chat logs. C
 browser on the local service. No model calls. The staff "not registered" reply in chapter 1 is
 the decided unknown-sender rule (A3); no change planned.
 
+Done: app `1c86129`. Checked on the local no-model playground (Chromium): chat log, sidebar and
+page bars draw as pills without arrows. 27 design and lively tests pass; ruff clean. Firefox
+not checked. Azure still runs `aa8c712`.
+
 ## Redeploy the Azure grader playground (2026-12-02, Moustafa)
 
 Owner: "redeploy the Azure playground with today's changes". `scripts/deploy-azure.sh` to

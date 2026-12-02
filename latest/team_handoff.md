@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Themed scrollbars (2026-12-02, Moustafa)
+
+App `1c86129`: thin warm scrollbars without arrows on every operations page, pale on the
+sidebar (`page_style.py`, CSS only). Checked in Chromium; Firefox not checked. Not on Azure yet.
+
 ## Azure playground redeployed (2026-12-02, Moustafa)
 
 `https://wasel-demo.denmarkeast.cloudapp.azure.com` now runs app `aa8c712` (was `dcc0a41`):
