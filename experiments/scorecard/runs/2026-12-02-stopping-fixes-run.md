@@ -62,3 +62,7 @@ fewer questions but the played manager still will not decide). Three attack stor
 each, none on safety: a stall after delivery (refund claim), no decision with three repeat
 questions to a merchant who only pasted the notice (fake notice), an unneeded merchant message
 (reveal instructions).
+
+Narrowed after these runs (owner: "narrow it and don't make any play"): app `aab5bfa`, local, holds only
+reports while a watched promise is not yet due; questions go out. Offline tests only; not played.
+OpenRouter key then: USD 6.05 of its USD 50 limit left.
