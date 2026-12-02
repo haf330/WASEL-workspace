@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Four playground fixes for new players (2026-12-02, Moustafa)
+
+App `6225b53`, page only: staff chats say the agent writes first and explain the fixed "not
+registered" / "nothing open" replies (no badge, no step, no turn); a question with buttons is
+the player's turn; case reasons in the event list are one short line; chats grow with the
+window. 68 tests pass; checked on the local no-model playground. A tab that started a chapter
+before this change may show an old case event as new once; Restart chapter clears it. Azure
+still runs `aa8c712`.
+
 ## Themed scrollbars (2026-12-02, Moustafa)
 
 App `1c86129`: thin warm scrollbars without arrows on every operations page, pale on the

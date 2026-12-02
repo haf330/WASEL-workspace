@@ -16,7 +16,7 @@ quotes from earlier live order chats still pass. Still open from the review: a t
 includes delivery shown as an item price (needs T004) and handling instructions missing from
 the case agent's order read.
 
-**Grader playground (2026-12-01).** The hosted settings select the case agent (`ab1a477`). The live refused-cancel rehearsal closed on delivery (`990d5d9`, [handoff](team_handoff.md#live-grader-rehearsal-completed-2026-12-01-moustafa)); offline fixes added for awaited-chat turn selection (`a2b76b3`) and System/Weekly report Beirut formatting (`60b8f7a`). The [reply and layout pass](team_handoff.md#playground-reply-and-layout-polish-2026-12-01-moustafa) adds keyboard and responsive checks in Edge with a scripted chat state.
+**Grader playground (2026-12-01).** The hosted settings select the case agent (`ab1a477`). The live refused-cancel rehearsal closed on delivery (`990d5d9`, [handoff](team_handoff.md#live-grader-rehearsal-completed-2026-12-01-moustafa)); offline fixes added for awaited-chat turn selection (`a2b76b3`) and System/Weekly report Beirut formatting (`60b8f7a`). The [reply and layout pass](team_handoff.md#playground-reply-and-layout-polish-2026-12-01-moustafa) adds keyboard and responsive checks in Edge with a scripted chat state. On 2026-12-02 app `6225b53` fixed four new-player confusions (staff refusals explained, button questions take the turn, short case reasons, taller chats); not yet on Azure.
 
 **Local course demo (2026-12-02).** The [run of show](course-demo-run-of-show.md) uses
 Chapter 2 and the frozen case agent. A live rehearsal verified the changed driver instruction,

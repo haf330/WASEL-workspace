@@ -15,6 +15,13 @@ in staff chats and say the agent writes first; (2) "Your move" treats an agent q
 buttons as waiting; (3) event lines drop the internal "handoff:" tag and show one sentence;
 (4) chat logs grow with the window. Check with tests and the local no-model playground.
 
+Done: app `6225b53`. Two new tests (the real page script in Node: button question takes the
+turn, refusal is explained and lights nothing; short case reasons) fail on the old code and
+pass; 68 playground and page tests pass; ruff clean. Checked on the local no-model playground:
+the draft question gave "tap one", a message as the branch manager showed the refusal with
+its note and no badge, case reason one line, chats 384 px. No model calls. Dashboard unchanged
+(no item status changes). Not on Azure yet.
+
 ## Themed scrollbars on the operations pages (2026-12-02, Moustafa)
 
 Owner: "fix the scrollbar to be more appealing (should fit the experience)". App base
