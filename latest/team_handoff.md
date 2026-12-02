@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## CI container time limit raised (2026-12-02, Moustafa)
+
+App `1143549` (owner "Yes, raise it"): the container job in `.github/workflows/checks.yml` now
+has 20 minutes; it took 11 in run 46882900409, which is green on all three jobs. `gh` is now
+installed and signed in on Moustafa's machine (`C:\Program Files\GitHub CLI\gh.exe`), so
+sessions can read CI. Remaining CI warning: the pinned actions still target Node.js 20.
+
 ## Report section 11 error analysis and evaluation 2 table (2026-12-02, Moustafa)
 
 App `48fccca` (docs-only; frozen case agent untouched; zero paid calls): rewrote `docs/report.md`

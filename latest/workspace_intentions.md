@@ -42,6 +42,9 @@ job hit its 10-minute limit (suite 9 min inside the container) before the runtim
 Raise that job's `timeout-minutes` from 10 to 20 in `.github/workflows/checks.yml`; the Python
 check jobs keep 10. Push and confirm the new run is green.
 
+Done: app `1143549`. CI run 46882900409 green: both Python checks about 7 min, container 11 min
+(the old limit would have cancelled it again).
+
 ## Read the playground script test's output as UTF-8 (2026-12-02, Moustafa)
 
 The full suite on app `1ea0a1c` fails three `test_sign_in.py` playground-script tests on
