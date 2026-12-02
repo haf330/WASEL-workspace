@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Show blocked actions and an honest checks label in the playground (2026-12-03, Moustafa)
+
+Moustafa asked for two playground changes from a reviewer note. First, show refused tool
+calls and recovery events that the case agent already records in the case timeline, and show
+the latest relevant one beside Your move with a link to its row. Second, rename "Live checks:
+passing" to "Message checks: no open issues", link it to the case's Checks section, and lead
+the chapter result with the recorded outcome (closure or handoff reason) and a link. Verify
+the note's findings against the code first. No agent behavior, no new model calls, no
+redesign. Add regression tests and verify locally. Both branches main, app `805b137`,
+workspace `14d3cccf`.
+
 ## Nest operations sidebar section links (2026-12-02, Moustafa)
 
 Nest Open cases under Overview and the four System section links under System. Verify
