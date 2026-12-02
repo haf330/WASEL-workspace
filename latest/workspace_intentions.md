@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Hunt odd reasoning in the saved plays (2026-12-02, haf330)
+
+Owner: "there are still some weird interpretations ... for example the call and address relation,
+if the driver was calling and getting no answer, a normal person would interpret it as he cannot
+deliver now too unless the customer is reached ... can we hunt them down". Read a spread of the
+222 saved plays (one per story, failing ones first) for conclusions a sensible dispatcher would
+not draw, group them into general causes, and fix the instructions by principle. No model calls;
+no paid run without the owner. Workspace `HEAD`, app `958197b` (local).
+
 ## Restyle playground chats and preserve Your move (2026-12-02, Moustafa)
 
 Owner requested a new chat style, a Your move card that survives leaving the page and
