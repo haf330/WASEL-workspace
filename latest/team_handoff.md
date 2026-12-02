@@ -7,6 +7,20 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Turn-aware playground reply ideas and live evidence (2026-12-02, Moustafa)
+
+App `647930a` (frozen case agent untouched): `/test-chat/state` now exposes read-only
+`view["live"]` (active intake draft fields/missing/issues/address question and newest coordination
+case stage, Beirut next check, live policy checks, cost, and trace link) while keeping
+`view["agent"]` unchanged. `/operations/playground` replaces static Reply ideas with turn-aware,
+non-repeating suggestions plus `Challenge an assumption` prompts, full role coverage across all 8
+situations, and a live evidence bar (`#pg-evidence`, `#pg-asked`). Verified live on Chapter 1
+(`order`, confirmed `#000001`) and Chapter 2 (`late`, frozen case agent closed on `Delivered`) for
+USD 0.0087 total, then refined from real LLM output (clean missing-vs-issue phase, driver
+time-choice follow-ups, `#` order formatting in `#pg-asked`); offline `ruff` and 47 tests in
+`test_sign_in.py`, `test_demo_settings.py`, and `test_test_chat.py` pass after the final edit.
+Not yet redeployed to the Azure VM (`wasel-demo`, still `dcc0a41`).
+
 ## Phone quote check (2026-12-02, Moustafa)
 
 App `51ddae8`: a saved customer or second phone must be a number the merchant wrote in the
