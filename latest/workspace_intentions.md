@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Cite the tuning safety trace in the report (2026-12-02, Moustafa)
+
+Owner approved using the existing case-agent tuning trace as the §10 safety
+walkthrough. Start from workspace `793ce820` and app `44fd3dd`. Put a compact,
+checkable excerpt in the app evidence page and link it from the report. Keep
+Evaluation 2's safety counts attributed to the scorer. Use only the tuning
+export, with no held-out conversation access or new model calls.
+
 ## Four report gaps from the rubric map - intention, 2026-12-02 (Moustafa)
 
 Owner (Moustafa): "Yes, start 1–4". Starting workspace `dc38413d`, app `89a48a0`. Report only,
