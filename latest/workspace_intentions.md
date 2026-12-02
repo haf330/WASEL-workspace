@@ -16,6 +16,14 @@ invented histories. Record predicted observations before running the challenges.
 Keep product code and submission materials read-only. Leave the ten held-out
 stories unopened and unplayed.
 
+Result: the frozen case agent sent the new 7 pm instruction once and closed
+only on simulator step 3 in an isolated grader playground with real model calls.
+Verified the two persisted closure outcomes offline. Evaluation 1 baseline
+counts are reproducible from story rows. Its case-agent count and safety need
+the run export. Evaluation 2's story threshold stayed unmet on the invented
+5/8 comparison. The public grader URL was absent, and the case page called a
+scheduled retry Investigating. No product, submission or held-out files changed.
+
 ## Fill two report notes from evaluation 2 - intention, 2026-12-02 (Moustafa)
 
 Owner: "Yes, start them". Starting app `3ddaefb`, workspace `cbeafd27`. Replace the report's

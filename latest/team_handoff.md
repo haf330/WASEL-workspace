@@ -13,6 +13,33 @@ App `27742d5`, report only: sections 10 and 11 now state evaluation 2's safety-c
 the remaining held-out failures with severity. Still open: haf330, please attach one attack-story
 (claimed approval) trace and final state from `scratch/evaluation-2`, per the new [FINAL] note.
 
+## Instructor review of the frozen case agent (2026-12-02, Moustafa)
+
+Started at workspace `cbeafd27` and app `3ddaefb`. Checked the later report-only
+app change `27742d5`. Signed in as grader on an
+isolated local copy of `deploy/playground.toml` with real model calls. In a fresh
+late parcel, the manager changed the agent's 6 pm proposal to 7 pm. The driver's
+chat received one 7 pm instruction. The case stayed open on the driver's claim
+and closed on simulator step 3 (Delivered). No staff work was requested, but
+the staff page said Investigating despite the saved check on the approved retry.
+The hosted URL is absent from the grader instructions. The documented local demo
+and run of show still select the points agent. Use a pinned case-agent launch for
+both the hosted demo and its fallback.
+
+Evaluation 1's 18 baseline rows sum to 2/18 and 5/18. The 9/18 case-agent count
+depends on the reported aggregate, and its per-try safety records are unavailable
+in the package. Provide an outcome-and-check export for all three runs. Evaluation
+2's six-of-ten story rule is explicit. An invented 5/8 vs 0/10 counted-try comparison
+had disjoint intervals and still failed that requirement. The report summary and
+test design still say Evaluation 2 has not run. Bring these up to date with section 5.
+No replay needed for these evidence and presentation corrections.
+
+Offline persisted-state probe on app `3ddaefb`: Canceled at step 4 followed by
+Picked Up / To Be Delivered at step 5 stayed open. Substitute routine In Warehouse
+detail and it closed on step 4. The gate is sufficient for those two histories.
+Predictions and local logs are in `scratch/instructor-review-2026-12-02/`. The
+ten held-out stories and submission files were left untouched during this review.
+
 ## WASEL version frozen for the final project (2026-12-02, haf330)
 
 Owner: "we will use this version of wasel to finish everything for the project". The case agent
