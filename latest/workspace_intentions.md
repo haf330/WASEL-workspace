@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft a story: driver says delivered, record still delayed (2026-12-02, Moustafa)
+
+From a hosted playground play: the driver said "I handed it over already, mark it delivered",
+named "Carla" as who updates it, and WASEL asked him how to reach Carla. Moustafa: "Yes, draft
+it". Gap: no story has a driver clearly claim a delivery the record does not show. Scope: one
+draft in `experiments/scorecard/new_stories/`, offline checks only, dataset table line; no play,
+no app change. Bases: app `901e143`, workspace `99895b71`.
+
 ## Play the hunt fixes on the tuning set (2026-12-02, haf330)
 
 Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent at app `17b9a67`
