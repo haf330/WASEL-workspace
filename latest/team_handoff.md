@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground chat and Your move (2026-12-02, Moustafa)
+
+App `f51b6e4` updates the playground chat layout and stores chapter progress per shop
+and play in the browser. The current reply prompt follows live state on return. All 50
+playground and operations tests passed. Edge passed at 1440 and 390 px on the local
+simulator with scripted replies. Azure still runs the earlier deployment.
+
 ## Pointless retries and form-like messages (2026-12-02, haf330)
 
 From a hosted play: WASEL asked the driver to call the same number again with nothing new and

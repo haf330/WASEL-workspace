@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground chat (2026-12-02).** App `f51b6e4` updates the chat layout and restores
+the active chapter and current turn after navigating back to the playground. See the
+[handoff](team_handoff.md#playground-chat-and-your-move-2026-12-02-moustafa).
+
 **Handling instructions in order reads (2026-12-02).** App `1ea0a1c` fixes finding 3 of the
 intake review. Offline tests only; not played with a model.
 

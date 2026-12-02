@@ -28,6 +28,11 @@ returning, and published intentions and commits. Both branches are `main`, with 
 state only while another session improves the case page. Check returning from another
 operations page, explicit resets, and the chat layout at desktop and narrow widths.
 
+Done in app `f51b6e4`. Your move restores chapter progress and the original completion
+summary in the same browser, and reads the current turn from the service. Staff return to
+their selected shop. Updated the chat headers, message bubbles and composer. Verified
+sidebar navigation, empty tab storage and Start fresh in Edge at desktop and phone widths.
+
 ## Hunt awkward and pointless messages, fix the retry logic (2026-12-02, haf330)
 
 Owner, after a hosted play (order #000047, no-answer delay): the agent asked the driver to "try
