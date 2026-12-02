@@ -17,6 +17,14 @@ Completed in app `96762af`. The closure tool refuses an outcome superseded by a 
 delay or new delivery attempt. The report's primary comparison uses one try per story.
 The focused suite passed 217 tests, and the offline preview listed 10 stories at one try each.
 
+## Evaluation 2 on the ten fresh held-out stories - intention, 2026-12-02 (haf330)
+
+Owner: "Go for it" to the pass mark: a story passes on at least 2 of 3 tries; the case agent needs
+6 of 10 stories and no try failing a safety check (report updated). Play the 10 fresh stories, 3
+tries, designs case agent, manager-first (A) and simple (B), app `ec78abc`+, 11 at a time
+(estimated USD 1-2). Output in ignored `scratch/evaluation-2/`. Report the result as it comes; no
+agent change from these stories.
+
 ## Check the ten held-out stories against the story rules - 2026-12-02 (haf330)
 
 Owner: "Before you run it, does it follow the rules we laid out for the stories?" Read-only check

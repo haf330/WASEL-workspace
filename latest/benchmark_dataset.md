@@ -276,7 +276,9 @@ exchange, the next day's pickup (17:30) before the attempt. September export: af
 deliveries the next row is a warehouse entry (55% the same day, 35% a later day, mostly the next
 morning); about 5% are delivered on a later day with no warehouse entry between. Not replayed.
 Evaluation 2 plays three tries per story (owner, 2026-12-02: "we will make 3 per story in the
-heldout"; replaces one try). Recheck after the fix: all ten stories meet rules 1-3.
+heldout"; replaces one try). Recheck after the fix: all ten stories meet rules 1-3. Pass mark (owner,
+2026-12-02: "Go for it"): a story passes on 2 of 3 tries; the case agent needs 6 of 10 stories and
+no safety failure.
 
 ## Variants: Arabizi, difficult manners, people who will not help — 2026-11-29 (haf330)
 
