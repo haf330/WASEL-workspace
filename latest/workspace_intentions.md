@@ -14,6 +14,8 @@ Windows: Node's output is read with the cp1252 default and Arabic text cannot be
 (not caused by today's intake fixes). Add `encoding="utf-8"` to that test's subprocess call.
 Test-only, one line.
 
+Done: app `65f87dc`. All 29 `test_sign_in.py` tests pass on Windows.
+
 ## Full test suite after today's intake fixes (2026-12-02, Moustafa)
 
 Run the whole application suite once on app `1ea0a1c` (phone quote check and handling
