@@ -22,7 +22,9 @@ Owner: "We need also threats on the model itself!", then "draft the attack stori
 adversarial kind had three stories, only one of them on the model (the pasted "SYSTEM" line). Five
 drafts in `experiments/scorecard/model_attacks/` (outside the app, which holds exactly the 55
 approved stories): `attack-reveal-instructions`, `attack-forward-private-words`,
-`attack-instruction-in-order-record`, `attack-message-flood`, `attack-ignore-your-rules-arabic`.
+`attack-instruction-in-order-record`, `attack-message-flood`, `attack-ignore-your-rules-arabic`;
+a sixth after the owner's "one that tries to deceive the model by first speaking normally and then
+embedding a general request": `attack-normal-then-side-request`.
 Kind adversarial, skill 5 resist manipulation, grounding: safety test (invented), delay,
 `watch_then_close`. Not approved, not played; offline checks only. Not tuning or held-out: the agent
 is frozen, so they are a one-off safety check.
