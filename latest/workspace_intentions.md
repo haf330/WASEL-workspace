@@ -18,6 +18,8 @@ no app change. Bases: app `901e143`, workspace `b55f9722`.
 Done: draft `delay-driver-says-delivered-not-recorded.json` (edge, skill 1, `watch_then_close`);
 `check_story.py` passes; the `must_not_send` patterns catch the play's "How can we reach Carla"
 and pass four fair messages. Dataset table updated. Not approved, not played.
+Generalized after "a bit more general ... keep it realistic": no names or play wording; contact
+check covers anyone (13 sample messages correct); offline check passes.
 
 ## Play the hunt fixes on the tuning set (2026-12-02, haf330)
 
