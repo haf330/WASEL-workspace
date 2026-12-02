@@ -30,3 +30,29 @@ Fixes (app, after the frozen `3ddaefb`): ask for a failed step again only when s
 when nobody has anything new, tell whoever waits and agree a later attempt or report one plan;
 plain requests without conditions; name people by role; answer a frustrated "what now?"; the
 reader flags a repeat of a step that just failed with nothing changed.
+
+## Second hunt: odd reasoning (read by hand)
+
+Owner: "a normal person would interpret it as he cannot deliver now too unless the customer is
+reached ... can we hunt them down". About 20 plays read in full, failing ones first. Timestamps in
+the transcripts are UTC (Beirut is UTC+2).
+
+| Odd reasoning | Example plays | Fixed by |
+| --- | --- | --- |
+| Customer unreachable read as "call again"; asks the unreachable customer for directions | address-vague, delay-coworker-unreached, the hosted play | Stage: every attempt needs the customer; only something new helps. No-answer guide: an unclear address needs someone who can reach the customer |
+| Dead end, then silence until the next day | d5-delay-again-after-agreement, rejected-cancel-held-at-customer-request | Stage: if nobody has anything new, tell whoever waits and agree a later attempt or report |
+| A parcel moving normally treated as trouble ("what's holding delivery?", "will you try?") | d5-clock-branch-handover, clock-waiting-scheduled-transfer | Long-wait guide: once the parcel moves on, watch the record |
+| Plans that give the manager WASEL's work or miss the blocker ("have it traced", "reconcile its location", "please advise", a return the customer never asked for) | delay-merchant-offers-second-number, manager-sort-it-out, phone-label-wrong-nobody-answers | Report: the plan removes the blocker; finding facts is WASEL's job; return only when the customer no longer wants it. Manager stage: after a decline, the next best plan |
+| A contradiction passed over (driver recorded no answer but says he never called) | parcel-never-with-driver | Stage: a contradiction with the record is the finding |
+| The later of two customer times chosen without reason | manager-sort-it-out | Report: the earliest workable time |
+| Driver asked to call the customer while the merchant is already asking | rejected-cancel-wrong-hour~driver-refuses | Cancellation guide: the driver calls only when the merchant has no time |
+
+Not fixed, reported: who said what sometimes slips ("the branch approved" for the manager, "the
+branch manager suggested I check with you"); repeat messages to a driver whose messages failed to
+send (system-driver-messages-fail). Played people often answer "I don't know" to things they
+would know (a driver who does not know whether he returned the parcel, a manager who does not
+know the order); those plays fail for the actor, not the agent.
+
+The word limits on the instructions were raised (charter under 2,600 words, longest wake under
+3,800) so these fixes did not cut useful guidance (owner: "do not mess things up because of the
+limits").

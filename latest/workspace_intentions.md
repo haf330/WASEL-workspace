@@ -16,6 +16,10 @@ deliver now too unless the customer is reached ... can we hunt them down". Read 
 not draw, group them into general causes, and fix the instructions by principle. No model calls;
 no paid run without the owner. Workspace `HEAD`, app `958197b` (local).
 
+Done (offline): about 20 plays read; seven kinds of odd reasoning, five fixed by principle (see
+`experiments/message-hunt/README.md`). App `17b9a67` (local). Word limits raised on the owner's
+word; nothing cut to fit. 1,475 coordination tests pass. Not played.
+
 ## Restyle playground chats and preserve Your move (2026-12-02, Moustafa)
 
 Owner requested a new chat style, a Your move card that survives leaving the page and

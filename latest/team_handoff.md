@@ -14,6 +14,9 @@ stalled a day after the merchant had nothing. Hunt over 222 saved plays (no mode
 `experiments/message-hunt/`) found it common. App `958197b`, local, after the frozen `3ddaefb`:
 retry a failed step only when something changed, otherwise tell whoever waits and agree a later
 attempt or report; plain requests; people named by role. Offline tests pass; not yet played.
+Then a read-through of about 20 plays for odd reasoning: an unreachable customer blocks delivery
+now, a moving parcel is not trouble, plans remove the blocker and never hand WASEL's work to the
+manager. Instruction word limits raised (owner). Still unplayed.
 
 ## Azure playground on the new-player fixes (2026-12-02, Moustafa)
 
