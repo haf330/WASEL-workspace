@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Driver delivery updates in the real export (2026-12-02, Moustafa)
+
+The September export supports driver-recorded delivery, including direct `Delayed` to
+`Delivered` transitions. [Aggregate counts and method](research/talabetak_order_export_findings_2026-11-28.md#2-who-records-what).
+M142 supplies the app-sync account. The export identifies the updater and omits entry channel.
+
 ## Case summary refreshes with closure (2026-12-02, Moustafa)
 
 App `347e895` on `main` refreshes the status badge, stage bar and Now card with the timeline.

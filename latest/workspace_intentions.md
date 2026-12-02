@@ -13,6 +13,11 @@ Review the real Talabetak order export findings and integration notes for eviden
 driver can record delivery from the driver app. Check actor attribution and entry channel.
 Evidence review only. Bases: app `347e895`, workspace `c8f474e1`.
 
+Done. The September export attributes 31,479 of 33,284 `Delivered` steps to the driver
+holding the parcel. On direct `Delayed` to `Delivered` transitions, 612 of 636 were recorded
+by the same driver who held the delayed parcel. M142 supplies the owner account of app sync.
+The export has no entry-channel field. Results are in the aggregate research note.
+
 ## Refresh the case summary with the timeline (2026-12-02, Moustafa)
 
 Fix the open case page so a saved change refreshes its status badge, stage bar, Now card and

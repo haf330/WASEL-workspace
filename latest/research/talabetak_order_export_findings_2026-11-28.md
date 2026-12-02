@@ -29,6 +29,15 @@ association, not a cause.
 - 15.5% of cancel requests had no earlier delivery attempt (the parcel was still in a warehouse).
   These look like merchant- or office-started cancellations (M97 says WASEL skips those).
 
+**Delivered updates, checked 2026-12-02.** Of 33,284 `Delivered` steps (excluding
+`Delivered & Return`), 31,479 (94.6%) name the driver holding the parcel as the updater.
+Of 636 `Delivered` steps immediately following `Delayed` in the same order history, 612
+(96.2%) name the same driver as the holder on both steps and the updater on `Delivered`.
+The check sorts by `step_no` within `order_id`, requires the `Driver` holder role and compares
+nonblank `assigned_by` and `actor_name` after normalizing Unicode, case and whitespace. The export
+identifies the updater but has no entry-channel field. The owner described driver-app updates
+appearing directly in Talabetak's system in [M142](../stage4_coordination_discussion.md#m142--flexible-timings-from-peoples-words-within-working-hours-direction-2026-11-19).
+
 ## 3. Real timeline (for grounding stories)
 
 - Delays happen 07:00–23:00, peak 13:00–17:00. Cancel requests are entered mostly 09:00–11:00
