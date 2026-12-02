@@ -16,6 +16,12 @@ timing and policy limits. Staff handoff stays terminal. Scope is offline evidenc
 runner, policy, fixture, or evaluation-score edits and no paid calls. Bases: workspace
 `31055c56`, app `fc6d715`, frozen Evaluation 2 `3ddaefb`.
 
+Result: all three initial manager replies followed an unconditional fixture instruction, while
+the simulated company record still showed `Delayed`. Recomputed the first-delay timing for
+7,057 eligible September orders directly from the workbook. The results support evaluating
+selective waiting for the existing quiet-watch reasons and give no basis to add customer
+refusal or not ordered. [Audit and reproduction](research/manager_record_and_first_delay_timing_2026-12-02.md).
+
 ## Deploy the verified playground update to Azure (2026-12-02, Moustafa)
 
 Moustafa authorized the hosted update. Deploy app `fc6d715` (workspace base `31055c56`)

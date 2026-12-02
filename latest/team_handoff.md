@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Manager record and first-delay timing audited (2026-12-02, Moustafa)
+
+The manager in the Evaluation 2 delivery-before-reply fixture gets an unconditional delivery
+assertion from its sheet. The September recount supports keeping the current quiet-watch
+cohort narrow. It gives no basis to add refusal or not ordered. Staff handoff remains terminal.
+[Audit and aggregate script](research/manager_record_and_first_delay_timing_2026-12-02.md).
+
 ## Azure playground updated with grounded replies (2026-12-02, Moustafa)
 
 The [hosted playground](https://wasel-demo.denmarkeast.cloudapp.azure.com/operations/playground)
