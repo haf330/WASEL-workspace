@@ -14,6 +14,10 @@ that Staff queues reaches its section and is highlighted on desktop and mobile, 
 direct links and browser history. Scope is navigation and its tests. Both branches main,
 app `4a98568`, workspace `8545e0a3`.
 
+Done at app `805b137`. All 83 affected checks passed. Edge at 375 and 1440 px verified
+the nested links, keyboard navigation, the empty Staff queues view, older direct links
+and Back and Forward. Azure deployment is pending.
+
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 
 Fix the playground's glowing Your turn badge after Mark delivered. Check that the badge

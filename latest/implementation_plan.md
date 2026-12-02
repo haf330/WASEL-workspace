@@ -649,7 +649,8 @@ required later. Not implemented. Open (owner raised): Grafana/Prometheus for sys
 alerts, and a dashboard section to track and act on active cases.
 **Operations admin panel (2026-11-22):** Cream Ivory, Pine Velvet and Coral Rocket replace Route.
 The overview charts saved closures and shows staff alerts and open cases. The shared sidebar groups
-daily work, performance and administration. See [the design decisions](design_refresh_plan_2026-11-22.md).
+daily work, evaluation and administration. Open cases sits under Overview. Staff queues and
+the other System sections sit under System. See [the design decisions](design_refresh_plan_2026-11-22.md).
 
 **Operations dashboard direction (owner, 2026-11-20):** case list (order, kind, stage, waiting on
 whom and since when, next check, flags, cost; filters, "needs a person first"), a case page

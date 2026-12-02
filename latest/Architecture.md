@@ -180,7 +180,9 @@ requires a fresh summary and subsequent approval.
 **Operations home and System (2026-11-22).** The local-only `/operations` route renders the case
 board, daily handling gauge, seven-day closure chart and activity. `/operations/system` groups the
 existing maintenance views and takes the redirect from their action forms. The shared admin sidebar
-and palette use `page_style.STYLE`. The read-only pulse refreshes charts from saved case records.
+nests Open cases under Overview and maintenance sections under System. It marks the section
+selected by the URL fragment. The palette uses `page_style.STYLE`. The read-only pulse refreshes
+charts from saved case records.
 Active work and saved check times drive home motion. Staff flags, Calm and reduced motion suppress
 case motion.
 

@@ -83,11 +83,12 @@ merchant lines, expected results, an offline/live order-service runner and a tra
 `experiments/design/wasel-soft-ui/SKILL.md` records the operations design. `page_style.py` holds
 the shared neumorphic admin palette and sidebar styles. `operations_page.py` renders the home board and the System page.
 `operations_pulse.py` reads counts, closure history, events and scheduled-check state.
-`static/lively.js` refreshes the pages and `static/buttons.js` gives action feedback.
+`static/lively.js` refreshes the pages and keeps the sidebar selection in sync with the current
+section. `static/buttons.js` gives action feedback.
 `case_views.py` reads coordination summaries and case history. `case_pages.py` renders the case
-rows, filter, timeline and the staff action forms.
-`tests/integration/test_operations_lively.py` includes the Chromium regression for a case that
-closes while another browser session has its detail page open.
+rows, filter, timeline, staff action forms and shared sidebar.
+`tests/integration/test_operations_lively.py` checks sidebar navigation and case closure from a
+second session in Chromium.
 `case_actions.py` applies the staff actions on one case (staff actions plan steps 1 and 2).
 `coordination/investigation/actions.py` holds the agent's tool shapes, stage lists and tool
 version (M157), with `prompts/write_report_points.md`. `prompts/points/` holds the points
