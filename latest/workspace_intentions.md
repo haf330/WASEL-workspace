@@ -97,6 +97,8 @@ check covers anyone (13 sample messages correct); offline check passes.
 Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent at app `f85d109`
 (local: manager-request reset, refusal rule, trace limit, role review, reason mapping), about
 USD 1.2, output `scratch/roles-tuning/`. Compare with run `b37c0254` (46 of 54 counted).
+Owner, same day: then play the 13 difficult-people and 6 model-attack variants once each
+(74 in all, about USD 0.4 more; `scratch/roles-difficult/`, `scratch/roles-attacks/`) and report together.
 
 ## Play the hunt fixes on the tuning set (2026-12-02, haf330)
 
