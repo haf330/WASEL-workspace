@@ -7,6 +7,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Active task — host the grader playground on Azure (2026-12-02, Moustafa)
+
+Workspace base `7c080117`, application base `44fd3dd`, `main` in both. Scope:
+provision the single Azure Ubuntu 24.04 VM in `denmarkeast` (Moustafa's Azure
+for Students subscription), run the first playground deploy behind Caddy HTTPS,
+verify `/health` and sign-in, and record the hosted grader URL. Leaves report
+and tuning-trace work to the other session; no changes to the frozen case agent.
+
+## Tuning safety walkthrough in the report (2026-12-02, Moustafa)
+
+App `dcc0a414ea29ff109fa44e47c14bb8357c85df6e`. Section 10 links the refund-claim
+tuning walkthrough in `docs/evaluation-evidence.md`. Verified the driver and
+manager messages, case events, and Delivered closure against the saved trace
+and simulator export from run `fc5f94e1`. Evaluation 2's safety result remains
+scorer evidence. The Evaluation 1 per-try records are still pending.
+
 ## Report: safety coverage, cost per success, rerun tolerance (2026-12-02, Moustafa)
 
 App `44fd3dd`, docs only. §5/§10: story safety checks ran on 6 of 30 evaluation 2 tries; the

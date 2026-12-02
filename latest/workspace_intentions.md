@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Host the grader playground on Azure (2026-12-02, Moustafa)
+
+Reserve Azure provisioning and first deployment of the hosted grader playground
+(`deploy/azure/` and `docs/hosting.md`). Starting from workspace `7c080117` and
+app `44fd3dd`, both on `main`. Own creating the single Azure Ubuntu 24.04 VM
+under Moustafa's Azure for Students subscription (allowed region `denmarkeast`,
+since the other four permitted regions restrict `Standard_B*` SKUs), running the
+first deploy with `scripts/deploy-azure.sh`, verifying HTTPS `/health` and grader
+sign-in, and recording the live URL and hosting evidence in the handoff. Keep
+the frozen case agent, report/trace work and held-out stories untouched; avoid
+committing secrets or `.env` values.
+
 ## Cite the tuning safety trace in the report (2026-12-02, Moustafa)
 
 Owner approved using the existing case-agent tuning trace as the §10 safety
@@ -14,6 +26,10 @@ walkthrough. Start from workspace `793ce820` and app `44fd3dd`. Put a compact,
 checkable excerpt in the app evidence page and link it from the report. Keep
 Evaluation 2's safety counts attributed to the scorer. Use only the tuning
 export, with no held-out conversation access or new model calls.
+
+Done in app `dcc0a41`. Verified the quoted messages, tool results, saved
+closure and simulator order history against the existing tuning export.
+Section 10 links the walkthrough, and the submission checklist records it.
 
 ## Four report gaps from the rubric map - intention, 2026-12-02 (Moustafa)
 
