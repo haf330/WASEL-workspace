@@ -86,3 +86,11 @@ Also local (2026-12-02): the charter now says to refuse what WASEL cannot do and
 or say nobody known can, or that the company does not do it (`4a946cb`). Traces now keep up to
 250,000 characters of each model input; the old 20,000 kept the instructions but cut most of the
 case file (`60a4e26`).
+
+Role review (2026-12-02, app `f85d109`, local): the charter now says drivers record attempts,
+delays and deliveries in the driver app and have the customer's number; merchants record nothing;
+branch staff may be asked what branch staff would know but are not instructed; customer service
+exists and WASEL cannot reach it; and what WASEL can read and cannot do. The eight export reason
+labels that had no guide (about 9% of delayed orders) now map to their closest guide; Change
+Address loads the address guide. Charter limit raised to 2,800 words, longest wake to 4,000.
+Not yet played.
