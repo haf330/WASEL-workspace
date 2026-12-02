@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Deploy the verified playground update to Azure (2026-12-02, Moustafa)
+
+Moustafa authorized the hosted update. Deploy app `fc6d715` (workspace base `31055c56`)
+to the existing Azure playground with the standard backup and update script. GitHub checks
+passed in run `46953845621`. Verify the running revision, HTTPS health and sign-in boundary.
+
 ## Update playground reply ideas after approval (2026-12-02, Moustafa)
 
 Moustafa approved the three decisions in the [reply review](research/playground_reply_ideas_review_2026-12-02.md)
