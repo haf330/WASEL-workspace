@@ -126,6 +126,15 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Build the stopping fixes - intention, 2026-12-02 (haf330 session)
+
+Owner: "Yes, build them" (the six fixes in `stopping_and_decisions_diagnosis_2026-12-02.md`). This
+makes a new case-agent version after the frozen `3ddaefb`; the submitted version and evaluation 2
+results stay as they are. Code: question topics (`about`) with a per-person limit, "don't know"
+facts that do not reset the count, no reset on a manager decline, stop when nobody can know, a lock
+on reports and questions while a watched step is not yet due, and one routine line in the charter
+and reader. Offline tests and ruff; no paid run without the owner's go-ahead.
+
 ## Why WASEL re-asks and sends routine to the manager - intention, 2026-12-02 (haf330 session)
 
 Owner: "pull the agents' thoughts from the runs, analyze our instructions and code and figure out
