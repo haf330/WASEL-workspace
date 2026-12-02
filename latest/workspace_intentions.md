@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Themed scrollbars on the operations pages (2026-12-02, Moustafa)
+
+Owner: "fix the scrollbar to be more appealing (should fit the experience)". App base
+`aa8c712`, workspace base `9f97e274`. CSS only in `page_style.py`: thin rounded scrollbars in
+the theme colours for the page, the dark sidebar and the playground chat logs. Check in the
+browser on the local service. No model calls. The staff "not registered" reply in chapter 1 is
+the decided unknown-sender rule (A3); no change planned.
+
 ## Redeploy the Azure grader playground (2026-12-02, Moustafa)
 
 Owner: "redeploy the Azure playground with today's changes". `scripts/deploy-azure.sh` to
