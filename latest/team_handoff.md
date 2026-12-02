@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Capability chart and model-attack drafts (2026-12-02, haf330)
+
+No model calls. Results now also shown by capability, like a model-release chart, with pass/fail
+unchanged: eight capabilities from the kind and skill columns of `benchmark_dataset.md`
+(`experiments/capability-chart/`, private dashboard "WASEL capability scores"). Latest run 47/55,
+weakest "solve it without the manager" 9 of 13; evaluation 1's 18 stories by design 9, 5 and 2.
+Six model-attack stories drafted in `experiments/scorecard/model_attacks/` (instructions, private
+words, note in the order record, message flood, Arabic injection, slipped-in side request); owner
+approved, not yet played. Next: one paid run of these plus the difficult-people variants.
+
 ## Hosted grader playground live on Azure (2026-12-02, Moustafa)
 
 Live URL: `https://wasel-demo.denmarkeast.cloudapp.azure.com` (app `dcc0a41`,

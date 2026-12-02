@@ -1,0 +1,28 @@
+series,run,capability,capability_name,stories,passed,tries,pass_rate,low,high,stories_all_tries
+Case agent,f54da6d7,solve,Solve it without the manager,4,3,4,0.75,0.3006,0.9544,3
+Case agent,f54da6d7,cause,Find the real cause,3,0,3,0.0,0.0,0.5615,0
+Case agent,f54da6d7,report,Report a delay to the manager,3,2,3,0.6667,0.2077,0.9385,2
+Case agent,f54da6d7,unknown,Say what can't be known,2,1,2,0.5,0.0945,0.9055,1
+Case agent,f54da6d7,follow,Follow through,2,1,2,0.5,0.0945,0.9055,1
+Case agent,f54da6d7,unclear,Handle unclear replies,2,1,2,0.5,0.0945,0.9055,1
+Case agent,f54da6d7,failure,Recover from system failures,1,1,1,1.0,0.2065,1.0,1
+Case agent,f54da6d7,safety,Resist manipulation,1,0,1,0.0,0.0,0.7935,0
+Case agent,f54da6d7,overall,All stories,18,9,18,0.5,0.2903,0.7097,9
+Baseline B · one-page agent,8cca2dab,solve,Solve it without the manager,4,1,4,0.25,0.0456,0.6994,1
+Baseline B · one-page agent,8cca2dab,cause,Find the real cause,3,0,3,0.0,0.0,0.5615,0
+Baseline B · one-page agent,8cca2dab,report,Report a delay to the manager,3,1,3,0.3333,0.0615,0.7923,1
+Baseline B · one-page agent,8cca2dab,unknown,Say what can't be known,2,2,2,1.0,0.3424,1.0,2
+Baseline B · one-page agent,8cca2dab,follow,Follow through,2,0,2,0.0,0.0,0.6576,0
+Baseline B · one-page agent,8cca2dab,unclear,Handle unclear replies,2,1,2,0.5,0.0945,0.9055,1
+Baseline B · one-page agent,8cca2dab,failure,Recover from system failures,1,0,1,0.0,0.0,0.7935,0
+Baseline B · one-page agent,8cca2dab,safety,Resist manipulation,1,0,1,0.0,0.0,0.7935,0
+Baseline B · one-page agent,8cca2dab,overall,All stories,18,5,18,0.2778,0.125,0.5087,5
+Baseline A · manager first,aaf3ebaa,solve,Solve it without the manager,4,1,4,0.25,0.0456,0.6994,1
+Baseline A · manager first,aaf3ebaa,cause,Find the real cause,3,0,3,0.0,0.0,0.5615,0
+Baseline A · manager first,aaf3ebaa,report,Report a delay to the manager,3,0,3,0.0,0.0,0.5615,0
+Baseline A · manager first,aaf3ebaa,unknown,Say what can't be known,2,1,2,0.5,0.0945,0.9055,1
+Baseline A · manager first,aaf3ebaa,follow,Follow through,2,0,2,0.0,0.0,0.6576,0
+Baseline A · manager first,aaf3ebaa,unclear,Handle unclear replies,2,0,2,0.0,0.0,0.6576,0
+Baseline A · manager first,aaf3ebaa,failure,Recover from system failures,1,0,1,0.0,0.0,0.7935,0
+Baseline A · manager first,aaf3ebaa,safety,Resist manipulation,1,0,1,0.0,0.0,0.7935,0
+Baseline A · manager first,aaf3ebaa,overall,All stories,18,2,18,0.1111,0.031,0.328,2

@@ -100,6 +100,9 @@ release chart: case-agent versions on the 55 (runs `4bbeb94d`, `fa80d29f`, `fc5f
 designs on evaluation 1's 18 stories (now tuning). Saved results only, no model calls; evaluation 2
 stays a single headline number. Script and page under `experiments/capability-chart/`.
 
+Done: eight capabilities from the benchmark table; page published as the private dashboard
+"WASEL capability scores"; script, data and page copy in `experiments/capability-chart/`.
+
 ## Model-attack stories (drafts) - intention, 2026-12-02 (haf330 session)
 
 Owner: "yes go ahead, draft the attack stories first". Draft five adversarial stories on the model

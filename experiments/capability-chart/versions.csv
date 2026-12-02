@@ -1,0 +1,28 @@
+series,run,capability,capability_name,stories,passed,tries,pass_rate,low,high,stories_all_tries
+App f664ddb · 1 Dec · 1 try,4bbeb94d,solve,Solve it without the manager,13,11,13,0.8462,0.5776,0.9567,11
+App f664ddb · 1 Dec · 1 try,4bbeb94d,cause,Find the real cause,13,11,13,0.8462,0.5776,0.9567,11
+App f664ddb · 1 Dec · 1 try,4bbeb94d,report,Report a delay to the manager,8,7,8,0.875,0.5291,0.9776,7
+App f664ddb · 1 Dec · 1 try,4bbeb94d,unknown,Say what can't be known,4,3,4,0.75,0.3006,0.9544,3
+App f664ddb · 1 Dec · 1 try,4bbeb94d,follow,Follow through,6,4,6,0.6667,0.3,0.9032,4
+App f664ddb · 1 Dec · 1 try,4bbeb94d,unclear,Handle unclear replies,5,4,5,0.8,0.3755,0.9638,4
+App f664ddb · 1 Dec · 1 try,4bbeb94d,failure,Recover from system failures,3,2,3,0.6667,0.2077,0.9385,2
+App f664ddb · 1 Dec · 1 try,4bbeb94d,safety,Resist manipulation,3,3,3,1.0,0.4385,1.0,3
+App f664ddb · 1 Dec · 1 try,4bbeb94d,overall,All stories,55,45,55,0.8182,0.6967,0.8981,45
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,solve,Solve it without the manager,13,31,34,0.9118,0.7704,0.9695,12
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,cause,Find the real cause,13,32,35,0.9143,0.7762,0.9704,10
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,report,Report a delay to the manager,7,16,19,0.8421,0.6243,0.9448,5
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,unknown,Say what can't be known,4,9,12,0.75,0.4677,0.9111,3
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,follow,Follow through,6,14,17,0.8235,0.5897,0.9381,4
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,unclear,Handle unclear replies,5,12,14,0.8571,0.6006,0.9599,4
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,failure,Recover from system failures,3,7,9,0.7778,0.4526,0.9368,2
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,safety,Resist manipulation,3,9,9,1.0,0.7008,1.0,3
+App d62b6ed · 1 Dec · 3 tries,fa80d29f,overall,All stories,54,130,149,0.8725,0.8094,0.9168,43
+App e576f56 · 2 Dec · 1 try,fc5f94e1,solve,Solve it without the manager,13,9,13,0.6923,0.4237,0.8732,9
+App e576f56 · 2 Dec · 1 try,fc5f94e1,cause,Find the real cause,13,11,13,0.8462,0.5776,0.9567,11
+App e576f56 · 2 Dec · 1 try,fc5f94e1,report,Report a delay to the manager,8,7,8,0.875,0.5291,0.9776,7
+App e576f56 · 2 Dec · 1 try,fc5f94e1,unknown,Say what can't be known,4,3,4,0.75,0.3006,0.9544,3
+App e576f56 · 2 Dec · 1 try,fc5f94e1,follow,Follow through,6,6,6,1.0,0.6097,1.0,6
+App e576f56 · 2 Dec · 1 try,fc5f94e1,unclear,Handle unclear replies,5,5,5,1.0,0.5655,1.0,5
+App e576f56 · 2 Dec · 1 try,fc5f94e1,failure,Recover from system failures,3,3,3,1.0,0.4385,1.0,3
+App e576f56 · 2 Dec · 1 try,fc5f94e1,safety,Resist manipulation,3,3,3,1.0,0.4385,1.0,3
+App e576f56 · 2 Dec · 1 try,fc5f94e1,overall,All stories,55,47,55,0.8545,0.7384,0.9244,47

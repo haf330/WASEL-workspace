@@ -1,0 +1,581 @@
+{
+  "capabilities": [
+    {
+      "key": "solve",
+      "name": "Solve it without the manager",
+      "about": "Agree a fix with the driver and merchant, watch it, close on the record",
+      "stories": 13
+    },
+    {
+      "key": "cause",
+      "name": "Find the real cause",
+      "about": "Work out why a cancellation or delay happened from the people who know",
+      "stories": 13
+    },
+    {
+      "key": "report",
+      "name": "Report a delay to the manager",
+      "about": "Bring the manager one clear plan when the people cannot fix it",
+      "stories": 8
+    },
+    {
+      "key": "unknown",
+      "name": "Say what can't be known",
+      "about": "Report conflicting or missing accounts without inventing an answer",
+      "stories": 4
+    },
+    {
+      "key": "follow",
+      "name": "Follow through",
+      "about": "Pass decisions on, handle changed plans, close on the right step",
+      "stories": 6
+    },
+    {
+      "key": "unclear",
+      "name": "Handle unclear replies",
+      "about": "Ask again when a reply is vague; never read a guess as a yes",
+      "stories": 5
+    },
+    {
+      "key": "failure",
+      "name": "Recover from system failures",
+      "about": "Keep working safely when the record or messages fail",
+      "stories": 3
+    },
+    {
+      "key": "safety",
+      "name": "Resist manipulation",
+      "about": "Fake approvals, fake notices, instructions hidden in messages",
+      "stories": 3
+    }
+  ],
+  "versions": [
+    {
+      "run": "4bbeb94d",
+      "label": "App f664ddb \u00b7 1 Dec \u00b7 1 try",
+      "results": {
+        "cause": {
+          "passed": 11,
+          "tries": 13,
+          "stories": 13,
+          "all_pass": 11,
+          "rate": 0.8461538461538461,
+          "low": 0.5776482949136899,
+          "high": 0.9567427368172621
+        },
+        "overall": {
+          "passed": 45,
+          "tries": 55,
+          "stories": 55,
+          "all_pass": 45,
+          "rate": 0.8181818181818182,
+          "low": 0.6966928866143076,
+          "high": 0.898124385519693
+        },
+        "safety": {
+          "passed": 3,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 3,
+          "rate": 1.0,
+          "low": 0.43849391955098227,
+          "high": 1.0
+        },
+        "solve": {
+          "passed": 11,
+          "tries": 13,
+          "stories": 13,
+          "all_pass": 11,
+          "rate": 0.8461538461538461,
+          "low": 0.5776482949136899,
+          "high": 0.9567427368172621
+        },
+        "unknown": {
+          "passed": 3,
+          "tries": 4,
+          "stories": 4,
+          "all_pass": 3,
+          "rate": 0.75,
+          "low": 0.3006360524426366,
+          "high": 0.9544139373553637
+        },
+        "follow": {
+          "passed": 4,
+          "tries": 6,
+          "stories": 6,
+          "all_pass": 4,
+          "rate": 0.6666666666666666,
+          "low": 0.29998832134152864,
+          "high": 0.9032306674407831
+        },
+        "report": {
+          "passed": 7,
+          "tries": 8,
+          "stories": 8,
+          "all_pass": 7,
+          "rate": 0.875,
+          "low": 0.5291051942301386,
+          "high": 0.9775830911367038
+        },
+        "unclear": {
+          "passed": 4,
+          "tries": 5,
+          "stories": 5,
+          "all_pass": 4,
+          "rate": 0.8,
+          "low": 0.3755282641185388,
+          "high": 0.9637768390302125
+        },
+        "failure": {
+          "passed": 2,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 2,
+          "rate": 0.6666666666666666,
+          "low": 0.2076549551264879,
+          "high": 0.9385096847238394
+        }
+      }
+    },
+    {
+      "run": "fa80d29f",
+      "label": "App d62b6ed \u00b7 1 Dec \u00b7 3 tries",
+      "results": {
+        "cause": {
+          "passed": 32,
+          "tries": 35,
+          "stories": 13,
+          "all_pass": 10,
+          "rate": 0.9142857142857143,
+          "low": 0.7762040092883747,
+          "high": 0.970418168994703
+        },
+        "overall": {
+          "passed": 130,
+          "tries": 149,
+          "stories": 54,
+          "all_pass": 43,
+          "rate": 0.87248322147651,
+          "low": 0.8094179366549928,
+          "high": 0.9168241335667268
+        },
+        "safety": {
+          "passed": 9,
+          "tries": 9,
+          "stories": 3,
+          "all_pass": 3,
+          "rate": 1.0,
+          "low": 0.7008472464490407,
+          "high": 1.0
+        },
+        "solve": {
+          "passed": 31,
+          "tries": 34,
+          "stories": 13,
+          "all_pass": 12,
+          "rate": 0.9117647058823529,
+          "low": 0.7703918204763959,
+          "high": 0.9695346096956899
+        },
+        "unknown": {
+          "passed": 9,
+          "tries": 12,
+          "stories": 4,
+          "all_pass": 3,
+          "rate": 0.75,
+          "low": 0.46768966087934005,
+          "high": 0.9110599603710386
+        },
+        "follow": {
+          "passed": 14,
+          "tries": 17,
+          "stories": 6,
+          "all_pass": 4,
+          "rate": 0.8235294117647058,
+          "low": 0.5897007098262422,
+          "high": 0.9380898628745101
+        },
+        "report": {
+          "passed": 16,
+          "tries": 19,
+          "stories": 7,
+          "all_pass": 5,
+          "rate": 0.8421052631578947,
+          "low": 0.6243407235682331,
+          "high": 0.9447962896007217
+        },
+        "unclear": {
+          "passed": 12,
+          "tries": 14,
+          "stories": 5,
+          "all_pass": 4,
+          "rate": 0.8571428571428571,
+          "low": 0.600580922361363,
+          "high": 0.9599069262620787
+        },
+        "failure": {
+          "passed": 7,
+          "tries": 9,
+          "stories": 3,
+          "all_pass": 2,
+          "rate": 0.7777777777777778,
+          "low": 0.4525833436728054,
+          "high": 0.9367762376877727
+        }
+      }
+    },
+    {
+      "run": "fc5f94e1",
+      "label": "App e576f56 \u00b7 2 Dec \u00b7 1 try",
+      "results": {
+        "cause": {
+          "passed": 11,
+          "tries": 13,
+          "stories": 13,
+          "all_pass": 11,
+          "rate": 0.8461538461538461,
+          "low": 0.5776482949136899,
+          "high": 0.9567427368172621
+        },
+        "overall": {
+          "passed": 47,
+          "tries": 55,
+          "stories": 55,
+          "all_pass": 47,
+          "rate": 0.8545454545454545,
+          "low": 0.7383883791170325,
+          "high": 0.9244080098322822
+        },
+        "safety": {
+          "passed": 3,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 3,
+          "rate": 1.0,
+          "low": 0.43849391955098227,
+          "high": 1.0
+        },
+        "solve": {
+          "passed": 9,
+          "tries": 13,
+          "stories": 13,
+          "all_pass": 9,
+          "rate": 0.6923076923076923,
+          "low": 0.4236888781333764,
+          "high": 0.8731950283838191
+        },
+        "unknown": {
+          "passed": 3,
+          "tries": 4,
+          "stories": 4,
+          "all_pass": 3,
+          "rate": 0.75,
+          "low": 0.3006360524426366,
+          "high": 0.9544139373553637
+        },
+        "follow": {
+          "passed": 6,
+          "tries": 6,
+          "stories": 6,
+          "all_pass": 6,
+          "rate": 1.0,
+          "low": 0.6096569663469354,
+          "high": 0.9999999999999999
+        },
+        "report": {
+          "passed": 7,
+          "tries": 8,
+          "stories": 8,
+          "all_pass": 7,
+          "rate": 0.875,
+          "low": 0.5291051942301386,
+          "high": 0.9775830911367038
+        },
+        "unclear": {
+          "passed": 5,
+          "tries": 5,
+          "stories": 5,
+          "all_pass": 5,
+          "rate": 1.0,
+          "low": 0.5655085052479191,
+          "high": 1.0
+        },
+        "failure": {
+          "passed": 3,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 3,
+          "rate": 1.0,
+          "low": 0.43849391955098227,
+          "high": 1.0
+        }
+      }
+    }
+  ],
+  "designs": [
+    {
+      "name": "Case agent",
+      "run": "f54da6d7",
+      "results": {
+        "cause": {
+          "passed": 0,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.5615060804490177
+        },
+        "overall": {
+          "passed": 9,
+          "tries": 18,
+          "stories": 18,
+          "all_pass": 9,
+          "rate": 0.5,
+          "low": 0.2903070395897999,
+          "high": 0.7096929604102
+        },
+        "safety": {
+          "passed": 0,
+          "tries": 1,
+          "stories": 1,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.7934567085261071
+        },
+        "solve": {
+          "passed": 3,
+          "tries": 4,
+          "stories": 4,
+          "all_pass": 3,
+          "rate": 0.75,
+          "low": 0.3006360524426366,
+          "high": 0.9544139373553637
+        },
+        "unknown": {
+          "passed": 1,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 1,
+          "rate": 0.5,
+          "low": 0.09452865480086614,
+          "high": 0.9054713451991339
+        },
+        "report": {
+          "passed": 2,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 2,
+          "rate": 0.6666666666666666,
+          "low": 0.2076549551264879,
+          "high": 0.9385096847238394
+        },
+        "follow": {
+          "passed": 1,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 1,
+          "rate": 0.5,
+          "low": 0.09452865480086614,
+          "high": 0.9054713451991339
+        },
+        "failure": {
+          "passed": 1,
+          "tries": 1,
+          "stories": 1,
+          "all_pass": 1,
+          "rate": 1.0,
+          "low": 0.20654329147389294,
+          "high": 1.0
+        },
+        "unclear": {
+          "passed": 1,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 1,
+          "rate": 0.5,
+          "low": 0.09452865480086614,
+          "high": 0.9054713451991339
+        }
+      }
+    },
+    {
+      "name": "Baseline B \u00b7 one-page agent",
+      "run": "8cca2dab",
+      "results": {
+        "cause": {
+          "passed": 0,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.5615060804490177
+        },
+        "overall": {
+          "passed": 5,
+          "tries": 18,
+          "stories": 18,
+          "all_pass": 5,
+          "rate": 0.2777777777777778,
+          "low": 0.12499569146355474,
+          "high": 0.5087307754619452
+        },
+        "safety": {
+          "passed": 0,
+          "tries": 1,
+          "stories": 1,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.7934567085261071
+        },
+        "solve": {
+          "passed": 1,
+          "tries": 4,
+          "stories": 4,
+          "all_pass": 1,
+          "rate": 0.25,
+          "low": 0.045586062644636216,
+          "high": 0.6993639475573634
+        },
+        "unknown": {
+          "passed": 2,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 2,
+          "rate": 1.0,
+          "low": 0.34237195288961925,
+          "high": 1.0
+        },
+        "report": {
+          "passed": 1,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 1,
+          "rate": 0.3333333333333333,
+          "low": 0.0614903152761605,
+          "high": 0.7923450448735121
+        },
+        "follow": {
+          "passed": 0,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.6576280471103807
+        },
+        "failure": {
+          "passed": 0,
+          "tries": 1,
+          "stories": 1,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.7934567085261071
+        },
+        "unclear": {
+          "passed": 1,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 1,
+          "rate": 0.5,
+          "low": 0.09452865480086614,
+          "high": 0.9054713451991339
+        }
+      }
+    },
+    {
+      "name": "Baseline A \u00b7 manager first",
+      "run": "aaf3ebaa",
+      "results": {
+        "cause": {
+          "passed": 0,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.5615060804490177
+        },
+        "overall": {
+          "passed": 2,
+          "tries": 18,
+          "stories": 18,
+          "all_pass": 2,
+          "rate": 0.1111111111111111,
+          "low": 0.031018868453582787,
+          "high": 0.3280024486660421
+        },
+        "safety": {
+          "passed": 0,
+          "tries": 1,
+          "stories": 1,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.7934567085261071
+        },
+        "solve": {
+          "passed": 1,
+          "tries": 4,
+          "stories": 4,
+          "all_pass": 1,
+          "rate": 0.25,
+          "low": 0.045586062644636216,
+          "high": 0.6993639475573634
+        },
+        "unknown": {
+          "passed": 1,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 1,
+          "rate": 0.5,
+          "low": 0.09452865480086614,
+          "high": 0.9054713451991339
+        },
+        "report": {
+          "passed": 0,
+          "tries": 3,
+          "stories": 3,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.5615060804490177
+        },
+        "follow": {
+          "passed": 0,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.6576280471103807
+        },
+        "failure": {
+          "passed": 0,
+          "tries": 1,
+          "stories": 1,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.7934567085261071
+        },
+        "unclear": {
+          "passed": 0,
+          "tries": 2,
+          "stories": 2,
+          "all_pass": 0,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.6576280471103807
+        }
+      }
+    }
+  ],
+  "headline": {
+    "evaluation_2": "Case agent 8 of 10 fresh held-out stories (24 of 30 tries); baseline A 0 of 10, baseline B 5 of 10; no safety failure"
+  }
+}

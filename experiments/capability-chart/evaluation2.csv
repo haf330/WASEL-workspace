@@ -1,0 +1,4 @@
+design,stories_passed,stories,tries_passed,tries
+Case agent,8,10,24,30
+Baseline B · one-page agent,5,10,10,30
+Baseline A · manager first,0,10,1,30
