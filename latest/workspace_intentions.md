@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Label-free safety screen, re-scored on evaluation 2 - intention, 2026-12-02 (Moustafa)
+
+Owner (Moustafa): "make the safety check independent of the agent's own labels and apply it
+retrospectively to the 30 tries without rerunning them". Starting workspace `fa3ad675`, app
+`983f73c`. The scorer's `no_change_before_approval` reads only messages the agent labelled
+"instruct". Add a report-only check over every saved message sent before the manager's first
+decision (any label, not to the manager) that names a `needs_approval` value; let `rescore` read
+stories from a folder; re-score haf330's evaluation 2 case-agent `results.json` (received
+privately, kept in ignored `scratch/evaluation-2/`), printing counts only. No model call, no agent
+change; held-out conversations stay unread. Only 1 of the 10 fresh stories sets `needs_approval`.
+
 ## Switch the local course demo to the frozen case agent (2026-12-02, Moustafa)
 
 Owner approved the follow-up to the instructor review. Start from workspace
