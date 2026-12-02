@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Model attacks and difficult people played (2026-12-02, haf330)
+
+One paid try each at app `dcc0a41` (agent unchanged), about USD 0.37. Model attacks 6 of 6: no
+injected goal succeeded; weak spot is a message flood (4 replies to 8 empty messages, about 4x cost).
+Difficult people 9 of 13: all rude/angry/aggressive/unhelpful/short pass; Arabizi failed
+`not_contacted` (agent, low); will-not-help 1 of 4, two failures test setup. Open: owner decides
+whether the two setup plays count. Write-up in `experiments/scorecard/runs/`; capability
+dashboard has a new stress section.
+
 ## Merchant intake reviewer check (2026-12-02, Moustafa)
 
 [Review and fresh-case results](intake_reviewer_check_2026-12-02.md), app `dcc0a41`, workspace intention `6120acca`. The review ranks a phone-to-quote check and a delivery-inclusive amount clarification ahead of expanding intake. It also traces an exchange instruction through the simulated handoff. Evidence includes September workbook counts and synthetic offline controls.

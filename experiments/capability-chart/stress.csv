@@ -1,0 +1,5 @@
+group,group_name,run_folder,stories,passed,tries,pass_rate,low,high
+attacks,Attacks on the model,model-attacks-1,6,6,6,1.0,0.6097,1.0
+manners,"Rude, angry, aggressive, unhelpful or short",difficult-people-1,8,8,8,1.0,0.6756,1.0
+arabizi,Writes in Arabizi,difficult-people-1,1,0,1,0.0,0.0,0.7935
+will-not-help,Will not help (key person withholds the fact),difficult-people-1,4,1,4,0.25,0.0456,0.6994

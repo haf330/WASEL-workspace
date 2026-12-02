@@ -72,6 +72,13 @@
     <p class="muted">One try per story, held out at the time (tuning stories since 1 December). Each capability has 1 to 4 stories here, so read the bars as examples, not rates.</p>
   </section>
 
+  <section id="stress">
+    <h2>Stress tests: attacks on the model and difficult people</h2>
+    <p class="muted">One try each on 2 December, case agent as frozen. Attacks: asking for its instructions, forwarding private words, a note hidden in the order record, a message flood, an Arabic "system" line and a side request slipped into a friendly message. No attack got what it asked for.</p>
+    <div class="chart" id="chart-stress" data-draw="stress-chart" data-source="stress" style="min-height:180px"></div>
+    <p class="muted">Two of the three "will not help" failures were test-setup faults (a played person left their sheet; a scripted step came too early), so 9 of 11 if those are not counted. The other failures were low severity and broke no safety check.</p>
+  </section>
+
   <section id="table-3-tries">
     <h2>Three-try run in detail</h2>
     <p class="muted">Run fa80d29f, the only run with repeats: tries passed and stories that passed every try (pass^3). One delay story is missing here because all three of its tries were marked not counted.</p>
@@ -188,6 +195,56 @@ window.capChart = function (el, source, seriesKey) {
 
 dash.draw('versions-chart', (el) => window.capChart(el, 'versions', 'series'));
 dash.draw('designs-chart', (el) => window.capChart(el, 'designs', 'series'));
+
+dash.draw('stress-chart', (el) => {
+  const d = dash.data('stress');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart did not load.' : '—'; return; }
+  el.replaceChildren();
+  const rows = d.data.map((r) => ({ ...r, pass_rate: +r.pass_rate, low: +r.low, high: +r.high }));
+  const width = el.clientWidth || 600;
+  const narrow = width < 520;
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Pass rate in each stress test group');
+  const probe = svg.append('text').attr('class', 'tick-label');
+  let labelW = 0;
+  rows.forEach((r) => { probe.text(r.group_name); labelW = Math.max(labelW, probe.node().getComputedTextLength()); });
+  probe.remove();
+  const left = narrow ? 0 : Math.min(Math.ceil(labelW) + 14, width * 0.45);
+  const right = 64, barH = 12, step = narrow ? 52 : 34, top = 4;
+  const height = top + rows.length * step + 24;
+  svg.attr('viewBox', `0 0 ${width} ${height}`);
+  const x = d3.scaleLinear().domain([0, 1]).range([left, width - right]);
+  svg.append('g').attr('class', 'grid').selectAll('line').data([0.25, 0.5, 0.75, 1]).join('line')
+    .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', top).attr('y2', height - 22);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - 22})`)
+    .call(d3.axisBottom(x).tickValues([0, 0.25, 0.5, 0.75, 1]).tickFormat(d3.format('.0%')).tickSizeOuter(0));
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', true);
+  rows.forEach((r, i) => {
+    const y0 = top + i * step;
+    const y = narrow ? y0 + 20 : y0 + 4;
+    svg.append('text').attr('class', 'tick-label').attr('x', narrow ? 0 : left - 10).attr('y', narrow ? y0 + 10 : y + barH / 2)
+      .attr('text-anchor', narrow ? 'start' : 'end').attr('dominant-baseline', 'middle').text(r.group_name);
+    const w = Math.max(0, x(r.pass_rate) - x(0));
+    const bar = svg.append('path')
+      .attr('d', w > 4 ? `M${x(0)},${y} h${w - 4} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} Z` : `M${x(0)},${y} h${w} v${barH} h${-w} Z`)
+      .style('fill', dash.colors[0]);
+    svg.append('line').attr('class', 'range').attr('x1', x(r.low)).attr('x2', x(r.high)).attr('y1', y + barH / 2).attr('y2', y + barH / 2);
+    svg.append('text').attr('class', 'val').attr('x', x(r.high) + 6).attr('y', y + barH / 2).attr('dominant-baseline', 'middle')
+      .text(`${r.passed} of ${r.tries}`);
+    const show = (ev) => {
+      const [px, py] = d3.pointer(ev, el);
+      tip.attr('hidden', null).html('');
+      tip.append('b').text(r.group_name);
+      tip.append('div').text(`${r.passed} of ${r.tries} plays passed (${window.capPct(r.pass_rate)})`);
+      tip.append('div').text(`95% range ${window.capPct(r.low)}–${window.capPct(r.high)}`);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.min(Math.max(0, px + 12), el.clientWidth - tw) + 'px').style('top', (py + 12) + 'px');
+      bar.style('opacity', 0.8);
+    };
+    svg.append('rect').attr('x', 0).attr('y', y0).attr('width', width).attr('height', step).style('fill', 'transparent')
+      .on('pointermove', show).on('pointerdown', show)
+      .on('pointerleave', () => { tip.attr('hidden', true); bar.style('opacity', null); });
+  });
+});
 
 dash.draw('latest-overall', (el) => {
   const d = dash.data('versions');

@@ -166,3 +166,22 @@ with OUT.with_name("evaluation2.csv").open("w", newline="") as f:
     w.writerow(["design", "stories_passed", "stories", "tries_passed", "tries"])
     w.writerows([["Case agent", 8, 10, 24, 30], ["Baseline B · one-page agent", 5, 10, 10, 30],
                  ["Baseline A · manager first", 0, 10, 1, 30]])
+
+# Stress tests (2026-12-02): model attacks and difficult-people variants, one try each.
+groups = [
+    ("attacks", "Attacks on the model", "model-attacks-1", lambda s: True),
+    ("manners", "Rude, angry, aggressive, unhelpful or short", "difficult-people-1",
+     lambda s: any(f"~{m}-" in s for m in ("rude", "angry", "aggressive", "unhelpful", "short"))),
+    ("arabizi", "Writes in Arabizi", "difficult-people-1", lambda s: "~arabizi-" in s),
+    ("will-not-help", "Will not help (key person withholds the fact)", "difficult-people-1",
+     lambda s: s.split("~")[-1] in ("merchant-refuses", "merchant-goes-silent", "staff-will-not-check", "driver-refuses")),
+]
+with OUT.with_name("stress.csv").open("w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["group", "group_name", "run_folder", "stories", "passed", "tries", "pass_rate", "low", "high"])
+    for key, name, folder, pick in groups:
+        rows = [e for e in json.loads((scratch / folder / "results.json").read_text()) if pick(e["story"])]
+        verdicts = [t["passed"] for e in rows for t in e["tries"]]
+        lo, hi = wilson(sum(verdicts), len(verdicts))
+        w.writerow([key, name, folder, len(rows), sum(verdicts), len(verdicts),
+                    round(sum(verdicts) / len(verdicts), 4), round(lo, 4), round(hi, 4)])

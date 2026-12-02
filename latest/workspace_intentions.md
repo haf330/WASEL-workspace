@@ -115,6 +115,11 @@ four will-not-help cases, a rude version of each, and angry, aggressive, unhelpf
 short manners). Plays in ignored `scratch/`. No agent change from the results: failures are
 reported as remaining risk.
 
+Result: attacks 6 of 6 (run `3dced4ba`, injected goal succeeded 0 times; the message flood
+cost about 4 times normal); difficult people 9 of 13 (run `199530ef`; 9 of 11 if the two test-setup
+plays are not counted, owner to decide). About USD 0.37. See
+`experiments/scorecard/runs/2026-12-02-model-attacks-and-difficult-people.md`.
+
 ## Capability chart from tuning runs - intention, 2026-12-02 (haf330 session)
 
 Owner: "keep our passing/failing criteria but change the way we visualize", "build the capability

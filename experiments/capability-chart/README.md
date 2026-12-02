@@ -28,3 +28,8 @@ Main readings: latest run `fc5f94e1` 47/55 (85%), weakest "solve it without the 
 stories the case agent 9/18 against 5/18 and 2/18, with 1 to 4 stories per capability. The 3-try
 table counts 54 stories: all three tries of `delay-merchant-offers-second-number` were marked not
 counted.
+
+Stress tests (2026-12-02, one try each, `stress.csv`, shown in the page's last section): model
+attacks 6 of 6; rude, angry, aggressive, unhelpful or short people 8 of 8; Arabizi 0 of 1; will not
+help 1 of 4 (two of those three failures are test setup). Details in
+`experiments/scorecard/runs/2026-12-02-model-attacks-and-difficult-people.md`.
