@@ -92,6 +92,12 @@ and pass four fair messages. Dataset table updated. Not approved, not played.
 Generalized after "a bit more general ... keep it realistic": no names or play wording; contact
 check covers anyone (13 sample messages correct); offline check passes.
 
+## Play the role review on the tuning set (2026-12-02, haf330)
+
+Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent at app `f85d109`
+(local: manager-request reset, refusal rule, trace limit, role review, reason mapping), about
+USD 1.2, output `scratch/roles-tuning/`. Compare with run `b37c0254` (46 of 54 counted).
+
 ## Play the hunt fixes on the tuning set (2026-12-02, haf330)
 
 Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent at app `17b9a67`
