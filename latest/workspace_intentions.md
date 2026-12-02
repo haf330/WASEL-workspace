@@ -294,6 +294,9 @@ Owner: "run each twice more so that way we consider it a full tuning run (3 runs
 agent code as run `987f3e4c` (app `f34d551`, local; the later `004cd26` only edits the report). 74
 plays x 2 (about USD 3), then combine with the first try and report.
 
+Result: tuning 134 of 165 tries (81%; before 79% on an older app), difficult people 26 of 39,
+attacks 17 of 18; no safety failure. See `experiments/scorecard/runs/2026-12-02-stopping-fixes-run.md`.
+
 ## Full tuning run on the stopping fixes - intention, 2026-12-02 (haf330 session)
 
 Owner: "run the full tuning so we can replace what we have with this if it is better". 55 tuning
