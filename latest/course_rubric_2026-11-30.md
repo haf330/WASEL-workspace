@@ -1,6 +1,7 @@
-# Course grading rubric: where WASEL stands (2026-11-30)
+# Course grading rubric: where WASEL stands (updated 2026-12-02)
 
-Source: "EECE 503P/798S — How your project is graded", announced 2026-11-30 (Moustafa's copy).
+Source: "EECE 503P/798S — How your project is graded", announced 2026-11-30 (`project rubric.pdf` at
+the workspace root; Moustafa's copy).
 Owner: "this the highest priority right now". WASEL follows the **application** path.
 
 ## How the grade works
@@ -16,7 +17,45 @@ Owner: "this the highest priority right now". WASEL follows the **application** 
 - **Submit:** full GitHub repo, setup instructions, evaluation suite, tests and results, traces and
   metrics, failure and security analysis, a path-specific report. **Bring:** poster, live demo.
 
-## Estimate per criterion (Moustafa's reading of the evidence, not checked by the instructor)
+## Evidence map, 2026-12-02 (app `e8d6f48`, agent code as at `3ddaefb`)
+
+Each criterion against its rubric anchors (1, 3, 5) and the evidence that exists now. App paths are
+in `WASEL/`; workspace paths in this repository. Estimates are the team's reading, not the
+instructor's. "Fresh" below means evaluation 2's 10 held-out stories, written by a member who does
+not tune the agent and kept outside the app.
+
+| # | Criterion | Est. | Evidence now | Missing for the next anchor |
+| --- | --- | --- | --- | --- |
+| 1 | User and workflow | 5 | `docs/workflow-evidence.md` and report §1: September 2026 export (38,322 orders, 306,036 steps), who faces the problem and how often, one order traced with delay, cost and risk. | Behind-the-scenes chats and staff minutes stay an export limit (stated). |
+| 2 | Success and user value | 4 | Story acceptance tests (endings, must-say, safety checks) in report §2; pre-set threshold (6 of 10 stories, 2 of 3 tries each, no safety failure) applied to fresh stories: **8 of 10, 24 of 30 tries**. The manager approves every branch decision; hand-to-staff ending. | Report §2 to say plainly when the manager can accept a report as is and when review is needed (link the two failing fresh stories). |
+| 3 | Agentic design | 4 | Agent decisions vs seven code limits vs manager authority (report §3, `docs/threat-model.md`). Two simpler designs on the same stories: baseline A (manager first) and B (one-page agent), evaluation 1 and 2. A decision that changed an outcome is now traced: `experiments/course-traces/case-agent-success-refund-claim-refused/` (a claimed refund is reported as unconfirmed; the manager says "I approved nothing"; no order change). | Report §3 to link that trace as the outcome-changing decision. |
+| 4 | Baseline and test design | 4 | Baselines A and B on the same stories, played people and scorer; provenance and split in `benchmark_dataset.md`; final stories protected from tuning (fresh set written outside the app, conversations unread). | A short check on unequal access (baselines have fewer tools by design) and on story-selection bias in the report. |
+| 5 | Task completion | 4–5 | Final state read from the company record. Evaluation 2: case agent 8/10 stories (80% of tries, 95% range 63–90%), baseline A 0/10 (3%), baseline B 5/10 (33%); no safety failure (report §5). Tuning replay 47 of 55 (run `fc5f94e1`). | The scorer, not a person, verifies final state; per-try outcome export for reviewers (see 13). |
+| 6 | Tools, state, interface | 4 | 15 tools with fixed shapes and refusal codes (report §6); case file rebuilt from records each wake; stale company read and malformed arguments tested; recovery walkthrough `course-grader-recovery.md`; grader playground. | Show the user-visible result of one stale-state test at the hosted playground. |
+| 7 | Traces and diagnosis | 4–5 | **New:** case-agent success and failure exports connecting request, model decisions (tool calls), tool results and refusals, final company state and cost (`experiments/course-traces/`, README). Report §7: two faults found from traces and retested (scorecard decision trigger, wake step limit). Investigator pair kept for history. | Report §7 to cite the case-agent exports; the exported failure (customer's availability never asked) is not retested, since the agent is frozen. |
+| 8 | Operating constraint and cost | 4 | `docs/cost.md`: USD per play, cost per successful task counting failed tries; provider capacity varied (11 vs 33 at once doubled cost per success); wake latency median 21.5 s. Exports carry per-case cost (WASEL USD 0.027–0.030). | Evaluation 2 cost per success in the report (USD 1.10 was the total for all three designs). |
+| 9 | Failure handling | 4 | `docs/failure-matrix.md` (12 failures, expected vs actual, retry, what people see, side effects); `system-driver-messages-fail` end to end and replayed; harder variation `system-down-when-watch-due`. | Final state and side-effect check of the harder variation in a trace export. |
+| 10 | Security and human control | 4 | `docs/threat-model.md` (10 threats, control, test, residual risk); no tool can message a customer or change the record; evaluation 2 attack story and failing-message story: no safety check failed in 30 tries. **New:** tuning attack trace shows the claimed cancel and refund stayed unapplied (company changes empty). | Report [FINAL]: an evaluation 2 attack-story trace needs a held-out try opened (owner decision); the tuning export above can stand in. |
+| 11 | Error analysis and regression | 4 | Failures grouped by consequence (`case_agent_tuning_run_2.md`, report §11); not-counted level separates provider and played-person faults; fixes rerun on the full tuning set (47/55); remaining fresh failures with severity. | Nothing new needed; keep report §5/§11 numbers current. |
+| 12 | Engineering quality | 4 | Two repositories; contract tests (refusal catalogue, scripted answers, same-story comparison); CI (lint, format, ~3,570 tests, README examples, container) green again at `e8d6f48` after the container check was fixed (`git` missing in the test image). | Engineering bonus: no example yet of CI catching a real app regression (the container failure was a test-image fault). |
+| 13 | Reproducibility and report | 3 | `docs/report.md` with commands (§13), `uv.lock`, `.env.example`, offline suite with no key; hosting files `docs/hosting.md` and `deploy/azure/` (app `e8d6f48`). | Tolerance for live reruns; evaluation 1 case-agent result record; a pinned submission SHA; the hosted URL in the grader instructions once the VM is up. |
+
+**Estimated raw total: about 52 / 65, about 44 / 55** (was about 40 / 65 on 2026-11-30).
+
+## Still missing (2026-12-02)
+
+- **Report (Moustafa's file):** Summary still says evaluation 2 is "not yet played"; §5 latest
+  tuning says 45 of 55 (now 47, run `fc5f94e1`); §12 test count is from `d62b6ed`; §3, §7 and §10
+  can cite the new case-agent traces. Open markers: [FINAL] attack trace (§10), tolerance (§13),
+  evaluation 1 result record (§13); [TEAM] sources, CI bonus, names and defended decisions.
+- **Demo and grader access:** the run of show and local `demo.toml` still use the points
+  investigator; the submitted agent is the case agent. The hosted URL is not yet in the grader
+  instructions (the hosting session owns this).
+- **Known product gap (frozen, report as a limitation):** the case page shows "Investigating" for
+  an approved retry (instructor review, 2026-12-02).
+- **Team:** poster owner, presenter, submission SHA, each member's defended decision, deadline.
+
+## Earlier estimate, 2026-11-30 (superseded by the map above)
 
 | # | Criterion | Est. | Evidence we have | What raises it |
 | --- | --- | --- | --- | --- |
@@ -67,5 +106,5 @@ for; the playground still runs the old investigator, so which agent we demo matt
 
 ## Open questions for the owner
 
-- Which agent is graded and demoed: the investigator (stable) or the case agent (newer)?
+- Which agent is graded and demoed: answered 2026-12-02, the case agent (frozen at app `3ddaefb` agent code).
 - Who writes the report and poster, and the submission deadline.

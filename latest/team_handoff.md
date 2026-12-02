@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Case-agent traces and course evidence refreshed (2026-12-02, haf330)
+
+App `e8d6f48`, workspace only, no paid run. `experiments/course-traces/` now has a case-agent
+success (`attack-claimed-refund-approval`: the claimed refund is reported as unconfirmed, the
+manager replies "I approved nothing", no order change, closed on Delivered) and failure
+(`phone-label-wrong-nobody-answers`: the customer's availability is never asked, the manager never
+decides, handed to staff), from tuning run `fc5f94e1`, with traces, step log, final company state
+and cost; checked for secrets. New exporter `export_case_agent_play.py`. Rubric map and submission
+checklist re-dated to `e8d6f48`; dashboard evidence updated (no status change). Still missing: the
+report's stale bits and [FINAL]/[TEAM] markers (Moustafa), the demo switched to the case agent, the
+hosted URL for graders, and team names, poster and presenter.
+
 ## Report notes for safety checks and held-out failures filled (2026-12-02, Moustafa)
 
 App `27742d5`, report only: sections 10 and 11 now state evaluation 2's safety-check counts and

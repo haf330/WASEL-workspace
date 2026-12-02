@@ -1,18 +1,20 @@
 # EECE 503P submission checklist
 
-Inventory checked against app `8e4b603` and the November 30 course rubric. Pin the actual submission
-commit when the team freezes it. Paths in the app column are relative to the WASEL app repository.
+Inventory checked on 2026-12-02 against app `e8d6f48` (agent code as at `3ddaefb`, the frozen
+submitted version) and `project rubric.pdf` (application path). Per-criterion evidence is in
+[the rubric map](course_rubric_2026-11-30.md). Pin the actual submission commit when the team
+freezes it. Paths in the app column are relative to the WASEL app repository.
 
 ## Repository and evidence
 
-| Required material | In the app repo | Still to hand over | Owner or decision |
+| Required material | In the app repo now | Still to hand over | Owner or decision |
 | --- | --- | --- | --- |
-| Full repository and setup | `README.md`, `uv.lock`, `.env.example`; the locked install and three walkthrough checks passed in an isolated app snapshot. | Pin the submission SHA and verify the instructor can access the private repo at that revision. | Team submission owner, to name. |
-| Evaluation suite and tests | `src/wasel_runtime/evaluation/`, `src/wasel_runtime/evaluation/held_out.json`, `tests/`, `.github/workflows/checks.yml`. | Record the selected app revision, story set, scoring revision, and exact command alongside each reported evaluation. | Evaluation owner. |
-| Results and metrics | `docs/report.md` §5 and §13 record Evaluation 1's aggregate comparison and run IDs. `docs/cost.md` records operating measures. | Include the [counts-only baseline table](../experiments/scorecard/runs/2026-11-30-evaluation-1/baselines-comparison.md). Provide the case-agent result record for `f54da6d7` through the agreed private handoff and assemble the files the report's `compare` command needs. Include any later evaluation only after the evaluation owner has recorded it. | `haf330` for the case-agent result handoff, per [team handoff](team_handoff.md). Evaluation owner for the comparison. |
-| Traces and final state | `docs/tracing.md` explains the trace format. `docs/evaluation-evidence.md` documents the delivery-trigger regression and runnable checks. | Packaged 2026-11-30 in [course traces](../experiments/course-traces/README.md): a success (app `3daa7d4`) and a failure (app `4bd6595`, the dropped second number), each with traces, spans, final state and cost, plus the [recovery evidence](course-grader-recovery.md) as the offline technical failure. Checked for secrets; the team still decides whether to attach them. | Moustafa packaged them. Team to confirm before they go outside the team. |
-| Failure and security analysis | `docs/failure-matrix.md` and `docs/threat-model.md`. | Link case-agent attack-story checks and final-state evidence once the evaluation owner has verified them. | Evaluation owner for findings. Report owner for the presentation of those findings. |
-| Application-path report | `docs/report.md` is the draft; `docs/workflow-evidence.md` carries the self-contained September 2026 aggregates and anonymized cases for §1. | Resolve the remaining `[FINAL]` and `[TEAM]` items. Include the dataset/tuning workspace sources below as needed. | Moustafa drafted the report and workflow evidence. Team to confirm the final editor and included material. |
+| Full repository and setup | `README.md`, `uv.lock`, `.env.example`; CI green at `e8d6f48` (lint, format, tests, README examples, container check fixed). Hosting for the grader playground: `docs/hosting.md`, `deploy/azure/`, `scripts/deploy-azure.sh`. | Pin the submission SHA; confirm the instructor can open the private repo at it; put the hosted URL in the grader instructions once the VM is up. | Team submission owner, to name. Hosting session for the URL. |
+| Evaluation suite and tests | `src/wasel_runtime/evaluation/`, `tests/`, `.github/workflows/checks.yml`; the `final` command for evaluation 2 (report §13). The fresh stories live in the workspace (`experiments/scorecard/fresh_held_out/`). | Decide whether the fresh story folder is submitted with the app or as a workspace extract. | Evaluation owner. |
+| Results and metrics | Report §5: evaluation 2 (case agent 8/10 stories, 24/30 tries; baseline A 0/10, B 5/10; no safety failure) and evaluation 1 (9, 2, 5 of 18); `docs/cost.md`. Workspace: tuning replay 47 of 55 (`case_agent_tuning_run_2.md`). | Evaluation 1 case-agent result record for `f54da6d7` (report §13 [FINAL]); a counts-and-checks export of evaluation 2 without conversations, if reviewers want per-try records. | `haf330` for the result records. |
+| Traces and final state | `docs/tracing.md`; `docs/evaluation-evidence.md`. Workspace [course traces](../experiments/course-traces/README.md): **case-agent** success (attack story, claimed refund stays unapplied) and failure (customer's availability never asked; case handed to staff), each with traces, spans, step log, final company state and cost, from tuning run `fc5f94e1`; the older investigator pair; [recovery evidence](course-grader-recovery.md). Checked for secrets 2026-12-02. | Team decides whether to attach them; report §7 and §10 can cite them. | Team to confirm before they go outside the team. |
+| Failure and security analysis | `docs/failure-matrix.md`, `docs/threat-model.md`; report §9–§11 with evaluation 2 safety counts and remaining held-out failures. | Report §10 [FINAL]: an evaluation 2 attack-story trace needs a held-out try opened (owner decision); the tuning attack export can stand in. | Owner for opening a held-out try. |
+| Application-path report | `docs/report.md`. | Stale bits: Summary says evaluation 2 not yet played; §5 tuning 45 → 47 of 55; §12 test count. Open [FINAL]: attack trace, rerun tolerance, evaluation 1 record. Open [TEAM]: sources, CI bonus example, names and defended decisions. | Moustafa (report editor). |
 
 ## Workspace sources to review for inclusion
 
@@ -31,7 +33,8 @@ commit when the team freezes it. Paths in the app column are relative to the WAS
 - **Poster.** Name the owner. Cover the branch workflow, the agent's authority boundary, one
   measured result, and one limitation.
 - **Live demo or presentation.** Name the presenter and identify the exact demo revision and
-  agent. Use the [demo script and recorded fallback](course-demo-run-of-show.md). The instructor
+  agent. The [demo script and recorded fallback](course-demo-run-of-show.md) still use the points
+  investigator; switch them to the case agent (the submitted version) and the hosted playground. The instructor
   may try a fresh case, so rehearse the setup and how to reset it.
 - **Individual defense.** Each member records one contribution, one decision they can explain,
   and the evidence and limitation behind it. A CI regression is optional bonus evidence if the

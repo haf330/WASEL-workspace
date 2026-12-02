@@ -15,6 +15,9 @@ tuning run `fc5f94e1` (tuning stories only; held-out plays stay unread) into
 `latest/course_rubric_2026-11-30.md` and the dashboard against the 13 rubric criteria. No agent or
 app change, no paid run; report, README and Azure files left to their owners.
 
+Done: case-agent success and failure exported and checked for secrets; rubric map, checklist and
+dashboard updated against app `e8d6f48`. See the handoff entry of the same date.
+
 ## Instructor review of the grader path and evidence (2026-12-02, Moustafa)
 
 Starting workspace `cbeafd2751870e128c28779b3c57a15d65e4dd15`, app
