@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Active task — frozen case-agent local demo and staff status (2026-12-02, Moustafa)
+
+Workspace base `c39a940e`, application base `e8d6f48`, main in both. Scope:
+local demo entry point and run of show, approved-retry status in the staff view,
+and Evaluation 2 report alignment. Azure deployment remains with haf330.
+
 ## Case-agent traces and course evidence refreshed (2026-12-02, haf330)
 
 App `e8d6f48`, workspace only, no paid run. `experiments/course-traces/` now has a case-agent

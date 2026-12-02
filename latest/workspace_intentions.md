@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Switch the local course demo to the frozen case agent (2026-12-02, Moustafa)
+
+Owner approved the follow-up to the instructor review. Start from workspace
+`c39a940e692c1a740ad92ea00863bbc3573e12d8` and app
+`e8d6f489a3746e59dcb4bfd6781f5ecbf25b228e`, both on main. Own the local demo launch
+and run of show, the case status projection for a scheduled approved retry, and
+the stale Evaluation 2 report prose and counting label. Verify the staff status
+with a regression and one invented playground case. Keep the evaluated agent,
+held-out stories and Azure provisioning outside this increment.
+
 ## Case-agent traces and course evidence refresh - intention, 2026-12-02 (haf330 session)
 
 Starting workspace `9acfacf8`, app `e8d6f48`. Export one case-agent success and one failure from
