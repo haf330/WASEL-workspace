@@ -13,6 +13,10 @@ Workspace base `0a353fd3`, app base `6f08aea`. Verify both supplied case-agent
 exports offline, preserve their originals privately, and document how a grader can
 reproduce the counts and interpret the failed endings. Keep the agent frozen.
 
+Verified in app `aa8c712`. Historical rescoring reproduced 9/18 in Evaluation 1.
+Evaluation 2 reproduced 24/30 and 8/10 stories. Both scripted outage variants passed.
+The submission checklist records the private bundle location and outstanding reviewer step.
+
 ## Resolve report [TEAM] markers from project records (2026-12-02, Moustafa)
 
 Starting from workspace `9e37e25f` and app `48fccca`, both on `main`. Docs-only increment to

@@ -4,6 +4,15 @@ Source: "EECE 503P/798S — How your project is graded", announced 2026-11-30 (`
 the workspace root; Moustafa's copy).
 Owner: "this the highest priority right now". WASEL follows the **application** path.
 
+## Recovered records, 2026-12-02
+
+Report §§2 and 4 now give the manager acceptance rule and compare two challenge cases
+with their September frequencies. Both case-agent exports were rescored offline at the
+revisions in the app's `docs/reviewer-replay.md`. This reproduces 9/18 and 24/30
+(8/10 stories). References below to a missing Evaluation 1 record or missing live-rerun
+tolerance are superseded. Criterion 13 still needs an independent reviewer to rerun
+the main test and a failure and record the results.
+
 ## How the grade works
 
 - **55 points, agent review:** 13 criteria, each 0–5; points = raw total × 55 / 65. Scores are

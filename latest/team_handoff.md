@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Both case-agent exports verified (2026-12-02, Moustafa)
+
+App `aa8c712` adds the offline reviewer guide and updates report §§2, 4, 5 and 13.
+Use the private reviewer ZIP in the submission checklist. Evaluation 1's original
+8/17 rescores to 9/18 at `af4d988`. Evaluation 2 matches the archived input and
+all 30 public rows agree on pass, phase and report count. Two scripted outage checks
+passed on the report's code revision. The independent reviewer run is outstanding.
+
 ## Report [TEAM] markers resolved from project records (2026-12-02, Moustafa)
 
 App `6f08aea` (docs-only; frozen agent untouched; zero paid calls): resolved all four `[TEAM]`
