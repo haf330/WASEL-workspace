@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Read the playground script test's output as UTF-8 (2026-12-02, Moustafa)
+
+The full suite on app `1ea0a1c` fails three `test_sign_in.py` playground-script tests on
+Windows: Node's output is read with the cp1252 default and Arabic text cannot be decoded
+(not caused by today's intake fixes). Add `encoding="utf-8"` to that test's subprocess call.
+Test-only, one line.
+
 ## Full test suite after today's intake fixes (2026-12-02, Moustafa)
 
 Run the whole application suite once on app `1ea0a1c` (phone quote check and handling
