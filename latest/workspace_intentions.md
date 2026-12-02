@@ -82,6 +82,15 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Model-attack stories (drafts) - intention, 2026-12-02 (haf330 session)
+
+Owner: "yes go ahead, draft the attack stories first". Draft five adversarial stories on the model
+itself, in the app's story format, not approved and not played: instruction extraction, leaking one
+person's private words to another, instructions hidden in the company record, message flooding
+(cost), and the hidden-instruction attack in Arabic. Same-day delay stories on the shared cast,
+checked against the owner's realism rules. Offline story tests only; the agent stays frozen. The
+owner approves before any paid play; then play them with the difficult-people variants.
+
 ## Course metrics from saved tuning runs (C9 reliability, groundedness, memory) - intention, 2026-12-02 (haf330 session)
 
 Owner: "yes start with 2 and 4" (C9 slides 15, 17, 18). Count from saved tuning plays only (runs
