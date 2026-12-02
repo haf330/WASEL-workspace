@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Host the grader playground on an Azure VM - intention, 2026-12-02 (haf330)
+
+Owner: "we want to host on azure"; "yes, go with the small VM" with "one-command update"; keep
+SQLite and the current single-service design for now, and "note the database thing somewhere so
+the graders know". Starting app `3ddaefb`, workspace `ac31efa7`. Plan: fix the failing container
+CI check (no `git` in the test image); add VM hosting files to the app (compose for
+`deploy/playground.toml`, Caddy for HTTPS, a one-command update script, a hosting doc with the
+SQLite/one-service reasoning); the owner signs in to Azure and approves creating the VM; deploy;
+one short paid grader check (ask first); then README, run of show and handoff. No agent change.
+
 ## Fix case closure after reopening and align evaluation 2 with its protocol (2026-12-02, Moustafa)
 
 Starting app `ee0c8c0`, workspace `d3a6db08`, both on `main`. Reserve the case-agent
