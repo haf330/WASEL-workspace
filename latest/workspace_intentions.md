@@ -14,6 +14,11 @@ from `aa8c712` to app `6225b53` (themed scrollbars `1c86129`, four playground fi
 backs up the databases first and keeps the data volume. Check CI first, then `/health`,
 `/sign-in`, `/operations` gated and the running commit. No paid model run.
 
+Done: CI green on `6225b53` (run 46901657204), deployed. Databases backed up first to
+`/data/backups/20261202T143841Z-before-6225b53`. `/health` 200 with no errors, `/sign-in` 200,
+`/operations` and `/operations/playground` 401; VM `WASEL_COMMIT` is `6225b53` and the new
+playground note is in the running image. No signed-in playground run.
+
 ## Four playground fixes for new players (2026-12-02, Moustafa)
 
 Owner: "Yes, fix 1 to 4". App base `1c86129`, workspace base `07fa5e5a`. Playground page only,
