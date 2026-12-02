@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Case-agent traces and course evidence refresh - intention, 2026-12-02 (haf330 session)
+
+Starting workspace `9acfacf8`, app `e8d6f48`. Export one case-agent success and one failure from
+tuning run `fc5f94e1` (tuning stories only; held-out plays stay unread) into
+`experiments/course-traces/`; refresh `latest/course-submission-checklist.md`,
+`latest/course_rubric_2026-11-30.md` and the dashboard against the 13 rubric criteria. No agent or
+app change, no paid run; report, README and Azure files left to their owners.
+
 ## Instructor review of the grader path and evidence (2026-12-02, Moustafa)
 
 Starting workspace `cbeafd2751870e128c28779b3c57a15d65e4dd15`, app
