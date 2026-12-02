@@ -29,6 +29,19 @@ documentation (`WASEL/docs/tools-state-interface.md`, `WASEL/docs/report.md` §6
 pytest on the new integration suite and related case-agent tests, plus ruff check/format on
 our test file only; zero paid model calls.
 
+Done (offline, `$0`): app `79cdc91` (frozen `src/` and concurrent case-page files untouched).
+Added `WASEL/docs/tools-state-interface.md`, updated `WASEL/docs/report.md` §6/header and
+`WASEL/docs/failure-matrix.md` (rows 3, 7, 10, 12), and added 7 real-interface fault/stale-state
+tests in `WASEL/tests/integration/test_tools_state_interface.py`. Verification after final edits:
+58 passed (`test_tools_state_interface.py` 7/7, `test_case_agent_boundaries.py`,
+`test_case_agent_model.py`, `test_case_agent_gates.py`), ruff check and format clean on
+`test_tools_state_interface.py`. Recorded `latest/tools_state_interface_reviewer_check_2026-12-02.md`
+and updated `latest/course_rubric_2026-11-30.md` (Criterion 6 -> 5; total ~54/65) and
+`latest/course-submission-checklist.md`. Limits: OpenRouter and `ContractCompany` boundaries use
+`httpx.MockTransport` and simulated orders (not live Talabetak/WhatsApp outages); `case_views.py`
+timeline omits recovered case-agent trace events (`company_back`, `reader_rejected`); `TestChat._typed`
+is in-process only.
+
 ## Hunt odd reasoning in the saved plays (2026-12-02, haf330)
 
 Owner: "there are still some weird interpretations ... for example the call and address relation,

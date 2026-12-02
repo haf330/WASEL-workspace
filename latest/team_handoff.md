@@ -7,6 +7,23 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Criterion 6 tools, state, and interface verified (2026-12-02, Moustafa)
+
+App `79cdc91` (docs and offline tests only; frozen `src/` untouched): added
+`docs/tools-state-interface.md`, expanded `docs/report.md` §6/header, updated
+`docs/failure-matrix.md` (rows 3, 7, 10, 12; including coordinator first-wake `step_cap` ->
+`agent_stalled`), and added 7 `$0` real-interface tests in
+`tests/integration/test_tools_state_interface.py` covering malformed tool/reader/company/webhook
+inputs and stale staff/company states across WhatsApp, `/operations`, `/operations/cases/{id}`,
+and `/test-chat/state`. Offline verification after final edits: 58 passed (`test_tools_state_interface.py`
+7/7 plus `test_case_agent_boundaries.py`, `test_case_agent_model.py`, `test_case_agent_gates.py`),
+ruff check/format clean on `test_tools_state_interface.py`. Workspace adds
+[tools_state_interface_reviewer_check_2026-12-02.md](tools_state_interface_reviewer_check_2026-12-02.md)
+and updates `course_rubric_2026-11-30.md` (Criterion 6 -> 5; ~54/65) and
+`course-submission-checklist.md`. Limits: `httpx.MockTransport`/simulator rather than live
+Talabetak/WhatsApp outages; `case_views.py` timeline omits recovered case-agent trace events;
+`TestChat._typed` is in-process only.
+
 ## Case page fixed and rebuilt (2026-12-02, Moustafa)
 
 App `901e143`, page only: the case page's `<body class='case-detail'>` made sidebar links dark
