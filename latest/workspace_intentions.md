@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Raise the CI container job's time limit (2026-12-02, Moustafa)
+
+Owner: "Yes, raise it". CI run 46879736328 on app `65f87dc` passed every test, but the container
+job hit its 10-minute limit (suite 9 min inside the container) before the runtime-image check.
+Raise that job's `timeout-minutes` from 10 to 20 in `.github/workflows/checks.yml`; the Python
+check jobs keep 10. Push and confirm the new run is green.
+
 ## Read the playground script test's output as UTF-8 (2026-12-02, Moustafa)
 
 The full suite on app `1ea0a1c` fails three `test_sign_in.py` playground-script tests on
