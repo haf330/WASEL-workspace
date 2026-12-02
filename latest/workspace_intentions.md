@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Redeploy the Azure grader playground (2026-12-02, Moustafa)
+
+Owner: "redeploy the Azure playground with today's changes". `scripts/deploy-azure.sh` to
+`wasel-demo.denmarkeast.cloudapp.azure.com`, from `dcc0a41` to app `1143549` (phone quote check,
+handling instructions, playground reply ideas and live state, CI-green). The script backs up
+the databases first and keeps the data volume. Check `/health`, `/sign-in`, `/operations` gated
+and the running commit. No paid model run.
+
 ## Verify recovered evaluation records (2026-12-02, Moustafa)
 
 Workspace base `0a353fd3`, app base `6f08aea`. Verify both supplied case-agent
