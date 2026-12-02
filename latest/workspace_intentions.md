@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Refresh the case summary with the timeline (2026-12-02, Moustafa)
+
+Fix the open case page so a saved change refreshes its status badge, stage bar, Now card and
+timeline together. Keep the timeline filter selection. Verify closure from a second session
+without reloading the viewing page. Scope is the operations case page and its regression test.
+Both branches are `main`. Bases: app `901e143`, workspace `044643a1`.
+
 ## Draft a story: driver says delivered, record still delayed (2026-12-02, Moustafa)
 
 From a hosted playground play: the driver said "I handed it over already, mark it delivered",

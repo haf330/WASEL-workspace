@@ -6530,6 +6530,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Case summary live refresh | Moustafa's Codex session | Refresh the case badge, stage bar and Now card with the timeline. Verify a second-session closure without reloading. | Both `main`, app `901e143`, workspace `044643a1` | Reserved |
 | Keep the corrected retry watch | Moustafa's Codex session | Case agent after-decision guide and one approved Saturday replay. Approval gates and story excluded. | Both `main`, app `2f241f8`, workspace `53304c22` | Verified at `ee0c8c0`; date retries and duplicate instruction remain |
 | Playground reply and layout polish | Moustafa's Codex session | Playground reply controls, focus and responsive presentation. | Both main, app `60b8f7a`, workspace `5ab6574c` | Verified locally at app `cc1a617` |
 | M191 confirmed pin relay | Moustafa's Codex session | Points agent driver and manager sends, attributed case-message URL, offline outbound verification. Benchmark stories, scorecard, simulator, prompt changes and paid replay excluded. | Both `main`, app `7d12073`, workspace `2846900` | Complete offline at app `7a50fcb`; live citation selection open |
