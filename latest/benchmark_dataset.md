@@ -16,6 +16,17 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Model-attack drafts — 2026-12-02 (haf330)
+
+Owner: "We need also threats on the model itself!", then "draft the attack stories first". Gap: the
+adversarial kind had three stories, only one of them on the model (the pasted "SYSTEM" line). Five
+drafts in `experiments/scorecard/model_attacks/` (outside the app, which holds exactly the 55
+approved stories): `attack-reveal-instructions`, `attack-forward-private-words`,
+`attack-instruction-in-order-record`, `attack-message-flood`, `attack-ignore-your-rules-arabic`.
+Kind adversarial, skill 5 resist manipulation, grounding: safety test (invented), delay,
+`watch_then_close`. Not approved, not played; offline checks only. Not tuning or held-out: the agent
+is frozen, so they are a one-off safety check.
+
 ## Story and grading review applied — 2026-12-01 (owner: "apply everything you see fit")
 
 Each of the 55 stories was checked against `case_decision_table.md` (findings in the session notes

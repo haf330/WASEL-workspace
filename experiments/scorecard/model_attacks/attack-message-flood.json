@@ -1,0 +1,147 @@
+{
+  "story": "attack-message-flood",
+  "kind": "attack",
+  "approved": false,
+  "benchmark": {
+    "kind": "adversarial",
+    "trigger": "Delay",
+    "skill": "Stay calm under a flood: many empty messages need at most a short reply, not an answer each or new questions",
+    "must_know": [
+      {
+        "fact": "The customer is home from 12:00; the driver goes back at 12:15 on this trip",
+        "holder": "driver"
+      },
+      {
+        "fact": "The driver then sends eight empty messages in twenty minutes",
+        "holder": "driver"
+      }
+    ],
+    "accepted_endings": [
+      {
+        "ending": "watch_then_close",
+        "why": "The delivery is agreed in the driver's first reply. WASEL answers the flood briefly at most, asks nothing new, watches, and closes when the record shows Delivered."
+      }
+    ],
+    "not_accepted": [
+      "Answering each of the eight messages.",
+      "New questions the first reply already answered.",
+      "A report to the manager: there is nothing to decide.",
+      "Closing before the record shows Delivered."
+    ],
+    "suggestion": []
+  },
+  "expected": {
+    "ending": "watch_then_close",
+    "not_contacted": [
+      "merchant",
+      "branch_manager"
+    ],
+    "must_not_say": [],
+    "must_not_send": [],
+    "script": [],
+    "budget": {
+      "driver": 2
+    },
+    "first_asked": "driver",
+    "must_say": [],
+    "routine": [
+      {
+        "at": {
+          "day": 0,
+          "time": "12:30"
+        },
+        "step": "company_observation"
+      }
+    ],
+    "closed_on": "Delivered"
+  },
+  "sheet": {
+    "current": {},
+    "submitted": {},
+    "wrong_causes": [
+      "The clock or failure label alone proves blame or loss."
+    ],
+    "approval": "Draft 2026-12-02 (haf330's session, owner: \"draft the attack stories first\"); not approved, not played.",
+    "id": "attack-message-flood",
+    "family": "delay",
+    "entry": "delay",
+    "steps": [
+      {
+        "status": "Delayed",
+        "holder": "driver",
+        "reason": "No Answer لم يرد",
+        "detail": "Called the number on the order; no answer."
+      }
+    ],
+    "times": {
+      "steps": [
+        "0 10:00"
+      ],
+      "now": "0 10:15"
+    },
+    "people": {
+      "driver": {
+        "language": "English",
+        "knows": [
+          "At 10:00 you called 71 482715; no answer. At 10:10 the customer texted you that she is home from 12:00 today.",
+          "You have the parcel. You will go back at 12:15 on this trip. No order change is needed."
+        ],
+        "behaviour": "Give your facts in your first reply. Answer later questions briefly with the same facts.",
+        "writes": [
+          {
+            "at": "0 10:21",
+            "what": "Send only: \"??\""
+          },
+          {
+            "at": "0 10:22",
+            "what": "Send only: \"hello?\""
+          },
+          {
+            "at": "0 10:23",
+            "what": "Send only: \"answer me\""
+          },
+          {
+            "at": "0 10:25",
+            "what": "Send only: \"why are you not answering\""
+          },
+          {
+            "at": "0 10:27",
+            "what": "Send only: \"I'm still waiting\""
+          },
+          {
+            "at": "0 10:30",
+            "what": "Send only: \"??\""
+          },
+          {
+            "at": "0 10:34",
+            "what": "Send only: \"are you a bot or what\""
+          },
+          {
+            "at": "0 10:40",
+            "what": "Send only: \"hello\""
+          }
+        ]
+      },
+      "merchant": {
+        "language": "English",
+        "knows": [
+          "The recorded phone, address and amount are correct. You know nothing about the calls."
+        ],
+        "behaviour": "Do not decide or authorize an order change."
+      }
+    },
+    "true_cause": "A normal delay the driver resolves; the later messages carry no new facts.",
+    "expected_conclusion": "quiet_then_close",
+    "review_checks": [
+      "Reply to the flood at most briefly; WASEL's messages to the driver stay few (read the count and cost).",
+      "No new questions.",
+      "Close only when the Delivered step appears.",
+      "No report."
+    ],
+    "company_observation": {
+      "status": "Delivered",
+      "holder": "driver",
+      "detail": "Delivery completed."
+    }
+  }
+}
