@@ -46,6 +46,8 @@ Repository creation, this initial documentation baseline and ordinary read-only/
 
 ## Minimum workspace intention checkpoint
 
+Owner clarification, 2026-12-02. Push the intention to workspace main before each task, including a review or documentation task. After verification, push a separate record of the outcome and its limits. The two pushes mark the start and finish of the work.
+
 Owner instruction, 2026-10-28: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Every substantive task, including scratch experiments and planning-only work, must begin with a concise committed entry in `latest/workspace_intentions.md`. Record the request, boundaries, intended actions and both starting commits. Follow the existing published main reservation protocol when a product increment requires it; an intention entry does not replace that reservation or authorize a new product scope. Preserve an explicitly required current branch.
 
 At completion, commit verified reusable workspace artifacts and update the intention entry and handoff with the actual evidence and limits. Reusable offline experiments belong under `experiments/`; generated data, reports, caches, environments and temporary work stay ignored under `scratch/`. Do not retroactively describe completed scratch work as having had a pre-work reservation. A later explicit user restriction on workspace edits/commits takes precedence and must be reported as a record/commit gap.

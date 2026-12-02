@@ -7,6 +7,10 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Merchant intake reviewer check (2026-12-02, Moustafa)
+
+[Review and fresh-case results](intake_reviewer_check_2026-12-02.md), app `dcc0a41`, workspace intention `6120acca`. The review ranks a phone-to-quote check and a delivery-inclusive amount clarification ahead of expanding intake. It also traces an exchange instruction through the simulated handoff. Evidence includes September workbook counts and synthetic offline controls.
+
 ## Capability chart and model-attack drafts (2026-12-02, haf330)
 
 No model calls. Results now also shown by capability, like a model-release chart, with pass/fail
