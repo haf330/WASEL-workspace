@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Azure playground redeployed (2026-12-02, Moustafa)
+
+`https://wasel-demo.denmarkeast.cloudapp.azure.com` now runs app `aa8c712` (was `dcc0a41`):
+phone quote check, handling instructions in order reads, turn-aware playground reply ideas and
+report docs. Backup `/data/backups/20261202T134851Z-before-aa8c712`; data volume kept.
+`/health` 200 (no errors), `/sign-in` 200, `/operations` 401. Not checked: a signed-in
+playground run. Roll back with `scripts/deploy-azure.sh wasel@<host> --ref dcc0a41`.
+
 ## Both case-agent exports verified (2026-12-02, Moustafa)
 
 App `aa8c712` adds the offline reviewer guide and updates report §§2, 4, 5 and 13.

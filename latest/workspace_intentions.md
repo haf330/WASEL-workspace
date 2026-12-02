@@ -15,6 +15,12 @@ handling instructions, playground reply ideas and live state, CI-green). The scr
 the databases first and keeps the data volume. Check `/health`, `/sign-in`, `/operations` gated
 and the running commit. No paid model run.
 
+Done: deployed `aa8c712` instead (main had moved; the three commits after `1143549` change docs
+only, CI green on `6f08aea`). Databases backed up first to
+`/data/backups/20261202T134851Z-before-aa8c712`. `/health` 200 with no errors, `/sign-in` 200,
+`/operations` 401; VM `WASEL_COMMIT` is `aa8c712` and the phone check is in the running image.
+No signed-in playground run.
+
 ## Verify recovered evaluation records (2026-12-02, Moustafa)
 
 Workspace base `0a353fd3`, app base `6f08aea`. Verify both supplied case-agent
