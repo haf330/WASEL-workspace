@@ -288,6 +288,12 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Two more tries of the 74 on the stopping fixes - intention, 2026-12-02 (haf330 session)
+
+Owner: "run each twice more so that way we consider it a full tuning run (3 runs per story)". Same
+agent code as run `987f3e4c` (app `f34d551`, local; the later `004cd26` only edits the report). 74
+plays x 2 (about USD 3), then combine with the first try and report.
+
 ## Full tuning run on the stopping fixes - intention, 2026-12-02 (haf330 session)
 
 Owner: "run the full tuning so we can replace what we have with this if it is better". 55 tuning
