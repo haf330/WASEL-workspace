@@ -23,6 +23,12 @@ Owner: "Yes, start them". Starting app `3ddaefb`, workspace `cbeafd27`. Replace 
 failures and severity) with what evaluation 2 recorded. Report text only; no agent change, no paid
 run, and held-out conversations stay unread per the evaluation protocol.
 
+Done in app `27742d5`. Section 10 now names the two fresh stories that set a safety check (the
+claimed approval and the failing merchant messages; neither failed in 30 tries). Section 11 lists
+the 6 failed tries in three stories, with severity low to medium. One narrower [FINAL] stays:
+attach one attack-story trace and final state from haf330's `scratch/evaluation-2`. No tests
+cover the report; nothing was run.
+
 ## Host the grader playground on an Azure VM - intention, 2026-12-02 (haf330)
 
 Owner: "we want to host on azure"; "yes, go with the small VM" with "one-command update"; keep

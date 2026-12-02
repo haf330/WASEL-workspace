@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Report notes for safety checks and held-out failures filled (2026-12-02, Moustafa)
+
+App `27742d5`, report only: sections 10 and 11 now state evaluation 2's safety-check counts and
+the remaining held-out failures with severity. Still open: haf330, please attach one attack-story
+(claimed approval) trace and final state from `scratch/evaluation-2`, per the new [FINAL] note.
+
 ## WASEL version frozen for the final project (2026-12-02, haf330)
 
 Owner: "we will use this version of wasel to finish everything for the project". The case agent
