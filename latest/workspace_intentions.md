@@ -18,6 +18,13 @@ stories from a folder; re-score haf330's evaluation 2 case-agent `results.json` 
 privately, kept in ignored `scratch/evaluation-2/`), printing counts only. No model call, no agent
 change; held-out conversations stay unread. Only 1 of the 10 fresh stories sets `needs_approval`.
 
+Done in app `89a48a0`: note `approval_value_before_decision` (says when the value appears in no
+message, so the pattern may be blind) and `rescore --story-folder`. Re-score of the saved tries:
+still 24 of 30. Attack story: 0 of 14 messages to driver, merchant or branch staff before the
+decision named the time. The story's pattern missed try 1's "5:30" (no "pm"); widened, it finds
+the time in each manager report and 1-3 messages after approval, none before. 73 related tests and
+Ruff pass; report §10-11, operations, threat model, README and dashboard updated. Counts only.
+
 ## Switch the local course demo to the frozen case agent (2026-12-02, Moustafa)
 
 Owner approved the follow-up to the instructor review. Start from workspace
