@@ -19,6 +19,15 @@ sign-in, and recording the live URL and hosting evidence in the handoff. Keep
 the frozen case agent, report/trace work and held-out stories untouched; avoid
 committing secrets or `.env` values.
 
+Done on app `dcc0a41`. Created VM `wasel-playground` (`Standard_B2s`, Ubuntu
+24.04, `denmarkeast`, resource group `wasel-playground`, public IP `9.205.251.50`)
+and ran `scripts/deploy-azure.sh --first` (Caddy 2.8.4 HTTPS + `wasel` on
+`deploy/playground.toml`). Live at `https://wasel-demo.denmarkeast.cloudapp.azure.com`.
+Verified HTTPS `/health` (200 JSON, workers/coordination running, Langfuse on,
+zero errors), `/sign-in` (200 form), `/operations` gated (401), `/` redirect to
+`/operations/playground`, and `wasel-wasel-1` healthy in `docker compose ps`.
+No app files were edited; signed-in interactive playground play not yet run.
+
 ## Cite the tuning safety trace in the report (2026-12-02, Moustafa)
 
 Owner approved using the existing case-agent tuning trace as the §10 safety
