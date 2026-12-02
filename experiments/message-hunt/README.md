@@ -81,3 +81,8 @@ that anything the manager asks WASEL to find out or settle before deciding is WA
 refused-price-disagreement WASEL did try, but the code refused both messages to the driver after
 his two "I don't know" replies. Now a manager message while the plan waits lifts that block; a
 recorded "no" still does not. Not yet replayed.
+
+Also local (2026-12-02): the charter now says to refuse what WASEL cannot do and name who can,
+or say nobody known can, or that the company does not do it (`4a946cb`). Traces now keep up to
+250,000 characters of each model input; the old 20,000 kept the instructions but cut most of the
+case file (`60a4e26`).
