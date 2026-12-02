@@ -6,6 +6,9 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Handling instructions in order reads (2026-12-02).** App `1ea0a1c` fixes finding 3 of the
+intake review. Offline tests only; not played with a model.
+
 **Phone quote check (2026-12-02).** App `51ddae8` fixes finding 1 of the
 [intake review](intake_reviewer_check_2026-12-02.md): a saved phone that is not a number the
 merchant wrote in the cited quote is held before the summary. Offline tests only; the 23 phone

@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Handling instructions in the case agent's order read (2026-12-02, Moustafa)
+
+App `1ea0a1c` ([review finding 3](intake_reviewer_check_2026-12-02.md)): `OrderDetails` has an
+optional `special_instructions`; the simulator fills it from the submitted order, so "Exchange the
+old parcel. Do not allow opening." reaches `read_order_details`. Empty means left out (old records
+and fingerprints unchanged). Real Talabetak field unverified. Offline: 375 coordination and
+case-agent tests pass. Not played live; the agent's use of it is untested.
+
 ## Why WASEL re-asks and over-reports (2026-12-02, haf330)
 
 No model calls. `latest/stopping_and_decisions_diagnosis_2026-12-02.md`: the agent re-decides every

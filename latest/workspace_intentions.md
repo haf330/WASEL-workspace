@@ -17,6 +17,10 @@ simulated company order details the case agent reads. Add optional `special_inst
 it in the simulator's submitted-order projection. Which real Talabetak field holds it stays
 unverified. No new merchant question. Workspace `31054a78`, app `647930a`. Offline tests.
 
+Done: app `1ea0a1c`. The instructions now appear in the case agent's order read, now and as first
+submitted; the agent's first-message order list is unchanged. 15 order-details tests (2 new) and
+375 coordination and case-agent tests pass. No model calls.
+
 ## Turn-aware playground reply ideas and live evidence (2026-12-02, Moustafa)
 
 Local edits already in the `WASEL/` working tree on app `51ddae8` (workspace `31054a78`, both on `main`) add read-only `live_state` (`view["live"]`), turn-aware non-repeating Reply ideas with assumption challenges, `AddressConclusion` / `semantic_findings` handling, and a live evidence/trace bar in `/operations/playground` (preserving `view["agent"]` and leaving the frozen case agent untouched). Reserve completing offline checks, running one cost-effective live verification (Chapter 1 `order` + Chapter 2 `late` on an isolated `--coordination-design case-agent` instance, owner-approved paid calls capped at USD 0.10), fixing any live friction discovered, and publishing the verified app commit and completion record.

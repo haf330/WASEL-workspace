@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Handling instructions in order reads (2026-12-02).** App `1ea0a1c`: `OrderDetails` carries
+optional `special_instructions` (excluded when empty); the simulator's submitted-order projection
+fills it, so the case agent's `read_order_details` shows exchange or no-opening instructions.
+
 **Phone quote check (2026-12-02).** App `51ddae8`: intake grounding now covers
 `customer_phone` and `alternative_phone`. The proposed number must equal, after the same
 normalization, a number written in one cited merchant quote (digit groups joined, never split);

@@ -1,6 +1,6 @@
 # Merchant intake after the September export
 
-**Update, 2 December 2026.** Finding 1 is fixed in app `51ddae8` (owner: "Yes, build it"): the swapped-digit challenge below is now held before any summary, and the control still confirms. Findings 2 and 3 are unchanged.
+**Update, 2 December 2026.** Finding 1 is fixed in app `51ddae8` (owner: "Yes, build it"): the swapped-digit challenge below is now held before any summary, and the control still confirms. Finding 3 is fixed in app `1ea0a1c`: the instructions now reach the case agent's order read. Finding 2 is unchanged.
 
 **Decision, 2 December 2026.** Keep the four-field order chat and the merchant's approval step. Two changes would materially improve what a reviewer can trust at approval time. Bind the saved phone to the number quoted, and distinguish item price from the total the driver should collect. A third finding concerns which handling instructions reach the case agent if the team demonstrates that handoff.
 
