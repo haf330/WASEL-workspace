@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Handoff note to haf330 on the hosted daily-limit play (2026-12-02, Moustafa)
+
+Moustafa asked for a note to haf330 from a read-only look at hosted order #000142 (Azure, app
+`fc6d715`, frozen agent): the daily message limit cut off the driver, the same pattern as
+#000047. Add one handoff entry with the evidence and two questions (the plan's hold-and-flag
+rule, and where the local fixes go). No app, policy or Azure changes. Base workspace `fc318092`.
+
 ## Audit simulated manager record access and first-delay timing (2026-12-02, Moustafa)
 
 Trace the held-out manager's delivery claim through the simulator prompt and saved evidence.
