@@ -17,6 +17,13 @@ Completed in app `96762af`. The closure tool refuses an outcome superseded by a 
 delay or new delivery attempt. The report's primary comparison uses one try per story.
 The focused suite passed 217 tests, and the offline preview listed 10 stories at one try each.
 
+## Tuning set once before the held-out evaluation - intention, 2026-12-02 (haf330)
+
+Owner: "Ok make the one tuning replay before." All 55 tuning stories, 1 try each, 11 at a time,
+live case agent, app `e576f56` (about USD 1). Output in ignored
+`scratch/case-agent-tuning-17-table-fixes/`. Check that today's ten changes broke nothing; compare
+story by story with run `fa80d29f`. No fixes from this run without the owner; held-out not played.
+
 ## Fix the four always-failing stories against the decision table - intention, 2026-12-02 (haf330)
 
 Starting app `3c6eace`, workspace `f6f32793`. Owner: "ok do 3 and 4" (branch staff are the other
