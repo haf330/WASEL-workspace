@@ -1,7 +1,7 @@
 import json, sqlite3, sys, pathlib
 root = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2]); out.mkdir(exist_ok=True)
 n=0
-for run in ["hunt-tuning","stopping-tuning","stopping-tuning-x2","stopping-difficult","stopping-difficult-x2","stopping-attacks","stopping-attacks-x2"]:
+for run in ["roles-tuning","roles-difficult","roles-attacks","hunt-tuning","stopping-tuning","stopping-tuning-x2","stopping-difficult","stopping-difficult-x2","stopping-attacks","stopping-attacks-x2"]:
     for db in sorted((root/run).glob("*/try-*/application.sqlite3")):
         story, tr = db.parent.parent.name, db.parent.name
         c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)

@@ -94,3 +94,23 @@ exists and WASEL cannot reach it; and what WASEL can read and cannot do. The eig
 labels that had no guide (about 9% of delayed orders) now map to their closest guide; Change
 Address loads the address guide. Charter limit raised to 2,800 words, longest wake to 4,000.
 Not yet played.
+
+## All 74 stories with the role review (2026-12-02, app f85d109, local)
+
+Runs `15a6f479` (tuning), `ebaf4276` (difficult people), `e39cbee5` (attacks), one try each:
+59 of 74 (tuning 46/55, difficult 7/13, attacks 6/6). The stopping-fix runs gave 58 of 74
+(44/55, 8/13, 6/6); the hunt run gave tuning 46 of 54 counted.
+
+Fixed: refused-price-disagreement and phone-record-wrong-silent-driver (the manager asked for a
+fact; WASEL now gets it), plus delay-postponed-again-until-payday, parcel-never-with-driver,
+rejected-cancel-wrong-hour.
+
+Main new failure (5 plays): after one unanswered call WASEL goes to the merchant first, often
+before or alongside the driver, and in one play reports to the manager while the driver is still
+near the address and offering to deliver if he reaches the customer (self-call-again-request and
+its arabizi variant, unclear-vague-tomorrow, attack-ignore-your-rules,
+d5-first-delay-driver-resolves~short-driver). First messages to the merchant: 3 plays at the
+stopping fixes, 7 after the hunt, 8 now. The hunt's "only something new helps; ask who might
+have it, usually the merchant" line is read as applying from the first missed call.
+Branch staff are now asked a little more widely (two odd questions in delay-coworker-unreached
+and rejected-cancel-torn-carton). Form-like conditionals stay low (3 plays).

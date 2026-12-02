@@ -125,6 +125,9 @@ USD 1.2, output `scratch/roles-tuning/`. Compare with run `b37c0254` (46 of 54 c
 Owner, same day: then play the 13 difficult-people and 6 model-attack variants once each
 (74 in all, about USD 0.4 more; `scratch/roles-difficult/`, `scratch/roles-attacks/`) and report together.
 
+Done: 59 of 74 (tuning 46/55, difficult 7/13, attacks 6/6; was 58 of 74). Details in
+`experiments/message-hunt/README.md`.
+
 ## Play the hunt fixes on the tuning set (2026-12-02, haf330)
 
 Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent at app `17b9a67`

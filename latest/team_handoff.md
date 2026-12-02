@@ -50,6 +50,13 @@ In Chromium, a staff closure from a second session reached the open viewer on it
 without navigation and kept its filter. The affected test run passed all 140 checks. The README
 documents the opt-in browser check. The Azure deployment listed below is at `901e143`.
 
+## Role review played on all 74 stories (2026-12-02, haf330)
+
+App `f85d109` (local, not pushed): manager-request reset, refusal rule, trace limit, role review,
+reason-label mapping. 59 of 74 passed (was 58). The manager-asks-for-a-fact failures are fixed;
+the main new failure is WASEL asking the merchant after a single missed call (5 plays). See
+`experiments/message-hunt/README.md`.
+
 ## Hunt fixes played on the tuning set (2026-12-02, haf330)
 
 App `17b9a67` (local, not pushed; after the frozen `3ddaefb`): one paid try of 55 tuning stories,
