@@ -13,6 +13,9 @@ Owner: "Yes, run it". One paid try of all 55 tuning stories with the case agent 
 (local: stopping fixes plus both hunt rounds), about USD 1.2, output `scratch/hunt-tuning/`.
 Compare with the stopping-fix runs (44/55 one try; 134/165 over three) and read new failures.
 
+Done: run `b37c0254`, 46 of 54 counted (was 44/55). Fewer odd messages; five steady stories
+regressed. Details in `experiments/message-hunt/README.md`.
+
 ## Audit and verify rubric criterion 6: tools, state, and interface (2026-12-02, Moustafa)
 
 Owner requested focusing on course rubric Criterion 6 (tools, state, and interface) from

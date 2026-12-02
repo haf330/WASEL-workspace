@@ -56,3 +56,22 @@ know the order); those plays fail for the actor, not the agent.
 The word limits on the instructions were raised (charter under 2,600 words, longest wake under
 3,800) so these fixes did not cut useful guidance (owner: "do not mess things up because of the
 limits").
+
+## Tuning run with both hunt rounds (2026-12-02, run b37c0254, app 17b9a67, local)
+
+46 of 54 counted plays passed (1 stopped on a provider error); the stopping-fix run before it was
+44 of 55. Odd-message counts against that run (55 plays each): form-like conditionals 8 plays to
+0; asks to try or call again 24 to 13; a first name to the manager without the role 25 to 24; to
+the merchant without "the driver" 12 to 16 (that rule did not take).
+
+Five stories that passed every earlier try failed:
+- self-call-again-request: after one unanswered call, with the driver still near, WASEL went to
+  the merchant instead of letting the driver call again. The new "a repeated step fails again"
+  rule is read too widely; the delivery still happened.
+- refused-price-disagreement, phone-record-wrong-silent-driver: the manager asked for one more
+  fact before deciding (an agreed attempt; which number is right) and WASEL handed the case to
+  staff instead of getting it.
+- rejected-cancel-wrong-hour: after approval, branch staff and the manager both said they cannot
+  send the parcel out; WASEL handed the case to staff. Mostly the played people.
+- delay-postponed-again-until-payday: WASEL proposed a return to the merchant while the customer
+  still wanted the item and the parcel's place was unknown, against the new report rule.

@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Hunt fixes played on the tuning set (2026-12-02, haf330)
+
+App `17b9a67` (local, not pushed; after the frozen `3ddaefb`): one paid try of 55 tuning stories,
+46 of 54 counted passed (was 44/55). Form-like asks are gone and retry asks halved; five steady
+stories regressed (see `experiments/message-hunt/README.md`). Next: fix the over-wide retry rule
+and the hand-off when the manager asks for one more fact.
+
 ## Criterion 6 tools, state, and interface verified (2026-12-02, Moustafa)
 
 App `79cdc91` (docs and offline tests only; frozen `src/` untouched): added
