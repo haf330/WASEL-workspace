@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Investigate delivery before the reply in Evaluation 2 (2026-12-02, Moustafa)
+
+Scope: `fresh-delivered-before-reply` (0/3). First use saved run evidence and an offline replay to
+verify whether the simulator releases `Delivered` after an early staff handoff and whether the
+simulated manager and WASEL see the same order state. Record the timing of the delay, manager
+report, handoff and delivery. Then test a candidate short watch for this kind of recent first
+delay, with a fresh company-record check before escalation and closure on recorded `Delivered`.
+Include a control in which delivery never appears and escalation can still proceed.
+
+Workspace base `935489da`, app main `347e895`, frozen evaluation agent `3ddaefb`. Use isolated
+scratch work and offline checks. Coordinate any shared agent change with haf330's ongoing retry
+and handoff tuning. Preserve the held-out story, scorer, archived results and frozen submission.
+This checkpoint records intent only. No app edit or paid replay is part of this commit.
+
 ## Review playground reply ideas against Talabetak evidence (2026-12-02, Moustafa)
 
 Starting from the latest handoff, inventory the playground's normal and challenge ideas by
