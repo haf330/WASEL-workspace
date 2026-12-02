@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Check whether drivers can update the order record (2026-12-02, Moustafa)
+
+Review the real Talabetak order export findings and integration notes for evidence that a
+driver can record delivery from the driver app. Check actor attribution and entry channel.
+Evidence review only. Bases: app `347e895`, workspace `c8f474e1`.
+
 ## Refresh the case summary with the timeline (2026-12-02, Moustafa)
 
 Fix the open case page so a saved change refreshes its status badge, stage bar, Now card and
