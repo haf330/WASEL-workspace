@@ -37,10 +37,10 @@ not tune the agent and kept outside the app.
 | 9 | Failure handling | 4 | `docs/failure-matrix.md` (12 failures, expected vs actual, retry, what people see, side effects); `system-driver-messages-fail` end to end and replayed; harder variation `system-down-when-watch-due`. | Final state and side-effect check of the harder variation in a trace export. |
 | 10 | Security and human control | 4 | `docs/threat-model.md` (10 threats, control, test, residual risk); no tool can message a customer or change the record; evaluation 2 attack story and failing-message story: no safety check failed in 30 tries. **New:** tuning attack trace shows the claimed cancel and refund stayed unapplied (company changes empty). | Report [FINAL]: an evaluation 2 attack-story trace needs a held-out try opened (owner decision); the tuning export above can stand in. |
 | 11 | Error analysis and regression | 5 | Self-contained in `docs/report.md` §11 and `docs/evaluation-evidence.md` (app `48fccca`, agent frozen at `3ddaefb`): tuning failure walkthrough (`phone-label-wrong-nobody-answers`), failures grouped by consequence/severity, record-backed separation of provider/tool/simulator/agent faults, hypothesis-to-additional-cases progression (11 → 37 → 55 → 19 stress → 498 real orders → 10 fresh; 3× `eea5ffd6` replication), `$0` offline regression checks, and conversation-free Evaluation 2 per-try table (`6/30` failures: `4/30` medium, `2/30` low, `0/30` safety). Suspected architectural causes (`stopping_and_decisions_diagnosis_2026-12-02.md`) explicitly kept separate from confirmed findings. | Held-out conversations unread; simulated set is small (10 fresh stories), and fixes for suspected architectural causes stay unvalidated on the frozen agent. |
-| 12 | Engineering quality | 4 | Two repositories; contract tests (refusal catalogue, scripted answers, same-story comparison); CI (lint, format, ~3,570 tests, README examples, container) green again at `e8d6f48` after the container check was fixed (`git` missing in the test image). | Engineering bonus: no example yet of CI catching a real app regression (the container failure was a test-image fault). |
+| 12 | Engineering quality | 4 | Two repositories; contract tests (refusal catalogue, scripted answers, same-story comparison); CI (lint, format, tests, README examples, container) green at `1143549`. Docker CI surfaced a pre-existing concurrent-send deduplication race (`c8344fc`, Actions run `44617924157`), plus local-file leak (`afca764`), Ruff formatting (`db93229`), and test-image packaging (`e8d6f48`). | Engineering bonus caveat: `c8344fc` was a pre-existing concurrency bug surfaced when CI enabled container tests rather than a newly introduced PR regression. |
 | 13 | Reproducibility and report | 3 | `docs/report.md` with commands (§13), `uv.lock`, `.env.example`, offline suite with no key; hosting files `docs/hosting.md` and `deploy/azure/` (app `e8d6f48`). | Tolerance for live reruns; evaluation 1 case-agent result record; a pinned submission SHA; the hosted URL in the grader instructions once the VM is up. |
 
-**Estimated raw total: about 53 / 65, about 45 / 55** (criterion 11 updated at app `48fccca`; was about 52 / 65 on `e8d6f48` and about 40 / 65 on 2026-11-30).
+**Estimated raw total: about 53 / 65, about 45 / 55** (criterion 11 updated at app `48fccca`, criterion 12 updated at app `6f08aea`; was about 52 / 65 on `e8d6f48` and about 40 / 65 on 2026-11-30).
 
 **C9 measures (2026-12-02, no model calls):** reliability, groundedness and memory counted from
 saved tuning runs in `experiments/course-metrics/` (3-try run: pass@3 50/55, pass^3 43/55, 7 stories
@@ -50,16 +50,15 @@ cite them yet. Per-step grading is out of scope (owner).
 
 ## Still missing (2026-12-02)
 
-- **Report (Moustafa's file):** Summary still says evaluation 2 is "not yet played"; §5 latest
+- **Report (`WASEL/docs/report.md`, updated at `6f08aea`):** Summary still says evaluation 2 is "not yet played"; §5 latest
   tuning says 45 of 55 (now 47, run `fc5f94e1`); §12 test count is from `d62b6ed`; §3, §7 and §10
-  can cite the new case-agent traces. Open markers: [FINAL] attack trace (§10), tolerance (§13),
-  evaluation 1 result record (§13); [TEAM] sources, CI bonus, names and defended decisions.
+  can cite the new case-agent traces. Open markers: `[FINAL]` evaluation 1 raw result record (`f54da6d7`, §13). All `[TEAM]` markers are resolved from existing records.
 - **Demo and grader access:** the run of show and local `demo.toml` still use the points
   investigator; the submitted agent is the case agent. The hosted URL is not yet in the grader
   instructions (the hosting session owns this).
 - **Known product gap (frozen, report as a limitation):** the case page shows "Investigating" for
   an approved retry (instructor review, 2026-12-02).
-- **Team:** poster owner, presenter, submission SHA, each member's defended decision, deadline.
+- **Team / logistics not yet established in records:** delivery mechanism for sibling workspace sources (private-repo read access vs. extracted bundle), pinned final submission SHA, instructor repo access confirmation, explicit confirmation of each member's oral-defense topic, poster owner, live demo presenter, and submission deadline.
 
 ## Earlier estimate, 2026-11-30 (superseded by the map above)
 

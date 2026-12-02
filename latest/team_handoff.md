@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Report [TEAM] markers resolved from project records (2026-12-02, Moustafa)
+
+App `6f08aea` (docs-only; frozen agent untouched; zero paid calls): resolved all four `[TEAM]`
+markers in `docs/report.md`—submission sources inventory (header), Docker CI concurrency-bug
+catch (`c8344fc`, Actions run `44617924157`, noted as pre-existing rather than a PR regression) in
+§12, and full names (Hassan Fawaz, Moustafa Jarjour) plus recovered primary technical decisions
+from contemporaneous records in `## Team`. Offline checks pass: `test_concurrent_callers_send_once`
+(1 passed, 66 deselected, `--basetemp`), `ruff check`, `ruff format --check`. Updated
+`latest/course_rubric_2026-11-30.md` and `latest/course-submission-checklist.md`. Still unestablished
+in records: `[FINAL]` Evaluation 1 `f54da6d7` record (`haf330`), workspace delivery mode, final
+submission SHA, instructor access check, poster owner, demo presenter, and oral-defense confirmation.
+
 ## CI container time limit raised (2026-12-02, Moustafa)
 
 App `1143549` (owner "Yes, raise it"): the container job in `.github/workflows/checks.yml` now

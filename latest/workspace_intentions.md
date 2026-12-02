@@ -21,6 +21,18 @@ instructor access confirmation, poster owner, live demo presenter, and explicit 
 roster). Frozen agent (`3ddaefb` agent code) untouched; zero paid calls; `[FINAL]` Evaluation 1
 `f54da6d7` marker preserved.
 
+Done: app `6f08aea` (docs-only; zero `[TEAM]` markers left in `WASEL/docs/report.md`; `[FINAL]`
+Evaluation 1 `f54da6d7` marker preserved). Resolved submission sources inventory in the header,
+verified Docker CI catch (`c8344fc` pre-existing concurrent-send deduplication race, Actions run
+`44617924157`, plus `afca764`, `db93229`, `e8d6f48`, `1143549`) in §12, and member full names
+(Hassan Fawaz `haf330`, Moustafa Jarjour `Moustafa`) plus primary technical decisions recovered
+from contemporaneous design records in `## Team`. Verified offline: `test_concurrent_callers_send_once`
+passed (1 passed, 66 deselected with `--basetemp`), `ruff check`, and `ruff format --check` (487
+files). Updated `latest/course_rubric_2026-11-30.md`, `latest/course-submission-checklist.md`, and
+`latest/team_handoff.md`. Unestablished in existing records (flagged separately): delivery mechanism
+for sibling workspace sources, final submission SHA, instructor access confirmation, explicit
+oral-defense confirmation, poster owner, live demo presenter, and deadline.
+
 ## Strengthen report section 11 error analysis and evaluation 2 evidence (2026-12-02, Moustafa)
 
 Starting from workspace `9600b6d7` and app `1143549`, both on `main`. Docs-only increment to
