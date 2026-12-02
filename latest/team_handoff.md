@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground shows blocked actions and the case outcome (2026-12-03, Moustafa)
+
+App `0e23859`. The case timeline now shows refused tool calls (with their rule), second-reader
+rejections (with the draft), held drafts, failed wakes, postponed checks and the company record
+coming back. Your move names the latest block that nothing visible followed and links to its
+row. "Live checks: passing" is now "Message checks: no open issues" and opens Checks. A finished
+chapter leads with the recorded outcome and its row. Read-only; agent unchanged. 157 affected
+tests passed; Edge checked locally. Azure deployment is pending. `latest/tools_state_interface_reviewer_check_2026-12-02.md`
+limit 2 is fixed except `_handover.open_questions`, which still reads only `open_asked`.
+
 ## Operations sidebar distinguishes pages and sections (2026-12-03, Moustafa)
 
 App `805b137` puts Open cases under Overview and Staff queues and the other section links

@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Blocked actions and outcomes in the playground (2026-12-03).** App `0e23859` shows refused
+tool calls, second-reader rejections, failed wakes, blocked checks and the company record
+coming back in the case timeline. Your move names the latest block that nothing visible
+followed and links to its row. The checks chip reads "Message checks: no open issues", and a
+finished chapter leads with the recorded outcome. Saved records only; no agent change.
+
 **Playground turn after delivery (2026-12-02).** App `c2c88e7` clears the turn and reply
 ideas when the company records delivery for the chapter's case. An open case shows how to
 advance to its next check.

@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Blocked actions in the case view (2026-12-03).** App `0e23859`: `case_views` turns saved
+case-agent trace events (`case_tool_refused`, `reader_rejected`, `reader_failed`,
+`case_wake_failed`, `wake_failed`, `deadline_blocked`, `company_back`) into timeline rows with
+stable ids. The case detail adds `blocked` (latest block with nothing visible after it) and
+`outcome` (closing company step, handoff or open), which the playground links to. Read-only; the
+agent, its gates and model calls are unchanged.
+
 **Playground delivery reply (2026-12-02).** The driver can say they delivered and will mark it
 in the app. A hint points to the existing Mark delivered action after that reply. The chat
 and simulator actions remain separate, so the case agent closes on the recorded company step.

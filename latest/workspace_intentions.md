@@ -18,6 +18,14 @@ the note's findings against the code first. No agent behavior, no new model call
 redesign. Add regression tests and verify locally. Both branches main, app `805b137`,
 workspace `14d3cccf`.
 
+Done at app `0e23859`. Both findings held against the code: the timeline skipped
+`case_tool_refused`, `reader_rejected`, `deadline_blocked`, `company_back` and wake failures, and
+`checks_ok` meant only "no unreviewed message-rule issue". 157 affected tests passed (3 Playwright
+tests skipped: not installed). Edge on a local no-model server with a seeded case showed the
+blocked line, its link to the highlighted row, the renamed chip and the handoff outcome, at
+desktop and 375 px. Not done: the closed-case outcome was checked by tests only; Azure not
+updated; the reviewer's conditional Testing-page change was out of scope.
+
 ## Nest operations sidebar section links (2026-12-02, Moustafa)
 
 Nest Open cases under Overview and the four System section links under System. Verify
