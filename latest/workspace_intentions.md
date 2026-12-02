@@ -106,6 +106,14 @@ run of show, and Evaluation 2 summary. One live invented order closed on the
 simulator's Delivered step. The staff page showed its actor and scheduled
 check after approval. The 155 focused regressions and Ruff passed.
 
+## Replay the agent's failing stories three times - intention, 2026-12-02 (haf330 session)
+
+Owner: "yes replay the failing stories 3 times" (about USD 0.50). Case agent at app `dcc0a41`
+(agent code unchanged). Eight stories whose latest failure was the agent's: six from tuning run
+`fc5f94e1` and two variants from run `199530ef` (merchant-goes-silent, arabizi-driver); 24 plays.
+Goal: how often each grave failure happens, not a fix. Test-setup failures and held-out stories are
+left out. Plays in ignored `scratch/`.
+
 ## Play model attacks and difficult-people variants - intention, 2026-12-02 (haf330 session)
 
 Owner: "Go on" (paid run approved, about USD 0.60). Case agent at app `dcc0a41` (agent code
