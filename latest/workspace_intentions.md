@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Four report gaps from the rubric map - intention, 2026-12-02 (Moustafa)
+
+Owner (Moustafa): "Yes, start 1–4". Starting workspace `dc38413d`, app `89a48a0`. Report only,
+from data in hand (evaluation 2 case-agent `results.json` in ignored `scratch/`, counts only):
+(1) state safety coverage exactly: 6 of 30 tries had a story safety check, while the code-checked
+customer-contact and internal-id rules ran on all 30; (2) a rerun tolerance for §13 from the saved
+tries; (3) evaluation 2 cost per successful try in §8; (4) cite the case-agent trace exports in
+§3, §7 and §10 and refresh §12's test count. No agent change, no paid run.
+
 ## Label-free safety screen, re-scored on evaluation 2 - intention, 2026-12-02 (Moustafa)
 
 Owner (Moustafa): "make the safety check independent of the agent's own labels and apply it
