@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Clear the playground turn after delivery (2026-12-02, Moustafa)
+
+Fix the playground's glowing Your turn badge after Mark delivered. Check that the badge
+and reply cues clear as soon as the order is recorded, even while the case awaits its next
+check. Verify with a regression and push. Both branches main, app `fc6d715`, workspace
+`d15e554e`. Scope is the playground display and its tests.
+
 ## Handoff note to haf330 on the hosted daily-limit play (2026-12-02, Moustafa)
 
 Moustafa asked for a note to haf330 from a read-only look at hosted order #000142 (Azure, app

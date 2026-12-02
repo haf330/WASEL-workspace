@@ -6601,6 +6601,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Clear the playground turn after delivery | Moustafa's Codex session | Playground turn and reply cues once the simulator records delivery, with regression coverage. | Both `main`, app `fc6d715`, workspace `d15e554e` | Active |
 | Ground playground reply ideas | Moustafa's Codex session | All four roles' normal and challenge buttons, a delivery-claim hint pointing to Mark delivered, and playground verification. | Both `main`, app `347e895`, workspace `259a2c63` | Verified at app `fc6d715` |
 | Case summary live refresh | Moustafa's Codex session | Refresh the case badge, stage bar and Now card with the timeline. Verify a second-session closure without reloading. | Both `main`, app `901e143`, workspace `044643a1` | Verified at app `347e895` |
 | Keep the corrected retry watch | Moustafa's Codex session | Case agent after-decision guide and one approved Saturday replay. Approval gates and story excluded. | Both `main`, app `2f241f8`, workspace `53304c22` | Verified at `ee0c8c0`; date retries and duplicate instruction remain |
