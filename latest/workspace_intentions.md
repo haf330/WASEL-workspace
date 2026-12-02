@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Restyle playground chats and preserve Your move (2026-12-02, Moustafa)
+
+Owner requested a new chat style, a Your move card that survives leaving the page and
+returning, and published intentions and commits. Both branches are `main`, with app
+`6225b53` and workspace `03d65607` as bases. Own the playground chat and its browser
+state only while another session improves the case page. Check returning from another
+operations page, explicit resets, and the chat layout at desktop and narrow widths.
+
 ## Hunt awkward and pointless messages, fix the retry logic (2026-12-02, haf330)
 
 Owner, after a hosted play (order #000047, no-answer delay): the agent asked the driver to "try
