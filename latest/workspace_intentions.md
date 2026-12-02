@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Verify recovered evaluation records (2026-12-02, Moustafa)
+
+Workspace base `0a353fd3`, app base `6f08aea`. Verify both supplied case-agent
+exports offline, preserve their originals privately, and document how a grader can
+reproduce the counts and interpret the failed endings. Keep the agent frozen.
+
 ## Resolve report [TEAM] markers from project records (2026-12-02, Moustafa)
 
 Starting from workspace `9e37e25f` and app `48fccca`, both on `main`. Docs-only increment to
