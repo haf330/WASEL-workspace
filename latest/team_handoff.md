@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Report section 11 error analysis and evaluation 2 table (2026-12-02, Moustafa)
+
+App `48fccca` (docs-only; frozen case agent untouched; zero paid calls): rewrote `docs/report.md`
+§11 and expanded `docs/evaluation-evidence.md` with the `phone-label-wrong-nobody-answers` tuning
+failure walkthrough, `$0` offline regression commands, and a conversation-free 30-try Evaluation 2
+outcome-and-check table (from owner-supplied `results.json`, conversations unread and excluded).
+Offline checks pass after final edit: 5 + 3 targeted pytests (with `--basetemp`), `ruff check`,
+and `ruff format --check`. Updated `latest/course_rubric_2026-11-30.md` (Criterion 11 → 5) and
+`latest/course-submission-checklist.md`. Remaining: Evaluation 1 `f54da6d7` record (`haf330`),
+[TEAM] markers in report, and demo/Azure alignment.
+
 ## Full suite after the intake fixes (2026-12-02, Moustafa)
 
 App `1ea0a1c`: 3,609 passed, 3 failed (45 min, Windows). The 3 failures were playground script

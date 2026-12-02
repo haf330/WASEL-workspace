@@ -22,6 +22,19 @@ infrastructure reliability. Update `latest/course_rubric_2026-11-30.md`,
 `latest/course-submission-checklist.md`, and `latest/team_handoff.md`. Frozen case agent (`3ddaefb`
 agent code) untouched; zero paid calls; held-out conversations stay unread and out of both repos.
 
+Done: app `48fccca` (docs-only; frozen case agent untouched). Added the `phone-label-wrong-nobody-answers`
+tuning failure walkthrough, reproducible `$0` offline pytest commands, and the conversation-free
+30-try Evaluation 2 outcome-and-check table to `WASEL/docs/evaluation-evidence.md`, and rewrote
+`WASEL/docs/report.md` §11 with self-contained consequence/severity grouping, record-backed fault
+attribution, additional-cases regression progression, and confirmed vs. suspected separation.
+Verified offline: 5 passed in `tests/integration/test_case_agent_wake.py`, 3 passed in
+`tests/integration/test_coordination_delay_reads.py` (with `--basetemp`), `ruff check`, and
+`ruff format --check` (487 files). Updated `latest/course_rubric_2026-11-30.md`,
+`latest/course-submission-checklist.md`, and `latest/team_handoff.md`. Limits: Evaluation 2
+conversations remain unread; 0/30 provider failures at `--parallel 11` and 0/30 safety failures in
+simulation do not prove production reliability or zero risk; suspected architectural root causes
+remain unvalidated on the frozen agent.
+
 ## Raise the CI container job's time limit (2026-12-02, Moustafa)
 
 Owner: "Yes, raise it". CI run 46879736328 on app `65f87dc` passed every test, but the container
