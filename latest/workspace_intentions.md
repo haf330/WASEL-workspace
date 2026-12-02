@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Hunt awkward and pointless messages, fix the retry logic (2026-12-02, haf330)
+
+Owner, after a hosted play (order #000047, no-answer delay): the agent asked the driver to "try
+again" with nothing new, wrote form-like conditionals ("if you're still able ... if you can't,
+please tell me why"), named "Bilal" to the merchant without saying he is the driver, never
+answered "how am i supposed to deliver", and went quiet for a day after the merchant said "no".
+Owner: "include it and start the free hunt". Plan: (1) scan the saved plays of today's stopping
+runs (no model calls) for these patterns: retries with nothing new, form-like conditionals,
+third people named without their role, unanswered questions, silence after a dead end;
+(2) general instruction fixes, preferring rewrites and removals; (3) offline tests; (4) one paid
+tuning run only after the owner's go-ahead. The agent stays frozen for the submission at
+`3ddaefb`; this is later work and will be labelled so. Workspace `9e122bfb`, app `71513ae`
+(local, stopping fixes not pushed).
+
 ## Scaling note in the report (2026-12-02, haf330)
 
 Owner: "add this to the report as a scaling note". Add a short paragraph to section 8 of
