@@ -7,6 +7,10 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Review merchant intake against real order data (2026-12-02, Moustafa)
+
+Review the current intake contract against observed Talabetak order shapes, challenge a major assumption offline and document what a reviewer can defend. Workspace `15936f9a`, app `dcc0a41`. Scope is review and documentation.
+
 ## Host the grader playground on Azure (2026-12-02, Moustafa)
 
 Reserve Azure provisioning and first deployment of the hosted grader playground
