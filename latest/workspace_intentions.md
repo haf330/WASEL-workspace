@@ -16,6 +16,10 @@ down. Punctuation, local Lebanese numbers and country prefixes keep working. No 
 handling instructions. Workspace `575dd190`, app `dcc0a41`, both on `main`. Tests offline; a
 small live replay only if within the standing USD 0.10 limit.
 
+Done: app `51ddae8`. A swapped digit is now held before any summary; the control still confirms.
+577 affected tests pass (one older test now cites the written number to repair); the 23 phone
+quotes from earlier live order chats all still pass. No paid run, no full suite.
+
 ## Review merchant intake against real order data (2026-12-02, Moustafa)
 
 Review the current intake contract against observed Talabetak order shapes, challenge a major assumption offline and document what a reviewer can defend. Workspace `15936f9a`, app `dcc0a41`. Scope is review and documentation.

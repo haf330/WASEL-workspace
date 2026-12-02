@@ -1,5 +1,7 @@
 # Merchant intake after the September export
 
+**Update, 2 December 2026.** Finding 1 is fixed in app `51ddae8` (owner: "Yes, build it"): the swapped-digit challenge below is now held before any summary, and the control still confirms. Findings 2 and 3 are unchanged.
+
 **Decision, 2 December 2026.** Keep the four-field order chat and the merchant's approval step. Two changes would materially improve what a reviewer can trust at approval time. Bind the saved phone to the number quoted, and distinguish item price from the total the driver should collect. A third finding concerns which handling instructions reach the case agent if the team demonstrates that handoff.
 
 Reviewed application `dcc0a41` against 38,322 September orders and the workbook's data dictionary. Fresh checks used invented merchant messages, scripted proposals, the application's conversation and summary code, the integration fixture's unavailable semantic reviewer, and recording messaging. They establish what the code permits under that fallback. They do not estimate how often a live model makes the mistake. [Integration fixture](https://github.com/haf330/WASEL/blob/dcc0a414ea29ff109fa44e47c14bb8357c85df6e/tests/integration/test_single_order_intake.py) · [Review and approval path](https://github.com/haf330/WASEL/blob/dcc0a414ea29ff109fa44e47c14bb8357c85df6e/src/wasel_core/intake/review.py)

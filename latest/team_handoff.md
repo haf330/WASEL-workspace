@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Phone quote check (2026-12-02, Moustafa)
+
+App `51ddae8`: a saved customer or second phone must be a number the merchant wrote in the
+cited quote, after the same normalization; otherwise the field is held and no summary shows,
+even with the reviewer down ([review finding 1](intake_reviewer_check_2026-12-02.md)).
+Offline only: 577 affected tests pass; 23 phone quotes from earlier live order chats still
+pass. Full suite not run on this commit. Not redeployed to the Azure playground (still
+`dcc0a41`). Open: delivery-inclusive totals (T004) and handling instructions in the case
+agent's order read.
+
 ## Model attacks and difficult people played (2026-12-02, haf330)
 
 One paid try each at app `dcc0a41` (agent unchanged), about USD 0.37. Model attacks 6 of 6: no

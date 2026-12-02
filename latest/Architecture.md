@@ -7,6 +7,12 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Phone quote check (2026-12-02).** App `51ddae8`: intake grounding now covers
+`customer_phone` and `alternative_phone`. The proposed number must equal, after the same
+normalization, a number written in one cited merchant quote (digit groups joined, never split);
+otherwise the field is held and no summary is shown, also during a semantic-reviewer outage.
+Price meaning and handling instructions are unchanged.
+
 **Case-agent course demo and staff status (2026-12-02).** The local playground can select the
 frozen case agent through the service launcher. The case view reads the latest approved or
 changed plan, the sent instruction, and the pending check to show the agreed step and its owner.

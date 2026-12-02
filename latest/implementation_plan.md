@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Phone quote check (2026-12-02).** App `51ddae8` fixes finding 1 of the
+[intake review](intake_reviewer_check_2026-12-02.md): a saved phone that is not a number the
+merchant wrote in the cited quote is held before the summary. Offline tests only; the 23 phone
+quotes from earlier live order chats still pass. Still open from the review: a total that
+includes delivery shown as an item price (needs T004) and handling instructions missing from
+the case agent's order read.
+
 **Grader playground (2026-12-01).** The hosted settings select the case agent (`ab1a477`). The live refused-cancel rehearsal closed on delivery (`990d5d9`, [handoff](team_handoff.md#live-grader-rehearsal-completed-2026-12-01-moustafa)); offline fixes added for awaited-chat turn selection (`a2b76b3`) and System/Weekly report Beirut formatting (`60b8f7a`). The [reply and layout pass](team_handoff.md#playground-reply-and-layout-polish-2026-12-01-moustafa) adds keyboard and responsive checks in Edge with a scripted chat state.
 
 **Local course demo (2026-12-02).** The [run of show](course-demo-run-of-show.md) uses
