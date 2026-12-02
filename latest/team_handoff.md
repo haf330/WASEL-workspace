@@ -9,7 +9,7 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 ## Active task — host the grader playground on Azure (2026-12-02, Moustafa)
 
-Workspace base `7c080117`, application base `44fd3dd`, `main` in both. Scope:
+Workspace base `0cec1720`, application base `dcc0a41`, `main` in both. Scope:
 provision the single Azure Ubuntu 24.04 VM in `denmarkeast` (Moustafa's Azure
 for Students subscription), run the first playground deploy behind Caddy HTTPS,
 verify `/health` and sign-in, and record the hosted grader URL. Leaves report
