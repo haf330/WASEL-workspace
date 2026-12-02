@@ -7,6 +7,21 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Strengthen report section 11 error analysis and evaluation 2 evidence (2026-12-02, Moustafa)
+
+Starting from workspace `9600b6d7` and app `1143549`, both on `main`. Docs-only increment to
+strengthen Rubric Criterion 11 (`WASEL/docs/report.md` §11) and `WASEL/docs/evaluation-evidence.md`
+with: (1) a concrete tuning failure walkthrough (`phone-label-wrong-nobody-answers` from
+`experiments/course-traces/case-agent-failure-time-never-asked/`), (2) `$0` offline pytest commands
+guarding diagnosed regression fixes, (3) a conversation-free Evaluation 2 per-try outcome-and-check
+table derived from structured fields only of the owner-provided Evaluation 2 `results.json`, and
+(4) self-contained §11 tables grouping failures by consequence/severity, separating agent faults
+from tool/provider/simulator faults with record counts, tracing additional-case and regression runs,
+and distinguishing confirmed findings from suspected root causes without overclaiming safety or
+infrastructure reliability. Update `latest/course_rubric_2026-11-30.md`,
+`latest/course-submission-checklist.md`, and `latest/team_handoff.md`. Frozen case agent (`3ddaefb`
+agent code) untouched; zero paid calls; held-out conversations stay unread and out of both repos.
+
 ## Raise the CI container job's time limit (2026-12-02, Moustafa)
 
 Owner: "Yes, raise it". CI run 46879736328 on app `65f87dc` passed every test, but the container
