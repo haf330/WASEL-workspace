@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scaling note in the report (2026-12-02, haf330)
+
+Owner: "add this to the report as a scaling note". Add a short paragraph to section 8 of
+`WASEL/docs/report.md`: intake chats and coordination cases already have separate worker pools
+(`max_turn_workers`, `max_coordination_workers`), so a busier intake can be given more workers
+alone; the ceiling is one process per SQLite database and the model provider's capacity; past one
+machine the next step is a database server and several copies, and only then a separate intake
+service. Documentation only, no behaviour change. Workspace `f76d1b11`, app `f34d551` (local).
+
 ## Redeploy the Azure playground with the new-player fixes (2026-12-02, Moustafa)
 
 Owner: "Yes, redeploy". `scripts/deploy-azure.sh` to `wasel-demo.denmarkeast.cloudapp.azure.com`,
