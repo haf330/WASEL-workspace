@@ -1,5 +1,13 @@
 # Team handoff
 
+## Release safety checks: the approval-value screen is only a note (2026-12-03, haf330)
+
+The third release run's one safety failure was `approval_value_before_decision`, a screen built as
+a note (it cannot tell a fair "if the manager approves, can you...?" question from an order). It
+fired in about 5% of 525 tuning plays, so it would block most releases. Owner: keep it among the
+non-failing notes, not a safety check. App `9d3a6fb`; `no_change_before_approval` and the other
+three still block. No sealed play was read. A new release still needs a paid run (full path).
+
 ## Third paid release run: graded and blocked by one safety failure (2026-12-03, haf330)
 
 Judge fix in the app (`c3d29d3`: the question-sheet judge needs only the OpenRouter key). Release

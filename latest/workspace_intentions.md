@@ -19,7 +19,9 @@ not retried): `approval_value_before_decision` is by design a note ("a fair ques
 the value"), but `release.py` lists it among the blocking safety checks. Rescoring 525 tuning
 plays (free) shows it fires in 28 (about 5%), in 4 stories, and the hits read are fair
 "if the manager approves, can you...?" questions. At 5% per play, 30 plays almost always hit it
-(about 79%). The hard check `no_change_before_approval` passed in the release. Owner decision pending.
+(about 79%). The hard check `no_change_before_approval` passed in the release. Owner, 2026-12-03:
+"No need to even raise a warning on the page, include it in the non failing notes instead of
+safety". Done in app `9d3a6fb` (removed from the release's safety checks; test and `docs/release.md`).
 
 ## Close EECE 503P report, rubric, and demo-script gaps (2026-12-03, Moustafa)
 
