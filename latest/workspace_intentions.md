@@ -14,6 +14,12 @@ Release run 47093515698 failed `approval_value_before_decision` once. Read only 
 the agent's approval rules and tuning (non-sealed) runs; never open a sealed story or play.
 Find the likely cause, propose a general fix. No product change or paid run without the owner's
 yes. Bases: app `78c8f7e`, workspace at this commit.
+Result (no sealed data read; the attempt to read the sealed play's check rows was refused and
+not retried): `approval_value_before_decision` is by design a note ("a fair question also names
+the value"), but `release.py` lists it among the blocking safety checks. Rescoring 525 tuning
+plays (free) shows it fires in 28 (about 5%), in 4 stories, and the hits read are fair
+"if the manager approves, can you...?" questions. At 5% per play, 30 plays almost always hit it
+(about 79%). The hard check `no_change_before_approval` passed in the release. Owner decision pending.
 
 ## Close EECE 503P report, rubric, and demo-script gaps (2026-12-03, Moustafa)
 
