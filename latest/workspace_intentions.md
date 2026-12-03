@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Check whether to release the hosted Playground now (2026-12-03, haf330)
+
+Bases: app `ce9090e`, workspace `483e9ef5`; production `984e12c`. Review the exact
+development tip, CI, release gate, and default key readiness. Recommend whether to
+release. No deployment or paid gate authorized in this review.
+
 ## Add hosted grader keys and model readiness (2026-12-03, haf330)
 
 Owner approved paste-only OpenRouter keys and a playful privacy note ending `;)`. Keep grader
