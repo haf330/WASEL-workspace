@@ -37,6 +37,15 @@ Done at app `805b137`. All 83 affected checks passed. Edge at 375 and 1440 px ve
 the nested links, keyboard navigation, the empty Staff queues view, older direct links
 and Back and Forward. Azure deployment is pending.
 
+## Split grading between code and the checklist judge (2026-12-03, haf330)
+
+Owner: "i need to split what the model grades and what the code grades, they both contribute to
+the benchmarks we set and have a minimum passing grade". Discussion first, no product code: for
+each ability benchmark say which checks code grades and which the judge grades, how each makes a
+score, the minimum passing grade, when a play and a story pass, and how the judge earns trust
+before it gates. Record agreed decisions as EV entries in `evaluation_framework_2026-11-25.md`.
+No paid run without asking. Bases: app `4a98568`, workspace `a7e6fb54`, both on main.
+
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 
 Fix the playground's glowing Your turn badge after Mark delivered. Check that the badge
