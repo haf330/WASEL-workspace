@@ -1,5 +1,17 @@
 # Team handoff
 
+## Overnight clock alarms wait for opening (2026-12-03, Moustafa)
+
+A Playground +1 day jump to 02:23 made the 72-hour no-action clock overdue on two orders.
+Their cases messaged the merchant, driver and branch staff at 02:23 and reported to the
+manager at 02:24, because a clock alarm was handled like a new company event. `71e6e39`
+covered only scheduled follow-ups. App `98c40d0` marks the wake from a late or no-action
+clock as scheduled work, so at night it moves to the next opening. Company events and
+replies stay immediate. A new regression test checks the 02:23 jump. Three clock tests now
+move into working hours first because the real clock was past 21:00 Beirut. Full suite: 3,793 passed, 4 skipped.
+No paid calls or deployment. Same play: #000005's report was wrong because its
+driver reply was saved before `4839f1f`; use **Start fresh** before judging a play.
+
 ## Windows CRLF release hashes fixed and Azure SSH host key confirmed (2026-12-03, Moustafa)
 
 App `a950a97` on `main` normalizes `\r\n` to `\n` before SHA-256 hashing in

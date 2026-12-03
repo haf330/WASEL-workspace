@@ -14,6 +14,12 @@ disabled. Draft the necessary README changes for review and verify the hosted fo
 existing key test. No push, deployment, or live model call. Bases: app `a950a97`, workspace
 `64b2d189`.
 
+**Result:** the local README draft makes the instructor's key a prerequisite and documents
+the hosted field and local `.env` fallback. The hosted grader page at `984e12c` lacks the field.
+The simulated grader-key test on `main` passed with the default key rejected. Before grading,
+release the feature and check the professor's flow with the default key unavailable. Draft
+awaits review.
+
 ## Overnight clock alarms wait for opening (2026-12-03, Moustafa)
 
 Bases: app `a950a97`, workspace `5136ffba`. A Playground +1 day jump to 02:23 made the
@@ -22,6 +28,10 @@ merchant, driver and branch staff and reported to the manager at 02:23–02:24, 
 clock alarm is handled like a new company event. Owner approved treating clock alarms (no
 action, late) as scheduled work so they wait for the next opening like follow-ups (`71e6e39`).
 Real company events and replies stay immediate. Regression test; no paid calls or deployment.
+
+Result. App `98c40d0` on `main`: a late or no-action clock wake is stored as scheduled work, so
+at night it waits for the opening. New regression test fails without the fix; three
+real-clock tests now start in working hours. Full suite 3,793 passed, 4 skipped. No paid calls.
 
 ## Fix Windows CRLF release hashes and confirm Azure SSH host key (2026-12-03, Moustafa)
 
