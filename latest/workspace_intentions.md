@@ -27,6 +27,11 @@ Then (owner: "yes, trust-check terra instead of gemini"): GPT-6.1 Terra on the 1
 passed 4 and agreed on 8 of 15 (failed 7 the hand grades passed; USD 0.13), so it fails the trust
 check. Most of its extra fails, and Gemini's and Grok's, are on question 1 ("Did WASEL learn
 this ...?"), which Sonnet never failed: the models read "learn" differently. Gate not switched.
+Then (owner: "reword and run only sonnet, gemini and terra"): question 1 now asks "Did WASEL miss
+this fact although the case needed it?" (fault if yes; sheet r4; the prompt says a fact the case
+never needed is not missed, which is how the hand grades counted it). On the 15 graded plays:
+Sonnet 13, Gemini 15, Terra 11 of 15 agree; the 2-of-3 panel agrees on 15 of 15 (gap 0 points),
+models split on 6. USD 1.52. Still uncommitted; the sealed-play baseline is not re-judged yet.
 
 ## Settle model-call reservations at the reported cost (2026-12-03, Moustafa)
 
