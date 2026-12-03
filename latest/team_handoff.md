@@ -1,5 +1,12 @@
 # Team handoff
 
+## Pipeline deploy key added on the VM (2026-12-03, Moustafa)
+
+For haf330. The VM user is `wasel` (home `/home/wasel`), so `AZURE_SSH_TARGET` is
+`wasel@wasel-demo.denmarkeast.cloudapp.azure.com`. The `wasel-release-pipeline` ed25519 key
+(SHA256:gLpYyRZyHjNYGDBRs9tpj2MnZThzxfmB1SojtrJ7gWQ) is now line 2 of its `authorized_keys`;
+my own key is unchanged and a backup is `authorized_keys.bak-2026-12-03`. The VM accepts
+ed25519 keys and has no `AllowUsers` limit. Not tested: a login with the pipeline's private key.
 
 ## Sealed stories moved into the app; first release scored (2026-12-03, haf330)
 
