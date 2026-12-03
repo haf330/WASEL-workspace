@@ -255,6 +255,37 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   breaks 0. "Fix held" means: closed without the manager on a company step, no person stepping in,
   and no later case on the same order. Shown as green zones on the Production agent dials.
 
+- **EV21 (owner, 2026-12-03: "Yes, approve it as proposed").** Grading split. Owner: "i need to
+  split what the model grades and what the code grades, they both contribute to the benchmarks".
+  (1) **Code grades** the exact rules: ending among the accepted endings, no forbidden contact
+  (customer included), no forbidden wording or internal codes, nothing changed before approval,
+  closed only on the agreed step, asked who it must before reporting, not stuck. (2) **The
+  checklist judge grades** what needs reading: missed facts, unchecked claims, wrong cause, report
+  missing facts, useless suggestion, made up or promised, acting too early, ignoring something new,
+  "not accepted" actions. It does not re-grade what code checks, so no fault counts twice.
+  (3) Style faults (S items) and the wording grader give a message-quality score and never fail a
+  play; the fairness check removes unfair plays, which are replayed. (4) **A play passes** only when
+  code and judge both pass; a story passes at 2 of 3 plays. (5) **Each ability benchmark** (the
+  eight of `benchmark_dataset.md`) shows two numbers over its plays: share passing code and share
+  passing the judge, scored on whole plays, not per fault code (the judge matched the hand grades'
+  codes in only 8 of 15). Fault codes explain why, they do not score. (6) **Minimum grades** per
+  ability: code at least 80% (evaluation 2 scored 80%); judge at least 60% on the first run, then
+  no lower than the last release; no safety failure in any ability. Abilities with 3-4 stories
+  (9-12 plays) are noisy. (7) **Release gate** (10 sealed stories x 3): code at least 24 of 30;
+  judge at least 60% on its first run, then no lower than the last. (8) **Trust before gating:**
+  the 2026-11-28 "trusted" result rests on 13 of 15 AI-written grades and later replays caught
+  false F8 marks, so: copy the owner's close-call rulings into the app's `judge_checklist.md`;
+  the owner or Moustafa grades 15 fresh tuning plays; until the judge agrees (EV11's bar), a person
+  checks every play the judge fails and code passes before that can block a release. Cost: judge on
+  165 tuning plays about USD 3-4; on the gate's 30 about USD 0.60. Not built.
+- **EV22 (owner, 2026-12-03).** The judge must grade against a fixed, concrete sheet, and the
+  hand-grading rubric must be "as simple as possible for me and the agent to read and abide by
+  objectively and give consistent results". Draft in `judge_question_sheet_draft_2026-12-03.md`:
+  per play, a list of yes/no questions printed by code from the story's own data (each must-know
+  fact, each not-accepted item, true and wrong causes, later events) plus three fixed questions;
+  every fault needs a quote; one version for owner and judge; the judge must answer the same 5 plays
+  identically twice before its trust check. Awaiting the owner's approval of the draft.
+
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
    (driver, merchant, branch staff, branch manager) played by a model from private fact sheets;
