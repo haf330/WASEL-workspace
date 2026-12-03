@@ -23,6 +23,10 @@ correction measured 13 points. But on `release-2026-12-03-2`'s 30 sealed plays t
 far more: raw pass Sonnet 60%, Gemini 38%, Grok 20%; panel 33% raw (46% corrected); split on 13
 of 30. The correction from tuning plays does not carry over. Spent USD 6.1 (over the approved
 3.5-4: Gemini cost about USD 2.40 per 30 plays). Waiting for the owner before switching the gate.
+Then (owner: "yes, trust-check terra instead of gemini"): GPT-6.1 Terra on the 15 graded plays
+passed 4 and agreed on 8 of 15 (failed 7 the hand grades passed; USD 0.13), so it fails the trust
+check. Most of its extra fails, and Gemini's and Grok's, are on question 1 ("Did WASEL learn
+this ...?"), which Sonnet never failed: the models read "learn" differently. Gate not switched.
 
 ## Settle model-call reservations at the reported cost (2026-12-03, Moustafa)
 
