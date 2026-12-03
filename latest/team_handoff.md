@@ -8,7 +8,10 @@ rules and the dashboard are loaded. App `fca96f3`: `deploy/azure/compose.yml` pa
 sets `monitoring_alerts = true` and the new `monitoring_case_alerts = false` (grader cases are
 practice, so only service alerts watch the hosted app). Open: the three keys still need adding to
 the VM's `~/wasel/.env`; after the next release, check numbers arrive and fire one alert on
-purpose. Moustafa: please confirm you are fine with the keys going on the VM.
+purpose. Update, same day: the owner added the three keys to the VM's `~/wasel/.env` (3
+`GRAFANA_` lines; no restart). The server's SSH host key (ED25519
+`SHA256:r7PhrAFLEV51RQPS8ZqRVBo8DCA6btaeGj2d+fZ/zzg`) was trusted on the owner's laptop without
+an independent check; Moustafa, please confirm it matches the release pipeline's known host.
 
 ## Data retention and deletion decided (2026-12-03, haf330)
 
