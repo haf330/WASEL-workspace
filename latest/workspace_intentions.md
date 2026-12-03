@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Make the Outcomes numbers agree (2026-12-03, haf330)
+
+Owner approved after the Outcomes review. On the preview the page shows four different "solved"
+numbers (top line 7 of 21, flow "Solved alone 7", "How cases ended" 11 including staff cases,
+Overview 15 of 19), and "Fix held 100%, Met" while every case is still inside its 7 days. Plan:
+(1) one "handled without staff" card, defined like the Overview's, and each "solved" word used
+for one thing; (2) Fix held reads "Too early to tell" until a case finishes its 7 days; (3) drop
+the "How cases ended" chart (the flow shows it); (4) drop the summary sentence; (5) the case list
+shows 10 rows with "Show all". Offline tests, browser check at desktop and 375 px. No paid
+calls, no deploy. Bases: app `0dc7d9e`, workspace `e0ddcce5`.
+
 ## Declutter the case page (2026-12-03, haf330)
 
 Owner approved the case-page plan from the screen review. On a real played case the seven staff
