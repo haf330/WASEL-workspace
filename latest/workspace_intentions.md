@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground: a story card and the grader's own story (2026-12-03, haf330)
+
+Owner approved. (1) While a chapter or situation runs, a folded "The story" card above the
+chats: what happened (order, customer, area, driver, company record in plain words), what each
+person knows, who moves first and what to try, and a folded "what a good result looks like".
+Written for chapters 2 and 3 and the 8 situations under the owner's story realism rules.
+(2) "Write your own story" in the situations menu: a copyable prompt for the grader's own AI that
+returns a fixed block (title, kind late or refused cancel, a company reason from the real list
+without Postpone or Transfer, who moves first, what each person knows, reply ideas, a good
+result); a paste box checked by code with no model call, then started like a situation. The
+agent never sees the story text; own stories last for the session and never count in results.
+No paid calls, no deploy. Bases: app `4c9066a`, workspace `5978a4c4`.
+
 ## Make the Outcomes numbers agree (2026-12-03, haf330)
 
 Owner approved after the Outcomes review. On the preview the page shows four different "solved"
