@@ -1,5 +1,12 @@
 # Team handoff
 
+## Playground order-read inspection verified offline (2026-12-03, Moustafa)
+
+Local app `7150732` adds **Inspect what WASEL read** under **Your move**. It shows order fields
+returned before the latest sent question and any newer read. Tests cover saved sources,
+chronology, old trace records, the grader's shop and lease, and rendered script behavior.
+123 offline tests passed. The app commit remains local. No paid calls or deployment.
+
 ## Release judge now grades each play 3 times (2026-12-03, haf330)
 
 Owner asked for 3 judge passes with a combined score. App `5443b6d`: each sealed play is graded 3

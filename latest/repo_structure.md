@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Playground order-read evidence (2026-12-03): `case_agent/wake.py` records the snapshot,
+`case_views.py` orders it against sent questions, and `playground_page.py` renders it.
+
 Model budget settlement (2026-12-03): `wasel_runtime/geography/usage.py` stores pending
 reservations in the existing SQLite budget file. Intake attempts in `intake_turn.py` keep
 their reservation receipt. The shared OpenRouter connector settles provider-reported costs.

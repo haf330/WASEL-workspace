@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground order-read evidence (2026-12-03).** The local Playground offers a read-only
+panel for the case agent's saved order-read details and their timing relative to a question.
+Older reads can lack a saved snapshot. Deployment remains pending.
+
 **Model budget settlement (2026-12-03).** Offline regressions cover reuse of released
 headroom, unknown costs, and repeated settlement across ledger handles. The last published
 Playground still uses the earlier accounting.

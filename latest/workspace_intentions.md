@@ -15,6 +15,12 @@ synthetic case, showing the order facts returned to the agent with their source 
 the case trace. Verify shop scoping and semantics offline. No paid calls or deployment.
 Bases: app local `5cb9d9d` (upstream `5443b6d`), workspace `02a40eda`.
 
+Result. Local app `7150732` adds the inspection under Your move. The case trace records the
+phone, address and handling fields returned by the order read. The panel distinguishes the
+read before the latest sent question from a later read and identifies older snapshots as
+unavailable. 123 offline tests passed (122 together, one existing timing test separately).
+Ruff and 11 README checks passed. Production `9d3a6fb` remains unchanged.
+
 ## Three-model judge panel for the release (2026-12-03, haf330)
 
 Owner approved EV25 (`latest/evaluation_framework_2026-11-25.md`): a judge panel of Claude Sonnet

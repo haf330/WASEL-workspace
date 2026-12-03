@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Playground order-read evidence (2026-12-03).** The case-agent trace keeps a small snapshot
+of the order details returned by a read. The grader's case panel reads those saved values
+for its own shop and lease, including the read before the most recent sent question.
+
 **Model budget settlement (2026-12-03).** Intake and OpenRouter calls reserve an upper bound
 before dispatch. A valid cost reported by the expected provider settles the individual
 reservation once. Unknown costs and historical ledger totals retain their upper bounds.
