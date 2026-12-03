@@ -9,12 +9,12 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 ## `production` branch: what the hosted app runs (2026-12-03, haf330)
 
-Moustafa: please read. App `main` stays development. New app branch `production` and tag
+For both of us. App `main` stays development. New app branch `production` and tag
 `release-2026-12-03` sit at `fc6d715`, the version Azure runs (case agent identical to the
-evaluated `3ddaefb`). Never push to `production` and never deploy from a laptop; only the coming
-release pipeline moves it (10 sealed stories x 3, code >= 24/30, judge rules of EV21/EV24 in
-`latest/evaluation_framework_2026-11-25.md`). Until the pipeline exists, no deploys without the
-owner. Also in `AGENTS.md` under "Read first".
+evaluated `3ddaefb`). Neither of us pushes to `production` or deploys from a laptop; only the
+coming release pipeline moves it (10 sealed stories x 3, code >= 24/30, judge rules of EV21/EV24 in
+`latest/evaluation_framework_2026-11-25.md`). Until the pipeline exists, a deploy happens only
+when we both agree. Also in `AGENTS.md` under "Read first".
 
 ## Playground shows blocked actions and the case outcome (2026-12-03, Moustafa)
 

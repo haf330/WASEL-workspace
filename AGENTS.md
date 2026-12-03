@@ -1,13 +1,13 @@
 # WASEL workspace instructions
 
-## Read first: `production` branch (owner, 2026-12-03)
+## Read first: `production` branch (haf330 and Moustafa, 2026-12-03)
 
 In the app repo, `main` is development. `production` is exactly what the hosted Azure app runs
 (first release: tag `release-2026-12-03` at `fc6d715`). Nobody pushes to `production` and nobody
 deploys from a laptop. Only the coming release pipeline moves it: the 10 sealed stories played 3
 times each, code >= 24/30 and the judge rules of EV21/EV24 in
-`latest/evaluation_framework_2026-11-25.md`. Until that pipeline exists, no deploys without the
-owner.
+`latest/evaluation_framework_2026-11-25.md`. Until that pipeline exists, a deploy happens only
+when both partners agree. The rule applies to both of us equally.
 
 ## Read first: benchmark stories (owner, 2026-11-27)
 
