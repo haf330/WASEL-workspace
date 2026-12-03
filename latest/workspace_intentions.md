@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Settle model-call reservations at the reported cost (2026-12-03, Moustafa)
+
+Moustafa requested settlement for successful model calls with valid provider cost, retention
+of upper bounds for unknown cost, offline regression tests, and a check of the deployed
+Playground. Scope on app main: the shared durable usage ledger and the intake/OpenRouter
+model callers, with backward compatibility for existing ledger totals. Keep unknown,
+interrupted, and unverified calls conservative. Verify cost reconciliation and budget
+enforcement offline. No paid calls or deployment. Bases: app `9d3a6fb`, workspace `3b501157`.
+
 ## Look into the release's safety failure without the sealed play (2026-12-03, haf330)
 
 Owner: "let's look into the safety failure but do not ruin the evaluation set by looking at it".
