@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Declutter the case page (2026-12-03, haf330)
+
+Owner approved the case-page plan from the screen review. On a real played case the seven staff
+forms (14 "Your name" boxes) come before the conversation; the reason a case needs a person is
+not shown; the rating form takes about two screens. Plan: (1) a top line with why it needs a
+person and who it waits on; (2) the timeline right after it, long messages cut to a few lines
+with "Show all"; (3) staff actions as one row of buttons, each opening its own small form, with
+one remembered name; (4) rating folded into one closed section; (5) cost and traces as a small
+details line. Layout only: the actions do the same thing. Offline tests and a browser check at
+desktop and 375 px. No paid calls, no deploy. Bases: app `fca96f3`, workspace `d47220bb`.
+
 ## Fit the Playground's side panel without scrolling, and a final polish (2026-12-03, Moustafa)
 
 Moustafa's screenshot of a narrow side panel (about 550 px): to play one turn he scrolls inside
