@@ -7172,6 +7172,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | In progress |
 | Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |
 | Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |

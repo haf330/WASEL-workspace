@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix Windows CRLF release hashes and confirm Azure SSH host key (2026-12-03, Moustafa)
+
+Bases: app `ce9090e`, workspace `484651b6`. Normalize `\r\n` to `\n` before hashing in
+`release.judge_identity` and `release_path.stories_fingerprint` so Windows checkouts match the
+LF SHA-256 hashes without changing Linux hashes, and add unit regression tests. Also confirm
+haf330's Azure VM ED25519 SSH host key fingerprint against Moustafa's local `known_hosts`.
+Excludes prompt, sealed-story, or judge-correction changes, paid calls, and deployment.
+
 ## Open a local Playground for the owner's release rehearsal (2026-12-03, haf330)
 
 Bases: app `ce9090e`, workspace `4a59ba4d`. Start the release candidate locally with
