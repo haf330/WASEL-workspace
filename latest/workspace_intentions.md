@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Strengthen the README pitch and engineering story (2026-12-03, Moustafa)
+
+Open the course README draft with an anonymized September delivery and its stakes. Show
+earlier designs and the failures that changed them, using report and Git evidence. Keep the
+two-hour route and key instructions. README draft only in the app, with no push, deployment,
+or paid calls. Bases: app `a950a97`, workspace `810c961a`.
+
 ## Draft grader OpenRouter key instructions (2026-12-03, Moustafa)
 
 Check whether the hosted Playground can use the instructor's key after the team's key is
