@@ -1,5 +1,15 @@
 # Team handoff
 
+## Grafana connected for the hosted app, live at the next release (2026-12-03, haf330)
+
+Owner approved. The Grafana stack (`haf330.grafana.net`) had paused from disuse; the 17 alert
+rules and the dashboard are loaded. App `fca96f3`: `deploy/azure/compose.yml` passes
+`GRAFANA_OTLP_ENDPOINT`, `GRAFANA_INSTANCE_ID`, `GRAFANA_OTLP_TOKEN`; `deploy/playground.toml`
+sets `monitoring_alerts = true` and the new `monitoring_case_alerts = false` (grader cases are
+practice, so only service alerts watch the hosted app). Open: the three keys still need adding to
+the VM's `~/wasel/.env`; after the next release, check numbers arrive and fire one alert on
+purpose. Moustafa: please confirm you are fine with the keys going on the VM.
+
 ## Data retention and deletion decided (2026-12-03, haf330)
 
 The owner left retention to us ("do whatever is good"). Policy under T001 in
