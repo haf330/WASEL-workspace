@@ -358,6 +358,23 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   fact although the case needed it?" (patch saved there, not applied), Sonnet 13, Gemini 4 Neon
   15, GPT-6.1 Terra 11 of 15 agree and their majority matched all 15. Still needed: re-judge the
   sealed baseline with the chosen panel (about USD 3.40) and re-measure the correction.
+- **EV26 (owner, 2026-12-03; revises EV21's "then >= the last" bars).** After the fourth paid run
+  was blocked by chance (code 23/30, judge 62%) on the agent that scored 26/30 and 68% in the third
+  run and passed as `release-2026-12-03-2` in the fifth (26/30, 82%), the owner approved pooling
+  runs of the same agent and an allowance of about 10 points for chance. Rule, as settled with the
+  main session the same day: a release pools the plays of every gate run of the candidate's agent
+  since the last release (the release's own plays count only when the candidate's agent is
+  identical to it), scores them with today's checks and re-judges them with today's judge (3-pass
+  Sonnet majority, EV25; EV24 correction re-measured when the judge changes). "Same agent": only
+  offline, rescore or regrade-list files changed between the plays' commit and the candidate, so
+  no agent code and no sealed story changed. It blocks when the pooled code pass rate or judge
+  score is more than 10 points below the last release, as rates; the last release's figures are
+  its own plays scored with today's checks and judge when at hand, else its recorded scores. First
+  release bars stay (code 80% = 24/30, judge 60%); any safety failure in any pooled play blocks;
+  per-ability bars shown, not blocking. Expired artifacts (about 30 days) are left out and named.
+  Built in app (see the handoff). Not done: runs 3-5 were not re-judged (no new agent to release
+  yet; spend nothing). Known limit: the bar can drift down by up to 10 points per release, since
+  each release becomes the next bar.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

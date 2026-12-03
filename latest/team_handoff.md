@@ -1,5 +1,18 @@
 # Team handoff
 
+## Release gate pools same-agent runs, 10-point allowance (2026-12-03, haf330)
+
+App `b967480` (EV26): a release pools the plays of every gate run of the candidate's agent since
+the last release (the release's own plays when the agent is identical), scores them with today's
+checks, re-judges with today's judge when needed, and blocks only more than 10 points below the
+last release (as rates). First-release bars and the safety block stay. Same agent = only
+offline/rescore/regrade-list files changed. New `release gate` and `release pool-find`; the
+workflow downloads earlier `release-gate` artifacts (expired ones named). Report, `release.json`
+and chart show the pool. Checked against real history: runs 3 and 4 count as the same agent as
+main; after release-2 only its own plays pool. 3,729 tests pass, ruff clean. Not run on GitHub
+yet (the workflow change is untested there); no paid call, nothing re-judged. The live version is
+run 5 (`release-2026-12-03-2`); main differs only in the judge, so no new agent to release.
+
 ## Playground order-read inspection verified offline (2026-12-03, Moustafa)
 
 Local app `7150732` adds **Inspect what WASEL read** under **Your move**. It shows order fields

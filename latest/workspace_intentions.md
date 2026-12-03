@@ -35,6 +35,9 @@ expired ones skipped and named), pooled scoring, the allowance, pool details in 
 `release.json` and chart; tests and docs. Workspace: an EV entry and the handoff. No paid call and
 no Release run (main session: runs 3-5 are not re-judged now). Bases: app `5443b6d`, workspace at
 this commit.
+Result: done in app `b967480` (pushed). Unit tests for same-agent, run choice, expired artifacts,
+pooling, the allowance and safety blocking; full suite 3,729 pass; ruff clean. Not yet exercised by
+a real Release run. No paid call.
 
 ## Three-model judge panel for the release (2026-12-03, haf330)
 
