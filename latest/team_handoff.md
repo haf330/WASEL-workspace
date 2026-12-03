@@ -7,7 +7,10 @@ window, Your move, the clock, the steps, events and orders sit in a panel beside
 stays on screen (chats still one per person side by side, same height). A case that needs a
 person shows its reason and case link in Your move; a suggested delivery record gets its Mark
 delivered button there. Page at 800 px: 1,555 px (was 2,375). Offline tests and a browser check
-at three widths; full suite not run. App commit local; no paid calls or deployment.
+at three widths; no paid calls or deployment. Pushed (Moustafa's yes) with his earlier local
+commits `5cb9d9d`, `7150732` and `27ef692` in merge `a086487` over haf330's `39fec57`; 104
+README, release and Playground tests pass on the merge. `main` holds these without a full-suite
+run yet; `production` stays `984e12c`.
 
 ## Course report refreshed to the third release (2026-12-03, haf330)
 
