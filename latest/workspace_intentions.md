@@ -7,6 +7,24 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Release pipeline in the app (2026-12-03, haf330)
+
+Owner-approved build (side session of the production-branch work). In the app on `main`, five
+focused commits: (1) `python -m wasel_runtime.evaluation.release`: plays the 10 sealed stories
+x 3 with the case agent, grades each play with code checks and the question-sheet judge (sheet
+r3), judge score = raw + 15 points (EV24), blocks on code < 24/30, judge below 60% (first
+release) or below the last released judge score, or any safety-check failure; writes
+`release.json` and a chart page (last release beside current, per ability); exit code says
+pass or fail. Ability mapping kept as data beside the sealed stories (workspace). (2) Path
+choice against `production`: offline-only, free re-score, judge re-grade, or full gate.
+(3) Browser tests (Playwright) and (4) a light load test against the built container, plus a
+security scan (pip-audit, gitleaks) on every push. (5) A manual "Release" GitHub workflow:
+checks, chosen path, browser and load tests, fast-forward `production`, tag, GitHub Release
+with release.json, chart and plays, deploy over SSH, health check, roll back on failure.
+Also a step to upload the first release's saved plays (not read). No paid run without the
+owner's yes; no deploy; secrets added by the owner. Sealed stories: labels and scores only.
+App `e29111c`, workspace `959ec716`.
+
 ## Production branch for the hosted app (2026-12-03, haf330)
 
 Owner decision: `main` stays development; a new app branch `production` holds exactly what the
