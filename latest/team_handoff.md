@@ -1,5 +1,14 @@
 # Team handoff
 
+## Playground clock buttons recover after a restart (2026-12-03, Moustafa)
+
+Local app `8fdf877` on `main`. A Playground tab open after a service restart can
+still read state, but the old page token caused +1 hour and +1 day to be rejected.
+The Playground and raw test chat now retry once when the server provides a fresh
+token for the rejected request. The restart regression checks each time jump and
+the sign-in and origin checks. 64 affected integration tests, JavaScript retry
+checks and Ruff passed. The shared `main` push awaits explicit authorization.
+
 ## Playground: story card and the grader's own story (2026-12-03, haf330)
 
 Owner approved. App `85c0cf8`, new `wasel_runtime/playground_stories.py`. While a story runs, a

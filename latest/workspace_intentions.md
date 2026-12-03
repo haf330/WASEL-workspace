@@ -14,6 +14,12 @@ Check token handling in the Playground and raw test chat, fix the restart failur
 and verify both time jumps and the existing request checks offline. No model calls
 or deployment. Both `main`; app `85c0cf8`, workspace `3e33b7bd`.
 
+Result. Local app `8fdf877`: the Playground and raw test chat retry an action once
+when the signed-in or local request is rejected for a stale page token. A rejected
+clock request leaves the clock in place. The retry advances it by the requested
+1 or 24 hours. 64 integration tests, the JavaScript retry check and Ruff passed.
+Automatic review blocked publication to shared `main` pending explicit approval.
+
 ## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
 
 Owner asked to diagnose and fix. In the live own-story play, the manager thread had seven open
