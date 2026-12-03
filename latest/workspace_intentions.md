@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Replay the shared-thread Playground fix (2026-12-03, haf330)
+
+Bases: app `ff35f69`, workspace `0e7cb2d7`. Continue the interrupted Playground check.
+Recover the invented story and shared-thread inputs, run one local live replay with
+targeted router evidence, and record whether the numbered reply and held approval reach
+the right order. Use isolated local data. No sealed stories, hosted changes or deploy.
+
 ## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
 
 Owner asked to diagnose and fix. In the live own-story play, the manager thread had seven open
