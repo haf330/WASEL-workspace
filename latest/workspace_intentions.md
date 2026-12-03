@@ -60,6 +60,8 @@ the demo database still had an open 30 Nov case on the same driver, so the route
 rejected five drafts (telling the driver no approval is needed, and reporting to the manager);
 after +1 hour the agent told the driver it cannot authorize a time and asked them to take 6 pm.
 No manager proposal, so the professor's manager decision did not come up. See the handoff.
+Frozen agent (`production` plus the button, about USD 0.0086): same decision, an own-round
+retry needing no manager, per its charter. Total rehearsal spend about USD 0.021.
 
 ## Release pipeline in the app (2026-12-03, haf330)
 

@@ -21,7 +21,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Real-model check of Simulate driver reply: no manager step on main (2026-12-03, Moustafa)
+## Real-model check of Simulate driver reply: no manager step, frozen agent too (2026-12-03, Moustafa)
+
+Update: the same test on the frozen agent (`production` `fc6d715` plus only the button, its own
+model settings, fresh database, about USD 0.0086) gave the same decision. It recorded all three
+facts, then told the driver "This is your own retry on your round, so it does not need manager
+approval" and planned to report only if the driver cannot make 6 pm. That follows the frozen
+charter: an agreed own step is watched, and the manager is needed for an order change (such as
+an address in another area), unsettled conflicts or silence. So the 2 Dec rehearsal reaching the
+manager was the exception, and the scripted message does not reliably reach the manager on
+either agent. The details below are the main-agent run.
 
 For both of us. Local demo, app `7b97d5e` (main's case agent, `case-instructions:51800d81aeba`),
 about USD 0.012. The button sent the rehearsed driver message once each time. Fresh database:
