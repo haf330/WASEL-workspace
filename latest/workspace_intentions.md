@@ -14,6 +14,12 @@ Recover the invented story and shared-thread inputs, run one local live replay w
 targeted router evidence, and record whether the numbered reply and held approval reach
 the right order. Use isolated local data. No sealed stories, hosted changes or deploy.
 
+Follow-up on app `ff35f69`, workspace `4ff61924`: the live tap passed, but the typed
+reply and longer approval both reproduced the hold. The model chose the correct
+case and the router rejected the displayed `#000009` as evidence. Recognize simulator
+order labels in shared reply attribution, preserve ambiguity and contradiction checks,
+then rerun the exact replies and regression tests.
+
 ## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
 
 Owner asked to diagnose and fix. In the live own-story play, the manager thread had seven open

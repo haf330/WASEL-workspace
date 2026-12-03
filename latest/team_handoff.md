@@ -7096,6 +7096,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | In progress |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |
 | Clear the playground turn after delivery | Moustafa's Codex session | Playground turn and reply cues once the simulator records delivery, with regression coverage. | Both `main`, app `fc6d715`, workspace `d15e554e` | Verified locally at app `c2c88e7` |
 | Ground playground reply ideas | Moustafa's Codex session | All four roles' normal and challenge buttons, a delivery-claim hint pointing to Mark delivered, and playground verification. | Both `main`, app `347e895`, workspace `259a2c63` | Verified at app `fc6d715` |
