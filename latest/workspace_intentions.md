@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Keep the Playground's working parts on one screen (2026-12-03, Moustafa)
+
+Moustafa found playing a case needs scrolling up and down: at an 800-px window the page is
+about 2,375 px, with Your move at 566 px, the chats at 801-1,930 and orders/events at the
+bottom, and two hints point "below". He approved three changes: (1) a case that needs a person
+shows its reason and trace link in Your move, and a suggested Mark delivered gets its button
+there; (2) the chapter picker folds to one line while a chapter or situation runs; (3) a sticky
+side panel beside the chats holds Your move, steps, the clock and events/orders. Chats stay one
+per person side by side (owner, 26 Nov) and keep their height (owner, 2 Dec). Offline tests and
+a browser check at desktop and phone width; no paid calls or deployment. Bases: local app
+`27ef692` (upstream `984e12c`), workspace `1e592682`.
+
 ## Clarify the Playground case outcome step (2026-12-03, Moustafa)
 
 Moustafa asked to clarify why the last step was checked while the case still showed
