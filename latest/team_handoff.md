@@ -1,5 +1,20 @@
 # Team handoff
 
+## Windows CRLF release hashes fixed and Azure SSH host key confirmed (2026-12-03, Moustafa)
+
+App `a950a97` on `main` normalizes `\r\n` to `\n` before SHA-256 hashing in
+`release.judge_identity` (`question_prompt.md`) and `release_path.stories_fingerprint`
+(`*.json`), clearing the sole Windows test failure
+(`test_owner_set_correction_matches_todays_judge`). Verified all 12 Git HEAD blobs
+(`question_prompt.md` and `evaluation/sealed_stories/*.json`) contain zero `\r\n` bytes so
+Linux hashes are unchanged. Added two CRLF unit tests; Ruff check/format and all 80 tests in
+`test_release_gate.py`, `test_release_path.py`, and `test_release_pool.py` passed. No paid
+calls or deployment.
+
+For haf330: confirmed that the Azure VM ED25519 SSH host key fingerprint
+`SHA256:r7PhrAFLEV51RQPS8ZqRVBo8DCA6btaeGj2d+fZ/zzg` matches
+`wasel-demo.denmarkeast.cloudapp.azure.com` in Moustafa's local `~/.ssh/known_hosts`.
+
 ## Local release rehearsal opened (2026-12-03, haf330)
 
 The owner can play app `ce9090e` at the loopback Playground on port 8781. It uses the live
@@ -7172,7 +7187,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | In progress |
+| Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | Verified locally (80 tests, Ruff clean) and pushed at app `a950a97`; Azure SSH ED25519 key confirmed |
 | Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |
 | Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |

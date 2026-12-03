@@ -15,6 +15,13 @@ LF SHA-256 hashes without changing Linux hashes, and add unit regression tests. 
 haf330's Azure VM ED25519 SSH host key fingerprint against Moustafa's local `known_hosts`.
 Excludes prompt, sealed-story, or judge-correction changes, paid calls, and deployment.
 
+Result. App `a950a97` pushed to `main` normalizes `\r\n` to `\n` in both hashing helpers and
+adds two CRLF regression tests. Confirmed all 12 HEAD blobs have zero `\r\n` bytes, Ruff
+check/format passed on the 4 touched files, and all 80 tests in `test_release_gate.py`,
+`test_release_path.py`, and `test_release_pool.py` passed. Confirmed `ssh-keygen -lf -` on
+Moustafa's local `~/.ssh/known_hosts` entry for `wasel-demo.denmarkeast.cloudapp.azure.com`
+matches `SHA256:r7PhrAFLEV51RQPS8ZqRVBo8DCA6btaeGj2d+fZ/zzg`. No paid calls or deployment.
+
 ## Open a local Playground for the owner's release rehearsal (2026-12-03, haf330)
 
 Bases: app `ce9090e`, workspace `4a59ba4d`. Start the release candidate locally with
