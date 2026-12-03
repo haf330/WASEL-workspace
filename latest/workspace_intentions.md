@@ -14,6 +14,8 @@ write a short policy under T001 and record it in Architecture and the handoff. C
 it waits until real data arrives (no real channel yet). Workspace only, no deploy.
 Bases: app `70891f2`, workspace `81975bb9`.
 
+**Result:** policy recorded under T001 and in Architecture and the handoff. Not enforced in code yet.
+
 ## Record Talabetak's yes on storing and sending customer data (2026-12-03, haf330)
 
 Owner reports (2026-12-03) that Talabetak accepts both: WASEL may keep customer cases (T001)

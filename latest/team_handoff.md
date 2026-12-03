@@ -1,5 +1,13 @@
 # Team handoff
 
+## Data retention and deletion decided (2026-12-03, haf330)
+
+The owner left retention to us ("do whatever is good"). Policy under T001 in
+`questions_for_talabetak.md`: closed cases are kept for 2 years, then personal details are
+removed. Unfinished orders are kept for 30 days, traces and model logs for 90 days, backups
+for 30 days, and a deletion request is handled within 30 days. T001 is now decided. Code to
+enforce it is a later task, needed before real data arrives.
+
 ## Talabetak's yes on customer data (2026-12-03, haf330)
 
 Owner reports that Talabetak accepts both keeping customer cases (T001) and sending them, with

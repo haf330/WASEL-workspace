@@ -331,7 +331,7 @@ Record answers with their source and date. Open questions are not confirmed comp
 
 ## T001 — Incomplete order information
 
-Status: Open. Raised during order-model discussion on 2026-10-22 (question 7).
+Status: Decided 2026-12-03 (policy below; owner delegated it). Was open. Raised during order-model discussion on 2026-10-22 (question 7).
 
 May WASEL retain incomplete order information while it asks the merchant or staff for missing details? If so, should it remain only in WASEL until complete, or does Talabetak support an incomplete order record through its API? Which fields are required at each point, and when does Talabetak consider the order officially created?
 
@@ -361,6 +361,26 @@ the AI-provider part of question 5). Recorded as the owner's report; no written 
 on file. First use: the judge sample may grade real closed cases. Still open: how long each kind
 of data is kept, deletion on request, and whether an incomplete order may exist in Talabetak's
 own system. The application's real-data label stays "synthetic" until a real channel exists.
+
+**Decided (owner delegated to us, 2026-12-03): retention and deletion.** Owner: "it is up to us
+so do whatever is good". The policy:
+
+| Data | Kept for |
+| --- | --- |
+| Closed cases: messages, decisions, staff actions, company steps, judge grades | 2 years after the case closes, then names, phones and addresses are removed; times, steps and outcome stay for quality numbers |
+| Order details that never became an order | 30 days after the last message |
+| Traces, model-call logs, Langfuse | 90 days |
+| Usage and cost ledgers | 2 years (no personal details) |
+| Backups | 30 days, rolling |
+
+Deletion on request: within 30 days, remove the person's name, phone, address and the text of
+their messages from every case; keep the case's times, steps and outcome without them. A case
+still open, or under a dispute, is cleaned when it ends. Data already sent to an outside model
+cannot be called back; providers that keep data are avoided where a choice exists.
+
+Incomplete orders stay in WASEL until complete; nothing incomplete is sent to Talabetak's
+system. Enforcing all this in code waits until real data arrives (a real channel); until then
+everything is simulator data. Any company or legal rule given later replaces this policy.
 
 ## T002 — Exact order contract and input rules
 
