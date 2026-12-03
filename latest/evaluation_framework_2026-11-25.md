@@ -345,6 +345,10 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   Pages show the panel score, each model's pass rate and the plays the models split on. Model
   versions are pinned; a change is a judge change. Open, for later (owner): the judge bar "is too
   strict now and needs more flexibility as we might need to make tradeoffs".
+  Revised the same day (owner: "yes, trust-check terra instead of gemini"): an OpenAI judge is
+  allowed (GPT-6.1 Terra, same company as the agent's GPT-6 Luna; the other two can outvote it),
+  replacing Gemini 4 Neon if it passes the trust check. Reason: Gemini cost about USD 2.40 per 30
+  plays and was much stricter on the sealed plays (38% vs Sonnet 60%) than on the graded ones.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
