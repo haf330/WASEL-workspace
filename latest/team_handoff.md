@@ -1,5 +1,12 @@
 # Team handoff
 
+## Operations monitoring plan, awaiting owner review (2026-12-03, haf330)
+
+[Plan](operations_monitoring_plan_2026-12-03.md): what similar products show and how they lay it
+out, what WASEL already has, pages by question with one shared layout, a metric catalogue, six
+new alerts and an alert drill. Two owner decisions open (organisation; judge sampling on real
+cases). Planning only.
+
 ## Operations Overview decluttered (2026-12-03, haf330)
 
 App `70e6439` (main only, not deployed). The Overview opens with four numbers: Needs you,

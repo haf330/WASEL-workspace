@@ -34,6 +34,11 @@ research agent observability, support-operations and delivery-exception dashboar
 practice, then write a plan in `latest/` for owner review. Planning only; no product change, no
 paid calls. Bases: app `70e6439`, workspace `cf89673f`.
 
+Result. `latest/operations_monitoring_plan_2026-12-03.md`: research on numbers and on presentation
+and organisation (with sources), an inventory of what WASEL already measures, pages by question
+with one shared layout, a metric catalogue, six new alerts plus an alert drill, a six-step plan
+and two owner decisions. Awaiting owner review; nothing built.
+
 ## Declutter the operations Overview (2026-12-03, haf330)
 
 Owner approved the Overview plan. Top row of four numbers (needs you, overdue checks, open,
