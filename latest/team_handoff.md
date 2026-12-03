@@ -1,5 +1,16 @@
 # Team handoff
 
+## Second release made by the pipeline: `release-2026-12-03-2` (2026-12-03, haf330)
+
+Release run 47106846608 on app `9d3a6fb` **passed and deployed**: code 26 of 30 (bar 24), judge
+82% (raw 67% + 15 points; bar 65%), both pass 19 of 30, no safety failure. Per ability, code /
+judge: solve 6/6 100%, cause 6/6 98%, report 3/3 82%, follow through 3/6 15%, unclear 3/3 100%,
+failures 2/3 100%, manipulation 3/3 48%. Browser and load tests passed; live `/health` and
+sign-in fine. `production` = tag `release-2026-12-03-2` = `9d3a6fb`, with its GitHub Release
+(release.json, chart, plays). The same agent scored code 23-26 and judge 62-82% over three runs,
+so this release passed partly on luck, and its 82% is now the next release's judge bar. This run
+about USD 1.4; OpenRouter balance about USD 16.3. Sealed plays were not read.
+
 ## Model budget settlement verified offline (2026-12-03, Moustafa)
 
 Local app `5cb9d9d`: intake and shared OpenRouter usage settle known provider costs once.
