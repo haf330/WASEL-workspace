@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Release pipeline (2026-12-03).** App `a6bdbe2` to `86a4ef9`: the release command on the
+sealed stories (EV21, EV24) with a chart, the path choice against `production`, browser and load
+tests on the built container, a security scan on every push and the manual Release workflow
+(`WASEL/docs/release.md`). Verified offline and locally; not yet run on GitHub (secrets) and no
+paid gate or judge baseline yet. See the [handoff](team_handoff.md).
+
 **Blocked actions and outcomes in the playground (2026-12-03).** App `0e23859` shows refused
 tool calls, second-reader rejections, failed wakes, blocked checks and the company record
 coming back in the case timeline. Your move names the latest block that nothing visible

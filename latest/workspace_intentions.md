@@ -40,6 +40,16 @@ Also a step to upload the first release's saved plays (not read). No paid run wi
 owner's yes; no deploy; secrets added by the owner. Sealed stories: labels and scores only.
 App `e29111c`, workspace `959ec716`.
 
+Done (app `a6bdbe2` to `86a4ef9`, pushed). Checks: 3,701 offline tests and ruff pass; release and
+path tests; the first release's saved plays re-scored offline at 24 of 30 code (matches); browser
+and load tests passed locally against the built image with simulated models; pip-audit clean;
+gitleaks clean on history after allowing the tests' invented values; workflows pass actionlint.
+Departure from the brief: the workflow deploys and checks the live site before moving
+`production` and tagging, so `production` never names a version Azure does not run and no force
+push is needed. Also fixed the `gates.py` line that kept Stage 0 red. Not done: no workflow run on
+GitHub (owner adds secrets), no paid gate, no judge baseline for `release-2026-12-03`, plays not
+uploaded. No conversation of a sealed story was read.
+
 ## Production branch for the hosted app (2026-12-03, haf330)
 
 Owner decision: `main` stays development; a new app branch `production` holds exactly what the

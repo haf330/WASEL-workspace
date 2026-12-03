@@ -7,6 +7,23 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Release pipeline built (2026-12-03, haf330)
+
+For both of us. App `a6bdbe2` to `86a4ef9` on main; how it works is in `WASEL/docs/release.md`.
+`production` now moves only through Actions → **Release** (manual, on `main`). It needs the
+commit's Stage 0 checks and new Security scan green, picks the cheapest sufficient path from
+what changed since `production` (offline / free re-score / judge re-grade / full play of the 10
+sealed stories x 3), refuses paid paths unless "allow paid model calls" is ticked, runs browser
+and load tests on the built container with simulated models, deploys to Azure, checks the live
+site, rolls back on failure, and only then moves `production`, tags `release-YYYY-MM-DD` and
+publishes `release.json`, the chart and the saved plays. Gate: code at least 24/30, judge (raw +
+15 points, EV24) at least 60% then no lower than the last release, no safety-check failure.
+The sealed stories' abilities are in `experiments/scorecard/fresh_held_out/abilities.json`
+(labels only). `a6bdbe2` also wraps a docstring line in `gates.py` that had kept Stage 0 red
+since 2 Dec. Not yet run on GitHub: the owner must add five secrets (listed in docs/release.md),
+and `release-2026-12-03` needs its plays uploaded and a judge baseline (about USD 0.60, owner's
+yes pending); until then every release takes the full gate.
+
 ## `production` branch: what the hosted app runs (2026-12-03, haf330)
 
 For both of us. App `main` stays development. New app branch `production` and tag
