@@ -1,5 +1,12 @@
 # Team handoff
 
+## Local release rehearsal opened (2026-12-03, haf330)
+
+The owner can play app `ce9090e` at the loopback Playground on port 8781. It uses the live
+case agent, the local OpenRouter key and fresh synthetic databases. Verified sign-in, the
+Playground and model readiness, with zero cases before handoff. The temporary service stops
+after 90 minutes. No story played by this session and no Azure or release change.
+
 ## Hosted release readiness review (2026-12-03, haf330)
 
 App `ce9090e` passed GitHub Stage 0 (including the container) and Security. The running Azure

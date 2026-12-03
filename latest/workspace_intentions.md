@@ -13,6 +13,11 @@ Bases: app `ce9090e`, workspace `4a59ba4d`. Start the release candidate locally 
 the live case agent and fresh synthetic storage. Verify sign-in and readiness, then
 leave the story for the owner to play. No hosted change or paid release gate.
 
+Result. `ce9090e` is running on loopback port 8781 with the case agent and separate
+synthetic databases under ignored `scratch/release-rehearsal-ce9090e/`. The default model
+probe returned Ready, grader sign-in and the Playground worked, and there were zero cases
+before handoff. The preview has a 90-minute lifetime. Azure and the release gate were untouched.
+
 ## Check whether to release the hosted Playground now (2026-12-03, haf330)
 
 Bases: app `ce9090e`, workspace `483e9ef5`; production `984e12c`. Review the exact
