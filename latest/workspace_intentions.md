@@ -18,6 +18,12 @@ one remembered name; (4) rating folded into one closed section; (5) cost and tra
 details line. Layout only: the actions do the same thing. Offline tests and a browser check at
 desktop and 375 px. No paid calls, no deploy. Bases: app `fca96f3`, workspace `d47220bb`.
 
+Result. App `0dc7d9e`: done as planned; also page scripts are no longer cached for a day (so a
+release reaches open browsers). On a played demo case the page went from about 7,600 to 3,900
+px (phone 11,000 to 5,300) and the timeline starts at 600 px instead of 1,670. 3,770 tests pass;
+browser-checked at desktop and 375 px (no sideways scroll). Not yet on the hosted app (next
+release).
+
 ## Fit the Playground's side panel without scrolling, and a final polish (2026-12-03, Moustafa)
 
 Moustafa's screenshot of a narrow side panel (about 550 px): to play one turn he scrolls inside

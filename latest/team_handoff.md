@@ -1,5 +1,13 @@
 # Team handoff
 
+## Case page decluttered (2026-12-03, haf330)
+
+Owner approved. App `0dc7d9e`: the case page says why a case needs a person (handoff reason or
+its flags), puts the timeline before the checks, folds each staff action behind its own button
+(one open at a time, the name kept in the browser), cuts long messages with "Show all", and
+folds Behind the scenes and Rate the agent. Actions behave as before. `/operations/assets/*.js`
+is now `no-cache`. Live at the next release. Next screen in the review: to be chosen.
+
 ## Grafana connected for the hosted app, live at the next release (2026-12-03, haf330)
 
 Owner approved. The Grafana stack (`haf330.grafana.net`) had paused from disuse; the 17 alert
