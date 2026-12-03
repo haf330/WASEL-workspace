@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Model budget settlement (2026-12-03).** Intake and OpenRouter calls reserve an upper bound
+before dispatch. A valid cost reported by the expected provider settles the individual
+reservation once. Unknown costs and historical ledger totals retain their upper bounds.
+
 **Recorded runs (2026-12-03).** App `7b97d5e`: `wasel_runtime/recorded_runs.py` serves
 `/operations/playground/recorded/<key>` (any signed-in viewer) from the packaged
 `recorded_runs.json`: messages by role, the case and the company record. No database, model or

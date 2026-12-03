@@ -1,5 +1,13 @@
 # Team handoff
 
+## Model budget settlement verified offline (2026-12-03, Moustafa)
+
+Local app `5cb9d9d`: intake and shared OpenRouter usage settle known provider costs once.
+Unknown costs, failed requests without billing data and historical balances retain their upper
+bounds. 252 affected offline tests and Ruff passed. Production `fc6d715` still uses the prior
+accounting. The current app main-to-production diff requires the full release path. No paid
+calls, application push or deployment.
+
 ## Fourth paid release run: blocked on scores; same agent, different luck (2026-12-03, haf330)
 
 Release run 47102086147 on app `9d3a6fb` (agent identical to the third run's `78c8f7e`; only the

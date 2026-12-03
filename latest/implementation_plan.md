@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Model budget settlement (2026-12-03).** Offline regressions cover reuse of released
+headroom, unknown costs, and repeated settlement across ledger handles. The last published
+Playground still uses the earlier accounting.
+
 **EECE 503P report, rubric, and demo-script sync (2026-12-03).** App `78c8f7e` (offline docs only;
 `production` `fc6d715` and evaluated `3ddaefb` untouched): updated `docs/report.md`, `threat-model.md`,
 `failure-matrix.md`, `coordination.md`, and `README.md` with C9 metrics, exported traces, `3dced4ba`

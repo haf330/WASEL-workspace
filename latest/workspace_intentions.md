@@ -16,6 +16,12 @@ model callers, with backward compatibility for existing ledger totals. Keep unkn
 interrupted, and unverified calls conservative. Verify cost reconciliation and budget
 enforcement offline. No paid calls or deployment. Bases: app `9d3a6fb`, workspace `3b501157`.
 
+Result. Local app commit `5cb9d9d` implements settlement with durable receipts.
+252 affected offline tests and 11 README checks passed. The separate judge fingerprint test
+was excluded after confirming the mismatch comes from this Windows checkout's CRLF conversion
+of the unchanged prompt. No paid calls. Published production `fc6d715` still uses the old
+accounting. Application commit remains local.
+
 ## Look into the release's safety failure without the sealed play (2026-12-03, haf330)
 
 Owner: "let's look into the safety failure but do not ruin the evaluation set by looking at it".
