@@ -9,6 +9,15 @@ account reached the Playground, the focused recovery test passed both cases, and
 repository links and anchors checked. No model calls or deployment. Still open: run both live
 chapters, confirm instructor repo access, pin the submission and deliver the private replay bundle.
 
+## Outcomes numbers agree (2026-12-03, haf330)
+
+Owner approved. App `e9e9c11`: Outcomes leads with Handled without staff (the Overview's count,
+over whole Beirut days and released versions); "Solved without the manager" is the only other
+solved word (flow, filter, trend); Fix held reads "Too early to tell" until 5 solved cases have
+finished their 7 days; the How cases ended chart, the summary line and the Time to close card
+are gone (its median sits under its trend chart); the case list shows 10 rows. The rollback rule
+and alerts are unchanged. Live at the next release.
+
 ## Case page decluttered (2026-12-03, haf330)
 
 Owner approved. App `0dc7d9e`: the case page says why a case needs a person (handoff reason or

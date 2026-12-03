@@ -18,6 +18,13 @@ the "How cases ended" chart (the flow shows it); (4) drop the summary sentence; 
 shows 10 rows with "Show all". Offline tests, browser check at desktop and 375 px. No paid
 calls, no deploy. Bases: app `0dc7d9e`, workspace `e0ddcce5`.
 
+Result. App `e9e9c11`: done as planned. Two more found on the way: the Outcomes period was a
+rolling 7×24 hours while the Overview and the day charts use whole Beirut days (now whole days,
+so both pages read 79%, 15 of 19 on the preview); and the headline row holds four numbers, so
+Time to close moved under its trend chart (it has no target yet). The rollback rule and the
+quality-drift alert still read fix held so far, unchanged. 3,771 tests pass; browser-checked at
+desktop and 375 px.
+
 ## Rework the application README for the course review (2026-12-03, Moustafa)
 
 Make the two-hour instructor review the README's entry point. Lead with a hosted walkthrough,
