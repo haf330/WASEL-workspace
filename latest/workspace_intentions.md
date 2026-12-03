@@ -18,6 +18,13 @@ handoff entry and an AGENTS.md "Read first" note telling Moustafa never to push 
 or deploy from a laptop. No product code change, no deploy. App `origin/main` at `fc6d715`+20,
 workspace `a0c735fa`.
 
+Done. `production` and annotated tag `release-2026-12-03` pushed at `fc6d715` (no force). Evidence:
+the last Azure deploy entry names `fc6d715` and later entries say deployment pending; the live
+`/health` does not show the commit, so it was not confirmed from the site. `fc6d715` is on
+`origin/main` and its `case_agent/` is identical to `3ddaefb`. Protection: the repo is
+unprotected but GitHub offers branch protection and rulesets here (no settings changed).
+Handoff entry and AGENTS.md "Read first" note added.
+
 ## Show blocked actions and an honest checks label in the playground (2026-12-03, Moustafa)
 
 Moustafa asked for two playground changes from a reviewer note. First, show refused tool

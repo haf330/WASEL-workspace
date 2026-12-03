@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## `production` branch: what the hosted app runs (2026-12-03, haf330)
+
+Moustafa: please read. App `main` stays development. New app branch `production` and tag
+`release-2026-12-03` sit at `fc6d715`, the version Azure runs (case agent identical to the
+evaluated `3ddaefb`). Never push to `production` and never deploy from a laptop; only the coming
+release pipeline moves it (10 sealed stories x 3, code >= 24/30, judge rules of EV21/EV24 in
+`latest/evaluation_framework_2026-11-25.md`). Until the pipeline exists, no deploys without the
+owner. Also in `AGENTS.md` under "Read first".
+
 ## Playground shows blocked actions and the case outcome (2026-12-03, Moustafa)
 
 App `0e23859`. The case timeline now shows refused tool calls (with their rule), second-reader
