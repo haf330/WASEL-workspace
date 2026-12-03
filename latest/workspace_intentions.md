@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Move the sealed stories and hand grades into the app (2026-12-03, haf330)
+
+Owner: "move the plays into the repo why keep them in the workspace". So the release pipeline needs
+no workspace token: copy `experiments/scorecard/fresh_held_out/` (10 sealed stories, `abilities.json`)
+and the 15 hand-graded reference plays (`experiments/scorecard/runs/2026-12-03-hand-grading-2/`)
+into the app under `evaluation/`, point `release.yml` and the docs at them, drop
+`WORKSPACE_READ_TOKEN`, leave a pointer in the old workspace folders. The 83 MB of saved evaluation 2
+plays stay out of Git and go on the GitHub Release `release-2026-12-03` (not read). Then the judge
+baseline for that release (about USD 0.60; owner said yes in the main session). Base: app `fe94ba8`,
+workspace `de83ddcc`.
+
 ## Playground for a time-limited professor: one driver turn and two recorded runs (2026-12-03, Moustafa)
 
 Moustafa asked for two small playground additions from a reviewer brief. (A) In A late parcel,
