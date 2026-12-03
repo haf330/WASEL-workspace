@@ -26,7 +26,7 @@ person has two or more open cases and the reply names no order. A branch manager
 open cases is the likely real-world case; on the hosted playground a story gets a free driver, so
 it is rarer there.
 
-**Fix (prototyped, not committed).** In `validate_decision`, when the reply names no order, attach
+**Fix (landed on `main` as app `4839f1f`, Moustafa's yes; `production` unchanged; new unit test; 763 related tests pass).** In `validate_decision`, when the reply names no order, attach
 the whole reply to the one case instead of the model's excerpt. Replies that name orders still
 split by excerpt. The patch, after `if not named_orders and len(assigned) != 1: return None`:
 
@@ -77,7 +77,7 @@ require.
 
 ## Recommendation
 
-- Router: safe to land on `main` with a new test (code-only, deterministic, no overlap).
+- Router: landed on `main` (app `4839f1f`). It reaches the hosted app only through the next full release gate.
 - Reader: hand to haf330 with these replays rather than change it here. A fix needs a labelled
   reader set from tuning plays (correct blocks and wrong blocks, about USD 0.10-0.20 to replay
   against a candidate) before the prompt changes.

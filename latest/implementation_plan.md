@@ -12,6 +12,10 @@ tests on the built container, a security scan on every push and the manual Relea
 (`WASEL/docs/release.md`). Verified offline and locally; not yet run on GitHub (secrets) and no
 paid gate or judge baseline yet. See the [handoff](team_handoff.md).
 
+**Reply routing keeps the whole reply (2026-12-03).** App `4839f1f`: a reply naming no order
+attaches whole to its one case instead of the router model's excerpt, which had dropped the
+customer's window and the request in a local play. Offline tests only; not yet in a release.
+
 **Recorded runs in the playground (2026-12-03).** App `7b97d5e`: **Inspect a recorded run**
 opens two saved case-agent tuning plays (one passed, one failed) read-only, with links to the
 decisive messages and final records. No model call and no case.

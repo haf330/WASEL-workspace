@@ -25,6 +25,8 @@ driver got one 7 pm instruction (USD 0.0071). (2) [Findings](../research/router_
 router fragment reproduced 4 of 5, root cause in `validate_decision`, a 7-line code fix passes
 762 related tests (not committed); reader blocks declining a request 8 of 9, its other blocks
 are noise; a one-sentence prompt candidate helps partly and has no regression set. About USD 0.03.
+Router fix landed at app `4839f1f` with Moustafa's yes: a reply naming no order attaches whole to
+its one case. New unit test; 763 tests in the routing-related files pass. `production` unchanged.
 
 ## Move the sealed stories and hand grades into the app (2026-12-03, haf330)
 

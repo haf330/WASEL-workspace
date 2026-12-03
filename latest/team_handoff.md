@@ -53,6 +53,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Router: a reply naming no order now attaches whole (2026-12-03, Moustafa)
+
+For haf330. App `4839f1f` (`routing.validate_decision`): when one person has several open cases and
+the reply names no order, the whole reply goes to the chosen case; the model's excerpt only picks
+the case. Replies naming orders and clarified held replies still use excerpts. New unit test; the
+763 tests in the 19 routing-related files pass. This is coordination code, so it rides the next
+full release gate; `production` is unchanged. Evidence in the research note below.
+
 ## Scripted reply is now an address change; router and reader findings (2026-12-03, Moustafa)
 
 For haf330 too. App `651c9c1`: Simulate driver reply now says the customer can only receive at an
