@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Build operations monitoring steps 4–6 (2026-12-03, haf330)
+
+Owner approved steps 4–6 and decision 2 ("start 4-6 in the same session with the cap"). (4)
+Agent quality: leading signs per case by version, case mix vs the tuning set, the judge sample
+of closed released-version cases (all hand-offs, reopenings, safety notes, plus a random 20%)
+with the release judge under a hard USD 1 per week cap in code (stop and say so on the page),
+and judge trust. (5) The six new alert rules, the 6 h / 6x burn tier, a "check first" line per
+alert from the registry; read-only check of whether Grafana is wired on the Azure host. (6) An
+alert drill on the local simulator, recorded in the workspace, and the Weekly review page. Paid
+calls: only judge grading within the cap (at most one or two proof cases). No deploy or release.
+Bases: app `a8cbc5c`, workspace `7b1b8cc7`.
+
 ## Build operations monitoring steps 1–3 (2026-12-03, haf330)
 
 Owner approved the monitoring plan's organisation (decision 1) and asked for steps 1–3 now.
