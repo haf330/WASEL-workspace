@@ -1,5 +1,11 @@
 # Team handoff
 
+## Playground case outcome label clarified (2026-12-03, Moustafa)
+
+Local app `27ef692` labels the last coordination step **See whether the case closes or needs
+staff review**. Four offline checks passed, including that either recorded outcome checks the
+step. The app commit remains local. No paid calls or deployment.
+
 ## Release gate pools same-agent runs, 10-point allowance (2026-12-03, haf330)
 
 App `b967480` (EV26): a release pools the plays of every gate run of the candidate's agent since

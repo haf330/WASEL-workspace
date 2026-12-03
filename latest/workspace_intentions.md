@@ -14,6 +14,10 @@ Investigating. Update the shared caption for coordination chapters and situation
 closure and staff review. Preserve the step's existing completion rule. Check offline.
 No paid calls or deployment. Bases: local app `7150732` (upstream `984e12c`), workspace `79ea73a1`.
 
+Result. Local app `27ef692` uses **See whether the case closes or needs staff review** for
+both coordination chapters and all situations. Four offline checks passed, including both
+outcome events. The updated scripted preview runs on port 18788.
+
 ## Show order-read evidence in the Playground (2026-12-03, Moustafa)
 
 Moustafa requested grader-facing case diagnostics after finding that the Playground did not show
