@@ -66,6 +66,8 @@ Owner: "Yes, fix and re-check". Fixes done (sheet r2) and the session graded 15 
 first (`experiments/scorecard/runs/2026-12-03-hand-grading-2/`, 11 pass, 4 fail); judge twice,
 USD 0.63: still not trusted (80% / 80%, same result 13 of 15, never looser). Next: owner's call
 on defining question 7 and making "yes" the fault answer on every question.
+Owner instead: accept the judge's known gap and correct for it (EV24). Recorded: judge bar 40%
+(60% less its measured 20-point strictness), raw scores always shown with the note. No app change.
 
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 

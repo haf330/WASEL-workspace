@@ -304,6 +304,27 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   same result in both passes on 13 of 15. Main cause: question 7 counts a retry on the driver's own
   round as acting before approval. Details in
   `experiments/scorecard/runs/2026-12-03-hand-grading-2/README.md`.
+- **EV24 (owner, 2026-12-03; revises EV23's "trusted if it works" and EV21's judge minimum).**
+  "we will not be able to be fully cooperative, so what we will do is know the percentage
+  difference the judge usually has compared to us and always add that to the grade, or lower the
+  passing grade or whatever, always noting this fact." The judge is used without passing EV11's
+  bar; its known strictness is corrected for instead. Method (the session's choice, under the
+  owner's "or whatever"):
+  - **The gap.** Measured on sheet r2 (second check, 15 plays, 2 passes): the session passed 11
+    (73%), the judge 8 in each pass (53%), so the judge passes **20 points fewer** plays. The judge
+    passed none of the plays the session failed (first check, older sheet: 1 of 34), so a judge
+    pass is reliable; its extra fails are the error.
+  - **Applied to the bar, not the score.** Every report shows the raw judge pass rate. The judge's
+    first-run minimum drops from 60% to **40%** (60% less the 20-point gap); "no lower than the last
+    release" is unchanged, since the gap cancels out between two runs on the same sheet. Every report
+    that uses a judge grade states: "judge bar lowered by its measured 20-point strictness (EV24)".
+  - **Re-measure** the gap whenever the sheet, the judge prompt or the judge model changes: run
+    the judge on the 15 graded plays in `experiments/scorecard/runs/2026-12-03-hand-grading-2/`
+    (about USD 0.63, ask first; no new hand grading).
+  - **Limits, always noted:** 15 plays is a small sample (the gap could be 10 or 30 points); the
+    gap is against the session's grades, not the owner's; it corrects totals, not single plays,
+    so one judge fail on its own is not proof of a fault. The person review of judge-fail,
+    code-pass plays before they block (EV21's interim rule) is dropped.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

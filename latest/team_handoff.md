@@ -38,6 +38,9 @@ Update, same day: the owner had the session grade the sheets (EV23). Judge first
 Details: `experiments/scorecard/runs/2026-12-03-hand-grading/judge_comparison.md`.
 Second check after fixes (sheet r2, 15 fresh plays, USD 0.63): not trusted, 80% in both passes,
 never looser than the session. Details: `experiments/scorecard/runs/2026-12-03-hand-grading-2/README.md`.
+Owner then chose to use the judge with a known correction (EV24): judge first-run bar 40% (60%
+less its 20-point strictness), raw score always shown with that note; re-measure on those 15
+plays when the sheet, prompt or model changes. The pipeline session should use this bar.
 
 ## Playground turn clears when delivery is recorded (2026-12-02, Moustafa)
 
