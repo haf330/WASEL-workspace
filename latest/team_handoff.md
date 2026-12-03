@@ -1,5 +1,14 @@
 # Team handoff
 
+## "Which order?" loops fixed (2026-12-03, haf330)
+
+App `ff35f69`, owner asked. From the live own-story play: a bare order number now settles a held
+reply among several asked-about cases by code (M38); a tap answers the held reply its question was
+about (else the newest, not the oldest); the older design reads the manager's decision with the
+held words and never sends the manager the details check. Affects both designs' routing; the
+hosted case-agent design was not live-tested. Open: one reply naming the order failed Luna's
+three-try agreement with no pending hold; cause unknown (outputs not logged).
+
 ## Playground: story card and the grader's own story (2026-12-03, haf330)
 
 Owner approved. App `85c0cf8`, new `wasel_runtime/playground_stories.py`. While a story runs, a

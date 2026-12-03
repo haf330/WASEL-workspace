@@ -16,6 +16,16 @@ attached the order-number reply instead of the held approval. Plan: read the rep
 the answer is certain (an order number or tap), add tests, check with one live replay (ask
 first), update docs. App base `85c0cf8`.
 
+Result: app `ff35f69`. Four causes, all fixed with tests that fail on the old code: (1) a typed
+order number settled a held reply only when one case was asked about, never the usual several
+(M38 now holds by code); (2) a tap resolved the oldest held reply, not the one its question was
+about (now the one `reply_to` points at, else the newest); (3) the older design's manager
+decision read only the latest message ("Order 7"), not the held approval (now the words since
+our last message, skipping "which order?", recorded on the message holding the quote); (4) that
+design sent the manager the order-details check. 3,779 tests pass. Not explained: one reply
+naming #000009 with no pending hold still failed Luna's three-try agreement; the raw outputs are
+not logged. No live replay yet.
+
 ## Playground: a story card and the grader's own story (2026-12-03, haf330)
 
 Owner approved. (1) While a chapter or situation runs, a folded "The story" card above the
