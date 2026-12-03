@@ -1,5 +1,16 @@
 # Team handoff
 
+## Fourth paid release run: blocked on scores; same agent, different luck (2026-12-03, haf330)
+
+Release run 47102086147 on app `9d3a6fb` (agent identical to the third run's `78c8f7e`; only the
+gate's safety list changed) is **BLOCKED**: code 23 of 30 (bar 24), judge 62% (raw 47% + 15
+points; bar 65%), both pass 13 of 30, no safety failure. The third run of the same agent scored
+code 26 and judge 68%, so run-to-run noise is about 3 plays of code and 6 points of judge, as big
+as the margins to the bars. Per ability, code / judge: solve 5/6 82%, cause 5/6 82%, report 2/3
+15%, follow through 3/6 32%, unclear 3/3 100%, failures 2/3 82%, manipulation 3/3 15%. Browser
+and load tests passed. No deploy; `production` stays `fc6d715`, live `/health` fine. This run
+about USD 1.4; OpenRouter balance about USD 17.7. Sealed plays were not read.
+
 ## Release safety checks: the approval-value screen is only a note (2026-12-03, haf330)
 
 The third release run's one safety failure was `approval_value_before_decision`, a screen built as
