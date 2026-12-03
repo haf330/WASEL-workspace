@@ -16,6 +16,13 @@ each), keep the two that agree best, build the panel in the question judge and t
 (grades per model, majority, re-measured correction, page), re-judge `release-2026-12-03-2`'s saved
 plays as the new baseline (about USD 2), tests and docs. Sealed plays stay unread (only code reads
 them). Approved spend about USD 3.5-4. Bases: app `9d3a6fb`, workspace at this commit.
+Result so far (not committed in the app; patch in the session notes folder, outputs in
+`scratch/judge-panel-2026-12-03/`): trust check on the 15 graded plays, agreement on pass or fail:
+Sonnet 13, Gemini 4 Neon 13, Grok 4.7 12 of 15; DeepSeek V4 Pro gave no usable grade. Panel
+correction measured 13 points. But on `release-2026-12-03-2`'s 30 sealed plays the models differ
+far more: raw pass Sonnet 60%, Gemini 38%, Grok 20%; panel 33% raw (46% corrected); split on 13
+of 30. The correction from tuning plays does not carry over. Spent USD 6.1 (over the approved
+3.5-4: Gemini cost about USD 2.40 per 30 plays). Waiting for the owner before switching the gate.
 
 ## Settle model-call reservations at the reported cost (2026-12-03, Moustafa)
 
