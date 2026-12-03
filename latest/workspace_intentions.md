@@ -7,6 +7,21 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Build operations monitoring steps 1–3 (2026-12-03, haf330)
+
+Owner approved the monitoring plan's organisation (decision 1) and asked for steps 1–3 now.
+(1) One metric registry: question, formula, target, minimum count and action per shown metric,
+read by the pages, the "?" help and the Grafana alert text; Wilson range under 30 cases, "too
+few to judge" under 5, at most 2 decimals; replace the stale "No judge built yet" with the
+release judge's real figure. (2) One shared layout on Outcomes, Agent quality, Service health,
+Testing and releases (headline row with target, comparison and sparkline; trend charts with
+target line, previous period and release markers; bullet bars; sorted breakdowns; numbers link
+to their cases); sidebar by question with old URLs redirected. (3) Outcomes: case flow, solved
+alone paired with held 7 days, time to close by kind, opened vs closed per day; open-case age
+bar on the Overview. Simulated data labelled; no paid calls (judge sampling, decision 2, is out
+of scope), no release or deployment. Offline tests, browser check at desktop and 375 px. Bases:
+app `2376c56`, workspace `df0f18a7`.
+
 ## Keep the Playground's working parts on one screen (2026-12-03, Moustafa)
 
 Moustafa found playing a case needs scrolling up and down: at an 800-px window the page is
