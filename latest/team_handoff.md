@@ -12,6 +12,8 @@ failure, judge not graded. Code per ability against the last release: solve 5/6 
 `release-2026-12-03`, live `/health` fine. OpenRouter balance now about USD 20.6. Next (app,
 free): the judge should need only the OpenRouter key; then start the paid run again.
 
+## First paid release run stopped on a workflow bug (2026-12-03, haf330)
+
 Release run 47080721329 (app `c13fc9e`, path `full`, "allow paid" ticked) is **blocked, not
 scored**. Checks, security, path choice and the browser and load tests passed. The gate crashed
 before playing any story: the workflow creates the `run` folder, then `release play` refuses an
