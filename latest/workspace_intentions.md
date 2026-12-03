@@ -13,6 +13,11 @@ Bases: app `18e00cb`, workspace `dbce2233`. Graders will sign in to the hosted P
 Review the OpenRouter credential path, other dependencies, and options when the current key
 expires. Record the recommended handoff and decision needed. No production or account changes.
 
+Result. Checked production `984e12c` configuration and the public sign-in and health endpoints.
+The hosted key's expiry, balance and authenticated model access were not verified. Added the
+team-key recommendation, fallback, and other expiry dependencies to the submission checklist.
+Estimated secure grader-supplied keys at one to two engineering days plus the release gate.
+
 ## Keep scheduled case follow-ups within Beirut working hours (2026-12-03, Moustafa)
 
 Owner approved the fix after a Playground jump triggered follow-ups at 1:14 a.m.

@@ -11,6 +11,17 @@ another message. The closing test also verifies resumption after restart and
 immediate handling of a new company event. 72 combined tests passed after sync,
 and the quiet-watch rerun passed all 16. No paid calls or deployment.
 
+## Hosted grader credential review (2026-12-03, haf330)
+
+Graders are expected to sign in on Azure. Production `984e12c` serves its sign-in page over
+HTTPS and `/health` reports running workers. That check does not authenticate to OpenRouter.
+The deployed app has one server-wide key from the VM's `.env`. Recommended for grading is a
+dedicated funded team key with a cap and an expiry after the review, plus live smoke turns in
+intake and coordination. A grader-supplied key needs session isolation and billing attribution
+for queued model work. Estimate one to two engineering days for secure paste and test, or two
+to three with OpenRouter authorization, plus release verification. Billing choice is open. See
+the course submission checklist. No credential, account, runtime or Azure change.
+
 ## Playground short order replies verified live (2026-12-03, haf330)
 
 The saved manager transcript had seven open cases and an earlier approval still held when the
