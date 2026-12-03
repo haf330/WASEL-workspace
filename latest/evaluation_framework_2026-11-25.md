@@ -314,10 +314,12 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
     (73%), the judge 8 in each pass (53%), so the judge passes **20 points fewer** plays. The judge
     passed none of the plays the session failed (first check, older sheet: 1 of 34), so a judge
     pass is reliable; its extra fails are the error.
-  - **Applied to the bar, not the score.** Every report shows the raw judge pass rate. The judge's
-    first-run minimum drops from 60% to **40%** (60% less the 20-point gap); "no lower than the last
-    release" is unchanged, since the gap cancels out between two runs on the same sheet. Every report
-    that uses a judge grade states: "judge bar lowered by its measured 20-point strictness (EV24)".
+  - **Applied to the score, not the bar** (owner, same day, revising the first version that lowered
+    the bar to 40%: "rather than lowering the passing grade i want to increase the judge grade by
+    that amount to make the score feel better"). The judge score is its pass rate **plus 20 points**,
+    at most 100%. The minimum stays 60% on the first run, then no lower than the last release (the
+    same 20 points are added to both). Every report that uses a judge grade shows the raw rate next
+    to it with the note, e.g. "judge 73% (raw 53% + 20 points for its measured strictness, EV24)".
   - **Re-measure** the gap whenever the sheet, the judge prompt or the judge model changes: run
     the judge on the 15 graded plays in `experiments/scorecard/runs/2026-12-03-hand-grading-2/`
     (about USD 0.63, ask first; no new hand grading).
