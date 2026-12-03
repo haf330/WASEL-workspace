@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Show order-read evidence in the Playground (2026-12-03, Moustafa)
+
+Moustafa requested grader-facing case diagnostics after finding that the Playground did not show
+whether WASEL had read a saved customer number. Add a read-only inspection to the active
+synthetic case, showing the order facts returned to the agent with their source and a link to
+the case trace. Verify shop scoping and semantics offline. No paid calls or deployment.
+Bases: app local `5cb9d9d` (upstream `5443b6d`), workspace `02a40eda`.
+
 ## Three-model judge panel for the release (2026-12-03, haf330)
 
 Owner approved EV25 (`latest/evaluation_framework_2026-11-25.md`): a judge panel of Claude Sonnet
