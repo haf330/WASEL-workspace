@@ -310,9 +310,11 @@ server-made parts of the same page and animates only what changed. The case page
 status badge, stage bar, Now card and timeline list from the same response. The timeline filter
 stays selected. The script uses server-rendered HTML and keeps "needs you" still.
 
-**Operations look, step A (2026-11-22).** `operations_pulse.today()` reads today's counts and
-the streak from saved cases, their trace and `operations_actions`, and writes nothing.
-`case_pages` draws the stage track, rows or cards, the pipeline strip and the shared top bar.
+**Operations look, step A (2026-11-22; Overview decluttered 2026-12-03).**
+`operations_pulse.today()` reads the Overview's counts (needs you, overdue checks, open, the
+7-day share handled without staff) from saved cases, their trace and `operations_actions`, and
+writes nothing. `case_pages` draws the top row, the needs-you list, the stage track, rows or
+cards and the shared top bar.
 The view choice comes from `?view=` or the `wasel_cases_as` cookie. There are still no scripts.
 
 **Coordination case views (G8, 2026-11-21).** The operations page reads open cases from

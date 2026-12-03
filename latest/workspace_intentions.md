@@ -34,6 +34,11 @@ marked. Remove the big closures chart, Case route, Day streak and test runs from
 (they stay on Testing). Soft UI style; check in the browser; offline tests. Main only, no
 release or paid calls. Bases: app `39fec57`, workspace `faa5a0f7`.
 
+Result. App `70e6439` shows the four numbers, the Needs you list (cases with reason and
+wait, plus System queues) and the case list without cost, with overdue checks marked; the
+closures chart, Case route, Day streak and test runs in Activity are gone. 3,746 tests pass;
+checked in the browser at desktop and 375 px. Not deployed.
+
 ## Refresh the course report to the third release (2026-12-03, haf330)
 
 Owner said yes to refreshing the course documents. The live app is now `release-2026-12-03-3`

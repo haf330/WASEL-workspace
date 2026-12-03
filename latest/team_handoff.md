@@ -1,5 +1,14 @@
 # Team handoff
 
+## Operations Overview decluttered (2026-12-03, haf330)
+
+App `70e6439` (main only, not deployed). The Overview opens with four numbers: Needs you,
+Overdue checks, Open cases, and the 7-day share handled without staff with small daily bars.
+A Needs you list follows (each case's reason and wait, plus System queues holding items), then
+the case list without the cost column and with overdue checks marked. Removed: the closures
+chart, Case route, Day streak and test runs in Activity (still on Testing). 3,746 tests pass;
+browser-checked at desktop and 375 px. Next screens to review with the owner, one at a time.
+
 ## Playground working parts beside the chats (2026-12-03, Moustafa)
 
 Local app `f2727d8`: while a chapter runs, the chapter picker folds to one line. On a wide
