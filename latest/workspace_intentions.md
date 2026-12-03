@@ -39,6 +39,12 @@ manager's turn quotes the saved proposal. 116 affected tests passed; Edge with a
 agent (no model calls) at desktop and 375 px showed one message for two clicks, none on reload,
 "duplicate" on a retry, and the manager cue. Not done: real-model rehearsal, Azure, part B.
 
+Part B done at app `7b97d5e`: both recordings open from the playground as read-only pages built
+from the reviewed exports' `final-state.json` (the Testing viewer was not reused: the run is not
+in the local databases and the viewer lacks company changes and the plan decision). 118 affected
+tests passed; Edge as grader reached each decisive message and the final records, and a reload
+kept the case. Not done: Azure.
+
 ## Release pipeline in the app (2026-12-03, haf330)
 
 Owner-approved build (side session of the production-branch work). In the app on `main`, five

@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Recorded runs (2026-12-03).** App `7b97d5e`: `wasel_runtime/recorded_runs.py` serves
+`/operations/playground/recorded/<key>` (any signed-in viewer) from the packaged
+`recorded_runs.json`: messages by role, the case and the company record. No database, model or
+case access.
+
 **Scripted driver turn (2026-12-03).** App `95f1a3c`: the playground sends one scripted driver
 message through the normal test-chat event with message id `pg-sim-driver-<case id>`; the
 service already drops a repeated id, and `TestChat.typed` now shows it once. The playground's

@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground: two recorded runs to inspect (2026-12-03, Moustafa)
+
+App `7b97d5e`. Under the chapters, **Inspect a recorded run** opens Claimed refund approval
+(passed) or Customer availability never asked (failed), the two case-agent course exports (app
+`e576f56`, tuning run `fc5f94e1`). Each page shows where to look, every message and the final
+case and company records; graders may open it; no model call or case. The Testing run viewer
+was not reused: `fc5f94e1` is in neither local database, and the viewer does not show company
+changes or the plan decision. The data is `recorded_runs.json`, rebuilt by
+`experiments/course-traces/export_playground_records.py` from `final-state.json` only. 118
+affected tests passed; Edge as grader on the local hosted server. Azure not updated.
+
 ## Playground: one scripted driver turn in A late parcel (2026-12-03, Moustafa)
 
 App `95f1a3c`. While the late-parcel case waits on the driver's first reply, Your move offers

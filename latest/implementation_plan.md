@@ -12,6 +12,10 @@ tests on the built container, a security scan on every push and the manual Relea
 (`WASEL/docs/release.md`). Verified offline and locally; not yet run on GitHub (secrets) and no
 paid gate or judge baseline yet. See the [handoff](team_handoff.md).
 
+**Recorded runs in the playground (2026-12-03).** App `7b97d5e`: **Inspect a recorded run**
+opens two saved case-agent tuning plays (one passed, one failed) read-only, with links to the
+decisive messages and final records. No model call and no case.
+
 **Scripted driver turn in the playground (2026-12-03).** App `95f1a3c`: in A late parcel,
 **Simulate driver reply** sends the rehearsed driver update once while the case waits on the
 driver's first reply; the live agent decides what follows and the player makes the manager's

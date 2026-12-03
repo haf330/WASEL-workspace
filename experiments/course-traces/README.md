@@ -11,6 +11,11 @@ invented.
 
 ## Case agent exports
 
+The playground's **Inspect a recorded run** pages (app `7b97d5e`, 2026-12-03) show these two
+case-agent exports. `export_playground_records.py WASEL` rebuilds the app's
+`src/wasel_runtime/recorded_runs.json` from each folder's `final-state.json` only (people as role
+names; never `spans.jsonl` or `case-steps.jsonl`).
+
 Each folder holds:
 
 - `traces.txt`: every trace of the play as a timed tree (`python -m wasel_runtime.tracing show`):
