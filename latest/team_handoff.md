@@ -7,7 +7,16 @@ still read state, but the old page token caused +1 hour and +1 day to be rejecte
 The Playground and raw test chat now retry once when the server provides a fresh
 token for the rejected request. The restart regression checks each time jump and
 the sign-in and origin checks. 64 affected integration tests, JavaScript retry
-checks and Ruff passed. The shared `main` push awaits explicit authorization.
+checks and Ruff passed. The owner authorized publishing the fix to shared `main`.
+
+## "Which order?" loops fixed (2026-12-03, haf330)
+
+App `ff35f69`, owner asked. From the live own-story play: a bare order number now settles a held
+reply among several asked-about cases by code (M38); a tap answers the held reply its question was
+about (else the newest, not the oldest); the older design reads the manager's decision with the
+held words and never sends the manager the details check. Affects both designs' routing; the
+hosted case-agent design was not live-tested. Open: one reply naming the order failed Luna's
+three-try agreement with no pending hold; cause unknown (outputs not logged).
 
 ## Playground: story card and the grader's own story (2026-12-03, haf330)
 
@@ -7096,6 +7105,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | In progress |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |
 | Clear the playground turn after delivery | Moustafa's Codex session | Playground turn and reply cues once the simulator records delivery, with regression coverage. | Both `main`, app `fc6d715`, workspace `d15e554e` | Verified locally at app `c2c88e7` |
 | Ground playground reply ideas | Moustafa's Codex session | All four roles' normal and challenge buttons, a delivery-claim hint pointing to Mark delivered, and playground verification. | Both `main`, app `347e895`, workspace `259a2c63` | Verified at app `fc6d715` |

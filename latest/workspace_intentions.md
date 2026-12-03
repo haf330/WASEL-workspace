@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Keep scheduled case follow-ups within Beirut working hours (2026-12-03, Moustafa)
+
+Owner approved the fix after a Playground jump triggered follow-ups at 1:14 a.m.
+Defer scheduled follow-ups to the next opening, read current case data when they
+resume, and check send time for a follow-up that crosses closing. Keep reply and
+company-event processing immediate. Verify with scripted simulator cases and no
+paid calls. Both `main`; app `e0e77da`, workspace upstream `cb53ca79`.
+
 ## Keep Playground time controls working after a restart (2026-12-03, Moustafa)
 
 The owner reported that +1 hour and +1 day showed "Reload the test chat page."
@@ -18,7 +26,20 @@ Result. Local app `8fdf877`: the Playground and raw test chat retry an action on
 when the signed-in or local request is rejected for a stale page token. A rejected
 clock request leaves the clock in place. The retry advances it by the requested
 1 or 24 hours. 64 integration tests, the JavaScript retry check and Ruff passed.
-Automatic review blocked publication to shared `main` pending explicit approval.
+The owner authorized publishing after automatic review required explicit approval.
+
+## Replay the shared-thread Playground fix (2026-12-03, haf330)
+
+Bases: app `ff35f69`, workspace `0e7cb2d7`. Continue the interrupted Playground check.
+Recover the invented story and shared-thread inputs, run one local live replay with
+targeted router evidence, and record whether the numbered reply and held approval reach
+the right order. Use isolated local data. No sealed stories, hosted changes or deploy.
+
+Follow-up on app `ff35f69`, workspace `4ff61924`: the live tap passed, but the typed
+reply and longer approval both reproduced the hold. The model chose the correct
+case and the router rejected the displayed `#000009` as evidence. Recognize simulator
+order labels in shared reply attribution, preserve ambiguity and contradiction checks,
+then rerun the exact replies and regression tests.
 
 ## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
 
@@ -28,6 +49,16 @@ attached the order-number reply instead of the held approval. Plan: read the rep
 `coordination/agent.py` and `routing.py`, find the cause of each failure, fix it by code where
 the answer is certain (an order number or tap), add tests, check with one live replay (ask
 first), update docs. App base `85c0cf8`.
+
+Result: app `ff35f69`. Four causes, all fixed with tests that fail on the old code: (1) a typed
+order number settled a held reply only when one case was asked about, never the usual several
+(M38 now holds by code); (2) a tap resolved the oldest held reply, not the one its question was
+about (now the one `reply_to` points at, else the newest); (3) the older design's manager
+decision read only the latest message ("Order 7"), not the held approval (now the words since
+our last message, skipping "which order?", recorded on the message holding the quote); (4) that
+design sent the manager the order-details check. 3,779 tests pass. Not explained: one reply
+naming #000009 with no pending hold still failed Luna's three-try agreement; the raw outputs are
+not logged. No live replay yet.
 
 ## Playground: a story card and the grader's own story (2026-12-03, haf330)
 
