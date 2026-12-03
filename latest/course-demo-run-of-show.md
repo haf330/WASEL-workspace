@@ -7,10 +7,10 @@ giving the driver the updated instruction, and closing on a company record.
 
 - Pin the demo checkout to the submission revision. Use the hosted case-agent playground at
   `https://wasel-demo.denmarkeast.cloudapp.azure.com/operations/playground` (currently running
-  `production` `fc6d715` / `release-2026-12-03`, matching frozen evaluated agent `3ddaefb`; shared
-  `grader` credentials are in `WASEL/README.md`). Newer playground helpers on `main`
-  (**Simulate driver reply** `651c9c1`, **Inspect a recorded run** `7b97d5e`) reach Azure once the
-  Release workflow advances `production`. For the local fallback, start the command below from the
+  `production` `984e12c` / `release-2026-12-03-3`, with the later tuned case agent, not the frozen
+  evaluated `3ddaefb`; shared `grader` credentials are in `WASEL/README.md`). It includes
+  **Simulate driver reply** and **Inspect a recorded run**; newer changes on `main` reach Azure
+  only through the Release workflow. For the local fallback, start the command below from the
   application repository after setting up the README's `.env`.
   Open [the local Playground](http://127.0.0.1:8780/operations/playground).
   The local setup uses Fixture Shop and makes real model calls.

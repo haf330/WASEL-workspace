@@ -1,5 +1,14 @@
 # Team handoff
 
+## Course report refreshed to the third release (2026-12-03, haf330)
+
+App `39fec57` (docs only) and the workspace checklist, rubric map and demo script now describe
+`release-2026-12-03-3`: report §5 has a table of the three releases (live: code 26/30, judge
+76%, no safety failure) and says plainly that the hosted agent is the later tuned one, while
+evaluation 2 stays the held-out result for frozen `3ddaefb`. Test count 3,734. Still open: pin
+the submission commit, instructor repo access, hosted Chapter 1 check, reviewer replay, and
+poster/presenter/submitter owners.
+
 ## Third release: the new judge's baseline, `release-2026-12-03-3` (2026-12-03, haf330)
 
 Owner said yes to the baseline run. Release run 47132403731 on app `984e12c` (regrade path; only

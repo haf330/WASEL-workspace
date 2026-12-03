@@ -27,6 +27,11 @@ first release (`fc6d715`, code 24/30, judge 65%). Update those facts in the app 
 workspace checklist and rubric map; keep evaluation 2 (agent `3ddaefb`) as the submitted
 evaluation. Docs only; no paid calls, no deploy. Bases: app `984e12c`, workspace `275019f3`.
 
+Result. App `39fec57` (report §5 table of the three releases, §12 and §13, README, release
+guide, coordination doc) and the workspace checklist, rubric map and demo script now name
+`release-2026-12-03-3` and say the hosted agent is the later tuned one, not `3ddaefb`. 3,734
+tests collected; README examples pass. No paid calls.
+
 ## Clarify the Playground case outcome step (2026-12-03, Moustafa)
 
 Moustafa asked to clarify why the last step was checked while the case still showed
