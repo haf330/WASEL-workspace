@@ -9,7 +9,10 @@ what each person knows (who WASEL writes to first) and a folded good result; wor
 prompt for the grader's own AI and a paste box; the new `own_check` control and `scenario` with
 `name: "own"` check the block by code (late or refused cancel, real reasons without Postpone or
 Transfer). Moustafa: this sits above your compact side panel and leaves it unchanged; the README
-walkthrough gained two sentences. Not yet played live with a model; live at the next release.
+walkthrough gained two sentences. Live at the next release. One live play (local demo, about
+USD 0.01): the own story started cleanly and WASEL handled the driver and the manager report well,
+but on the manager thread, shared with six old open demo cases, it kept asking "which order did you
+mean?" even when the reply named the order, and a tap attached the wrong held reply. Gap open.
 
 ## Playground side panel fits one turn without scrolling (2026-12-03, Moustafa)
 

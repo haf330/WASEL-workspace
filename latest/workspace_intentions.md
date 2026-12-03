@@ -25,7 +25,14 @@ also tells the AI not to name the customer, area or driver (the Playground inven
 first try said "Verdun" while the order went to Sin El Fil). The shop's refusal in a refused
 cancel is part of the company record the agent reads, as for the built-in stories. 3,775 tests
 pass; browser-checked a built-in story, a bad block (errors listed, running story untouched), a
-good block, a reload and 375 px. No live model run of an own story yet.
+good block, a reload and 375 px.
+Live play (owner approved, local demo, real model, case cost about USD 0.01): an own late story
+("Not Available", customer at work until 6, wants tomorrow after 6) started from a pasted block
+with no errors. WASEL asked the driver well, then reported to the manager with a fair suggestion
+(it skipped the shop). The run stalled at the manager: six old open demo cases share that thread,
+and WASEL asked "which order did you mean?" three times, even when the reply named #000009; a tap
+on "Order 7" attached the order-number reply instead of the held approval. Own-story feature
+works; reply routing with several open cases on one thread is a real gap, not yet diagnosed.
 
 ## Make the Outcomes numbers agree (2026-12-03, haf330)
 
