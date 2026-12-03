@@ -297,7 +297,13 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   agreement may run higher than with a person. First check (2026-12-03, USD 0.64, 17 plays x 2): **not
   trusted**, 67% and 60% agreement against 90%; it never passed a play the session failed; same
   pass or fail in both passes on 12 of 17. Causes and proposed fixes in
-  `experiments/scorecard/runs/2026-12-03-hand-grading/judge_comparison.md`.
+  `experiments/scorecard/runs/2026-12-03-hand-grading/judge_comparison.md`. Second check
+  (owner: "Yes, fix and re-check"; sheet r2 shows WASEL's record reads and notes, same-meaning
+  and answer-matches-reason rules, consistency = same pass or fail; 15 fresh plays, USD 0.63):
+  **not trusted**, 80% in both passes against 90%; again never passed a play the session failed;
+  same result in both passes on 13 of 15. Main cause: question 7 counts a retry on the driver's own
+  round as acting before approval. Details in
+  `experiments/scorecard/runs/2026-12-03-hand-grading-2/README.md`.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

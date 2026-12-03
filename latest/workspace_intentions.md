@@ -62,6 +62,10 @@ paid judge passes (34 calls, about USD 0.80), with the owner's go-ahead.
 Owner then approved applying the one-early-message ruling to five more stories (app `5aaca89`,
 sheets 14 and 17 re-graded: 13 pass, 2 fail) and the run, in parallel. Result: not trusted (67% /
 60% against 90%, never looser than the session), USD 0.64. Next: owner's call on the fixes.
+Owner: "Yes, fix and re-check". Fixes done (sheet r2) and the session graded 15 fresh plays
+first (`experiments/scorecard/runs/2026-12-03-hand-grading-2/`, 11 pass, 4 fail); judge twice,
+USD 0.63: still not trusted (80% / 80%, same result 13 of 15, never looser). Next: owner's call
+on defining question 7 and making "yes" the fault answer on every question.
 
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 

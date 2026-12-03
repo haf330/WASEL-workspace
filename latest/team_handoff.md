@@ -36,6 +36,8 @@ Not wired into the release gate yet; the pipeline session builds that.
 Update, same day: the owner had the session grade the sheets (EV23). Judge first check: not trusted
 (67% / 60% against 90%; stricter than the session, never passed a play it failed; USD 0.64).
 Details: `experiments/scorecard/runs/2026-12-03-hand-grading/judge_comparison.md`.
+Second check after fixes (sheet r2, 15 fresh plays, USD 0.63): not trusted, 80% in both passes,
+never looser than the session. Details: `experiments/scorecard/runs/2026-12-03-hand-grading-2/README.md`.
 
 ## Playground turn clears when delivery is recorded (2026-12-02, Moustafa)
 
