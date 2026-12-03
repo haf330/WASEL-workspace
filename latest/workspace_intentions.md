@@ -47,8 +47,8 @@ before it gates. Record agreed decisions as EV entries in `evaluation_framework_
 No paid run without asking. Bases: app `4a98568`, workspace `a7e6fb54`, both on main.
 
 Result: owner approved the split as proposed (EV21) and asked for a fixed, simple yes/no sheet for
-judge and hand grading (EV22). Draft sheet in `latest/judge_question_sheet_draft_2026-12-03.md`,
-awaiting approval. No app change, no paid run.
+judge and hand grading (EV22). Sheet in `latest/judge_question_sheet_draft_2026-12-03.md`,
+approved by the owner the same day ("ok approve sheet"); not built. No app change, no paid run.
 
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 

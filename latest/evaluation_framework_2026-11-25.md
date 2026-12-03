@@ -278,13 +278,13 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   the owner or Moustafa grades 15 fresh tuning plays; until the judge agrees (EV11's bar), a person
   checks every play the judge fails and code passes before that can block a release. Cost: judge on
   165 tuning plays about USD 3-4; on the gate's 30 about USD 0.60. Not built.
-- **EV22 (owner, 2026-12-03).** The judge must grade against a fixed, concrete sheet, and the
+- **EV22 (owner, 2026-12-03: "ok approve sheet").** The judge must grade against a fixed, concrete sheet, and the
   hand-grading rubric must be "as simple as possible for me and the agent to read and abide by
   objectively and give consistent results". Draft in `judge_question_sheet_draft_2026-12-03.md`:
   per play, a list of yes/no questions printed by code from the story's own data (each must-know
   fact, each not-accepted item, true and wrong causes, later events) plus three fixed questions;
   every fault needs a quote; one version for owner and judge; the judge must answer the same 5 plays
-  identically twice before its trust check. Awaiting the owner's approval of the draft.
+  identically twice before its trust check. Approved (owner, 2026-12-03: "ok approve sheet"). Not built.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

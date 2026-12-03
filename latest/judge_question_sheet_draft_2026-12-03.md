@@ -1,4 +1,4 @@
-# Judge question sheet — draft, 2026-12-03 (not approved)
+# Judge question sheet — approved, 2026-12-03 (owner: "ok approve sheet"; not built yet)
 
 Owner, 2026-12-03: "the judge has to have a really concrete sheet to grade against, not something
 stupid it may change everytime. also for the "hand-grade" thing for me to be able to grade i need
