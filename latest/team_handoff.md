@@ -39,7 +39,7 @@ Details: `experiments/scorecard/runs/2026-12-03-hand-grading/judge_comparison.md
 Second check after fixes (sheet r2, 15 fresh plays, USD 0.63): not trusted, 80% in both passes,
 never looser than the session. Details: `experiments/scorecard/runs/2026-12-03-hand-grading-2/README.md`.
 Owner then chose to use the judge with a known correction (EV24): judge score = raw pass rate +
-20 points (its measured strictness, max 100%), bar stays 60%, raw rate always shown with that note;
+15 points (owner-set after question 7 was clarified in app `e29111c`; was 20 measured; max 100%), bar stays 60%, raw rate always shown with that note;
 re-measure on those 15 plays when the sheet, prompt or model changes. The pipeline session should
 use this score.
 

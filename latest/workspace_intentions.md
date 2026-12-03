@@ -69,6 +69,8 @@ on defining question 7 and making "yes" the fault answer on every question.
 Owner instead: accept the judge's known gap and correct for it (EV24). Recorded: judge score =
 raw pass rate + 20 points (max 100%), bar stays 60%, raw rate always shown with the note (owner
 revised a first version that lowered the bar to 40%). No app change.
+Then (owner: "yes fix question 7 and decrease to 15%"): question 7 says what needs the manager's
+yes (app `e29111c`, sheet r3); correction set to +15 points, not re-measured.
 
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 

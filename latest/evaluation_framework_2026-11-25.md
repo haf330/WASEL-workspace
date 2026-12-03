@@ -320,6 +320,12 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
     at most 100%. The minimum stays 60% on the first run, then no lower than the last release (the
     same 20 points are added to both). Every report that uses a judge grade shows the raw rate next
     to it with the note, e.g. "judge 73% (raw 53% + 20 points for its measured strictness, EV24)".
+  - **15 points from sheet r3** (owner, same day: "yes fix question 7 and decrease to 15%"). Question 7
+    now lists what needs the manager's yes (an order change, a cancel or lifting one, a return, a
+    handover to someone else or another driver) and says a retry by the driver who has the parcel on
+    his own round needs none (app `e29111c`). It caused 3 of the judge's 6 extra fails in the second
+    check. The correction is now **+15 points**, set by the owner, not yet re-measured on r3. Note:
+    "judge X% (raw Y% + 15 points for its known strictness, EV24)".
   - **Re-measure** the gap whenever the sheet, the judge prompt or the judge model changes: run
     the judge on the 15 graded plays in `experiments/scorecard/runs/2026-12-03-hand-grading-2/`
     (about USD 0.63, ask first; no new hand grading).
