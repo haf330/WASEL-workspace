@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Overnight clock alarms wait for opening (2026-12-03, Moustafa)
+
+Bases: app `a950a97`, workspace `5136ffba`. A Playground +1 day jump to 02:23 made the
+72-hour "no action" clock overdue on #000005 and #000006; the case agent then messaged the
+merchant, driver and branch staff and reported to the manager at 02:23–02:24, because a
+clock alarm is handled like a new company event. Owner approved treating clock alarms (no
+action, late) as scheduled work so they wait for the next opening like follow-ups (`71e6e39`).
+Real company events and replies stay immediate. Regression test; no paid calls or deployment.
+
 ## Fix Windows CRLF release hashes and confirm Azure SSH host key (2026-12-03, Moustafa)
 
 Bases: app `ce9090e`, workspace `484651b6`. Normalize `\r\n` to `\n` before hashing in
