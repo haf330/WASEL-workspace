@@ -41,6 +41,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Scripted reply is now an address change; router and reader findings (2026-12-03, Moustafa)
+
+For haf330 too. App `651c9c1`: Simulate driver reply now says the customer can only receive at an
+office in another area and asks for the manager's approval. On the frozen agent (scratch copy of
+`production` plus the button) that reached the manager; the changed 7 pm decision was recorded and
+the driver got one instruction. Investigation of the earlier faults, with replays:
+[research/router_and_reader_faults_2026-12-03.md](../research/router_and_reader_faults_2026-12-03.md).
+Router: reproducible; a reply naming no order keeps only the model's excerpt; 7-line code fix
+prototyped, not committed. Reader (your area): it blocks declining a request with a reason in 8 of
+9 replays; its manager-report and address-safety blocks did not reproduce; verdicts flip on the
+same input. No reader change made; a labelled reader set is needed first.
+
 ## Real-model check of Simulate driver reply: no manager step, frozen agent too (2026-12-03, Moustafa)
 
 Update: the same test on the frozen agent (`production` `fc6d715` plus only the button, its own

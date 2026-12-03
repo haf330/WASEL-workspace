@@ -19,6 +19,13 @@ approval), find root causes, and assess targeted fixes on `main`: regressions, t
 gate, and overlap with haf330's release work. `production` and the frozen agent stay unchanged;
 no fix lands without Moustafa's yes. Bases: app `c13fc9e`, workspace `87cf3c99`.
 
+Result. (1) App `651c9c1`: the scripted reply now asks to deliver at an office in another area.
+On the frozen agent it gave one manager report, the manager's changed time was recorded and the
+driver got one 7 pm instruction (USD 0.0071). (2) [Findings](../research/router_and_reader_faults_2026-12-03.md):
+router fragment reproduced 4 of 5, root cause in `validate_decision`, a 7-line code fix passes
+762 related tests (not committed); reader blocks declining a request 8 of 9, its other blocks
+are noise; a one-sentence prompt candidate helps partly and has no regression set. About USD 0.03.
+
 ## Move the sealed stories and hand grades into the app (2026-12-03, haf330)
 
 Owner: "move the plays into the repo why keep them in the workspace". So the release pipeline needs
