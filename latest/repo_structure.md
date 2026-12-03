@@ -42,7 +42,7 @@ page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
 `playground-company.json`;
 `tests/integration/test_sign_in.py`.
 The local course demo uses `examples/demo.toml` with `serve --coordination-design case-agent`.
-`playground_page.py` shows the latest blocked action and the case outcome with links to the case timeline (2026-12-03), matches reply ideas to the role and current question and clears the turn
+`playground_page.py` offers one scripted driver reply in A late parcel and shows the latest blocked action and the case outcome with links to the case timeline (2026-12-03), matches reply ideas to the role and current question and clears the turn
 for a recorded delivery. `test_sign_in.py` checks the driver reply, the simulated Delivered
 step while the case still awaits a reply, and closure at the scheduled check.
 The staff case view is in `wasel_runtime/case_views.py` and `case_pages.py`.

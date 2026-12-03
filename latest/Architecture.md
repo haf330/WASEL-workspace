@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Scripted driver turn (2026-12-03).** App `95f1a3c`: the playground sends one scripted driver
+message through the normal test-chat event with message id `pg-sim-driver-<case id>`; the
+service already drops a repeated id, and `TestChat.typed` now shows it once. The playground's
+live case adds `pending_solution` (the pending proposal's saved words). No agent change.
+
 **Blocked actions in the case view (2026-12-03).** App `0e23859`: `case_views` turns saved
 case-agent trace events (`case_tool_refused`, `reader_rejected`, `reader_failed`,
 `case_wake_failed`, `wake_failed`, `deadline_blocked`, `company_back`) into timeline rows with

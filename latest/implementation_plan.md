@@ -12,6 +12,11 @@ tests on the built container, a security scan on every push and the manual Relea
 (`WASEL/docs/release.md`). Verified offline and locally; not yet run on GitHub (secrets) and no
 paid gate or judge baseline yet. See the [handoff](team_handoff.md).
 
+**Scripted driver turn in the playground (2026-12-03).** App `95f1a3c`: in A late parcel,
+**Simulate driver reply** sends the rehearsed driver update once while the case waits on the
+driver's first reply; the live agent decides what follows and the player makes the manager's
+decision. Verified with a scripted agent only; a real-model rehearsal is still to do.
+
 **Blocked actions and outcomes in the playground (2026-12-03).** App `0e23859` shows refused
 tool calls, second-reader rejections, failed wakes, blocked checks and the company record
 coming back in the case timeline. Your move names the latest block that nothing visible

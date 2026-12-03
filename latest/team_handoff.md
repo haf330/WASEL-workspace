@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Playground: one scripted driver turn in A late parcel (2026-12-03, Moustafa)
+
+App `95f1a3c`. While the late-parcel case waits on the driver's first reply, Your move offers
+**Simulate driver reply**: one click sends the course demo's rehearsed driver update (message id
+`pg-sim-driver-<case id>`, so double-clicks, retries and reloads are the same message). The live
+agent decides what follows; on a manager proposal, Your move quotes the saved proposal and
+suggests changing the time or declining. The test chat now shows a repeated message id once.
+Checked with a scripted case agent (no model calls): 65 + 51 affected tests, and Edge at
+desktop and 375 px. Not done: a real-model rehearsal (needs the owner's yes), Azure, and part B
+(recorded runs). `test_buttons_await_a_tap_and_refusals_are_explained` was already flaky (2 of 6
+runs fail on `e29111c` too).
+
 ## Release pipeline built (2026-12-03, haf330)
 
 For both of us. App `a6bdbe2` to `86a4ef9` on main; how it works is in `WASEL/docs/release.md`.

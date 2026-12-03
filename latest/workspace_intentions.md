@@ -22,6 +22,12 @@ held-out conversations or raw model input. Excluded: autoplay, LLM-written drive
 takeover, branching from a recording, Azure and `production`. UI checked with scripted replies;
 a live-model rehearsal only with a yes. Both branches main, app `e29111c`, workspace `a061cee9`.
 
+Part A done at app `95f1a3c`. One click sends the rehearsed driver update once (fixed message id
+per case; the test chat now shows a repeated id once); hidden after any driver reply; the
+manager's turn quotes the saved proposal. 116 affected tests passed; Edge with a scripted case
+agent (no model calls) at desktop and 375 px showed one message for two clicks, none on reload,
+"duplicate" on a retry, and the manager cue. Not done: real-model rehearsal, Azure, part B.
+
 ## Release pipeline in the app (2026-12-03, haf330)
 
 Owner-approved build (side session of the production-branch work). In the app on `main`, five
