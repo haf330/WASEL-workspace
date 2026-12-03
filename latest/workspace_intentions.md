@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Address-change driver reply, and the router and reader faults (2026-12-03, Moustafa)
+
+Moustafa asked for two things. (1) Change the playground's scripted driver reply to an address
+change (an order change the frozen charter sends to the manager) and test it once on the frozen
+agent (`production` `fc6d715` plus only the button, scratch copy, about USD 0.01). (2) Investigate
+the two faults from today's real-model checks: the router linking only five words of a long
+reply when the driver had two open cases, and the second reader rejecting both "no approval is
+needed" and the manager report. Reproduce each with replays (paid calls within the USD 0.10
+approval), find root causes, and assess targeted fixes on `main`: regressions, the release
+gate, and overlap with haf330's release work. `production` and the frozen agent stay unchanged;
+no fix lands without Moustafa's yes. Bases: app `c13fc9e`, workspace `87cf3c99`.
+
 ## Move the sealed stories and hand grades into the app (2026-12-03, haf330)
 
 Owner: "move the plays into the repo why keep them in the workspace". So the release pipeline needs
