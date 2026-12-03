@@ -25,6 +25,15 @@ scrolls. 42 sign-in/Playground tests (2 new), 37 other Playground tests and 62 R
 checks pass; Ruff clean. Browser-checked offline at 1536, 1100 and 375 px, including a
 flagged case and the chapter-done card. No paid calls; app commit local.
 
+## Declutter the operations Overview (2026-12-03, haf330)
+
+Owner approved the Overview plan. Top row of four numbers (needs you, overdue checks, open,
+7-day share handled without staff with a small trend), the needs-you cases first with their
+waiting time and reason, then the open-cases table with cost in cents and overdue checks
+marked. Remove the big closures chart, Case route, Day streak and test runs from Activity
+(they stay on Testing). Soft UI style; check in the browser; offline tests. Main only, no
+release or paid calls. Bases: app `39fec57`, workspace `faa5a0f7`.
+
 ## Refresh the course report to the third release (2026-12-03, haf330)
 
 Owner said yes to refreshing the course documents. The live app is now `release-2026-12-03-3`
