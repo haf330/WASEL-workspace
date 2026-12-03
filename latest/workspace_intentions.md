@@ -25,6 +25,15 @@ scrolls. 42 sign-in/Playground tests (2 new), 37 other Playground tests and 62 R
 checks pass; Ruff clean. Browser-checked offline at 1536, 1100 and 375 px, including a
 flagged case and the chapter-done card. No paid calls; app commit local.
 
+## Research and plan the whole operations monitoring (2026-12-03, haf330)
+
+Owner asked for wide research on what similar applications show across a whole operations
+dashboard (metrics, charts to watch, alerts) and a plan to adapt it to WASEL. The professor
+wants meaningful monitoring, not numbers on a page. Inventory what the pages already measure,
+research agent observability, support-operations and delivery-exception dashboards and alerting
+practice, then write a plan in `latest/` for owner review. Planning only; no product change, no
+paid calls. Bases: app `70e6439`, workspace `cf89673f`.
+
 ## Declutter the operations Overview (2026-12-03, haf330)
 
 Owner approved the Overview plan. Top row of four numbers (needs you, overdue checks, open,
