@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Review hosted grader access and credential continuity (2026-12-03, haf330)
+
+Bases: app `18e00cb`, workspace `dbce2233`. Graders will sign in to the hosted Playground.
+Review the OpenRouter credential path, other dependencies, and options when the current key
+expires. Record the recommended handoff and decision needed. No production or account changes.
+
 ## Keep scheduled case follow-ups within Beirut working hours (2026-12-03, Moustafa)
 
 Owner approved the fix after a Playground jump triggered follow-ups at 1:14 a.m.
