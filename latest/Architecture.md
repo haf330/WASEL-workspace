@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Grader OpenRouter keys (2026-12-03).** The hosted Playground checks and keeps pasted keys
+in process memory. Queued turns and cases reference their owning lease without storing a key.
+The default server key drives HTTP and Operations readiness independently of grader keys.
+
 **Playground order references (2026-12-03).** Shared reply attribution recognizes the short
 labels the simulator displays, such as `#000009`. A unique eligible label can settle a held
 reply by code. Ambiguous labels and conflicting order references still block attachment.

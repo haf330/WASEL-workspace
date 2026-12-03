@@ -1,5 +1,18 @@
 # Team handoff
 
+## Paste-only grader keys and default model health (2026-12-03, haf330)
+
+App `df0b3f0` adds **OpenRouter key** to the grader Playground. Keys stay in process memory
+and are cleared on sign-out, expiry, or server restart. Queued and case work carry only their
+lease ID, so work from a dead lease cannot use another key. The default key is checked at
+startup and every two minutes. A failed check makes `/health` return 503 and Service health
+show Down even when a grader can play with their own key. On an isolated copy, live intake and
+the first late-parcel question worked with a pasted key while OpenRouter rejected the default.
+A real probe with a valid default key returned Ready.
+111 focused tests passed. App `ce9090e` separately fixes the pre-existing failure-catalog test
+for working-hours deferral. The final suite had 3,791 passes and three browser tests skipped
+because Playwright was absent. Both changes are on development `main`. Hosted release pending.
+
 ## Scheduled follow-ups wait for opening (2026-12-03, Moustafa)
 
 Owner approved after a Playground clock jump sent follow-ups at 1:09 a.m. App
@@ -19,8 +32,8 @@ The deployed app has one server-wide key from the VM's `.env`. Recommended for g
 dedicated funded team key with a cap and an expiry after the review, plus live smoke turns in
 intake and coordination. A grader-supplied key needs session isolation and billing attribution
 for queued model work. Estimate one to two engineering days for secure paste and test, or two
-to three with OpenRouter authorization, plus release verification. Billing choice is open. See
-the course submission checklist. No credential, account, runtime or Azure change.
+to three with OpenRouter authorization, plus release verification. The owner chose paste-only
+after this review. See the implementation above and the course submission checklist.
 
 ## Playground short order replies verified live (2026-12-03, haf330)
 
@@ -7143,7 +7156,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | In progress |
+| Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |
 | Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |
 | Clear the playground turn after delivery | Moustafa's Codex session | Playground turn and reply cues once the simulator records delivery, with regression coverage. | Both `main`, app `fc6d715`, workspace `d15e554e` | Verified locally at app `c2c88e7` |

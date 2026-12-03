@@ -14,6 +14,14 @@ keys in process memory, isolate them by session and shop, and clear them at sess
 hosted health reflect the default OpenRouter key. Verify invalid and valid keys, session
 isolation, queued work and health. Both `main`; app `71e6e39`, workspace `5830b210`. No deployment.
 
+Result. App `df0b3f0` adds the paste-only panel, in-memory keys, isolated work, and a two-minute
+probe of the default key for HTTP and Operations health. Real OpenRouter rejected the default
+test key and accepted the pasted key for intake and the first late-parcel turn. The 111 focused
+tests cover two simultaneous graders, queued work after sign-out, and key-free case ownership
+after restart. `ce9090e` separately clears a pre-existing catalog failure for working-hours
+deferral. Final suite: 3,791 passed, three skipped because Playwright was absent. The app and
+grader handoff are on development `main`. Hosted release pending.
+
 ## Review hosted grader access and credential continuity (2026-12-03, haf330)
 
 Bases: app `18e00cb`, workspace `dbce2233`. Graders will sign in to the hosted Playground.

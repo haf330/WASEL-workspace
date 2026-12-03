@@ -37,12 +37,14 @@ freezes it. Paths in the app column are relative to the WASEL app repository.
 - Confirm the grading window and name an operator who can restore service. The recommended setup
   is a dedicated team OpenRouter key on Azure, with a spending cap, sufficient account credits,
   and an expiry after the window plus a buffer. The grader uses the WASEL sign-in link and account.
-  The current app has no grader-facing OpenRouter connection. If course policy requires grader
-  billing, agree on a per-session connection before implementing it.
+  The paste-only **OpenRouter key** panel on `main` also supports grader billing. Check that the
+  hosted release includes it before telling graders to use it. The key stays in server memory
+  for the session and is cleared at sign-out, expiry, or restart.
 - Confirm Azure subscription funding, VM uptime, HTTPS, and instructor access to the pinned private
   repository. Check the exact sign-in URL in a clean browser. Then run one live model-backed turn in
-  New order and one in A late parcel. `/health` checks service workers and does not authenticate to
-  OpenRouter. Both product flows must work with the actual hosted credential.
+  New order and one in A late parcel. On `main`, `/health` also probes the demo key and returns
+  HTTP 503 when the probe fails. Verify that behavior after releasing the change. Both product
+  flows must work with the actual hosted credential.
 - The VM's `~/wasel/.env` supplies `OPENROUTER_API_KEY` to the WASEL container. A team operator
   rotates it before grading and recreates the WASEL container so it reads the new environment.
   Preserve the released image, database volume, `WASEL_CHANNEL_SECRET`, and `WASEL_SESSION_SECRET`.

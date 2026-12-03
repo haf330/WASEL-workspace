@@ -6,6 +6,10 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Hosted grader keys (2026-12-03): `wasel_runtime/grader_keys.py` owns in-memory credentials,
+`model_readiness.py` probes the server key, and the Playground and sign-in routes control use.
+`test_sign_in.py` exercises concurrent grader sessions, queued turns, sign-out and readiness.
+
 Playground order reference matching (2026-12-03) is in `wasel_core/domain/order_references.py`.
 `coordination/agent.py` and `routing.py` apply it in simulator mode. The manager-thread and
 router tests cover the short number, conflicting references and duplicate labels.
