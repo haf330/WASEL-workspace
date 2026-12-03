@@ -19,6 +19,14 @@ per person side by side (owner, 26 Nov) and keep their height (owner, 2 Dec). Of
 a browser check at desktop and phone width; no paid calls or deployment. Bases: local app
 `27ef692` (upstream `984e12c`), workspace `1e592682`.
 
+## Refresh the course report to the third release (2026-12-03, haf330)
+
+Owner said yes to refreshing the course documents. The live app is now `release-2026-12-03-3`
+(`984e12c`), but the report, README, release guide and submission checklist still describe the
+first release (`fc6d715`, code 24/30, judge 65%). Update those facts in the app docs and the
+workspace checklist and rubric map; keep evaluation 2 (agent `3ddaefb`) as the submitted
+evaluation. Docs only; no paid calls, no deploy. Bases: app `984e12c`, workspace `275019f3`.
+
 ## Clarify the Playground case outcome step (2026-12-03, Moustafa)
 
 Moustafa asked to clarify why the last step was checked while the case still showed
