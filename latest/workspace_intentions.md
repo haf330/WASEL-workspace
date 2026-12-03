@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Decide data retention and deletion (2026-12-03, haf330)
+
+Owner: retention periods and deletion on request are "up to us so do whatever is good". Plan:
+write a short policy under T001 and record it in Architecture and the handoff. Code to enforce
+it waits until real data arrives (no real channel yet). Workspace only, no deploy.
+Bases: app `70891f2`, workspace `81975bb9`.
+
 ## Record Talabetak's yes on storing and sending customer data (2026-12-03, haf330)
 
 Owner reports (2026-12-03) that Talabetak accepts both: WASEL may keep customer cases (T001)
