@@ -48,7 +48,12 @@ No paid run without asking. Bases: app `4a98568`, workspace `a7e6fb54`, both on 
 
 Result: owner approved the split as proposed (EV21) and asked for a fixed, simple yes/no sheet for
 judge and hand grading (EV22). Sheet in `latest/judge_question_sheet_draft_2026-12-03.md`,
-approved by the owner the same day ("ok approve sheet"); not built. No app change, no paid run.
+approved by the owner the same day ("ok approve sheet").
+
+Then (owner: "Yes, build it here"): build the question printer, the judge on the same sheet, and
+15 hand-grading sheets from saved plays; offline tests only, no paid run. Done: app
+`d72b44e` (`questions.py`, tests; full suite 3,644 pass); sheets in `experiments/scorecard/runs/2026-12-03-hand-grading/`. The
+owner's grading and the paid judge passes remain.
 
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 

@@ -151,6 +151,14 @@ exact quote for every mark (marks whose quote is not in the play are dropped). `
 `grade --live` is paid (138 baseline plays: about USD 4-6), `compare` checks it against a
 person's grades (EV11). Informational; not yet run or calibrated (`judge_calibration_plan.md`).
 
+**Judge question sheet (2026-12-03, EV21-EV22).** Owner-approved split: code checks grade the
+exact rules, the judge grades a fixed yes/no question sheet built by code from each story
+(`evaluation/questions.py`, prompt `question_prompt.md`); a play passes only when both pass.
+Hand sheets, judge grading (`--repeat` for consistency), compare and consistency commands built
+offline with stand-in models. 15 sheets printed for the owner in
+`experiments/scorecard/runs/2026-12-03-hand-grading/`. Not wired into the release gate; the
+judge is not trusted on the new sheet until it meets EV11's bar against those grades.
+
 **Saved-order experiment (2026-11-25).** An evaluation-only switch (`--saved-order`, off by
 default) lets the agent's order-details read show WASEL's saved order from a story sheet. In 16
 paid tries it was rarely seen and changed nothing. The `at-start` variant (4 tries) did not

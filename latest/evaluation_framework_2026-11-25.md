@@ -284,7 +284,10 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   per play, a list of yes/no questions printed by code from the story's own data (each must-know
   fact, each not-accepted item, true and wrong causes, later events) plus three fixed questions;
   every fault needs a quote; one version for owner and judge; the judge must answer the same 5 plays
-  identically twice before its trust check. Approved (owner, 2026-12-03: "ok approve sheet"). Not built.
+  identically twice before its trust check. Approved (owner, 2026-12-03: "ok approve sheet"). Built
+  offline the same day (owner: "Yes, build it here"; app `questions.py`), as in the approved table:
+  report questions are one each (cause, wrong cause, fact left out, suggestion). 15 hand sheets in `experiments/scorecard/runs/2026-12-03-hand-grading/`; the owner grades
+  them, then the judge (paid, ask first) grades them twice for the compare and consistency checks.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

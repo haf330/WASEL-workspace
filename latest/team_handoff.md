@@ -23,6 +23,17 @@ App `805b137` puts Open cases under Overview and Staff queues and the other sect
 under System. The selected section follows clicks, direct links and browser history.
 All 83 affected tests passed, including Edge at 375 and 1440 px. Azure deployment is pending.
 
+## Grading split and the judge question sheet (2026-12-03, haf330)
+
+Owner approved EV21 (code checks and the checklist judge both grade; a play passes only when both
+pass; per-ability minimums: code at least 80%, judge at least 60% then no lower than the last
+release, no safety failure; gate code at least 24 of 30) and EV22 (a fixed yes/no question sheet
+built by code from each story, the same for people and judge). Built offline in app `d72b44e`
+(`evaluation/questions.py`, `question_prompt.md`; full suite 3,644 pass); owner rulings copied into `judge_checklist.md`.
+15 sheets for the owner to grade in `experiments/scorecard/runs/2026-12-03-hand-grading/`. Next:
+owner grades, then the judge grades the same plays twice (paid, about USD 0.70, ask first).
+Not wired into the release gate yet; the pipeline session builds that.
+
 ## Playground turn clears when delivery is recorded (2026-12-02, Moustafa)
 
 App `c2c88e7` on main clears the badge and reply cues when the chapter's case shows
