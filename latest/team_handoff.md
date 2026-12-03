@@ -12,6 +12,10 @@ and chart show the pool. Checked against real history: runs 3 and 4 count as the
 main; after release-2 only its own plays pool. 3,729 tests pass, ruff clean. Not run on GitHub
 yet (the workflow change is untested there); no paid call, nothing re-judged. The live version is
 run 5 (`release-2026-12-03-2`); main differs only in the judge, so no new agent to release.
+Revised (owner, same day; app `984e12c`): the judge grades only the agent's latest run when it is
+unchanged; when it changed, the latest run plus the last release's plays; earlier runs graded by an
+older judge are left out. Next release (judge change only, regrade path, about USD 3 with the
+correction re-measure): re-judges `release-2026-12-03-2`'s 30 plays as the new baseline. 3,731 pass.
 
 ## Playground order-read inspection verified offline (2026-12-03, Moustafa)
 

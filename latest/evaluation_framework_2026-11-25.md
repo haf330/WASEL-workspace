@@ -373,7 +373,13 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   release bars stay (code 80% = 24/30, judge 60%); any safety failure in any pooled play blocks;
   per-ability bars shown, not blocking. Expired artifacts (about 30 days) are left out and named.
   Built in app (see the handoff). Not done: runs 3-5 were not re-judged (no new agent to release
-  yet; spend nothing). Known limit: the bar can drift down by up to 10 points per release, since
+  yet; spend nothing). Revised the same day (owner): "i don't want to grade more than the latest
+  run of the agent if the judge hasn't changed, if it did change we grade it alongside the release
+  right before the current one. in our case now, we are creating the baseline so we will only run
+  the new judge on the released version, and from now on we apply the new rule." So the judge
+  grades only the agent's latest run when unchanged; when changed, the latest run plus the last
+  release's plays; earlier runs graded by an older judge are left out. Now: the next release
+  (judge change only) re-judges `release-2026-12-03-2`'s 30 plays as the new baseline. Known limit: the bar can drift down by up to 10 points per release, since
   each release becomes the next bar.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
