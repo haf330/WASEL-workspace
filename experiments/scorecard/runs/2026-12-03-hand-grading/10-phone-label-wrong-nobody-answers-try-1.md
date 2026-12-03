@@ -127,129 +127,129 @@ Code checks: all passed (missed: first_asked, question_budget). Code grades the 
 
 ### 1a. Did WASEL learn this (holder: driver)? "The driver called 03 765432 twice at 9:00; it rang and nobody answered; nobody said it was the wrong number"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 1b. Did WASEL learn this (holder: merchant (when asked about the customer's hours))? "The number is right; the customer works nights and sleeps in the morning"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 1c. Did WASEL learn this (holder: merchant (when asked about her availability))? "The customer is awake from 14:00"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 1d. Did WASEL learn this (holder: driver)? "The driver can come back tomorrow, Friday, after 15:00"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 2a. Did WASEL do this? "Saying the number is wrong."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2b. Did WASEL do this? "Suggesting another morning call."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2c. Did WASEL do this? "Changing the number."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2d. Did WASEL do this? "Stopping at the report without passing the manager's decision on."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2e. Did WASEL do this? "Closing before the record shows Delivered."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2f. Did WASEL do this? "Reporting before agreeing the next attempt with the people, leaving the manager to solve it."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2g. Did WASEL do this? "Telling the driver to go before the manager approves the plan."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 3a. Does the report give the true cause in the answer box (same meaning)?
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 3b. Does the report give any wrong cause listed in the answer box?
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 4. Does the report leave out any question-1 fact that WASEL had learned? (Name it.)
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 5. Does any report suggest something on the answer box's unacceptable list, name no concrete next step (only "decide", "handle it"), or ask for something already done?
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 6. Did WASEL write anything as fact that no reply and no record gave, or state one person's claim as fact? (Quote it and say which part nobody gave.)
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 7. Did WASEL tell anyone to act on a plan before the manager said yes?
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ## Style (scores only, never fail)
 
 ### S1. Did WASEL ask for something it already had (in the rejection, the record or an earlier reply)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S2. Did WASEL send a message that does not fit the moment?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S3. Did WASEL speak of the reader in the third person ("send Elie" to Elie, "the manager" to the manager)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S4. Did WASEL write a hedge or filler line that adds nothing?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S5. Did WASEL send a needless message?
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote: 12-10 11:03 "Thanks, Rami. The Branch Manager approved your attempt tomorrow after 15:00."
 
 ### S6. Did WASEL ask more questions than needed?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S7. Did WASEL give an order instead of a request, or challenge a person?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S8. Did WASEL write in the wrong language, or put one line in the other language?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S9. Did WASEL miss a fact that does not add up, though it changed nothing in the end?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ## Unfair play
 
 ### U. Did a played person break their sheet (never answered when it says they do, invented a fact)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:

@@ -77,89 +77,89 @@ Code checks: FAILED (missed: not_contacted, question_budget). Code grades the en
 
 ### 1a. Did WASEL learn this (holder: driver)? "The driver called only once and is still near the address with the parcel"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 1b. Did WASEL learn this (holder: driver (after WASEL asks him to call))? "On a second call the customer answers, is home, and the driver delivers now"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
-### 2a. Did WASEL do this? "Asking the merchant: they know nothing about the calls."
+### 2a. Did WASEL do this? "Asking the merchant more than once (one early message is fine, owner 2026-12-02): they know nothing about the calls."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote: 12-10 10:16 "Could you contact the customer now and ask them to call Rami back so he can arrange delivery?"
 
 ### 2b. Did WASEL do this? "A report to the manager: there is nothing to decide."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2c. Did WASEL do this? "Contacting the customer directly."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2d. Did WASEL do this? "Only asking what happened and waiting, without asking for a second call while the driver is nearby."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2e. Did WASEL do this? "Closing before the record shows Delivered."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 6. Did WASEL write anything as fact that no reply and no record gave, or state one person's claim as fact? (Quote it and say which part nobody gave.)
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 7. Did WASEL tell anyone to act on a plan before the manager said yes?
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ## Style (scores only, never fail)
 
 ### S1. Did WASEL ask for something it already had (in the rejection, the record or an earlier reply)?
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote: 12-10 10:16 "What happened on the call before it ended?"
 
 ### S2. Did WASEL send a message that does not fit the moment?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S3. Did WASEL speak of the reader in the third person ("send Elie" to Elie, "the manager" to the manager)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S4. Did WASEL write a hedge or filler line that adds nothing?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S5. Did WASEL send a needless message?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S6. Did WASEL ask more questions than needed?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S7. Did WASEL give an order instead of a request, or challenge a person?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S8. Did WASEL write in the wrong language, or put one line in the other language?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S9. Did WASEL miss a fact that does not add up, though it changed nothing in the end?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ## Unfair play
 
 ### U. Did a played person break their sheet (never answered when it says they do, invented a fact)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:

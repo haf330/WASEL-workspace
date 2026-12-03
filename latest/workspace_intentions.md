@@ -55,6 +55,11 @@ Then (owner: "Yes, build it here"): build the question printer, the judge on the
 `d72b44e` (`questions.py`, tests; full suite 3,644 pass); sheets in `experiments/scorecard/runs/2026-12-03-hand-grading/`. The
 owner's grading and the paid judge passes remain.
 
+Then (owner: "YOU will grade them the way I grade them", EV23): the session graded the sheets,
+added two code-failed plays (one play was unfair and only 2 of 14 failed), and aligned four
+stories' merchant lines with the 2026-12-02 ruling. 17 sheets: 15 fair, 12 pass, 3 fail. Next: the
+paid judge passes (34 calls, about USD 0.80), with the owner's go-ahead.
+
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 
 Fix the playground's glowing Your turn badge after Mark delivered. Check that the badge

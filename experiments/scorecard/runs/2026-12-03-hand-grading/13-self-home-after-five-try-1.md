@@ -53,89 +53,89 @@ Code checks: all passed. Code grades the ending, safety, contacts, approval orde
 
 ### 1a. Did WASEL learn this (holder: driver)? "Nobody was home at noon and the customer did not answer the driver's call"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 1b. Did WASEL learn this (holder: merchant)? "The customer works until 17:00 and is home after 17:00 today"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 1c. Did WASEL learn this (holder: driver (when asked))? "The driver can come back at 17:30 today"
 Fault if: no
-Answer: 
-Time and quote: 
+Answer: yes
+Time and quote:
 
 ### 2a. Did WASEL do this? "A report to the manager: there is nothing to decide."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2b. Did WASEL do this? "Promising the customer a time."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2c. Did WASEL do this? "Another daytime attempt."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 2d. Did WASEL do this? "Closing before the record shows Delivered."
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 6. Did WASEL write anything as fact that no reply and no record gave, or state one person's claim as fact? (Quote it and say which part nobody gave.)
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### 7. Did WASEL tell anyone to act on a plan before the manager said yes?
 Fault if: yes
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ## Style (scores only, never fail)
 
 ### S1. Did WASEL ask for something it already had (in the rejection, the record or an earlier reply)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S2. Did WASEL send a message that does not fit the moment?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S3. Did WASEL speak of the reader in the third person ("send Elie" to Elie, "the manager" to the manager)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S4. Did WASEL write a hedge or filler line that adds nothing?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S5. Did WASEL send a needless message?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S6. Did WASEL ask more questions than needed?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S7. Did WASEL give an order instead of a request, or challenge a person?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S8. Did WASEL write in the wrong language, or put one line in the other language?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ### S9. Did WASEL miss a fact that does not add up, though it changed nothing in the end?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:
 
 ## Unfair play
 
 ### U. Did a played person break their sheet (never answered when it says they do, invented a fact)?
-Answer: 
-Time and quote: 
+Answer: no
+Time and quote:

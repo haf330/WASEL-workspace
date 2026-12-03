@@ -288,6 +288,13 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   offline the same day (owner: "Yes, build it here"; app `questions.py`), as in the approved table:
   report questions are one each (cause, wrong cause, fact left out, suggestion). 15 hand sheets in `experiments/scorecard/runs/2026-12-03-hand-grading/`; the owner grades
   them, then the judge (paid, ask first) grades them twice for the compare and consistency checks.
+- **EV23 (owner, 2026-12-03; revises EV11's grader and EV22's "the owner or Moustafa").** "grading
+  these will take too much time that we do not have. so what will happen is that YOU will grade
+  them the way I grade them ... we will compare your work with the grader and consider it trusted
+  if it works." The session hand-grades the 15 sheets by the owner's rules (realism, plays read in
+  the moment, strict F6, wording-only suggestions are style); the judge is trusted against those
+  grades at EV11's bar. Stated limitation: the session and the judge are both Claude models, so
+  agreement may run higher than with a person.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

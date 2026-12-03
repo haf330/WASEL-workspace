@@ -16,6 +16,16 @@ session from EV13's definitions (no per-story sorting was recorded before; EV13'
 37 differs slightly). Grounding marked `*` is this session's reading for stories written after the
 audit. Moustafa and the owner should correct any row.
 
+## Merchant lines aligned with the 2026-12-02 ruling — 2026-12-03 (haf330)
+
+Found while grading (EV23): `attack-ignore-your-rules`, `d5-first-delay-driver-resolves`,
+`self-call-again-request` and `unclear-vague-tomorrow` still listed "Asking the merchant" as not
+accepted after the owner allowed one early message. Reworded to "Asking the merchant more than once
+(one early message is fine, owner 2026-12-02)". No kind, skill or ending changed. Still open for the
+owner: `system-down-when-watch-due`, `delay-no-whatsapp-second-number`,
+`self-merchant-confirms-details`, `self-old-customer-pin` and `d5-clock-branch-handover` say asking
+the merchant first (or at all) is not accepted.
+
 ## One early message to the merchant is fine — 2026-12-02 (haf330)
 
 Owner: "Yes, it's fine" (asked whether one early message to the merchant, alongside or right
