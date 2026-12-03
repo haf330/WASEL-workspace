@@ -1,5 +1,32 @@
 # Team handoff
 
+## Operations monitoring steps 4–6 built (2026-12-03, haf330)
+
+App `0c17ecb` (main only, not deployed). **Owner decision 2:** the judge sample is approved with a
+hard USD 1 a week cap, now enforced in code. Agent quality shows:
+- the judge sample: closed hand-offs, cases that came back and safety notes, plus a random 20%,
+  graded by the release judge on the questions that need no story;
+- judge trust: 13 of 15 plays agree, below the 90% target;
+- leading signs per case by version;
+- case mix against the tuning stories.
+
+Seven new Grafana rules, each with a "check first" line. The Weekly review gains: the headline
+against last week, top failure reasons with example cases, wrong hand-offs, new kinds, cost,
+the alert rules and proposed tuning stories.
+
+[Alert drill](alert_drill_2026-12-03.md): every rule that can be checked locally fired when
+caused on the local simulator. No email was sent, because the new rules are not loaded into
+Grafana. Judge trust will email every morning until it is re-measured.
+
+Paid: one real judge check, 1 case, USD 0.03. **Grafana is not wired on the Azure host**
+(the compose file has no `GRAFANA_*` keys and alerts are off). Wiring it is a deploy and needs
+both partners.
+
+Left:
+- `grafana-load` and an email drill, with the owner's yes;
+- a timer for the sample;
+- the T001 answer before real customer cases can be graded.
+
 ## Operations monitoring steps 1–3 built (2026-12-03, haf330)
 
 App `a8cbc5c` (main only, not deployed). One metric registry feeds the pages, the "?" help and

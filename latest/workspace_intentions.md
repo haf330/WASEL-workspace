@@ -19,6 +19,13 @@ alert drill on the local simulator, recorded in the workspace, and the Weekly re
 calls: only judge grading within the cap (at most one or two proof cases). No deploy or release.
 Bases: app `a8cbc5c`, workspace `7b1b8cc7`.
 
+**Result:** done in app `0c17ecb`, as planned, with these limits:
+- The sample runs on command; a timer on the host is not set up.
+- The judge settings accept only simulator data until the retention question (T001) is answered.
+- Paid: one proof case, three calls, USD 0.03.
+- The drill checked rules locally; no Grafana email was sent.
+- Grafana is not wired on the Azure host.
+
 ## Build operations monitoring steps 1–3 (2026-12-03, haf330)
 
 Owner approved the monitoring plan's organisation (decision 1) and asked for steps 1–3 now.

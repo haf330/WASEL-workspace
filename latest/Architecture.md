@@ -7,6 +7,18 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations monitoring steps 4–6 (2026-12-03).** App `0c17ecb`: `wasel_runtime/case_sample.py`
+grades closed released-version cases with the release judge panel. It grades every hand-off,
+every case that came back and every safety note, plus a fixed 20% of the rest. It asks only the
+questions that need no story, and stops hard at USD 1 per Beirut week. Results go in
+`judge-sample.sqlite3` beside the application database, so the schema is unchanged. It runs on
+command for now (no timer), and the judge's settings accept only synthetic data.
+`quality_signals.py` counts leading signs per case and case mix against the tuning stories.
+`weekly_review.py` builds the Weekly review's closing loop. `monitoring.py` sends seven new
+gauges and `local_alerts` checks every rule without Grafana; `targets.py` adds a 6-hour window.
+`deploy/grafana/monitoring.toml` has seven new rules, and every rule now carries a "check first"
+line. Grafana is not wired on the Azure host: the compose file passes no `GRAFANA_*` keys.
+
 **Operations monitoring steps 1–3 (2026-12-03).** App `a8cbc5c`: `wasel_runtime/metrics.py`
 is the one registry of shown metrics (question, how counted, target, minimum count, what to do
 when off). Pages, the "?" help and Grafana alert descriptions read it. Shares under 5 cases say

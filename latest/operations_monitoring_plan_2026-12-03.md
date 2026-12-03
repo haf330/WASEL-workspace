@@ -239,3 +239,10 @@ USD 3), as agreed for the screen-by-screen review.
 2. **Judge sampling on real cases.** Grade all hand-offs, reopenings and safety notes plus a
    random 20% of other closed real cases with the release judge. Recommended: yes, with a weekly
    cap (USD 1); with no real traffic today it costs nothing until cases arrive.
+
+**Decided (owner, 2026-12-03).** Decision 1: yes ("organisation" approved, steps 1–3 built in app
+`a8cbc5c`). Decision 2: yes, with the cap: "start 4-6 in the same session with the cap". The
+judge sample grades closed released-version cases (all hand-offs, cases that came back and
+safety notes, plus a random 20%) with the release judge, under a hard USD 1 per week cap enforced
+in code; when the cap is reached grading stops and Agent quality says so. Steps 4–6 built in app
+`0c17ecb` (see `latest/alert_drill_2026-12-03.md`).
