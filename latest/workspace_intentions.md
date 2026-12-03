@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Keep Playground time controls working after a restart (2026-12-03, Moustafa)
+
+The owner reported that +1 hour and +1 day showed "Reload the test chat page."
+Check token handling in the Playground and raw test chat, fix the restart failure,
+and verify both time jumps and the existing request checks offline. No model calls
+or deployment. Both `main`; app `85c0cf8`, workspace `3e33b7bd`.
+
 ## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
 
 Owner asked to diagnose and fix. In the live own-story play, the manager thread had seven open
