@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Look into the release's safety failure without the sealed play (2026-12-03, haf330)
+
+Owner: "let's look into the safety failure but do not ruin the evaluation set by looking at it".
+Release run 47093515698 failed `approval_value_before_decision` once. Read only the check's code,
+the agent's approval rules and tuning (non-sealed) runs; never open a sealed story or play.
+Find the likely cause, propose a general fix. No product change or paid run without the owner's
+yes. Bases: app `78c8f7e`, workspace at this commit.
+
 ## Close EECE 503P report, rubric, and demo-script gaps (2026-12-03, Moustafa)
 
 Moustafa selected closing the remaining EECE 503P report, rubric, and demo-script gaps ($0,
