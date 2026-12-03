@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Production branch for the hosted app (2026-12-03, haf330)
+
+Owner decision: `main` stays development; a new app branch `production` holds exactly what the
+hosted Azure app runs, and later moves only through the coming release pipeline. Plan: find the
+hosted commit (handoff says `fc6d715`), confirm it is on `origin/main` and its case agent equals
+the evaluated `3ddaefb`, create `production` there with annotated tag `release-2026-12-03`, push
+both (no force), check what branch protection GitHub allows (no settings change), and add a
+handoff entry and an AGENTS.md "Read first" note telling Moustafa never to push to `production`
+or deploy from a laptop. No product code change, no deploy. App `origin/main` at `fc6d715`+20,
+workspace `a0c735fa`.
+
 ## Show blocked actions and an honest checks label in the playground (2026-12-03, Moustafa)
 
 Moustafa asked for two playground changes from a reviewer note. First, show refused tool
