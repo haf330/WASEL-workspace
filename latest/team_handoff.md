@@ -71,6 +71,17 @@ Follow-up from Moustafa's screenshot (app `242e0a9`, merged as `2376c56` over ha
 clock pinned to the panel's bottom. Your move now lists hint, buttons and reply ideas first; the
 clock heads the panel; its status shows two lines. Checked at 1536x725 and 375 px; 98 affected
 tests pass after the merge.
+Then (app `dd704cd`, `da4ea6f`, merged as `d22fa4c` over haf330's `a8cbc5c` and `0c17ecb`): the
+company menu fits one row (its label moved to the group's name and tooltip). The full suite on
+`2376c56` had 2 failures, 3,743 passed. (1) A flaky Playground test, about 1 in 20 on its own:
+Python 3.12's Windows clock gave a typed message and WASEL's reply the same time, and ties sorted
+the reply first. Fixed: ties put the person first; a test forces the tie; 0 failures in 25
+repeats. (2) For haf330: `test_owner_set_correction_matches_todays_judge` fails on any Windows
+checkout. Git converts `question_prompt.md` to CRLF, so the judge `prompt_sha256` reads
+`6c469e99…` instead of `1377c5eb…`. The Linux pipeline is unaffected. Other release fingerprints
+also hash raw bytes (`release_path.stories_fingerprint`, `version.py`). Fix choice is yours:
+force LF for those files in `.gitattributes`, or normalise line endings when hashing.
+163 merge-affected tests pass.
 
 ## Course report refreshed to the third release (2026-12-03, haf330)
 
