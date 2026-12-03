@@ -7,6 +7,21 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground for a time-limited professor: one driver turn and two recorded runs (2026-12-03, Moustafa)
+
+Moustafa asked for two small playground additions from a reviewer brief. (A) In A late parcel,
+while the new case awaits its first driver reply, a "Simulate driver reply" button in Your move
+sends the rehearsed driver update once through the existing driver message path (same shop,
+case and agent; guarded against double-clicks, retries and refreshes; hidden once the driver
+has answered). The live agent decides what follows; the professor makes the manager's decision.
+(B) "Inspect a recorded run" near the chapter choices opens two recorded tuning cases (claimed
+refund approval; customer availability never asked) straight at the decisive evidence, read-only,
+zero model calls, no live case, labelled with the recorded agent version. Reuse the Testing run
+viewer if those tries are there; otherwise package only the two reviewed records, with no
+held-out conversations or raw model input. Excluded: autoplay, LLM-written driver replies, role
+takeover, branching from a recording, Azure and `production`. UI checked with scripted replies;
+a live-model rehearsal only with a yes. Both branches main, app `e29111c`, workspace `a061cee9`.
+
 ## Release pipeline in the app (2026-12-03, haf330)
 
 Owner-approved build (side session of the production-branch work). In the app on `main`, five
