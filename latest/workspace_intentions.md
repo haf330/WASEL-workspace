@@ -22,6 +22,10 @@ bar on the Overview. Simulated data labelled; no paid calls (judge sampling, dec
 of scope), no release or deployment. Offline tests, browser check at desktop and 375 px. Bases:
 app `2376c56`, workspace `df0f18a7`.
 
+**Result:** done in app `a8cbc5c`, as planned. Tests and ruff pass; every changed page checked at
+desktop and 375 px. The "Handled without staff" (Overview) and "Solved without staff" (Outcomes)
+numbers count differently on purpose; their help says how. Steps 4–6 remain.
+
 ## Keep the Playground's working parts on one screen (2026-12-03, Moustafa)
 
 Moustafa found playing a case needs scrolling up and down: at an 800-px window the page is

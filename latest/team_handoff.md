@@ -1,5 +1,17 @@
 # Team handoff
 
+## Operations monitoring steps 1–3 built (2026-12-03, haf330)
+
+App `a8cbc5c` (main only, not deployed). One metric registry feeds the pages, the "?" help and
+the Grafana alert text. Sidebar by question: Outcomes, Agent quality (ratings moved in), Service
+health, Testing and releases, Weekly review; old addresses redirect. Each page has a headline row
+of at most four linked numbers and trend charts with target, previous period and release
+markers. Outcomes adds case flow, solved alone vs held, time to close by kind and opened vs
+closed; the Overview adds open cases by age. Testing shows the real release judge figures.
+3,755 tests pass; checked in the browser at desktop and 375 px on invented offline data. Left:
+plan steps 4–6 and judge sampling (decision 2). Note: `metrics.py`, `spaces.py` and `http.py`
+are not on the release gate's offline-only path, so a later change there needs the full gate.
+
 ## Operations monitoring plan, awaiting owner review (2026-12-03, haf330)
 
 [Plan](operations_monitoring_plan_2026-12-03.md): what similar products show and how they lay it

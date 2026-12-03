@@ -7,6 +7,18 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations monitoring steps 1–3 (2026-12-03).** App `a8cbc5c`: `wasel_runtime/metrics.py`
+is the one registry of shown metrics (question, how counted, target, minimum count, what to do
+when off). Pages, the "?" help and Grafana alert descriptions read it. Shares under 5 cases say
+"too few to judge"; under 30 they carry a Wilson range. The sidebar is grouped by question:
+Outcomes (`/operations/outcomes`), Agent quality (`/operations/quality`, which now holds
+ratings), Service health, Testing and releases, Weekly review. Old addresses redirect (308).
+Each page opens with at most four linked numbers (target, comparison, sparkline), then trend
+charts with target, previous period and release markers. Outcomes adds the case flow, solved
+alone vs held 7 days, time to close by kind and opened vs closed; the Overview adds open cases
+by age. The release judge's figures are copied from the release report, not measured in the app.
+Read-only; no model calls.
+
 **Playground order-read evidence (2026-12-03).** The case-agent trace keeps a small snapshot
 of the order details returned by a read. The grader's case panel reads those saved values
 for its own shop and lease, including the read before the most recent sent question.
