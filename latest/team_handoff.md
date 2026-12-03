@@ -1,5 +1,14 @@
 # Team handoff
 
+## First paid release run stopped on a workflow bug (2026-12-03, haf330)
+
+Release run 47080721329 (app `c13fc9e`, path `full`, "allow paid" ticked) is **blocked, not
+scored**. Checks, security, path choice and the browser and load tests passed. The gate crashed
+before playing any story: the workflow creates the `run` folder, then `release play` refuses an
+existing output folder (`FileExistsError: 'run'`). No model call (cost about USD 0), no deploy;
+`production` stays `fc6d715`, only tag `release-2026-12-03`, live `/health` fine. Fix (app,
+free): in `release.yml` create only `out` before the full path, then start the paid run again.
+
 ## Pipeline deploy key added on the VM (2026-12-03, Moustafa)
 
 For haf330. The VM user is `wasel` (home `/home/wasel`), so `AZURE_SSH_TARGET` is
