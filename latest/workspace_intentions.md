@@ -18,6 +18,13 @@ the "How cases ended" chart (the flow shows it); (4) drop the summary sentence; 
 shows 10 rows with "Show all". Offline tests, browser check at desktop and 375 px. No paid
 calls, no deploy. Bases: app `0dc7d9e`, workspace `e0ddcce5`.
 
+## Rework the application README for the course review (2026-12-03, Moustafa)
+
+Make the two-hour instructor review the README's entry point. Lead with a hosted walkthrough,
+then give local OpenRouter setup, a reproducible result, and direct links to rubric and team
+engineering evidence. Keep the full suite under developer checks. README only in the app, with
+no runtime changes, evaluation runs, or deployment. Bases: app `0dc7d9e`, workspace `e0ddcce5`.
+
 ## Declutter the case page (2026-12-03, haf330)
 
 Owner approved the case-page plan from the screen review. On a real played case the seven staff
