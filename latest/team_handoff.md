@@ -1,5 +1,16 @@
 # Team handoff
 
+## Scheduled follow-ups wait for opening (2026-12-03, Moustafa)
+
+Owner approved after a Playground clock jump sent follow-ups at 1:09 a.m. App
+`71e6e39` on `main` moves overdue scheduled checks to the next Beirut opening
+(8 a.m. by default), reads the latest case at opening, and holds messages when a
+scheduled wake reaches closing before claiming them. The 1:14 a.m. regression
+checks a normal morning follow-up and an overnight delivery that closes without
+another message. The closing test also verifies resumption after restart and
+immediate handling of a new company event. 72 combined tests passed after sync,
+and the quiet-watch rerun passed all 16. No paid calls or deployment.
+
 ## Playground short order replies verified live (2026-12-03, haf330)
 
 The saved manager transcript had seven open cases and an earlier approval still held when the

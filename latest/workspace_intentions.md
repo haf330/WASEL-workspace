@@ -21,6 +21,14 @@ resume, and check send time for a follow-up that crosses closing. Keep reply and
 company-event processing immediate. Verify with scripted simulator cases and no
 paid calls. Both `main`; app `e0e77da`, workspace upstream `cb53ca79`.
 
+Result. App `71e6e39`, integrated with the shared reply-routing fixes at `18e00cb`.
+The 1:14 a.m. checks wait until 8 a.m. and read the latest record. A follow-up
+that reaches closing waits across coordinator restart, and a new company event
+can still run at once. 72 combined routing and scheduling tests passed after
+sync, 84 scheduling regressions passed before sync, and 16 quiet-watch tests
+passed after their simulator start was set during working hours. Ruff and the
+dashboard source and export checks passed. No paid calls or deployment.
+
 ## Keep Playground time controls working after a restart (2026-12-03, Moustafa)
 
 The owner reported that +1 hour and +1 day showed "Reload the test chat page."

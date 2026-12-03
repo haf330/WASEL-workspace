@@ -11,6 +11,11 @@ status entries as short sections under this one.
 labels the simulator displays, such as `#000009`. A unique eligible label can settle a held
 reply by code. Ambiguous labels and conflicting order references still block attachment.
 
+**Scheduled case contact (2026-12-03).** The coordinator checks Beirut working hours when
+it runs due work. It moves an overdue follow-up to opening and keeps the timing rule on
+resumed wakes. The case messenger checks the same rule before claiming an outbound message.
+At opening the coordinator reads the current company record before acting.
+
 **Data retention decided (2026-12-03).** Owner delegated it. Closed cases are kept for 2 years, then
 names, phones and addresses are removed. Unfinished orders are kept for 30 days, traces and
 model logs for 90 days, and backups for 30 days. A deletion request is handled within 30 days.

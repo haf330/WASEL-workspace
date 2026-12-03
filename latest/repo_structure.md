@@ -10,6 +10,10 @@ Playground order reference matching (2026-12-03) is in `wasel_core/domain/order_
 `coordination/agent.py` and `routing.py` apply it in simulator mode. The manager-thread and
 router tests cover the short number, conflicting references and duplicate labels.
 
+Scheduled case contact (2026-12-03): `coordination/agent.py` defers due work using
+`coordination/timing.py`. `coordination/messages.py` checks the send time, and
+`memory/coordination.py` persists the new time using the same deadline.
+
 Playground order-read evidence (2026-12-03): `case_agent/wake.py` records the snapshot,
 `case_views.py` orders it against sent questions, and `playground_page.py` renders it.
 

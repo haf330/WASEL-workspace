@@ -11,6 +11,10 @@ isolated copy of the seven-case demo confirmed that a short number and a longer 
 settle the held reply for the right order. The newer case agent also saved approval locally
 after the number and the tap. The hosted Playground was outside the replay.
 
+**Working hours for scheduled follow-ups (2026-12-03).** A time jump or restart after
+closing moves overdue checks to the next Beirut opening. Offline scenarios cover a
+1:14 a.m. jump, resuming at 8 a.m., an overnight delivery and a send that reaches closing.
+
 **Playground layout (2026-12-03).** Local app `f2727d8`: the chapter picker folds while a
 chapter runs, and a sticky panel beside the chats holds Your move, the clock, steps, events and
 orders. Flag reasons and Mark delivered sit in Your move. Offline and browser-checked; not
