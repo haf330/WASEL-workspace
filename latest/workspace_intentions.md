@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Clarify the Playground case outcome step (2026-12-03, Moustafa)
+
+Moustafa asked to clarify why the last step was checked while the case still showed
+Investigating. Update the shared caption for coordination chapters and situations to cover
+closure and staff review. Preserve the step's existing completion rule. Check offline.
+No paid calls or deployment. Bases: local app `7150732` (upstream `984e12c`), workspace `79ea73a1`.
+
 ## Show order-read evidence in the Playground (2026-12-03, Moustafa)
 
 Moustafa requested grader-facing case diagnostics after finding that the Playground did not show
