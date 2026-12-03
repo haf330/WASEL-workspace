@@ -52,6 +52,15 @@ in the local databases and the viewer lacks company changes and the plan decisio
 tests passed; Edge as grader reached each decisive message and the final records, and a reload
 kept the case. Not done: Azure.
 
+Real-model rehearsal of part A (Moustafa's yes, about USD 0.012, local demo at app `7b97d5e`,
+current main case agent): the button sent one driver message both times. Run 1 was confounded:
+the demo database still had an open 30 Nov case on the same driver, so the router linked only
+"the number on the order" to the new case and the agent asked again what had happened. Run 2
+(fresh database): the agent recorded the window and the 6 pm suggestion, but the second reader
+rejected five drafts (telling the driver no approval is needed, and reporting to the manager);
+after +1 hour the agent told the driver it cannot authorize a time and asked them to take 6 pm.
+No manager proposal, so the professor's manager decision did not come up. See the handoff.
+
 ## Release pipeline in the app (2026-12-03, haf330)
 
 Owner-approved build (side session of the production-branch work). In the app on `main`, five

@@ -21,6 +21,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Real-model check of Simulate driver reply: no manager step on main (2026-12-03, Moustafa)
+
+For both of us. Local demo, app `7b97d5e` (main's case agent, `case-instructions:51800d81aeba`),
+about USD 0.012. The button sent the rehearsed driver message once each time. Fresh database:
+the agent recorded the 5-8 pm window and the 6 pm suggestion, then the second reader rejected
+five drafts and contradicted itself: it blocked "no manager approval is needed" (the driver
+asked for approval) and blocked the manager report as `already_answered` (a retry within the
+customer's window needs no approval). Nothing went out for 30 simulated minutes; after +1 hour
+the agent told the driver "I can't authorize a delivery time" and asked them to take 6 pm. So on
+main this message does not reach the manager; the 2 Dec rehearsal on the frozen hosted agent did.
+Second finding: with an old case still open on the same driver (local demo data), the router
+linked only five words ("the number on the order") of the long reply to the new case; the agent
+never saw the window and re-asked. One occurrence each, so no fix yet (fix rule: 2+ stories).
+Open question for the owner: should a driver's retry inside the customer's stated window go to
+the manager when the driver asks for it?
+
 ## Playground: two recorded runs to inspect (2026-12-03, Moustafa)
 
 App `7b97d5e`. Under the chapters, **Inspect a recorded run** opens Claimed refund approval
