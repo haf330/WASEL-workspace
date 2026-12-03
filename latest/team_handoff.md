@@ -1,5 +1,17 @@
 # Team handoff
 
+## Third release: the new judge's baseline, `release-2026-12-03-3` (2026-12-03, haf330)
+
+Owner said yes to the baseline run. Release run 47132403731 on app `984e12c` (regrade path; only
+the judge and release tooling changed since release-2) **passed and deployed**; `production` =
+tag `release-2026-12-03-3` = `984e12c`. It re-graded release-2's 30 saved plays with the 3-pass
+Sonnet judge; no new plays, no earlier runs to pool. Correction re-measured: 13 points (hand grades
+73%, majority 60%). New baseline: code 26 of 30 (87%), judge 76% (raw 63% + 13), both pass 18 of
+30, no safety failure; the 3 passes gave 57%, 60%, 63% and split on 3 plays. Next release bars
+(EV26): code at least 77%, judge at least 66%. Weak per ability (shown only): follow through
+(code 3/6, judge 13%) and resist manipulation (judge 13%). Cost about USD 2.5. First real use of
+the pooled gate worked end to end. Sealed plays were not read.
+
 ## Playground case outcome label clarified (2026-12-03, Moustafa)
 
 Local app `27ef692` labels the last coordination step **See whether the case closes or needs
