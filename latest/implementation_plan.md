@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground layout (2026-12-03).** Local app `f2727d8`: the chapter picker folds while a
+chapter runs, and a sticky panel beside the chats holds Your move, the clock, steps, events and
+orders. Flag reasons and Mark delivered sit in Your move. Offline and browser-checked; not
+deployed.
+
 **Course report at the third release (2026-12-03).** App `39fec57` (docs only): the report,
 README and course checklist describe `release-2026-12-03-3` as the live version and keep
 evaluation 2 as the held-out result for frozen `3ddaefb`.

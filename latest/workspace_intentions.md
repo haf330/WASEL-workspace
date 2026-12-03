@@ -19,6 +19,12 @@ per person side by side (owner, 26 Nov) and keep their height (owner, 2 Dec). Of
 a browser check at desktop and phone width; no paid calls or deployment. Bases: local app
 `27ef692` (upstream `984e12c`), workspace `1e592682`.
 
+Result. Local app `f2727d8` does all three. At an 800-px window the page is 1,555 px (was
+2,375); the panel stays pinned while the chats scroll, and its clock sticks while the panel
+scrolls. 42 sign-in/Playground tests (2 new), 37 other Playground tests and 62 README/demo
+checks pass; Ruff clean. Browser-checked offline at 1536, 1100 and 375 px, including a
+flagged case and the chapter-done card. No paid calls; app commit local.
+
 ## Refresh the course report to the third release (2026-12-03, haf330)
 
 Owner said yes to refreshing the course documents. The live app is now `release-2026-12-03-3`

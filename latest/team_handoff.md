@@ -1,5 +1,14 @@
 # Team handoff
 
+## Playground working parts beside the chats (2026-12-03, Moustafa)
+
+Local app `f2727d8`: while a chapter runs, the chapter picker folds to one line. On a wide
+window, Your move, the clock, the steps, events and orders sit in a panel beside the chats that
+stays on screen (chats still one per person side by side, same height). A case that needs a
+person shows its reason and case link in Your move; a suggested delivery record gets its Mark
+delivered button there. Page at 800 px: 1,555 px (was 2,375). Offline tests and a browser check
+at three widths; full suite not run. App commit local; no paid calls or deployment.
+
 ## Course report refreshed to the third release (2026-12-03, haf330)
 
 App `39fec57` (docs only) and the workspace checklist, rubric map and demo script now describe
