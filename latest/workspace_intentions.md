@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
+
+Owner asked to diagnose and fix. In the live own-story play, the manager thread had seven open
+cases; WASEL asked "which order?" three times, even when the reply named #000009, and a tap
+attached the order-number reply instead of the held approval. Plan: read the reply routing in
+`coordination/agent.py` and `routing.py`, find the cause of each failure, fix it by code where
+the answer is certain (an order number or tap), add tests, check with one live replay (ask
+first), update docs. App base `85c0cf8`.
+
 ## Playground: a story card and the grader's own story (2026-12-03, haf330)
 
 Owner approved. (1) While a chapter or situation runs, a folded "The story" card above the
