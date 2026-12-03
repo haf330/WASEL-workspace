@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Close EECE 503P report, rubric, and demo-script gaps (2026-12-03, Moustafa)
+
+Moustafa selected closing the remaining EECE 503P report, rubric, and demo-script gaps ($0,
+offline path, zero collision with haf330). Scope: update app `docs/report.md`,
+`docs/threat-model.md`, `docs/failure-matrix.md`, `docs/coordination.md`, and `README.md` (all
+`offline` in `release_path.py`—no `src/`, `tests/`, `evaluation/`, or `.github/` edits), and
+update workspace `latest/course-demo-run-of-show.md`, `latest/course_rubric_2026-11-30.md`,
+`latest/course-submission-checklist.md`, `latest/implementation_plan.md`, and `latest/team_handoff.md`.
+Constraints: keep the evaluated/submitted case agent (`3ddaefb` / `production` `fc6d715` /
+`release-2026-12-03`) clearly distinct from `main`, touch no `production` or agent/code files, and
+make zero paid model calls. Bases: app `c3d29d3`, workspace `267885a4`.
+
 ## Address-change driver reply, and the router and reader faults (2026-12-03, Moustafa)
 
 Moustafa asked for two things. (1) Change the playground's scripted driver reply to an address
