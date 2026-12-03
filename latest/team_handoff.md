@@ -1,5 +1,19 @@
 # Team handoff
 
+
+## Sealed stories moved into the app; first release scored (2026-12-03, haf330)
+
+The 10 sealed stories (with `abilities.json`) are now in the app at `evaluation/sealed_stories/`
+and the 15 hand-graded reference plays at `evaluation/hand_grades/` (app `c13fc9e`). The release
+pipeline no longer needs a workspace token; it needs only `OPENROUTER_API_KEY` and the three
+`AZURE_SSH_*` secrets. **Moustafa:** the pipeline will use its own deploy key; the owner will send
+you its public half to add to `~/.ssh/authorized_keys` of the VM user. Please confirm that user is
+`wasel`. Still: do not read the sealed stories while tuning.
+
+`release-2026-12-03` (= `production`, `fc6d715`) now has its scores and plays on its GitHub
+Release: code 24 of 30, judge 65% (raw 50% + 15 points, EV24), both pass 14 of 30, no safety
+failure. This is the bar the next release must meet on the judge (no lower than 65%). Cost USD 0.64.
+
 ## Current state — 2026-11-15
 
 Entries up to this date were moved unchanged to

@@ -18,6 +18,13 @@ plays stay out of Git and go on the GitHub Release `release-2026-12-03` (not rea
 baseline for that release (about USD 0.60; owner said yes in the main session). Base: app `fe94ba8`,
 workspace `de83ddcc`.
 
+Done: app `c13fc9e` (stories in `evaluation/sealed_stories/`, hand grades in `evaluation/hand_grades/`,
+`release.yml` without the workspace checkout, hand-grade changes take the regrade path; 3,705
+tests pass). The old workspace folders hold pointer READMEs. GitHub Release `release-2026-12-03`
+now has `plays.tar.gz` (evaluation 2, with judge grades, unread), `judge-reference-plays.tar.gz`,
+`release.json` and `release.html`. Judge baseline, USD 0.64: code 24 of 30, judge 65% (raw 50% +
+15), both pass 14 of 30, no safety failure: PASS.
+
 ## Playground for a time-limited professor: one driver turn and two recorded runs (2026-12-03, Moustafa)
 
 Moustafa asked for two small playground additions from a reviewer brief. (A) In A late parcel,

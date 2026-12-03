@@ -15,7 +15,9 @@ from wasel_runtime.evaluation import runner
 from wasel_runtime.evaluation.people import layered_prompt
 from wasel_runtime.evaluation.session import StorySession
 
-STORY = Path(__file__).parent / "fresh_held_out/fresh-delivered-before-reply.json"
+STORY = (
+    Path(__file__).parents[2] / "WASEL/evaluation/sealed_stories/fresh-delivered-before-reply.json"
+)
 DRIVER_REPLY = "The customer said she did not order it. I still have the parcel."
 MANAGER_REPLY = "The record already shows it delivered. There is nothing to decide."
 REPORT = (

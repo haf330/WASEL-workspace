@@ -327,7 +327,8 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
     check. The correction is now **+15 points**, set by the owner, not yet re-measured on r3. Note:
     "judge X% (raw Y% + 15 points for its known strictness, EV24)".
   - **Re-measure** the gap whenever the sheet, the judge prompt or the judge model changes: run
-    the judge on the 15 graded plays in `experiments/scorecard/runs/2026-12-03-hand-grading-2/`
+    the judge on the 15 graded plays in the app's `evaluation/hand_grades/` (moved from
+    `experiments/scorecard/runs/2026-12-03-hand-grading-2/` on 2026-12-03)
     (about USD 0.63, ask first; no new hand grading).
   - **Limits, always noted:** 15 plays is a small sample (the gap could be 10 or 30 points); the
     gap is against the session's grades, not the owner's; it corrects totals, not single plays,

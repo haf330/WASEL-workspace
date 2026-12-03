@@ -298,7 +298,8 @@ and the record shows Delivered at 17:40 after the decision. Ending and checks un
 ## Fresh held-out set for evaluation 2 — 2026-11-30 (Moustafa)
 
 Owner: "ok, 10 stories and check with A only", then "Approve revised 10". In
-`experiments/scorecard/fresh_held_out/` (not the app; see its README). Tuning sessions must not
+`experiments/scorecard/fresh_held_out/` (not the app; see its README; moved on 2026-12-03 to the
+app's `evaluation/sealed_stories/`, apart from the practice stories). Tuning sessions must not
 read them. Same kind mix as the 18 held out; each fills a gap:
 
 | Story | Kind | Trigger | Gap it fills | Ending |
