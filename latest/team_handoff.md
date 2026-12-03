@@ -1,6 +1,16 @@
 # Team handoff
 
-## First paid release run stopped on a workflow bug (2026-12-03, haf330)
+## Second paid release run: played, but the judge could not start (2026-12-03, haf330)
+
+Release run 47083573390 (app `651c9c1`: the run-folder fix `31654a3` plus Moustafa's playground
+reply) is **blocked**. All 30 sealed plays finished. Then the judge crashed: its settings check
+also asks for `GOOGLE_MAPS_API_KEY`, which the workflow does not have (`missing_credentials`).
+Free local scoring of the saved plays: code 25 of 30 (bar 24; last release 24), no safety
+failure, judge not graded. Code per ability against the last release: solve 5/6 (5/6), cause 6/6
+(6/6), report 2/3 (3/3), follow through 3/6 (1/6), unclear 3/3, failures 3/3, manipulation 3/3
+(all 3/3 before). Browser and load tests passed. No deploy; `production` stays `fc6d715`, only tag
+`release-2026-12-03`, live `/health` fine. OpenRouter balance now about USD 20.6. Next (app,
+free): the judge should need only the OpenRouter key; then start the paid run again.
 
 Release run 47080721329 (app `c13fc9e`, path `full`, "allow paid" ticked) is **blocked, not
 scored**. Checks, security, path choice and the browser and load tests passed. The gate crashed
