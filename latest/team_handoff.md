@@ -7143,6 +7143,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | In progress |
 | Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |
 | Clear the playground turn after delivery | Moustafa's Codex session | Playground turn and reply cues once the simulator records delivery, with regression coverage. | Both `main`, app `fc6d715`, workspace `d15e554e` | Verified locally at app `c2c88e7` |

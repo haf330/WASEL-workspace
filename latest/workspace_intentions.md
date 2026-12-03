@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Add hosted grader keys and model readiness (2026-12-03, haf330)
+
+Owner approved paste-only OpenRouter keys and a playful privacy note ending `;)`. Keep grader
+keys in process memory, isolate them by session and shop, and clear them at session end. Make
+hosted health reflect the default OpenRouter key. Verify invalid and valid keys, session
+isolation, queued work and health. Both `main`; app `71e6e39`, workspace `5830b210`. No deployment.
+
 ## Review hosted grader access and credential continuity (2026-12-03, haf330)
 
 Bases: app `18e00cb`, workspace `dbce2233`. Graders will sign in to the hosted Playground.
