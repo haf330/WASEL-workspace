@@ -14,6 +14,10 @@ you its public half to add to `~/.ssh/authorized_keys` of the VM user. Please co
 Release: code 24 of 30, judge 65% (raw 50% + 15 points, EV24), both pass 14 of 30, no safety
 failure. This is the bar the next release must meet on the judge (no lower than 65%). Cost USD 0.64.
 
+Free test of the release workflow (run 47079555038, both boxes off): checks and security passed,
+it chose `full` (the sealed-story and hand-grade files are new since `production`, so it reads as
+changed), and stopped at "needs paid model calls". No model call, no deploy; `production` stays `fc6d715`.
+
 ## Current state — 2026-11-15
 
 Entries up to this date were moved unchanged to
