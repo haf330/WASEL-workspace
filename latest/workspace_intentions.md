@@ -19,6 +19,18 @@ Constraints: keep the evaluated/submitted case agent (`3ddaefb` / `production` `
 `release-2026-12-03`) clearly distinct from `main`, touch no `production` or agent/code files, and
 make zero paid model calls. Bases: app `c3d29d3`, workspace `267885a4`.
 
+Result. App `78c8f7e` (all 5 files verified on the `offline` release path): updated
+`docs/report.md` (§§3, 4, 5, 7, 9, 10, 12, 13, submission sources, hosted URL, `3,712` collected
+tests at `c3d29d3`), `docs/threat-model.md`, `docs/failure-matrix.md`, `docs/coordination.md`, and
+`README.md`. Checks on `WASEL/`: `scripts/check_readme_examples.py` (11 pass), `ruff check .`,
+`ruff format --check .`, `release_path.path_of` (all `offline`), and `pytest --collect-only -q`
+(`3,712` collected). Workspace updated: `latest/course-demo-run-of-show.md` (address-change Step 2
+and hosted URL), `latest/course_rubric_2026-11-30.md` (updated estimate ~60–62 / 65),
+`latest/course-submission-checklist.md`, and `latest/implementation_plan.md`. Zero paid calls;
+`production` (`fc6d715`) and all code/agent files untouched. Remaining: independent reviewer rerun
+of `docs/reviewer-replay.md` and team logistics (pinned submission SHA, poster/presenter/submission
+owners, repo access, Chapter 1 + hosted Azure grader smoke check).
+
 ## Address-change driver reply, and the router and reader faults (2026-12-03, Moustafa)
 
 Moustafa asked for two things. (1) Change the playground's scripted driver reply to an address

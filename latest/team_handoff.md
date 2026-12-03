@@ -1,5 +1,19 @@
 # Team handoff
 
+## EECE 503P report, rubric, and demo-script sync (2026-12-03, Moustafa)
+
+App `78c8f7e` (`offline` path only; zero paid calls; `production` `fc6d715` and evaluated agent
+`3ddaefb` untouched). Updated `WASEL/docs/report.md` (§§3, 4, 5, 7, 9, 10, 12, 13, submission
+sources, hosted URL, and `3,712` collected tests at `c3d29d3`), `docs/threat-model.md`,
+`docs/failure-matrix.md`, `docs/coordination.md` (cleared stale rework headings), and `README.md`.
+Checked: `scripts/check_readme_examples.py` (11 pass), `ruff check .`, `ruff format --check .`,
+`release_path.path_of` (all `offline`), and `pytest --collect-only -q` (`3,712` collected).
+Workspace synced `latest/course-demo-run-of-show.md` (address-change Step 2 + hosted URL),
+`latest/course_rubric_2026-11-30.md` (~60–62 / 65 est.), `latest/course-submission-checklist.md`,
+and `latest/implementation_plan.md`. Remaining: independent reviewer rerun of `docs/reviewer-replay.md`
+and unassigned team logistics (submission SHA, poster/presenter/submission owners, repo access,
+Chapter 1 + hosted Azure smoke check).
+
 ## Second paid release run: played, but the judge could not start (2026-12-03, haf330)
 
 Release run 47083573390 (app `651c9c1`: the run-folder fix `31654a3` plus Moustafa's playground

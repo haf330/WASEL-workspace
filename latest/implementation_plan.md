@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**EECE 503P report, rubric, and demo-script sync (2026-12-03).** App `78c8f7e` (offline docs only;
+`production` `fc6d715` and evaluated `3ddaefb` untouched): updated `docs/report.md`, `threat-model.md`,
+`failure-matrix.md`, `coordination.md`, and `README.md` with C9 metrics, exported traces, `3dced4ba`
+model-attack plays, outage final-state checks, hosted URL, and `3,712` test count, plus synced
+the demo run of show, rubric map, and submission checklist.
+
 **Release pipeline (2026-12-03).** App `a6bdbe2` to `86a4ef9`: the release command on the
 sealed stories (EV21, EV24) with a chart, the path choice against `production`, browser and load
 tests on the built container, a security scan on every push and the manual Release workflow
