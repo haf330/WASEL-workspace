@@ -1,5 +1,16 @@
 # Team handoff
 
+## Release judge now grades each play 3 times (2026-12-03, haf330)
+
+Owner asked for 3 judge passes with a combined score. App `5443b6d`: each sealed play is graded 3
+times by Claude Sonnet 5.5; a play passes the judge when 2 of 3 pass it. The page shows each pass
+and the plays they split on. The owner-set 15 points stay; the next release takes the regrade path
+(about USD 3), which re-measures them. Judging now costs about USD 2 per release (was 0.65).
+Tried and parked for budget (EV25): a panel of three companies' models. Gemini 4 Neon and GPT-6.1
+Terra only agree with the hand grades after question 1 is reworded ("missed although the case
+needed it"); that rewording is saved, not applied. OpenRouter balance about USD 8.5. (An iCloud
+duplicate ref `.git/refs/remotes/origin/main 2` broke `git pull`; moved to `scratch/`.)
+
 ## Second release made by the pipeline: `release-2026-12-03-2` (2026-12-03, haf330)
 
 Release run 47106846608 on app `9d3a6fb` **passed and deployed**: code 26 of 30 (bar 24), judge

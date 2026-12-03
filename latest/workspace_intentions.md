@@ -32,6 +32,9 @@ this fact although the case needed it?" (fault if yes; sheet r4; the prompt says
 never needed is not missed, which is how the hand grades counted it). On the 15 graded plays:
 Sonnet 13, Gemini 15, Terra 11 of 15 agree; the 2-of-3 panel agrees on 15 of 15 (gap 0 points),
 models split on 6. USD 1.52. Still uncommitted; the sealed-play baseline is not re-judged yet.
+Done (owner: "keep the 3 judges as sonnet with the note that we should change that"): app
+`5443b6d` judges each release play 3 times with Sonnet, majority of 3; the multi-model panel and
+the question-1 rewording are saved for later (EV25). Total spent on the trials about USD 7.8.
 
 ## Settle model-call reservations at the reported cost (2026-12-03, Moustafa)
 

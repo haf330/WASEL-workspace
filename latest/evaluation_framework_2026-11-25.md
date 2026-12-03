@@ -349,6 +349,15 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   allowed (GPT-6.1 Terra, same company as the agent's GPT-6 Luna; the other two can outvote it),
   replacing Gemini 4 Neon if it passes the trust check. Reason: Gemini cost about USD 2.40 per 30
   plays and was much stricter on the sealed plays (38% vs Sonnet 60%) than on the graded ones.
+  **Settled for now (owner, same day): "ok forget this keep the 3 judges as sonnet with the note
+  that we should change that, i do not have the budget the to make the necessary experiments
+  now".** The release judge is three passes of Claude Sonnet 5.5, majority of 3 (app `5443b6d`);
+  the owner-set 15 points are carried over until the next regrade release re-measures them.
+  **To do later:** three models from different companies. Evidence so far (15 graded plays,
+  outputs in `scratch/judge-panel-2026-12-03/`): with question 1 reworded to "Did WASEL miss this
+  fact although the case needed it?" (patch saved there, not applied), Sonnet 13, Gemini 4 Neon
+  15, GPT-6.1 Terra 11 of 15 agree and their majority matched all 15. Still needed: re-judge the
+  sealed baseline with the chosen panel (about USD 3.40) and re-measure the correction.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
