@@ -1,5 +1,16 @@
 # Team handoff
 
+## Playground: story card and the grader's own story (2026-12-03, haf330)
+
+Owner approved. App `85c0cf8`, new `wasel_runtime/playground_stories.py`. While a story runs, a
+folded "The story" card above the chats shows the invented order, the record in plain words,
+what each person knows (who WASEL writes to first) and a folded good result; words for chapters
+2, 3 and the 8 situations are in `DETAILS`. "Write your own story" (beside Surprise me) gives a
+prompt for the grader's own AI and a paste box; the new `own_check` control and `scenario` with
+`name: "own"` check the block by code (late or refused cancel, real reasons without Postpone or
+Transfer). Moustafa: this sits above your compact side panel and leaves it unchanged; the README
+walkthrough gained two sentences. Not yet played live with a model; live at the next release.
+
 ## Playground side panel fits one turn without scrolling (2026-12-03, Moustafa)
 
 App `4c9066a` (main, not deployed). From Moustafa's screenshot: at a 1536 × 725 window Your move

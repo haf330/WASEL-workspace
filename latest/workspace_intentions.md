@@ -20,6 +20,13 @@ result); a paste box checked by code with no model call, then started like a sit
 agent never sees the story text; own stories last for the session and never count in results.
 No paid calls, no deploy. Bases: app `4c9066a`, workspace `5978a4c4`.
 
+Result. App `85c0cf8`: done as planned, in `wasel_runtime/playground_stories.py`. The prompt
+also tells the AI not to name the customer, area or driver (the Playground invents them; a
+first try said "Verdun" while the order went to Sin El Fil). The shop's refusal in a refused
+cancel is part of the company record the agent reads, as for the built-in stories. 3,775 tests
+pass; browser-checked a built-in story, a bad block (errors listed, running story untouched), a
+good block, a reload and 375 px. No live model run of an own story yet.
+
 ## Make the Outcomes numbers agree (2026-12-03, haf330)
 
 Owner approved after the Outcomes review. On the preview the page shows four different "solved"
