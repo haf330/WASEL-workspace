@@ -108,7 +108,8 @@ fits under the clock (the manager's decision, the longest state, about 540 px); 
 1280 × 720. Changes: see the handoff. 116 affected tests and 62 README/release checks pass;
 headless Edge at four widths on a mocked case, clicks in the in-app browser; no model calls.
 The parallel course-review session rewrote README.md and replaced my paragraph there, so the
-panel is described in `docs/operations.md` only. No full-suite run yet.
+panel is described in `docs/operations.md` only. Full suite: 3,770 pass, 1 fails (the known
+Windows-only judge hash test).
 
 ## Connect Grafana monitoring for the hosted app (2026-12-03, haf330)
 

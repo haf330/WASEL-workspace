@@ -24,7 +24,8 @@ do, the rest lighter), the agent's last message, the buttons and reply ideas und
 order-read inspection in one small box. The intro folds with the picker; events show the newest
 six with **Show all**; Start fresh sits on the clock's line; the panel is 40% wide (was 36%).
 116 affected tests and 62 README/release checks pass; checked in headless Edge at four widths on
-a mocked case; no model calls. `main` holds this without a full-suite run yet.
+a mocked case; no model calls. Full suite on `4c9066a`: 3,770 pass, 1 fails: the known
+Windows-only judge hash test (`test_owner_set_correction_matches_todays_judge`, CRLF).
 
 ## README guides the two-hour course review (2026-12-03, Moustafa)
 
