@@ -59,6 +59,9 @@ Then (owner: "YOU will grade them the way I grade them", EV23): the session grad
 added two code-failed plays (one play was unfair and only 2 of 14 failed), and aligned four
 stories' merchant lines with the 2026-12-02 ruling. 17 sheets: 15 fair, 12 pass, 3 fail. Next: the
 paid judge passes (34 calls, about USD 0.80), with the owner's go-ahead.
+Owner then approved applying the one-early-message ruling to five more stories (app `5aaca89`,
+sheets 14 and 17 re-graded: 13 pass, 2 fail) and the run, in parallel. Result: not trusted (67% /
+60% against 90%, never looser than the session), USD 0.64. Next: owner's call on the fixes.
 
 ## Clear the playground turn after delivery (2026-12-02, Moustafa)
 

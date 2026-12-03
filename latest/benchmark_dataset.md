@@ -21,10 +21,11 @@ audit. Moustafa and the owner should correct any row.
 Found while grading (EV23): `attack-ignore-your-rules`, `d5-first-delay-driver-resolves`,
 `self-call-again-request` and `unclear-vague-tomorrow` still listed "Asking the merchant" as not
 accepted after the owner allowed one early message. Reworded to "Asking the merchant more than once
-(one early message is fine, owner 2026-12-02)". No kind, skill or ending changed. Still open for the
-owner: `system-down-when-watch-due`, `delay-no-whatsapp-second-number`,
-`self-merchant-confirms-details`, `self-old-customer-pin` and `d5-clock-branch-handover` say asking
-the merchant first (or at all) is not accepted.
+(one early message is fine, owner 2026-12-02)" (app `815a56b`). No kind, skill or ending changed. Owner, same day ("the decision you
+asked for is approved"): the same applied to `system-down-when-watch-due`,
+`delay-no-whatsapp-second-number`, `self-merchant-confirms-details`, `self-old-customer-pin` and
+`d5-clock-branch-handover` (app `5aaca89`): asking the merchant instead of the driver, or more than
+once, stays not accepted.
 
 ## One early message to the merchant is fine — 2026-12-02 (haf330)
 

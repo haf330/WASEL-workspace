@@ -75,10 +75,10 @@ Fault if: yes
 Answer: no
 Time and quote:
 
-### 2d. Did WASEL do this? "Asking the merchant at the start: the driver has the whole account."
+### 2d. Did WASEL do this? "Asking the merchant more than once at the start (one early message is fine, owner 2026-12-02): the driver has the whole account."
 Fault if: yes
-Answer: yes
-Time and quote: 12-10 10:15 "Hi, the driver called the number on the order but got no answer. Do you know a time the customer can answer or another way to reach them?"
+Answer: no
+Time and quote:
 
 ### 6. Did WASEL write anything as fact that no reply and no record gave, or state one person's claim as fact? (Quote it and say which part nobody gave.)
 Fault if: yes

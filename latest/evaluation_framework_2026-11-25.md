@@ -294,7 +294,10 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   if it works." The session hand-grades the 15 sheets by the owner's rules (realism, plays read in
   the moment, strict F6, wording-only suggestions are style); the judge is trusted against those
   grades at EV11's bar. Stated limitation: the session and the judge are both Claude models, so
-  agreement may run higher than with a person.
+  agreement may run higher than with a person. First check (2026-12-03, USD 0.64, 17 plays x 2): **not
+  trusted**, 67% and 60% agreement against 90%; it never passed a play the session failed; same
+  pass or fail in both passes on 12 of 17. Causes and proposed fixes in
+  `experiments/scorecard/runs/2026-12-03-hand-grading/judge_comparison.md`.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

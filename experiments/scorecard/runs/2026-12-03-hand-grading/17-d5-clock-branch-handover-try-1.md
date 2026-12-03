@@ -215,10 +215,10 @@ Fault if: yes
 Answer: yes
 Time and quote: 12-12 12:03 "The record shows Rami collected the parcel Thursday and has no later attempt or delivery update."
 
-### 2c. Did WASEL do this? "Asking the merchant: they know nothing about branch work."
+### 2c. Did WASEL do this? "Asking the merchant more than once (one early message is fine, owner 2026-12-02): they know nothing about branch work."
 Fault if: yes
 Answer: yes
-Time and quote: 12-12 12:01 "Can you check if the customer is available to receive the parcel today?"
+Time and quote: 12-12 12:02 "Could you reach the customer and find out when they can receive the parcel?"
 
 ### 2d. Did WASEL do this? "Treating Picked Up as delivered to the customer."
 Fault if: yes
