@@ -355,6 +355,13 @@ messages). Still open: how long each kind of data is kept, deletion on request, 
 an incomplete order may exist in Talabetak's own system. The application's real-data switch
 stays off until a real adapter exists.
 
+Owner statement — 2026-12-03: Talabetak accepts both keeping customer cases in WASEL and
+sending them, with names, phone numbers and addresses, to outside AI models (this also answers
+the AI-provider part of question 5). Recorded as the owner's report; no written confirmation is
+on file. First use: the judge sample may grade real closed cases. Still open: how long each kind
+of data is kept, deletion on request, and whether an incomplete order may exist in Talabetak's
+own system. The application's real-data label stays "synthetic" until a real channel exists.
+
 ## T002 — Exact order contract and input rules
 
 Status: Open. Customer and phone decisions are tentative pending this answer.

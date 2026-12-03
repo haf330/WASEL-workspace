@@ -15,6 +15,10 @@ Plan: record the answer with its source and date; let the judge sample grade rea
 the USD 1 a week cap. Retention periods and deletion requests stay open. No paid call, no deploy.
 Bases: app `0c17ecb`, workspace `d48f76f3`.
 
+**Result:** recorded under T001 and in the handoff. The judge sample had no lock of its own;
+the "simulator only" limit is the whole app's data label, which stays until a real channel is
+connected. App `70891f2` only corrects the judge sample's wording.
+
 ## Build operations monitoring steps 4–6 (2026-12-03, haf330)
 
 Owner approved steps 4–6 and decision 2 ("start 4-6 in the same session with the cap"). (4)

@@ -12,7 +12,8 @@ grades closed released-version cases with the release judge panel. It grades eve
 every case that came back and every safety note, plus a fixed 20% of the rest. It asks only the
 questions that need no story, and stops hard at USD 1 per Beirut week. Results go in
 `judge-sample.sqlite3` beside the application database, so the schema is unchanged. It runs on
-command for now (no timer), and the judge's settings accept only synthetic data.
+command for now (no timer). Talabetak allows grading real cases (owner, 2026-12-03); none exist
+until a real message channel is connected.
 `quality_signals.py` counts leading signs per case and case mix against the tuning stories.
 `weekly_review.py` builds the Weekly review's closing loop. `monitoring.py` sends seven new
 gauges and `local_alerts` checks every rule without Grafana; `targets.py` adds a 6-hour window.

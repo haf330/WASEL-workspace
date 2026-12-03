@@ -1,5 +1,14 @@
 # Team handoff
 
+## Talabetak's yes on customer data (2026-12-03, haf330)
+
+Owner reports that Talabetak accepts both keeping customer cases (T001) and sending them, with
+names, phones and addresses, to outside AI models (question 5). Recorded under T001 in
+`questions_for_talabetak.md`. The judge sample now may grade real cases within the USD 1 a
+week cap; it had no lock of its own, so app `70891f2` only changes its wording. The app-wide
+"synthetic" data label stays until a real message channel (Frinzo, T009) is connected. Still
+open: retention periods and deletion on request.
+
 ## Operations monitoring steps 4–6 built (2026-12-03, haf330)
 
 App `0c17ecb` (main only, not deployed). **Owner decision 2:** the judge sample is approved with a
@@ -25,7 +34,8 @@ both partners.
 Left:
 - `grafana-load` and an email drill, with the owner's yes;
 - a timer for the sample;
-- the T001 answer before real customer cases can be graded.
+- a real message channel before real customer cases exist to grade (Talabetak's yes on
+  storing and sending them came the same day).
 
 ## Operations monitoring steps 1–3 built (2026-12-03, haf330)
 
