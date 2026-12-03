@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Record Talabetak's yes on storing and sending customer data (2026-12-03, haf330)
+
+Owner reports (2026-12-03) that Talabetak accepts both: WASEL may keep customer cases (T001)
+and may send them, with names, phones and addresses, to outside AI models (question 5).
+Plan: record the answer with its source and date; let the judge sample grade real cases under
+the USD 1 a week cap. Retention periods and deletion requests stay open. No paid call, no deploy.
+Bases: app `0c17ecb`, workspace `d48f76f3`.
+
 ## Build operations monitoring steps 4–6 (2026-12-03, haf330)
 
 Owner approved steps 4–6 and decision 2 ("start 4-6 in the same session with the cap"). (4)
