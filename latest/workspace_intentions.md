@@ -21,6 +21,21 @@ read before the latest sent question from a later read and identifies older snap
 unavailable. 123 offline tests passed (122 together, one existing timing test separately).
 Ruff and 11 README checks passed. Production `9d3a6fb` remains unchanged.
 
+## Pool same-agent release runs with a 10-point chance allowance (2026-12-03, haf330)
+
+Owner decision (2026-12-03, passed on by the main session): a release pools the plays of the
+gate runs of the candidate agent since the last release, re-judged with the current judge (3-pass
+Sonnet majority), and blocks only when code rate or judge score falls more than 10 points below
+the baseline. Baseline: the last release's recorded scores, or its own plays re-scored and
+re-judged when the checks or judge changed since. The release's own plays count only when the
+candidate's agent is identical to it. First-release bars (code 80%, judge 60%) and the safety
+block stay; per-ability bars stay shown, not blocking. Plan in the app: same-agent check from the
+release-path allowlists, a pooling step in `release.yml` (earlier `release-gate` artifacts,
+expired ones skipped and named), pooled scoring, the allowance, pool details in the report,
+`release.json` and chart; tests and docs. Workspace: an EV entry and the handoff. No paid call and
+no Release run (main session: runs 3-5 are not re-judged now). Bases: app `5443b6d`, workspace at
+this commit.
+
 ## Three-model judge panel for the release (2026-12-03, haf330)
 
 Owner approved EV25 (`latest/evaluation_framework_2026-11-25.md`): a judge panel of Claude Sonnet
