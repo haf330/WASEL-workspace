@@ -13,6 +13,12 @@ Bases: app `ce9090e`, workspace `483e9ef5`; production `984e12c`. Review the exa
 development tip, CI, release gate, and default key readiness. Recommend whether to
 release. No deployment or paid gate authorized in this review.
 
+Result. GitHub Stage 0 and Security passed on `ce9090e`, including the container job.
+Azure still runs `984e12c`. OpenRouter accepted a metadata request from the running container's
+default key and reported no expiry and about USD 5.49 under its key cap. The candidate spans
+90 files and needs the full release gate (about USD 3). Recommend starting the manual Release
+workflow with paid calls approved. No workflow dispatched or hosted change made.
+
 ## Add hosted grader keys and model readiness (2026-12-03, haf330)
 
 Owner approved paste-only OpenRouter keys and a playful privacy note ending `;)`. Keep grader

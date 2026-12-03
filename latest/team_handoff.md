@@ -1,5 +1,14 @@
 # Team handoff
 
+## Hosted release readiness review (2026-12-03, haf330)
+
+App `ce9090e` passed GitHub Stage 0 (including the container) and Security. The running Azure
+container is `984e12c`. Its OpenRouter key authenticated to `/key`, with no expiry and about
+USD 5.49 left under its key cap. The release classifier selects the full paid gate for this
+90-file candidate. Recommend the manual Release workflow with owner approval for paid calls
+(about USD 3), followed by hosted checks for both default-key and pasted-key grading flows.
+No release or paid gate was started.
+
 ## Paste-only grader keys and default model health (2026-12-03, haf330)
 
 App `df0b3f0` adds **OpenRouter key** to the grader Playground. Keys stay in process memory
