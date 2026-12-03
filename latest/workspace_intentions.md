@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Three-model judge panel for the release (2026-12-03, haf330)
+
+Owner approved EV25 (`latest/evaluation_framework_2026-11-25.md`): a judge panel of Claude Sonnet
+5.5 plus two of Gemini, Grok and DeepSeek, majority of 3 per play. Plan: add their judge settings,
+check each candidate on the 15 graded plays in `evaluation/hand_grades/` (paid, about USD 0.3-0.5
+each), keep the two that agree best, build the panel in the question judge and the release
+(grades per model, majority, re-measured correction, page), re-judge `release-2026-12-03-2`'s saved
+plays as the new baseline (about USD 2), tests and docs. Sealed plays stay unread (only code reads
+them). Approved spend about USD 3.5-4. Bases: app `9d3a6fb`, workspace at this commit.
+
 ## Settle model-call reservations at the reported cost (2026-12-03, Moustafa)
 
 Moustafa requested settlement for successful model calls with valid provider cost, retention

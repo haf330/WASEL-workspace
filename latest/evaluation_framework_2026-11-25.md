@@ -334,6 +334,17 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
     gap is against the session's grades, not the owner's; it corrects totals, not single plays,
     so one judge fail on its own is not proof of a fault. The person review of judge-fail,
     code-pass plays before they block (EV21's interim rule) is dropped.
+- **EV25 (owner, 2026-12-03; revises EV21/EV24's single judge).** "the judge pass should go on the
+  plays 3 times and we make some kind of combined score"; "yes build it with majority of 3";
+  "for the judges how about we do different models so we have better insights"; then "Yes, that
+  plan". A panel of three judge models from different companies, none from the agent's (OpenAI):
+  Claude Sonnet 5.5 plus the two of Gemini, Grok and DeepSeek that agree best with the 15 graded
+  plays (each candidate is checked there first). Each grades every play once; a play passes the
+  judge when at least 2 of 3 pass it. The EV24 correction is re-measured for the panel's majority.
+  The current release's saved plays are re-judged by the panel so the next bar uses the same rule.
+  Pages show the panel score, each model's pass rate and the plays the models split on. Model
+  versions are pinned; a change is a judge change. Open, for later (owner): the judge bar "is too
+  strict now and needs more flexibility as we might need to make tradeoffs".
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
