@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fit the Playground's side panel without scrolling, and a final polish (2026-12-03, Moustafa)
+
+Moustafa's screenshot of a narrow side panel (about 550 px): to play one turn he scrolls inside
+the panel. The clock bar covers Your move's hint; the buttons, reply ideas, the agent's question,
+the case chips and Inspect stack below it. He asked to cut that scrolling further and to give
+the Playground a final polish so the page is officially ready. Plan: (1) measure the panel at
+common window sizes; (2) make Your move compact (the agent's question beside the reply ideas,
+shorter notes, the case chips and Inspect smaller or folded); (3) check the rest of the page
+for rough edges (texts, states, phone width, tour) and fix what is real; (4) offline tests and a
+browser check at desktop, laptop and phone widths. No paid calls (or within USD 0.10 if a check
+needs one), no deployment; `production` stays. Bases: app `fca96f3`, workspace `1879598e`.
+
 ## Connect Grafana monitoring for the hosted app (2026-12-03, haf330)
 
 Owner approved: load the 17 alert rules and the dashboard into the owner's Grafana stack; in the
