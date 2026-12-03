@@ -27,6 +27,11 @@ at three widths; no paid calls or deployment. Pushed (Moustafa's yes) with his e
 commits `5cb9d9d`, `7150732` and `27ef692` in merge `a086487` over haf330's `39fec57`; 104
 README, release and Playground tests pass on the merge. `main` holds these without a full-suite
 run yet; `production` stays `984e12c`.
+Follow-up from Moustafa's screenshot (app `242e0a9`, merged as `2376c56` over haf330's
+`70e6439`): in the narrow panel the reply buttons sat below the case chips and Inspect, under a
+clock pinned to the panel's bottom. Your move now lists hint, buttons and reply ideas first; the
+clock heads the panel; its status shows two lines. Checked at 1536x725 and 375 px; 98 affected
+tests pass after the merge.
 
 ## Course report refreshed to the third release (2026-12-03, haf330)
 
