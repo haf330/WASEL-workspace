@@ -1,5 +1,14 @@
 # Team handoff
 
+## README guides the two-hour course review (2026-12-03, Moustafa)
+
+App `03365fd` on `main`. The README starts with the hosted order and late-parcel walkthroughs,
+then local OpenRouter setup, evaluation evidence, and CI/CD. It links each application rubric
+criterion to its evidence and keeps the full suite under Setup and checks. The hosted grader
+account reached the Playground, the focused recovery test passed both cases, and all 48
+repository links and anchors checked. No model calls or deployment. Still open: run both live
+chapters, confirm instructor repo access, pin the submission and deliver the private replay bundle.
+
 ## Case page decluttered (2026-12-03, haf330)
 
 Owner approved. App `0dc7d9e`: the case page says why a case needs a person (handoff reason or

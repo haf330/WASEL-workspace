@@ -25,6 +25,12 @@ then give local OpenRouter setup, a reproducible result, and direct links to rub
 engineering evidence. Keep the full suite under developer checks. README only in the app, with
 no runtime changes, evaluation runs, or deployment. Bases: app `0dc7d9e`, workspace `e0ddcce5`.
 
+**Result:** app `03365fd` on `main` leads with the professor's timed review, two guided
+Playground cases, local key setup, a no-key replay and recovery test, and links for all 13 rubric
+criteria. Verified the shared grader sign-in, 48 repository links and anchors, both recovery
+test cases, 11 documented Python examples, and the local demo configuration. Full chapters,
+instructor repo access, the submission revision, and reviewer bundle delivery are still open.
+
 ## Declutter the case page (2026-12-03, haf330)
 
 Owner approved the case-page plan from the screen review. On a real played case the seven staff
