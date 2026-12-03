@@ -6,6 +6,10 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Playground order reference matching (2026-12-03) is in `wasel_core/domain/order_references.py`.
+`coordination/agent.py` and `routing.py` apply it in simulator mode. The manager-thread and
+router tests cover the short number, conflicting references and duplicate labels.
+
 Playground order-read evidence (2026-12-03): `case_agent/wake.py` records the snapshot,
 `case_views.py` orders it against sent questions, and `playground_page.py` renders it.
 

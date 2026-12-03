@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground reply replay (2026-12-03).** Live replay of the failing manager turns on an
+isolated copy of the seven-case demo confirmed that a short number and a longer approval
+settle the held reply for the right order. The newer case agent also saved approval locally
+after the number and the tap. The hosted Playground was outside the replay.
+
 **Playground layout (2026-12-03).** Local app `f2727d8`: the chapter picker folds while a
 chapter runs, and a sticky panel beside the chats holds Your move, the clock, steps, events and
 orders. Flag reasons and Mark delivered sit in Your move. Offline and browser-checked; not
@@ -762,7 +767,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 74 of 116 tracked items. Item counts are not estimates of effort or production
+count is 74 of 115 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

@@ -1,5 +1,21 @@
 # Team handoff
 
+## Playground short order replies verified live (2026-12-03, haf330)
+
+The saved manager transcript had seven open cases and an earlier approval still held when the
+longer reply named `#000009`. On app `ff35f69`, a live reproduction chose the correct case but
+failed the code check because it expected the full simulator ID. App `0004395` recognizes
+the simulator's short label when it identifies one order. Follow-up `18e00cb` checks for
+unknown order references in both the saved reply and the clarification. With real OpenRouter
+calls on isolated copies, both typed replies settled the original approval. A tap linked to the first question
+resolved its own reply while leaving the second held. The older investigator and newer case
+agent both saved approval locally. The longer reply also attached when replayed without a hold.
+Total replay and diagnosis cost USD 0.0131. The original model outputs were unavailable. The
+replay started at the manager turns. The full suite on the first patch reported 3,784 passed and
+three browser checks skipped because Playwright was absent. After syncing the separate Playground
+restart fix and adding the final guard, 75 routing and Playground tests passed. No hosted test
+or deployment.
+
 ## Playground clock buttons recover after a restart (2026-12-03, Moustafa)
 
 Local app `8fdf877` on `main`. A Playground tab open after a service restart can
@@ -15,8 +31,8 @@ App `ff35f69`, owner asked. From the live own-story play: a bare order number no
 reply among several asked-about cases by code (M38); a tap answers the held reply its question was
 about (else the newest, not the oldest); the older design reads the manager's decision with the
 held words and never sends the manager the details check. Affects both designs' routing; the
-hosted case-agent design was not live-tested. Open: one reply naming the order failed Luna's
-three-try agreement with no pending hold; cause unknown (outputs not logged).
+hosted case-agent design was not live-tested in that increment. The follow-up above records the
+reproduction and additional fix for the short order number.
 
 ## Playground: story card and the grader's own story (2026-12-03, haf330)
 
@@ -7105,7 +7121,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | In progress |
+| Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |
 | Nest operations sidebar section links | Moustafa's Codex session | Sidebar hierarchy and active fragment links for Overview and System. | Both `main`, app `4a98568`, workspace `8545e0a3` | Verified locally at app `805b137` |
 | Clear the playground turn after delivery | Moustafa's Codex session | Playground turn and reply cues once the simulator records delivery, with regression coverage. | Both `main`, app `fc6d715`, workspace `d15e554e` | Verified locally at app `c2c88e7` |
 | Ground playground reply ideas | Moustafa's Codex session | All four roles' normal and challenge buttons, a delivery-claim hint pointing to Mark delivered, and playground verification. | Both `main`, app `347e895`, workspace `259a2c63` | Verified at app `fc6d715` |

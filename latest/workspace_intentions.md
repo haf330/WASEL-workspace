@@ -41,6 +41,16 @@ case and the router rejected the displayed `#000009` as evidence. Recognize simu
 order labels in shared reply attribution, preserve ambiguity and contradiction checks,
 then rerun the exact replies and regression tests.
 
+Result, app `0004395` and `18e00cb`. The manager's short number and longer approval failed before
+the fix and each saved approval for order `#000009` in the live replay after it. The transcript shows an earlier held
+approval during the original longer reply. One reproduction logged a valid current-reply pick
+followed by a held-reply pick rejected because `#000009` was unrecognized. The linked tap and
+the bare number also led to saved approval with the newer case agent on the local copy. A
+separate live control without the hold attached the longer reply. Total USD 0.0131. The replay
+started at the manager turns, using the saved report and existing cases. 75 combined Playground
+and routing tests passed on the synced app. Regenerated the dashboard after correcting an existing
+JavaScript quote error and verified its count of 74 of 115 items. No hosted test or deploy.
+
 ## Diagnose "which order did you mean?" loops on a shared thread (2026-12-03, haf330)
 
 Owner asked to diagnose and fix. In the live own-story play, the manager thread had seven open
@@ -56,9 +66,8 @@ order number settled a held reply only when one case was asked about, never the 
 about (now the one `reply_to` points at, else the newest); (3) the older design's manager
 decision read only the latest message ("Order 7"), not the held approval (now the words since
 our last message, skipping "which order?", recorded on the message holding the quote); (4) that
-design sent the manager the order-details check. 3,779 tests pass. Not explained: one reply
-naming #000009 with no pending hold still failed Luna's three-try agreement; the raw outputs are
-not logged. No live replay yet.
+design sent the manager the order-details check. 3,779 tests pass. The live replay and the
+correction to the original hold diagnosis are recorded in the follow-up above.
 
 ## Playground: a story card and the grader's own story (2026-12-03, haf330)
 

@@ -7,6 +7,10 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Playground order references (2026-12-03).** Shared reply attribution recognizes the short
+labels the simulator displays, such as `#000009`. A unique eligible label can settle a held
+reply by code. Ambiguous labels and conflicting order references still block attachment.
+
 **Data retention decided (2026-12-03).** Owner delegated it. Closed cases are kept for 2 years, then
 names, phones and addresses are removed. Unfinished orders are kept for 30 days, traces and
 model logs for 90 days, and backups for 30 days. A deletion request is handled within 30 days.
