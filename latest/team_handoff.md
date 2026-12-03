@@ -1,5 +1,17 @@
 # Team handoff
 
+## Playground side panel fits one turn without scrolling (2026-12-03, Moustafa)
+
+App `4c9066a` (main, not deployed). From Moustafa's screenshot: at a 1536 × 725 window Your move
+was 763 px in a 620 px space under the clock. Now about 490 px (manager's decision about 540
+px), and it fits at 1280 × 720 too. Your move reads: the hint (bold up to who you are and what to
+do, the rest lighter), the agent's last message, the buttons and reply ideas under one label
+(challenges tagged **Challenge**), a blocked action, then the case chips, trace link and
+order-read inspection in one small box. The intro folds with the picker; events show the newest
+six with **Show all**; Start fresh sits on the clock's line; the panel is 40% wide (was 36%).
+116 affected tests and 62 README/release checks pass; checked in headless Edge at four widths on
+a mocked case; no model calls. `main` holds this without a full-suite run yet.
+
 ## README guides the two-hour course review (2026-12-03, Moustafa)
 
 App `03365fd` on `main`. The README starts with the hosted order and late-parcel walkthroughs,

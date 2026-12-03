@@ -67,6 +67,13 @@ for rough edges (texts, states, phone width, tour) and fix what is real; (4) off
 browser check at desktop, laptop and phone widths. No paid calls (or within USD 0.10 if a check
 needs one), no deployment; `production` stays. Bases: app `fca96f3`, workspace `1879598e`.
 
+**Result:** done in app `4c9066a`. At 1536 × 725, Your move went from 763 px to about 490 px and
+fits under the clock (the manager's decision, the longest state, about 540 px); it also fits at
+1280 × 720. Changes: see the handoff. 116 affected tests and 62 README/release checks pass;
+headless Edge at four widths on a mocked case, clicks in the in-app browser; no model calls.
+The parallel course-review session rewrote README.md and replaced my paragraph there, so the
+panel is described in `docs/operations.md` only. No full-suite run yet.
+
 ## Connect Grafana monitoring for the hosted app (2026-12-03, haf330)
 
 Owner approved: load the 17 alert rules and the dashboard into the owner's Grafana stack; in the
