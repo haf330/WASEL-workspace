@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Repeat reads in one wake cost no step (2026-12-04, haf330)
+
+Owner asked for the fix. In play B about 8 of 12 steps re-read an unchanged order or
+conversation. A repeat read with nothing new since the last one in the same wake returns
+"unchanged" and a turn of only such reads does not use a step (a small cap prevents loops).
+Offline tests; no paid run. Bases: app `fee62c8`, workspace `240f727b`.
+
 ## Implement approved case-agent action rules (2026-12-04, haf330)
 
 Owner approved B1–B5 of `case_action_rules_design_2026-12-04.md`. Note on B5: unhelpful
