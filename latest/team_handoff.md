@@ -31,6 +31,8 @@ App `94c05de`: a quick promised step (a call) whose answer decides the next atte
 about an hour after its time, not at the end of the day (a call "after 5" had its check at 08:00
 next day). Word caps in the instruction test raised slightly. 3,844 tests pass. Reader check set
 in `experiments/case-reader-check/` (old vs new prompt); not run yet, needs the owner's yes.
+Follow-up: the reader's matching "Blocked · Message" refusal row is hidden too, and a watched
+promise names the person by role ("Driver") instead of an internal id. Checked in the browser.
 No tuning replay (owner).
 
 ## Reply routing to the last-asked order; checks only on PRs and by hand (2026-12-04, haf330)
