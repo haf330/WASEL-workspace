@@ -43,8 +43,9 @@ AUB logo: the official one from aub.edu.lb (white, 300x100), recoloured AUB maro
 
 Recorded after the work (owner asked mid-release; no separate pre-work entry). Owner: make the
 grader's OpenRouter key impossible to miss, and make the next release the new baseline whatever
-its scores. **Result:** app `4147da7` and `cfd61da`; full suite 3,867 passed, 3 skipped; release
-not started (owner: "do not release yet").
+its scores. **Result:** app `4147da7` and `cfd61da`; full suite 3,867 passed, 3 skipped. Later the
+owner approved the release: `release-2026-12-04` at `72d8dbd` is live as the new baseline (see
+the handoff).
 
 ## Show the pin when asking someone to confirm it (2026-12-04, Moustafa)
 

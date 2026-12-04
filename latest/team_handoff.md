@@ -1,5 +1,17 @@
 # Team handoff
 
+## Release 2026-12-04 live as the new baseline (2026-12-04, haf330)
+
+Owner: "Yes, release main" and "this is the new baseline". `production` is app `72d8dbd`, tag
+`release-2026-12-04` (includes Moustafa's `0860be5`). Gate: code 21 of 30, judge 56%, both 12 of
+30, no safety failure; blocked against `-03-3` but accepted as **New baseline**, so it is the bar
+for the next release. Weakest: follow through, system failures, manipulation (judge). Two fixes
+were needed on the way: release browser checks for the new key step (`8837f45`), and the staff
+Overview read each shop's agent switch separately and missed the 2 s load bar (`1ea6d46`, one
+query now). New Release input **Not agent changes** (`72d8dbd`, owner: "this is not a change to
+the agent"): named files no longer force a replay, so the earlier plays and grades were reused.
+The paid plays ran once (about USD 2.9); the later two runs cost nothing. Live health ready.
+
 ## Minimum sufficient disclosure (2026-12-04, Moustafa)
 
 App `0860be5` builds on the pin fix. The current recipient's authority and task govern
