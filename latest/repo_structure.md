@@ -19,6 +19,8 @@ delivery.
 Hosted grader keys (2026-12-03): `wasel_runtime/grader_keys.py` owns in-memory credentials,
 `model_readiness.py` probes the server key, and the Playground and sign-in routes control use.
 `test_sign_in.py` exercises concurrent grader sessions, queued turns, sign-out and readiness.
+`release/browser_test.py --grader-key-fallback` exercises key entry, a shop-owner turn and
+session isolation against the release simulator with the demo key rejected.
 
 Playground order reference matching (2026-12-03) is in `wasel_core/domain/order_references.py`.
 `coordination/agent.py` and `routing.py` apply it in simulator mode. The manager-thread and

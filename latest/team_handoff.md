@@ -1,5 +1,15 @@
 # Team handoff
 
+## Chromium release check for grader key fallback (2026-12-04, Moustafa)
+
+App `2632bd0` adds an outage simulation to the release browser job. With the demo key
+rejected, a grader pasted a synthetic personal key and received a reply in order chat.
+Health continued to report the rejected demo key, and a separate grader's turn failed
+with the rejected key. Verified locally in Chromium with the simulator run directly:
+both new checks and all seven standard browser checks passed, along with 82 focused
+Python tests and the 200-request load test. The GitHub container job and hosted
+Playground remain unverified.
+
 ## Course README opens with the coordination problem (2026-12-04, Moustafa)
 
 App `59afce2` on `main` opens with the different outcomes of 567 orders with the same two

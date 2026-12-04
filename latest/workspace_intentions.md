@@ -15,6 +15,13 @@ that a second grader session cannot use it. Keep the scope to the browser/releas
 and its documentation, with no paid calls, benchmark changes or deployment.
 Bases: app `59afce2`, workspace `141da9fa`, both on `main`.
 
+Result. App `2632bd0` adds a grader-key fallback run to the existing release workflow.
+Two outage checks and seven standard checks passed in local Chromium, alongside 82
+focused Python tests, the 200-request load test, Ruff, shell syntax and workflow YAML
+parsing. The local run
+started the simulator directly because Docker was unavailable. No paid calls or
+deployment. Hosted verification remains open.
+
 ## Draft EECE 503P course poster (2026-12-04, Moustafa)
 
 Bases: app `98c40d0` (`docs/report.md` unchanged through `acc4725`), workspace `9a40f2be`.
