@@ -11,6 +11,9 @@ Overview read each shop's agent switch separately and missed the 2 s load bar (`
 query now). New Release input **Not agent changes** (`72d8dbd`, owner: "this is not a change to
 the agent"): named files no longer force a replay, so the earlier plays and grades were reused.
 The paid plays ran once (about USD 2.9); the later two runs cost nothing. Live health ready.
+Follow-up `release-2026-12-04-2` (app `3d35acc`, free rescore path, no model key): the Testing
+page now lists `release-2026-12-04` as the owner's new baseline; owner-declared files take the
+offline path; the release finds finished check runs itself (GitHub's completed filter missed one).
 
 ## Minimum sufficient disclosure (2026-12-04, Moustafa)
 
