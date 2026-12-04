@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
+
+Owner saw two problems in a local play. The second reader blocked "Can you reach the customer..."
+to the merchant as unsafe, though the charter says the merchant can ask the customer; its
+prompt lists only drivers and branch staff. And case pages print the simulator's long order
+number ("Order SIM-...-000012") inside messages, where the Playground shows `#000012`. Fix both:
+one reader prompt line; the case page shows the short label. Owner: no tuning replay for this;
+the release gate will be run once at the end. No paid runs.
+Bases: app `c668eab`, workspace `31749d78`.
+
 ## Which-order answers: accept numbers without # and label the buttons (2026-12-04, haf330)
 
 Owner saw the agent ask "which order did you mean?" twice in the local Playground: the answer
