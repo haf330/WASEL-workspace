@@ -6,6 +6,11 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Case checkpoints and stalled delays (2026-12-04). The shared case-agent
+`times.py` and `act.py` schedule the record check for date-only future promises.
+`instructions/charter.md` gives the manager-report rule. The boundary tests run the
+watch tool and verify the saved checkpoint with vague and explicit times.
+
 Playground clocks and delivery (2026-12-04): `simulator/state.py` stores shop clocks.
 `service.py` applies them to hosted work, and `playground.py` calls the existing order-change
 wake after recording delivery. `test_sign_in.py` checks independent sessions and after-hours

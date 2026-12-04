@@ -7,6 +7,12 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case checkpoints and stalled delays (2026-12-04).** The shared case agent checks a
+date-only future promise around the time of its source reply on the named day, within
+Beirut working hours. This is a record check. The case instructions require a manager report
+in the same turn when the watched delay is unchanged, the current holder has no workable step,
+and no routine attempt is due. A new holder or new progress is assessed from the latest record.
+
 **Playground clocks (2026-12-04).** Each grader's assigned synthetic shop starts at
 10:00 Beirut on sign-in or Start fresh. Shop time drives order and case work. Burst collection
 and retries use elapsed time. The simulator keeps the shop offset in its existing metadata.

@@ -16,6 +16,15 @@ on the named day, within working hours. Preserve explicit times, routine progres
 delivery evidence. Confirm the escalation boundary separately. Verify with targeted
 regressions and a local live model. No deployment or sealed story changes.
 
+Owner, 4 Dec. When a watched order remains delayed, the current holder has no workable
+step and no routine attempt is due, send the manager report in that turn.
+
+Result. App `9729e2a` checks day-only future promises around the source reply time on
+the named day. A local live replay reported immediately and proposed a branch-arranged
+attempt conditional on reaching the customer. A second replay watched a real later
+commitment with no manager report. App `ffd3e54` fits the rule into the existing charter
+budget and keeps both outcomes in live checks. Hosted release pending.
+
 ## Isolate Playground time and wake on recorded delivery (2026-12-04, haf330)
 
 Owner approved both fixes. Give each grader session a simulated Beirut working-day start

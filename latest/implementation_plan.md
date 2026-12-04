@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Case checkpoints and stalled delays (2026-12-04).** The shared case agent checks a
+vague next-day promise around the original reply time on the named day. The owner chose a
+manager report in the same turn when the watched case is still delayed and no one has
+a workable next step. In local live replays, the model proposed a branch-arranged retry
+when the holder could do nothing and watched a new attempt when the driver had an agreement.
+Hosted release pending.
+
 **Playground clock and delivery (2026-12-04).** Two signed-in sessions start at 10:00
 Beirut and can advance independently. A local live-model play submitted a confirmed order on
 simulated time and closed a late-parcel case immediately after Mark delivered at 22:00.

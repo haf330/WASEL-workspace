@@ -1,5 +1,17 @@
 # Team handoff
 
+## Shared case checkpoints and stalled delays (2026-12-04, haf330)
+
+App `9729e2a` gives a date-only promise a company record check around the source reply's
+time on the named day, within Beirut working hours. The owner chose a same-turn manager
+report once a watched delay has no workable step from the current holder and no routine
+attempt coming. In a live check, Friday 13:06 became Saturday 13:06. The agent reported
+after the blocked reply and proposed a branch-arranged attempt conditional on reaching the
+customer. A separate live run watched a new agreed 17:00 delivery. App `ffd3e54` keeps
+the rule within the existing charter length limit. Full suite 3,799 passed, with 3 browser
+tests skipped because Playwright is absent. The fresh local rehearsal on port 8782 passed
+readiness and grader sign-in. Hosted release pending.
+
 ## Playground shop clocks and immediate delivery wake (2026-12-04, haf330)
 
 App `5edacd7` starts each signed-in grader shop at 10:00 Beirut on sign-in or Start fresh.
@@ -7209,7 +7221,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Vague next-day case checkpoints | haf330 session | Shared case-agent timing and design for ending repeated waits. | Both `main`, app `5edacd7`, workspace `00175758` | In progress |
+| Vague next-day case checkpoints | haf330 session | Shared case-agent timing and design for ending repeated waits. | Both `main`, app `5edacd7`, workspace `00175758` | Verified locally through app `ffd3e54`. Hosted release pending. |
 | Playground time and delivery wake | haf330's session | Isolate grader clocks and deliver the simulator order-change wake after Mark delivered. | Both `main`, app `98c40d0`, workspace `a723d847` | Verified locally at app `5edacd7`. Hosted release pending. |
 | Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | Verified locally (80 tests, Ruff clean) and pushed at app `a950a97`; Azure SSH ED25519 key confirmed |
 | Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |
