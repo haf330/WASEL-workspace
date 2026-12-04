@@ -17,6 +17,9 @@ one reader prompt line; the case page shows the short label. Owner: no tuning re
 the release gate will be run once at the end. No paid runs.
 Bases: app `c668eab`, workspace `31749d78`.
 
+Result. App `c9472c6`: reader prompt line and short case-page numbers. 3,839 tests pass;
+case page checked locally. Hosted release pending.
+
 ## Which-order answers: accept numbers without # and label the buttons (2026-12-04, haf330)
 
 Owner saw the agent ask "which order did you mean?" twice in the local Playground: the answer

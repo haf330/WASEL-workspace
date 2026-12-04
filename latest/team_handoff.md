@@ -1,5 +1,14 @@
 # Team handoff
 
+## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
+
+App `c9472c6`. The second reader blocked "Can you reach the customer..." to a merchant as
+unsafe; its prompt now says the merchant knows the customer and may ask them, matching the
+charter. Case-page messages show a simulator order as `#000012` instead of the long
+`SIM-...` number (the header still shows the full number). Owner: no tuning replay for this
+prompt line; the release gate is run once at the end. 3,839 tests pass; no paid runs. Not yet
+on the hosted app.
+
 ## Which-order answers read bare numbers; taps show the number (2026-12-04, haf330)
 
 App `c668eab`. Owner saw "which order did you mean?" asked twice in the local Playground: the
