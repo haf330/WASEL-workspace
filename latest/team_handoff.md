@@ -7209,6 +7209,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Vague next-day case checkpoints | haf330 session | Shared case-agent timing and design for ending repeated waits. | Both `main`, app `5edacd7`, workspace `00175758` | In progress |
 | Playground time and delivery wake | haf330's session | Isolate grader clocks and deliver the simulator order-change wake after Mark delivered. | Both `main`, app `98c40d0`, workspace `a723d847` | Verified locally at app `5edacd7`. Hosted release pending. |
 | Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | Verified locally (80 tests, Ruff clean) and pushed at app `a950a97`; Azure SSH ED25519 key confirmed |
 | Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |

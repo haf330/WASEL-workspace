@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Check vague next-day promises on the intended day (2026-12-04, haf330)
+
+Owner requested shared agent behavior that matches the Playground and a way to stop the
+late-parcel case from waiting again after no workable next step. Bases: app `5edacd7`,
+workspace `00175758`. Move day-only future promise checks to the time of the source reply
+on the named day, within working hours. Preserve explicit times, routine progress and
+delivery evidence. Confirm the escalation boundary separately. Verify with targeted
+regressions and a local live model. No deployment or sealed story changes.
+
 ## Isolate Playground time and wake on recorded delivery (2026-12-04, haf330)
 
 Owner approved both fixes. Give each grader session a simulated Beirut working-day start
