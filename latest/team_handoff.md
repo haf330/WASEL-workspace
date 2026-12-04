@@ -1,5 +1,14 @@
 # Team handoff
 
+## Live replay of the two diagnostic plays (2026-12-04, haf330)
+
+App `acc4725`, local simulator, live model, about USD 0.03. Play A (stalled delay) now reports
+the same morning instead of waiting two days. Play B fails on an older approval check. WASEL's
+own report ended "approve ..., or give another instruction", the check read "or" as a choice
+between plans, and "approved" was refused three times, so one wake went to staff. The driver's
+mid-wake "going now" was then left unhandled. Proposed fix: treat "or give another
+instruction" as a yes/no question, then replay B once. Awaiting owner.
+
 ## Case agent action rules implemented (2026-12-04, haf330)
 
 App `fee62c8` on `main` implements the approved design (B1–B5; owner note: "nothing usable"

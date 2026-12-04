@@ -15,6 +15,15 @@ OpenRouter key (about USD 5.38 left on its cap). Show WASEL's messages word for 
 judge them against the action rules. Scratch script only; no deployment. Workspace base
 `7968f47d`.
 
+Result (about USD 0.03). Play A passed: after the driver's conditional reply and the
+merchant's "ma khassak", WASEL reported the same morning with a branch-arranged attempt,
+where the original play waited two days. Play B failed. WASEL's report asked "Approve this
+... attempt, or give another instruction", and the approval check reads "or" as a choice, so
+the manager's "approved" was refused three times (`decision_unclear`). One wake then went to
+staff. With the plan still pending, the driver's "going now" was not acted on, and WASEL asked
+the manager to confirm the number. The replay's fixed driver lines also met different
+questions than in the original. Script: `scratch/action-rules-replay/replay.py` (ignored).
+
 ## Repeat reads in one wake cost no step (2026-12-04, haf330)
 
 Owner asked for the fix. In play B about 8 of 12 steps re-read an unchanged order or
