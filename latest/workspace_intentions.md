@@ -24,6 +24,14 @@ alternative ("or give another instruction", "or tell me something else") as a ye
 question; real choices between named plans stay unclear. Offline tests, then one live replay
 of play B. Bases: app `acc4725`, workspace `95b6b5ef`.
 
+Result. App `45871cc` (full suite 3,814 passed). Live replay of play B (about USD 0.025): the
+manager's "approved" was accepted. The new number was saved as a change to the approved plan,
+with no second report. The driver's mid-wake "going now" became a watch, and the old timers
+were replaced. Remaining: the model never marked "if the customer answers i may attempt" as no
+help, so escalation waited for silence (about 8 simulated hours). After approval, WASEL
+instructed branch staff to "arrange the attempt", against the charter. The frozen replay clock
+also hid one merchant message from the pace count.
+
 ## Live replay of the two diagnostic plays (2026-12-04, haf330)
 
 Owner approved one live replay of each play (stalled delay; driver going during a second

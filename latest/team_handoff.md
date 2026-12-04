@@ -9,6 +9,12 @@ between plans, and "approved" was refused three times, so one wake went to staff
 mid-wake "going now" was then left unhandled. Proposed fix: treat "or give another
 instruction" as a yes/no question, then replay B once. Awaiting owner.
 
+Follow-up: app `45871cc` fixes the check. A second live replay of B passed the core rules:
+approval accepted, the number saved as a change, no second report, the driver's "going now"
+watched and no stale timer. Open points: the model does not mark a customer-conditional reply
+as no help, so escalation waited for silence, and WASEL instructed branch staff after
+approval.
+
 ## EECE 503P course poster draft added (2026-12-04, Moustafa)
 
 Added `latest/course_poster_draft_2026-12-03.md` (A1 landscape 4-panel copy, diagram/chart specs,
