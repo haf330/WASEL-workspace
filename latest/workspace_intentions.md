@@ -21,6 +21,13 @@ buffer) with speaker notes for Hassan (scenes 1-5) and Moustafa (6-9). Claims ch
 self-contained file under `latest/presentation/`, no network assets; time the notes and check
 each scene fits at projector size. No app change. Base: workspace `5814c595`.
 
+**Result:** owner changed the format mid-task (no HTML; animated slides that move together; the
+app's Route palette; fewer words). Now `latest/presentation/wasel_pitch.pptx` (39 slides, one
+per click, Morph transitions, speaker notes per click) built by `build_deck.js`. Release-dependent
+numbers (WASEL stories/tries/safety, cost per success, median run, hosted version) show "pending
+release" until filled in the script's RELEASE block. Notes time to about 9:05 of 9:40. Checked
+with the file validator and a local renderer; not yet opened in PowerPoint itself.
+
 ## Grader key first and New baseline release option (2026-12-04, haf330)
 
 Recorded after the work (owner asked mid-release; no separate pre-work entry). Owner: make the
