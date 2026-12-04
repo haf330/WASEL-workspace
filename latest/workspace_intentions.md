@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Verify grader key fallback in a browser (2026-12-04, Moustafa)
+
+Owner approved a Chromium release check for the Playground with the demo model key rejected.
+Use a simulated provider and a throwaway personal key to complete a grader turn, then verify
+that a second grader session cannot use it. Keep the scope to the browser/release test harness
+and its documentation, with no paid calls, benchmark changes or deployment.
+Bases: app `59afce2`, workspace `141da9fa`, both on `main`.
+
 ## Draft EECE 503P course poster (2026-12-04, Moustafa)
 
 Bases: app `98c40d0` (`docs/report.md` unchanged through `acc4725`), workspace `9a40f2be`.
