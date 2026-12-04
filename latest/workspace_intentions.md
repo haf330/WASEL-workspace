@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## 10-minute pitch deck on the coordination agent (2026-12-04, haf330)
+
+Owner: build a presenter-controlled, offline, animated HTML deck (nine scenes, 9:40 plus 20 s
+buffer) with speaker notes for Hassan (scenes 1-5) and Moustafa (6-9). Claims checked against
+`WASEL/docs/report.md`, `workflow-evidence.md`, `tools-state-interface.md`, `cost.md`,
+`evaluation-evidence.md` and `latest/stopping_and_decisions_diagnosis_2026-12-02.md`. Plan: one
+self-contained file under `latest/presentation/`, no network assets; time the notes and check
+each scene fits at projector size. No app change. Base: workspace `5814c595`.
+
 ## Grader key first and New baseline release option (2026-12-04, haf330)
 
 Recorded after the work (owner asked mid-release; no separate pre-work entry). Owner: make the
