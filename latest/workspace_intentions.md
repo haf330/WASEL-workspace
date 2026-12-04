@@ -41,6 +41,16 @@ passed. The current and earlier `0248b57` revisions both missed the Operations p
 target under the Windows simulator. Linux verification awaits GitHub Actions.
 The follow-up reservation below records the owner's revised trigger policy.
 
+## Playground: no own story, three situations, the praised plays as recorded runs (2026-12-04, haf330)
+
+Owner: remove the grader's "write your own story" option; offer three situations (owner chose
+one per group: The number is wrong, The customer cancels and the shop says no, Claim it was
+approved); and make the recorded runs the three self-played plays the owner praised today
+(reliable people, play A, play B) instead of Moustafa's two tuning plays. Read-only records,
+invented data, no paid runs. Recorded runs are Moustafa's feature: replace their content by
+owner direction and tell him in the handoff.
+Bases: app `dd7dbf5`, workspace `93bdf8ec`.
+
 ## Reader questions line, promise check timing, quiet Playground timeline (2026-12-04, haf330)
 
 From the owner's chapter 3 play (#000016): the second reader blocked two fine drafts ("Can you
