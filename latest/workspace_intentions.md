@@ -17,6 +17,10 @@ order numbers. Fix both in the app: a short answer naming one asked-about order 
 order's number. Code-only routing; no paid model runs. Leave `* 2.py` files alone.
 Bases: app `75ccccd`, workspace `bf5dfac8`.
 
+Result. App `c668eab`: bare-number answers settle the held reply by code; taps show the order
+number; the store accepts the same answer. 3,838 tests pass. No paid calls; local WASEL
+restarted with the fix for the owner to try. Hosted release pending.
+
 ## Tours on the grader pages (2026-12-04, haf330)
 
 Owner asked for tutorials like the Playground's tour on the other pages and chose the grader

@@ -1,5 +1,15 @@
 # Team handoff
 
+## Which-order answers read bare numbers; taps show the number (2026-12-04, haf330)
+
+App `c668eab`. Owner saw "which order did you mean?" asked twice in the local Playground: the
+answer "order 000011" was not read (only "#000011" matched on the simulator, and the digits
+looked like an unknown order), and the taps said "Order 1" to "Order 8". Now a reply that is
+only an asked-about order's number, with or without "#", leading zeros or "order", settles the
+held reply by code, and each tap is titled with its order's number. 3,838 tests pass. Not yet
+on the hosted app. The local mess itself came from old open cases on the one local shop;
+graders get a fresh shop.
+
 ## Tours on the grader pages (2026-12-04, haf330)
 
 Owner chose the grader path: Overview, a case page, Outcomes, Agent quality and Testing and
