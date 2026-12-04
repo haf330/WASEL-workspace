@@ -15,6 +15,17 @@ the existing workflow, retain manual and Release invocation, and verify the auto
 run in GitHub Actions. Fix clear regressions exposed by the check within this scope.
 Bases: app `6f2590c`, workspace `32f99f5c`, both on `main`.
 
+## Reply routing to the last-asked order; checks only on PRs and by hand; public app repo (2026-12-04, haf330)
+
+Owner: asking "which order?" at each driver message makes no sense. Approved rule: a reply goes
+to the order WASEL wrote to that person about most recently, unless it names another order;
+"which order?" questions no longer make every open case look like it waits on that person.
+Code-only, no paid runs, no tuning replay (owner: release gate once at the end).
+GitHub Actions minutes ran out: owner decided the app repo goes public and the checks run only
+on pull requests and manual starts (touches Moustafa's workflow area by owner direction).
+Scan the app history for secrets before the visibility change.
+Bases: app `6f2590c`, workspace `32f99f5c`.
+
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
 Owner saw two problems in a local play. The second reader blocked "Can you reach the customer..."
