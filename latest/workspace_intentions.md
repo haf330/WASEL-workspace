@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Playground: drop ideas, add a live case timeline panel (2026-12-04, haf330)
+
+Owner request (via a side session): remove the cluttered "ideas" feature from the Playground
+and add a side panel next to the conversation with a compact live timeline of the active case
+(wakes, manager reports, watches, timers, plan decisions, closing, and clear problems such as
+refused tools or step cap; no message text). Reuse the case page's trace source. Avoid
+Moustafa's release, browser-check and grader-key files. No paid model runs.
+Bases: app `6c8630e`, workspace `824cedf8`, both on `main`.
+
 ## Run the release browser and load checks independently (2026-12-04, Moustafa)
 
 Owner approved extracting the browser and load job into a reusable workflow with a manual
