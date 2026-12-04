@@ -1,5 +1,14 @@
 # Team handoff
 
+## Tours on the grader pages (2026-12-04, haf330)
+
+Owner chose the grader path: Overview, a case page, Outcomes, Agent quality and Testing and
+releases now have a short tour like the Playground's (shown once per browser, **Take the tour**
+beside the title). Steps are in `tours.py`; `static/tour.js` draws them; `case_pages.nav` adds
+them. The page design rules hold: motion only where allowed, no inline script, fixed asset list
+(three design tests updated for the new asset and script). Browser-checked at desktop and phone
+width. Not yet on the hosted app.
+
 ## Playground: live agent timeline, no reply ideas (2026-12-04, haf330)
 
 App `3d56303`. The Playground no longer offers reply ideas, challenges or "Try a twist"; own

@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Page tours (2026-12-04).** Overview, the case page, Outcomes, Agent quality and Testing and
+releases have a short tour like the Playground's, shown once and replayable. Offline tests and
+a browser check at desktop and phone width. Hosted release pending.
+
 **Playground agent timeline, no suggestions (2026-12-04).** The Playground no longer offers
 reply ideas or "Try a twist". "What WASEL is doing" beside the chats shows the newest case's
 agent steps and problems live from the saved trace, without message text. Offline tests and a

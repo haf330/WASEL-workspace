@@ -11,6 +11,10 @@ Case checkpoints and stalled delays (2026-12-04). The shared case-agent
 `instructions/charter.md` gives the manager-report rule. The boundary tests run the
 watch tool and verify the saved checkpoint with vague and explicit times.
 
+Page tours (2026-12-04): `wasel_runtime/tours.py` holds the steps for Overview, the case
+page, Outcomes, Agent quality and Testing and releases; `static/tour.js` (served as an asset)
+draws them; `case_pages.nav` adds them; the styles are in `page_style.py`.
+
 Playground agent timeline (2026-12-04): `case_views.agent_steps` turns a case's saved trace
 into short steps and problems (no message text); `playground.py` sends them with the live case
 and `playground_page.py` shows them as "What WASEL is doing". Reply ideas and "Try a twist"

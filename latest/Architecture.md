@@ -22,6 +22,9 @@ Beirut working hours. This is a record check. The case instructions require a ma
 in the same turn when the watched delay is unchanged, the current holder has no workable step,
 and no routine attempt is due. A new holder or new progress is assessed from the latest record.
 
+**Page tours (2026-12-04).** Five grader pages carry a short guided tour. One shared
+script draws it from steps listed per page; it reads the page and changes nothing.
+
 **Playground agent timeline (2026-12-04).** Beside the chats, the Playground shows the
 newest case's agent steps and problems from the same saved trace as the case page: wakes,
 manager reports, watches, timers, notes, handoffs and the close; blocked actions, step-limit

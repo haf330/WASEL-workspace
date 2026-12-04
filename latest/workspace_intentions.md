@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tours on the grader pages (2026-12-04, haf330)
+
+Owner asked for tutorials like the Playground's tour on the other pages and chose the grader
+path: Overview, a case page, Outcomes, Agent quality, Testing and releases. One shared tour
+script, steps per page, shown once per browser and replayable; the Playground's own tour stays.
+Recorded after the work was done (no entry was committed before it).
+Bases: app `3d56303`, workspace `3c5b7cf9`.
+
+Result. App `75ccccd`: tours on the five pages, one shared script, steps per page. 3,818 tests
+pass (three design tests updated for the new asset and script tag). Browser-checked at desktop
+and phone width; no paid calls. Hosted release pending.
+
 ## Playground: drop ideas, add a live case timeline panel (2026-12-04, haf330)
 
 Owner request (via a side session): remove the cluttered "ideas" feature from the Playground
