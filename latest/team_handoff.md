@@ -1,5 +1,16 @@
 # Team handoff
 
+## Case agent action rules implemented (2026-12-04, haf330)
+
+App `fee62c8` on `main` implements the approved design (B1–B5; owner note: "nothing usable"
+also means "idk", "ma khassak", refusals or cursing, not only silence). Changes: a wake's last
+step only settles the case, and a step-capped wake keeps news it saw. Timers carry
+`waits_for` and `ended`, and ended waits are replaced. An approved plan can be amended as
+changed. `plan_in_force` refuses a second report. `nothing_usable` per person and `blocked`
+in the case file refuse questions to the unhelpful and plain waits. `depends_on_customer`
+watches get one check per delay. The charter is at 2,799 of 2,800 words. Full suite: 3,811
+passed, 3 browser tests skipped (no Playwright). No live play yet. Hosted release pending.
+
 ## Case agent action rules design (2026-12-04, haf330)
 
 Proposal only, in `latest/case_action_rules_design_2026-12-04.md`. It diagnoses two Playground

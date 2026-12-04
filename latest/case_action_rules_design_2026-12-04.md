@@ -3,7 +3,8 @@
 Status: **approved** (owner, 2026-12-04: "all decisions approved", B1–B5 as recommended).
 Owner note on B5: a person gives "nothing usable" not only by staying silent. Replies such as
 "idk", "ma khassak", a refusal or cursing count too, at once. This applies to anyone asked,
-not only the merchant. Implementation follows section 9.
+not only the merchant. Steps 1–5 of section 9 are implemented in app `fee62c8`, with offline
+tests only. Live plays are pending.
 Bases: app `ffd3e54`, workspace `078cbe97`. The rules extend `case_decision_table.md`
 (approved 2026-12-01). They do not replace it. Everything below applies to the shared case
 agent (`wasel_core/coordination/case_agent/`), which the Playground and the real service both

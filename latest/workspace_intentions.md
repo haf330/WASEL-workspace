@@ -17,6 +17,10 @@ Blocked signal that refuses more questions and plain waits, one conditional chec
 delay step, and the charter. Code tests first; ask before any paid live play. No deployment.
 Bases: app `ffd3e54`, workspace `b292d94a`.
 
+Result. App `fee62c8` implements section 9 steps 1–5 with offline tests (full suite 3,811
+passed). Not done: reads repeated within one wake still use steps, and no live plays (E1–E13
+and the tuning replay need the owner's paid-run approval).
+
 ## Design case-agent action rules (2026-12-04, haf330)
 
 Owner asked for analysis and design only: how the shared case agent defines ask, wait,

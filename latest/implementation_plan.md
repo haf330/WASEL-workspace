@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Case agent action rules (2026-12-04).** Owner approved B1–B5 of
+`case_action_rules_design_2026-12-04.md`. They are implemented in app `fee62c8` with offline
+tests (3,811 passed). The 13 live evaluation cases E1–E13 and the replay of the tuning set
+await the owner's approval for paid runs. Hosted release pending.
+
 **Case checkpoints and stalled delays (2026-12-04).** The shared case agent checks a
 vague next-day promise around the original reply time on the named day. The owner chose a
 manager report in the same turn when the watched case is still delayed and no one has

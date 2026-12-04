@@ -7,6 +7,15 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case agent action rules (2026-12-04).** App `fee62c8` separates three kinds of waiting in
+code. A timer records what it waits for (a reply, the manager's decision, a promise, a check).
+The case file shows when that has ended, and a wake replaces an ended wait. Each person carries
+"nothing usable" (silence past a reminder, "idk", a brush-off, cursing, no step). A delay where
+the driver and the merchant both have nothing usable is shown as blocked. More questions to
+them and plain waits are then refused, so the agent reports. A later manager instruction
+amends an approved plan. A second report needs evidence that the decided step failed. Design:
+`case_action_rules_design_2026-12-04.md`.
+
 **Case checkpoints and stalled delays (2026-12-04).** The shared case agent checks a
 date-only future promise around the time of its source reply on the named day, within
 Beirut working hours. This is a record check. The case instructions require a manager report
