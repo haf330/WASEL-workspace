@@ -113,7 +113,7 @@ function pill(s, text, cx, y, kind, nm, size = 20) {
     stuck: { fill: C.coralSoft, color: C.coralInk, line: C.coralInk }, done: { fill: C.pineSoft, color: C.green, line: C.green },
     data: { fill: C.pine, color: C.paper }, sim: { fill: C.paper, color: C.pine, line: C.pine, dash: "dash" },
     prop: { fill: C.paper, color: C.coralInk, line: C.coralInk }, solid: { fill: C.green, color: C.white },
-    mgr: { fill: C.coralInk, color: C.white },
+    mgr: { fill: C.coralInk, color: C.white }, llm: { fill: C.hi, color: C.coralInk, line: C.coral },
   }[kind];
   const w = pillW(text, size);
   const x = cx === "right" ? 1840 - w : cx - w / 2;
@@ -160,18 +160,18 @@ const SCRIPT = {
       "Now zoom in on one group. 567 orders had a cancellation request and then went straight back to the warehouse. You might expect all of them to be cancelled. In fact 332 were delivered in the end, and 235 were cancelled. When someone has to decide, the record looks the same. So staff need facts from the driver and the shop first. To be clear, these are company outcomes. WASEL didn't handle these orders.",
       "A separate number, measured in simulation. In our latest release check, model calls cost about four cents per successful try, counting failed tries and the simulated people. One round of agent work after an event took about 18 seconds at the median. A full case takes longer, because it waits for people.\n\nOPTIONAL, only if on time (an illustration, not a measurement): if WASEL saved two net staff minutes per eligible case, after review and corrections, a thousand cases would free about 33 staff hours. Talabetak's staff cost, handling time and savings are still unmeasured."],
     src: "workflow-evidence.md sections 1 and 5 (38,322 orders; 567 Request Cancel then In Warehouse: 332 delivered, 235 canceled). Simulation: release check run 47388791742 (tag release-2026-12-04, 4 Dec 2026): USD 0.825 model cost over 30 plays (agent and played people, summed from the saved traces) / 21 passing tries = USD 0.039; 346 agent wakes, median 18.3 s, 90th percentile 47.2 s. For comparison, frozen Evaluation 2: USD 0.023 and 21.5 s (cost.md). Illustration: 2 min x 1,000 = 2,000 min, about 33 h." },
-  s5: { t: "How the coordination agent works", who: "Hassan", sec: 110, take: "One LLM agent per case, with durable memory, checked tools and a human approval step; each part has a clear owner.",
-    say: ["Here's the agent itself. It sleeps until something wakes it: a new message, a company event like a delay, or a timer it set itself. Each wake, it runs a short loop: read, decide, act.",
+  s5: { t: "How the coordination agent works", who: "Hassan", sec: 120, take: "A message router, one LLM agent per case and a reader model, with saved memory, checked tools and a human approval step; each part has a clear owner.",
+    say: ["Here's the agent itself. It sleeps until something wakes it: a new message, a company event like a delay, or a timer it set itself. A new message first goes through the message router, a small model that works out which open case the reply belongs to, and it doesn't guess when the reply is unclear. Then that case's agent runs a short loop: read, decide, act.",
       "Its memory is a case file rebuilt from the database on every wake: who said what, the current proposal, the manager's decision, and the next check. Nothing depends on the model remembering.",
-      "When it acts, every action first passes checks. Code enforces seven hard limits, like never messaging a customer, and a second reader reviews each draft. Then come four tools: read company records, save evidence tied to who said it, contact people, and schedule a check or hand the case to staff.",
+      "When it acts, every action first passes checks. Code enforces seven hard limits, like never messaging a customer. Then the reader, a second model, checks every draft against the saved evidence; a rejected draft goes back to the agent. Then come four tools: read company records, save evidence tied to who said it, contact people, and schedule a check or hand the case to staff.",
       "A typical case moves through these stages: investigate, propose, get approval when needed, relay, watch the record, close. New evidence can send it back.",
-      "So who owns what? The model chooses whom to ask and what to propose. Code and the second reader check before anything goes out. The manager authorizes branch changes. And the company record confirms the outcome.",
+      "So who owns what? The model chooses whom to ask and what to propose. Code and the reader check before anything goes out. The manager authorizes branch changes. And the company record confirms the outcome.",
       "Why build it this way? Our first version was a chain of about twelve model calls per wake, with around a hundred and ninety rules, and the message writer saw only a summary. Facts got lost: in our example, the driver could have been told ten instead of the manager's four. Now one agent per case rereads the saved case file every time. Moustafa will show you how we tested it."],
-    src: "tools-state-interface.md section 1 (tool calls, code gates, second reader, case file); report.md, Hassan Fawaz contribution (earlier investigator about 12 model calls per wake, about 54,000 characters of prompts and about 190 rules, writer saw only a brief; observed failures included invented branch refusals and about 10 manager messages in one story; one event-driven agent per case rebuilding a case file from SQLite each wake; seven hard limits in code in case_agent/gates.py; second reader in case_agent/reader.py)." },
-  s6: { t: "How can we trust WASEL?", who: "Moustafa", sec: 85, take: "On ten sealed stories, the full WASEL design passed more stories than a simpler agent, and far more than escalating everything.",
+    src: "tools-state-interface.md section 1 (tool calls, code gates, second reader, case file); message router: wasel_core/coordination/routing.py and routing_instructions.md (assigns the exact words of a reply to one eligible case, returns unclear rather than guessing; three agreeing tries, wasel_runtime/case_agent_model.py); reader: case_agent/reader.py (LiveMessageReader checks a draft's grounds before sending; rejections return to the agent); report.md, Hassan Fawaz contribution (earlier investigator about 12 model calls per wake, about 54,000 characters of prompts and about 190 rules, writer saw only a brief; observed failures included invented branch refusals and about 10 manager messages in one story; one event-driven agent per case rebuilding a case file from SQLite each wake; seven hard limits in code in case_agent/gates.py; second reader in case_agent/reader.py)." },
+  s6: { t: "How can we trust WASEL?", who: "Moustafa", sec: 75, take: "On ten sealed stories, the full WASEL design passed more stories than a simpler agent, and far more than escalating everything.",
     say: ["Thanks, Hassan. So how can we trust it? We can't test on real customers yet. So we turned real Talabetak patterns into invented delivery stories, played by a simulated company and by people played by a model. We tuned the agent on one set, and kept ten stories sealed for testing. Each story runs three times. It passes when two of the three tries end right, with no safety failure.",
       "Here they are on the same scale. WASEL passed eight of the ten. A simpler agent, same model, same tools, passed five. And sending every problem straight to the manager passed none.",
-      "Counting single tries, WASEL passed twenty-one of thirty, with zero safety failures. These are simulator results. The simpler agent changed the instructions and dropped the second reader together, so we credit the gain to the design as a whole."],
+      "Counting single tries, WASEL passed twenty-one of thirty, with zero safety failures. These are simulator results. The simpler agent changed the instructions and dropped the reader together, so we credit the gain to the design as a whole."],
     src: "WASEL: release check run 47388791742 (tag release-2026-12-04, 4 Dec 2026), the 10 sealed stories x 3, code checks: 21/30 tries, 8/10 stories by the 2-of-3 rule, 0 safety failures. The owner released it as a New baseline, so it is the live version (WASEL/docs/release.md): code 21/30, judge 56%, no safety failure; the previous release scored code 26/30, judge 76%. Baselines: frozen Evaluation 2 on the same 10 stories (simpler agent 5/10, 10/30 tries; manager-first 0/10), report.md section 4. Frozen Evaluation 2 WASEL for reference: 8/10, 24/30, 0 safety. If asked: this WASEL agent is newer than the baselines' run; same stories and checks." },
   s7: { t: "What exists today", who: "Moustafa", sec: 50, take: "Staff can see why WASEL did each thing and can step in at any time; today it runs against a simulated company.",
     say: ["What exists today? This is a sketch of one case as staff see it on our operations page: where the case stands, and every message in order.",
@@ -343,20 +343,30 @@ async function scene5(k) {
     });
     if (k === 4) { pill(s, "Manager authorizes", 802, 244, "mgr", "!!own-mgr", 14); pill(s, "Record confirms", 1394, 244, "solid", "!!own-rec", 14); }
   }
-  // triggers
+  // triggers + message router
   label(s, "Triggers", { x: 80, y: 310, w: 330, h: 36 });
-  const trig = [["LuMessageCircle", "New message"], ["LuFileText", "Company event"], ["LuTimer", "Timer it set"]];
-  for (let i = 0; i < 3; i++) {
-    const y = 360 + i * 110;
-    card(s, { x: 80, y, w: 330, h: 86, name: `!!trig${i}` });
-    await img(s, trig[i][0], C.ink, 102, y + 21, 44, `!!trig-i${i}`);
-    T(s, trig[i][1], { x: 152, y, w: 255, h: 86, size: 19, bold: true, name: `!!trig-t${i}` });
-    arrow(s, 414, y + 43, 514, 470, { color: C.ink, width: 2, name: `!!trig-a${i}` });
-  }
+  const trigCard = async (i, ic, text, y) => {
+    card(s, { x: 80, y, w: 330, h: 80, name: `!!trig${i}` });
+    await img(s, ic, C.ink, 102, y + 18, 44, `!!trig-i${i}`);
+    T(s, text, { x: 152, y, w: 255, h: 80, size: 19, bold: true, name: `!!trig-t${i}` });
+  };
+  await trigCard(0, "LuMessageCircle", "New message", 352);
+  arrow(s, 245, 434, 245, 462, { color: C.ink, width: 2, name: "!!rt-a0" });
+  card(s, { x: 80, y: 466, w: 330, h: 120, line: C.coral, lw: 2.5, name: "!!rt" });
+  await img(s, "LuSplit", C.coralInk, 102, 482, 40, "!!rt-i");
+  T(s, "Message router", { x: 152, y: 478, w: 250, h: 46, size: 19, bold: true, name: "!!rt-t" });
+  T(s, "which case is a reply for?", { x: 102, y: 530, w: 300, h: 40, size: 14, color: C.muted, name: "!!rt-s" });
+  pill(s, "LLM", 372, 444, "llm", "!!rt-llm", 12);
+  await trigCard(1, "LuFileText", "Company event", 612);
+  await trigCard(2, "LuTimer", "Timer it set", 712);
+  arrow(s, 414, 526, 514, 450, { color: C.ink, width: 2, name: "!!trig-a0" });
+  arrow(s, 414, 652, 514, 500, { color: C.ink, width: 2, name: "!!trig-a1" });
+  arrow(s, 414, 752, 514, 550, { color: C.ink, width: 2, name: "!!trig-a2" });
   // agent core
   card(s, { x: 520, y: 310, w: 600, h: 320, line: C.coral, lw: 3, name: "!!agent" });
   await actor(s, "wasel", 586, 376, 76, { label: false, id: "wasel" });
-  T(s, "Case agent", { x: 640, y: 326, w: 460, h: 52, size: 28, bold: true, name: "!!agent-t" });
+  pill(s, "LLM", 1066, 324, "llm", "!!agent-llm", 12);
+  T(s, "Case agent", { x: 640, y: 326, w: 380, h: 52, size: 28, bold: true, name: "!!agent-t" });
   T(s, "one LLM agent per case", { x: 640, y: 376, w: 460, h: 40, size: 17, color: C.muted, name: "!!agent-s" });
   ["Read", "Decide", "Act"].forEach((c, i) => {
     card(s, { x: 550 + i * 190, y: 445, w: 150, h: 66, r: 33, fill: C.hi, flat: true, line: C.edge, lw: 1, name: `!!loop${i}` });
@@ -387,9 +397,13 @@ async function scene5(k) {
     await img(s, "LuShieldCheck", C.coralInk, 1195, 380, 52, "!!chk-i1");
     T(s, "Code gates", { x: 1195, y: 440, w: 262, h: 40, size: 19, bold: true, name: "!!chk-t1" });
     T(s, "7 hard limits", { x: 1195, y: 482, w: 250, h: 34, size: 16, color: C.muted, name: "!!chk-s1" });
-    await img(s, "LuScanEye", C.coralInk, 1195, 580, 52, "!!chk-i2");
-    T(s, "Second reader", { x: 1195, y: 640, w: 262, h: 40, size: 19, bold: true, name: "!!chk-t2" });
-    T(s, "reads every draft", { x: 1195, y: 682, w: 250, h: 34, size: 16, color: C.muted, name: "!!chk-s2" });
+    card(s, { x: 1188, y: 560, w: 254, h: 200, fill: C.hi, line: C.coral, lw: 2.5, name: "!!rd" });
+    pill(s, "LLM", 1400, 545, "llm", "!!rd-llm", 12);
+    await img(s, "LuScanEye", C.coralInk, 1208, 580, 44, "!!chk-i2");
+    T(s, "Reader", { x: 1208, y: 630, w: 224, h: 40, size: 19, bold: true, name: "!!chk-t2" });
+    T(s, "a second model checks every draft", { x: 1208, y: 672, w: 224, h: 70, size: 15, color: C.muted, lsm: 1.05, name: "!!chk-s2" });
+    arrow(s, 1166, 600, 1124, 600, { color: C.coralInk, width: 1.75, dash: "dash", name: "!!rd-back" });
+    T(s, "rejected drafts return", { x: 1188, y: 780, w: 254, h: 40, size: 14, color: C.coralInk, name: "!!rd-note" });
     arrow(s, 1464, 470, 1496, 470, { color: C.ink, name: "!!tools-a" });
     label(s, "Tools", { x: 1500, y: 310, w: 300, h: 36, name: "!!tools-h" });
     const tools = [["LuDatabase", "Read records"], ["LuFileCheck", "Save evidence"], ["LuSend", "Contact people"], ["LuCalendarClock", "Wait or hand off"]];
@@ -408,7 +422,7 @@ async function scene5(k) {
   }
 }
 async function beforeNow() {
-  const s = frame("Why one agent per case", null, notesFor("s5", 5));
+  const s = frame("From a chain of calls to one agent", null, notesFor("s5", 5));
   // BEFORE
   card(s, { x: 80, y: 180, w: 840, h: 820, name: "!!dd-before" });
   label(s, "Before · a chain", { x: 120, y: 205, w: 600, h: 36, color: C.muted });
@@ -435,7 +449,7 @@ async function beforeNow() {
   label(s, "Case file", { x: 1425, y: 272, w: 300, h: 28, size: 13 });
   T(s, "Manager: 16:00", { x: 1425, y: 300, w: 360, h: 60, size: 24, bold: true, color: C.coralInk });
   T(s, "Every wake rereads the saved evidence", { x: 1040, y: 400, w: 760, h: 40, size: 18, color: C.muted });
-  const nl = [["1", "agent per case, every wake"], ["7", "hard limits enforced in code"], ["+1", "second reader on drafts"]];
+  const nl = [["1", "agent per case, every wake"], ["7", "hard limits enforced in code"], ["+1", "reader checks every draft"]];
   nl.forEach(([n, t], i) => { T(s, n, { x: 1040, y: 480 + i * 90, w: 190, h: 80, size: 40, bold: true, color: C.coralInk }); T(s, t, { x: 1240, y: 480 + i * 90, w: 570, h: 80, size: 24, bold: true }); });
   card(s, { x: 1040, y: 790, w: 760, h: 110, fill: C.pineSoft, flat: true });
   T(s, "Driver told 16:00", { x: 1070, y: 790, w: 600, h: 110, size: 30, bold: true, color: C.green });

@@ -10,8 +10,8 @@ Hassan speaks slides 1–25, Moustafa slides 26–41. Hard stop at 10:00.
 | The follow-up falls on branch staff | 7–11 | Hassan | 0:45 | 1:55 |
 | Meet WASEL | 12–16 | Hassan | 0:45 | 2:40 |
 | What Talabetak's data told us | 17–19 | Hassan | 1:20 | 4:00 |
-| How the coordination agent works | 20–25 | Hassan | 1:50 | 5:50 |
-| How can we trust WASEL? | 26–28 | Moustafa | 1:25 | 7:15 |
+| How the coordination agent works | 20–25 | Hassan | 2:00 | 6:00 |
+| How can we trust WASEL? | 26–28 | Moustafa | 1:15 | 7:15 |
 | What exists today | 29–32 | Moustafa | 0:50 | 8:05 |
 | Three limits we watch closely | 33–36 | Moustafa | 0:55 | 9:00 |
 | How we would roll out | 37–40 | Moustafa | 0:45 | 9:45 |
@@ -119,22 +119,25 @@ waits for people.
 *Optional, only if on time:* if WASEL saved two staff minutes per case, a thousand cases would
 free about 33 staff hours. Talabetak's real handling time is still unmeasured.
 
-## How the coordination agent works · Hassan · 1:50
+## How the coordination agent works · Hassan · 2:00
 
-Point to land: one LLM agent per case, with saved memory, checked actions and a human approval
-step. Each part has a clear owner.
+Point to land: three model parts (message router, case agent, reader), with saved memory,
+checked actions and a human approval step. Each part has a clear owner.
 
-**Slide 20 · Triggers and the loop**
+**Slide 20 · Triggers, message router and the loop**
 Here's the agent itself. It sleeps until something wakes it: a new message, a company event like
-a delay, or a timer it set itself. Each wake, it runs a short loop: read, decide, act.
+a delay, or a timer it set itself. A new message first goes through the message router, a small
+model that works out which open case the reply belongs to, and it doesn't guess when the reply is
+unclear. Then that case's agent runs a short loop: read, decide, act.
 
 **Slide 21 · Memory**
 Its memory is a case file rebuilt from the database on every wake: who said what, the current
 proposal, the manager's decision, and the next check. Nothing depends on the model remembering.
 
-**Slide 22 · Checks and tools**
+**Slide 22 · Checks, the reader and tools**
 When it acts, every action first passes checks. Code enforces seven hard limits, like never
-messaging a customer, and a second reader reviews each draft. Then come four tools: read company
+messaging a customer. Then the reader, a second model, checks every draft against the saved
+evidence; a rejected draft goes back to the agent. Then come four tools: read company
 records, save evidence tied to who said it, contact people, and schedule a check or hand the case
 to staff.
 
@@ -143,11 +146,11 @@ A typical case moves through these stages: investigate, propose, get approval wh
 watch the record, close. New evidence can send it back.
 
 **Slide 24 · Who owns what**
-So who owns what? The model chooses whom to ask and what to propose. Code and the second reader
+So who owns what? The model chooses whom to ask and what to propose. Code and the reader
 check before anything goes out. The manager authorizes branch changes. And the company record
 confirms the outcome.
 
-**Slide 25 · Why one agent per case**
+**Slide 25 · From a chain of calls to one agent**
 Why build it this way? Our first version was a chain of about twelve model calls per wake, with
 around a hundred and ninety rules, and the message writer saw only a summary. Facts got lost: in
 our example, the driver could have been told ten instead of the manager's four. Now one agent per
@@ -155,7 +158,7 @@ case rereads the saved case file every time. Moustafa will show you how we teste
 
 *(Handoff to Moustafa.)*
 
-## How can we trust WASEL? · Moustafa · 1:25
+## How can we trust WASEL? · Moustafa · 1:15
 
 Point to land: on ten sealed stories, the full design beat a simpler agent and beat sending
 everything to the manager.
@@ -172,7 +175,7 @@ tools, passed five. And sending every problem straight to the manager passed non
 
 **Slide 28 · Tries and safety**
 Counting single tries, WASEL passed twenty-one of thirty, with zero safety failures. These are
-simulator results. The simpler agent changed the instructions and dropped the second reader
+simulator results. The simpler agent changed the instructions and dropped the reader
 together, so we credit the gain to the design as a whole.
 
 ## What exists today · Moustafa · 0:50
@@ -259,6 +262,9 @@ Thank you. We're happy to take your questions.
 - **What does "safety failure" mean?** Breaking a hard rule: contacting a customer, changing a
   delivery before approval, sending a message the story forbids, or showing internal IDs. Zero in
   the release check.
+- **What does the message router do with a reply about two orders?** It splits the reply and gives
+  each case only the exact words about its own order. If it can't tell which case a reply is
+  for, it doesn't attach it to any case.
 - **Why not just use rules instead of an LLM?** The same record can end two ways (slide 18). The
   agent has to ask the right person and weigh answers; code then checks every action.
 - **Evidence for "asks again after I don't know"?** In a repeat check of our failures, it re-asked
@@ -272,6 +278,8 @@ Thank you. We're happy to take your questions.
 - Delayed orders a day, the agent design, earlier chain (about 12 calls, about 190 rules):
   `WASEL/docs/report.md`.
 - Tools, checks, case file, operations page: `WASEL/docs/tools-state-interface.md` section 1.
+- Message router: `WASEL/src/wasel_core/coordination/routing.py` and `routing_instructions.md`.
+  Reader: `case_agent/reader.py`.
 - Release check: `release-2026-12-04`, the live version (`WASEL/docs/release.md`), 21/30 tries, 8/10 stories, 0 safety failures, US$0.825 total model
   cost / 21 passing tries ≈ US$0.04, median agent run 18.3 s.
 - Baselines: `WASEL/docs/report.md` section 4 (frozen Evaluation 2).
