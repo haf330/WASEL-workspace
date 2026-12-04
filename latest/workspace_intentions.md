@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Which-order answers: accept numbers without # and label the buttons (2026-12-04, haf330)
+
+Owner saw the agent ask "which order did you mean?" twice in the local Playground: the answer
+"order 000011" was not understood (only "#000011" matched on the simulator, and the bare digits
+were read as an unknown order), and the tap buttons said "Order 1" to "Order 8" instead of the
+order numbers. Fix both in the app: a short answer naming one asked-about order by its digits
+(with or without "#", leading zeros optional) settles the saved reply; each button shows the
+order's number. Code-only routing; no paid model runs. Leave `* 2.py` files alone.
+Bases: app `75ccccd`, workspace `bf5dfac8`.
+
 ## Tours on the grader pages (2026-12-04, haf330)
 
 Owner asked for tutorials like the Playground's tour on the other pages and chose the grader
