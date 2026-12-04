@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Grader playground: one order at a time (2026-12-04).** Graders handle only the order at hand
+(other open cases of their shop close with a "Playground: …" reason), have their own manager and
+staff, and see 55 recorded test plays plus their own cases on the dashboards, reset when the
+session ends. Staff see only real data. Offline tests and a local browser check; no paid calls.
+Hosted release pending.
+
 **Page tours (2026-12-04).** Overview, the case page, Outcomes, Agent quality and Testing and
 releases have a short tour like the Playground's, shown once and replayable. Offline tests and
 a browser check at desktop and phone width. Hosted release pending.

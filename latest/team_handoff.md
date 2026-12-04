@@ -1,5 +1,17 @@
 # Team handoff
 
+## Grader playground: one order at a time, own dashboards (2026-12-04, haf330)
+
+Owner direction. On the hosted app a grader handles only the order at hand: starting a story,
+a new shop, signing out or an expired session closes the shop's open cases with a
+"Playground: …" reason (they still count in that grader's dashboards). Each grader shop has its
+own manager and staff. A grader's dashboards show 55 recorded test plays (the 2026-12-02 tuning
+run, made by `experiments/playground-records/export_history.py`) plus their own cases; staff
+see only real data. **Moustafa:** every `/operations` page now reads through a per-viewer filter
+(`wasel_runtime/viewer_scope.py`: temporary SQLite views set in `database.READ_VIEWS`); a new
+table read by a page that holds a case or merchant id must be added there. Local runs without
+the pretend company see everything, as before. App `f76880b`; 3,855 tests pass. No model calls; hosted only after a release.
+
 ## Message rating: a fail needs its fault code, a pass takes none (2026-12-04, Moustafa)
 
 App `18fd5c5`. On the case page's "Rate this message", a mark's fault list shows only after

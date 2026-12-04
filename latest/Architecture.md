@@ -25,6 +25,14 @@ and no routine attempt is due. A new holder or new progress is assessed from the
 **Page tours (2026-12-04).** Five grader pages carry a short guided tour. One shared
 script draws it from steps listed per page; it reads the page and changes nothing.
 
+**Grader view scope and recorded history (2026-12-04).** With the pretend company on, every
+operations page reads through temporary SQLite views chosen per request (`viewer_scope.py`, set
+through `database.READ_VIEWS`). A grader sees the recorded history shop (55 tuning plays,
+reloaded daily into the last 28 days, no pending timers) and their own shop's cases since their
+session began; staff see real merchants only. Starting a story, a new shop, sign-out and an
+expired session close the shop's open cases ("Playground: …" reason). Each grader shop has its
+own manager and staff (a per-shop branch id `<branch>--<shop>`). Not yet hosted.
+
 **Playground agent timeline (2026-12-04).** Beside the chats, the Playground shows the
 newest case's agent steps and problems from the same saved trace as the case page: wakes,
 manager reports, watches, timers, notes, handoffs and the close; blocked actions, step-limit

@@ -20,7 +20,7 @@ Owner: in the hosted playground each grader handles only the order at hand; no o
 be open or interfere. Grader dashboards show a recorded history (so they are not empty) plus the
 cases that grader played, reset when the session ends. Staff sign-ins see only real data: no
 playground or history cases. Plan: (1) starting a story closes the shop's other open cases and
-their timers ("set aside", left out of the metrics); (2) each grader shop gets its own branch
+their timers ("set aside", kept and counted with a "Playground: …" closing reason); (2) each grader shop gets its own branch
 manager and staff; (3) a viewer scope on the dashboard and case pages: staff = real merchants,
 grader = history shop + their shop since the lease; (4) a history shop loaded from saved
 real-model tuning plays (no sealed story), times shifted into the last 30 days, labelled
@@ -28,6 +28,10 @@ real-model tuning plays (no sealed story), times shifted into the last 30 days, 
 aside (kept, not deleted). Offline tests and a local browser check; no paid runs; reaches the
 hosted app only through a release.
 Bases: app `46e2b34`, workspace `1a7b5e0e`.
+**Result:** done as planned, plus a daily reload of the history (55 plays from the 2026-12-02
+tuning run, 46 passed, ending across the last 28 days; no pending timers, so it never wakes the
+agent). App `f76880b`. Checked with 8 new offline tests, the full suite (3,855 pass) and a local browser check of grader and
+staff views. Hosted app changes only at the next release.
 
 ## How this file is kept — 2026-11-15
 
