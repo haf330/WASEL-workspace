@@ -1,5 +1,17 @@
 # Team handoff
 
+## Browser and load checks now trigger on relevant changes (2026-12-04, Moustafa)
+
+App `cc2334d` adds matching path filters for pushes to main and pull requests targeting
+main. The first push [created the automatic run](https://github.com/haf330/WASEL/actions/runs/47321522010).
+GitHub Actions blocked all jobs on that commit before startup and cited account payments
+or a spending limit. Both browser modes passed locally. Operations load p95 missed the
+2-second bar locally on the new revision (2.02–2.58 seconds) and on the last GitHub-tested
+baseline `0248b57` (2.93 seconds) in a like-for-like Windows comparison. Rerun the
+automatic job once GitHub can start a runner to verify the Linux load result.
+Haf330's follow-up reservation in `workspace_intentions.md` records the owner's
+decision to switch checks to pull requests and manual runs. No paid model calls or deployment.
+
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
 App `c9472c6`. The second reader blocked "Can you reach the customer..." to a merchant as

@@ -15,6 +15,13 @@ the existing workflow, retain manual and Release invocation, and verify the auto
 run in GitHub Actions. Fix clear regressions exposed by the check within this scope.
 Bases: app `6f2590c`, workspace `32f99f5c`, both on `main`.
 
+Result. App `cc2334d` uses the existing workflow for matching main pushes and pull
+requests. Actionlint and the trigger check passed. GitHub recorded a push event for
+run 47321522010 but blocked runner startup for billing. All nine local Chromium checks
+passed. The current and earlier `0248b57` revisions both missed the Operations p95
+target under the Windows simulator. Linux verification awaits GitHub Actions.
+The follow-up reservation below records the owner's revised trigger policy.
+
 ## Reply routing to the last-asked order; checks only on PRs and by hand; public app repo (2026-12-04, haf330)
 
 Owner: asking "which order?" at each driver message makes no sense. Approved rule: a reply goes
