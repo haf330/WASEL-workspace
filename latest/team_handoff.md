@@ -1,5 +1,13 @@
 # Team handoff
 
+## Owner verdict on the self-played stories; fewer thanks (2026-12-04, haf330)
+
+Owner: the three self-played stories are very good and need no change, including the plan
+shapes and second-reader refusals seen in play A. The only weak line ("The only update I have
+is ...") is acceptable. One change: WASEL thanked people too often. App `a5c988a` changes the
+charter's writing rule (no opening thanks; thank rarely, for real effort). Tests pass; no live
+play run after it yet.
+
 ## Three self-played live stories after the action-rule fixes (2026-12-04, haf330)
 
 App `8a0e9d0`: a checked customer-conditional reply counts as no help, and instructions to

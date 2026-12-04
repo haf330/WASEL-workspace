@@ -28,6 +28,10 @@ plans and the strict reader found in play A are accepted as they are). One reque
 thanks people too often. Change the charter's writing rule so thanks are rare and only for
 real help; no gate or code change. Bases: app `8a0e9d0`, workspace `b4a4e390`.
 
+Result. App `a5c988a` (merged with Moustafa's release work as `6c8630e`): the charter now says
+not to open messages with thanks and to thank only, rarely, for real effort. Charter and
+case-agent tests pass (242). Not yet checked in a live play.
+
 ## Verify grader key fallback in a browser (2026-12-04, Moustafa)
 
 Owner approved a Chromium release check for the Playground with the demo model key rejected.
