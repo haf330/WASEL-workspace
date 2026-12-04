@@ -9,6 +9,10 @@ skipped); if the latest is not confirmed sent it does not decide (falls back, as
 Regression tests for the two-order case and the unknown case. No paid runs. Bases: app
 `f76880b`, workspace `6faf737c`.
 
+Result: app `bd8f20a`. Both new tests failed on main first (reply went to B; unknown also
+attached). Now a failed send is skipped and an unconfirmed latest send leaves the shortcut
+undecided (asks which order). Reply, timing and burst tests: 61 pass. Not deployed.
+
 ## Presentation preparation and Stack Diagram (2026-12-04, haf330)
 
 Assess Stack Diagram for the December 5 presentation and install it locally for Codex and

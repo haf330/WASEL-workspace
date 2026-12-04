@@ -1,5 +1,13 @@
 # Team handoff
 
+## Reply shortcut ignores failed sends (2026-12-04, Moustafa)
+
+App `bd8f20a`. **haf330:** your "order last asked about" shortcut (`5a08abe`) counted failed
+sends: after A's question was sent and B's send failed, "Tomorrow after six" went to B. Now
+`_last_asked` skips failed sends, and if the latest send's delivery is unconfirmed it does not
+decide (the reply falls through and is asked which order). Two regression tests; reply, timing
+and burst tests 61 pass. No model calls; not deployed (production does not have the shortcut).
+
 ## December 5 presentation preparation (2026-12-04, haf330)
 
 Checked the demo run of show against app `f76880b`, hosted `984e12c` and the frozen evaluation
