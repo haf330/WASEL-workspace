@@ -8,6 +8,12 @@ four marks. This revises rating plan T1 (2026-11-22, "optional fault code"): a f
 fault code. A fault on a pass is already refused. Marks and fault codes unchanged. Regression
 tests, a local browser check; no paid runs. Bases: app `46e2b34`, workspace `a5530d78`.
 
+Result: app `18fd5c5`. Checked first: a pass with a fault was already refused on main and on
+production `984e12c` (nothing stored), and faults never enter agreement or kappa (marks only);
+they show on the case page and in the Langfuse comment. The local demo database has no message
+ratings. Now a fail without a fault is refused too, the list hides until fail, pass clears it.
+Ratings tests 17 pass (6 new), case page tests 55 pass; browser-checked locally. Not deployed.
+
 ## Grader playground: one order at a time, own dashboards with history (2026-12-04, haf330)
 
 Owner: in the hosted playground each grader handles only the order at hand; no other order may

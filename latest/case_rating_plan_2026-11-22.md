@@ -3,6 +3,10 @@
 **Approved** (owner, 2026-11-22: "Approve all five"): choices T1–T5 as recommended. T1 revises
 the 2026-11-20 "rate 1–5" wording to the grader's four pass/fail marks.
 
+**Revised** (Moustafa, 2026-12-04): T1's fault code is no longer optional. Each failed mark
+needs one fault code from that mark's list; a passed mark takes none. The case page and the
+server both enforce it (app commit in `team_handoff.md`). Marks and fault codes unchanged.
+
 Owner, 2026-11-22: "Yes, plan it" (the last part of the monitoring dashboard). From
 `evaluation_and_dashboard_plan_2026-11-20.md` §4 ("the case page doubles as the review screen")
 and `c9_course_alignment_2026-11-20.md` gap 6 (a second rater).

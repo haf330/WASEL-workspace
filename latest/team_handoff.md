@@ -1,5 +1,13 @@
 # Team handoff
 
+## Message rating: a fail needs its fault code, a pass takes none (2026-12-04, Moustafa)
+
+App `18fd5c5`. On the case page's "Rate this message", a mark's fault list shows only after
+"fail", "pass" clears it, and "fail" requires it. The server refuses a fail without a fault
+(new; revises T1 in `case_rating_plan_2026-11-22.md`) and, as before, a pass with one; nothing
+is stored. Faults never enter agreement or kappa. 17 ratings tests pass; browser-checked
+locally; no paid runs; not on the hosted app.
+
 ## Playground: no own story, three situations, praised plays as recorded runs (2026-12-04, haf330)
 
 Owner direction. The grader's "Write your own story" is removed (the `own_check` control and
