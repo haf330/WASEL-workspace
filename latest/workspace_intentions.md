@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Minimum sufficient customer disclosure (2026-12-04, Moustafa)
+
+Align the case writer, relevant guides and second reader on recipient responsibility,
+authorization and operational need. Preserve exact values when needed. Add paired disclosure
+and withholding checks. Document future send and trace safeguards only. Bases: application
+`c5331a4`, workspace `8d84f9b9`.
+
 ## Show the pin when asking someone to confirm it (2026-12-04, Moustafa)
 
 In a local Playground play the case agent asked the merchant to confirm the customer's map pin
