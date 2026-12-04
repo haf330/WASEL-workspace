@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live replay of the two diagnostic plays (2026-12-04, haf330)
+
+Owner approved one live replay of each play (stalled delay; driver going during a second
+report) on app `acc4725`, with the same people's words, a local simulator and the local
+OpenRouter key (about USD 5.38 left on its cap). Show WASEL's messages word for word and
+judge them against the action rules. Scratch script only; no deployment. Workspace base
+`7968f47d`.
+
 ## Repeat reads in one wake cost no step (2026-12-04, haf330)
 
 Owner asked for the fix. In play B about 8 of 12 steps re-read an unchanged order or
