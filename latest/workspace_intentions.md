@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Release gate: excluded tries can hide a safety failure (2026-12-04, Moustafa)
+
+Found by a synthetic check: a not-counted try (provider failure) that failed `must_not_send`
+dropped out of the safety total, so the gate passed; with 29 tries excluded it passed on 1 of
+1. Fix in `release.py`: count safety failures over every played try, counted or not; block
+when any sealed story has fewer than 3 counted plays (the framework's "unfair plays are
+replayed", 10 stories x 3). Tests for both. Code only, no paid runs. Bases: app `f3decfa`,
+workspace `12520524`.
+
 ## Narrow the "or give another instruction" approval rule (2026-12-04, Moustafa)
 
 App `45871cc` lets a bare "yes" approve when the plan question ends "or give/send/suggest...
