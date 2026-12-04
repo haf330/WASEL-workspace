@@ -34,6 +34,16 @@ against WASEL with its own words: one story with reliable people, plus play A an
 shapes with challenges. WASEL's messages are shown word for word. Local simulator and live
 model, paid runs approved. Bases: app `45871cc`, workspace `c753af48`.
 
+Result. App `8a0e9d0` (full suite 3,816 passed). Three live plays with a new step-by-step play
+tool in ignored `scratch/action-rules-replay/play.py`, total under USD 0.10. Reliable people:
+watched the driver's promise and closed on delivery, no manager. Play A: reported the same
+morning and carried the manager's "return by noon" through, but the plan was circular
+("attempt once she is reached") and the manager's "who reaches her?" went unanswered for two
+hours (the second reader refused ten honest answers, step cap). Play B: passed the core rules
+(approval, new number relayed, mid-wake "heading there" watched, no second report, closed).
+Open: circular plans, the reader blocking honest "nobody can" answers, an informing message
+to staff that reads like an instruction. See the handoff.
+
 ## Accept a yes to "approve X, or give another instruction" (2026-12-04, haf330)
 
 Owner approved the fix and one more live replay of play B. The approval check reads any "or"

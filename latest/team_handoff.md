@@ -1,5 +1,21 @@
 # Team handoff
 
+## Three self-played live stories after the action-rule fixes (2026-12-04, haf330)
+
+App `8a0e9d0`: a checked customer-conditional reply counts as no help, and instructions to
+branch staff are refused. Claude then played the people in its own words (local simulator,
+live model, under USD 0.10). Reliable story passed: promise watched, closed on delivery, no
+manager. Play B passed: approval, the new number relayed to the driver, the driver's mid-wake
+"heading there" watched, no second report, closed on delivery. Play A escalated the same
+morning and carried out the manager's return by noon. Its plan was circular, though: deliver
+"once the customer is reached", with nobody to reach her. When the manager asked "who is
+supposed to reach her?", the second reader refused ten honest answers ("nobody has agreed").
+The wake hit its step cap and the manager waited two hours. Proposed next fixes, awaiting
+owner: plans must name who acts (or say nobody can and offer hold or return), and the
+reader should not refuse an answer only because it cannot satisfy the asker. Minor: WASEL
+told a driver his own news back, and told staff "it should go back to the merchant". The
+simulator has no company feed, so "Delivered" was seen at the next check, not at once.
+
 ## Course README opens with the coordination problem (2026-12-04, Moustafa)
 
 App `59afce2` on `main` opens with the different outcomes of 567 orders with the same two
