@@ -10230,3 +10230,9 @@ no product change.
 ## Older entries
 
 Entries dated 2026-10-30 or earlier, and closed historical ownership tables, were moved unchanged to [history/workspace_intentions-to-2026-10-30.md](history/workspace_intentions-to-2026-10-30.md) on 2026-11-01.
+
+## Playground reply guidance (2026-12-04, Moustafa)
+
+At workspace 8af86dc7 and app bd8f20a, check the reported driver instruction and use the
+outbound message's saved reply expectation to guide Your move. Keep optional chat replies
+available and verify the change with the Playground script regression.
