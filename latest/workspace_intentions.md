@@ -10241,3 +10241,6 @@ Entries dated 2026-10-30 or earlier, and closed historical ownership tables, wer
 At workspace 8af86dc7 and app bd8f20a, check the reported driver instruction and use the
 outbound message's saved reply expectation to guide Your move. Keep optional chat replies
 available and verify the change with the Playground script regression.
+
+Completed in app 6aed405. The saved local instruction expected no reply. The regression
+covers the scheduled driver check, optional reply, genuine question and manager approval.

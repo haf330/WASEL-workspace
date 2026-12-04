@@ -1,5 +1,12 @@
 # Team handoff
 
+## Playground optional replies (2026-12-04, Moustafa)
+
+App 6aed405. The saved office-address instruction expected no reply. Your move now uses
+that per-message record even when a scheduled check still names the driver. A question or
+confirmation prompts the participant. An update leaves chat available for an optional reply.
+The driver regression passed on the merged development branch.
+
 ## Custom Playground stories restored (2026-12-04, haf330)
 
 App `2c22ac1`. **Write your own story** is above the chapters and in the tour, with
