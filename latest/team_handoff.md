@@ -18,6 +18,9 @@ only an asked-about order's number, with or without "#", leading zeros or "order
 held reply by code, and each tap is titled with its order's number. 3,838 tests pass. Not yet
 on the hosted app. The local mess itself came from old open cases on the one local shop;
 graders get a fresh shop.
+Follow-up, app `6f2590c`: with several unanswered "which order?" questions, "13" was checked
+against the oldest one (orders #4 to #7) and asked again. A short answer now settles the newest
+saved reply whose question listed that order. 3,840 tests pass.
 
 ## Tours on the grader pages (2026-12-04, haf330)
 
