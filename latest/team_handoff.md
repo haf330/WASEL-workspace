@@ -1,5 +1,17 @@
 # Team handoff
 
+## Report when a question cannot change the plan; Playground company record (2026-12-04, haf330)
+
+Owner direction after a local rejected-cancel play stalled (asked staff whether a new driver was
+assigned, then the driver about the "No Answer" entry, instead of reporting). App `6cfb175`: a
+contradiction is settled only if the answer could change the next attempt, else it goes in the
+report; an attempt by someone other than the parcel's holder is the branch's and goes in the
+plan. Charter and longest-wake word limits raised slightly. **Owner: no paid tuning replay;**
+the release's sealed-story check is its first live test. App `d5daf57`: the Playground story card
+shows **Company record**, every step of the order with its Beirut time, reason and holder, live
+from the case (`company_record`), for built-in and custom stories; checked in Chromium on both
+without a key. Full suite 3,867 passed, 3 skipped. Hosted after the next release.
+
 ## Quote check ignores punctuation at the ends (2026-12-04, haf330)
 
 Owner approved after a local grader play went to staff: the case agent quoted "she just told me

@@ -19,6 +19,10 @@ someone else is the branch's and belongs in the plan. Owner: no paid tuning repl
 only, the release's sealed-story check is the live test. Also show the company record's steps and
 times in the Playground for built-in and custom stories. Bases: app `8a711a0`, workspace `27b53f07`.
 
+**Result:** app `6cfb175` (instructions, offline only, no paid replay) and `d5daf57` (story
+card Company record, checked in Chromium for a built-in and a custom story). Full suite 3,867
+passed, 3 skipped. Hosted after the next release.
+
 ## Quote check ignores punctuation at the edges (2026-12-04, haf330)
 
 Owner approved. In a local grader play the case agent quoted "she just told me today morning"
