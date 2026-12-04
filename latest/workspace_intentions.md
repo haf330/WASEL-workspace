@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Quote check ignores punctuation at the edges (2026-12-04, haf330)
+
+Owner approved. In a local grader play the case agent quoted "she just told me today morning"
+with a full stop added; the word-for-word check refused it three times and the case went to
+staff. Change the case agent's quote check so leading and trailing punctuation does not count;
+every word must still match. Add a test with the play's messages. No paid runs; the change goes
+through the full release check. Bases: app `d734c82`, workspace `c48b5315`.
+
 ## Grader recorded history: a natural, frozen mix (2026-12-04, haf330)
 
 Owner: graders should see data frozen from the 55 recorded plays that looks good, a mix with
