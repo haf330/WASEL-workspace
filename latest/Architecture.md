@@ -25,6 +25,12 @@ and no routine attempt is due. A new holder or new progress is assessed from the
 **Page tours (2026-12-04).** Five grader pages carry a short guided tour. One shared
 script draws it from steps listed per page; it reads the page and changes nothing.
 
+**Custom Playground stories (2026-12-04).** The grader copies a prompt into an AI of their
+choice and pastes a late-delivery or refused-cancellation story back into the Playground.
+Code validates the story before starting an order in the grader's simulated shop through
+the usual story path. The case agent sees the company record and chats. The grader's
+role notes and expected result stay in the Playground's story card.
+
 **Grader view scope and recorded history (2026-12-04).** With the pretend company on, every
 operations page reads through temporary SQLite views chosen per request (`viewer_scope.py`, set
 through `database.READ_VIEWS`). A grader sees the recorded history shop (55 tuning plays,

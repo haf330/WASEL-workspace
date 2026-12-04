@@ -87,8 +87,12 @@ customer's window and the request in a local play. Offline tests only; not yet i
 **Recorded runs in the playground (2026-12-03).** App `7b97d5e`: **Inspect a recorded run**
 opens two saved case-agent tuning plays (one passed, one failed) read-only, with links to the
 decisive messages and final records. No model call and no case. Owner, 2026-12-04: they now hold
-the three praised self-played stories (app `8a0e9d0`); the grader's own story was removed and
-More situations offers three.
+the three praised self-played stories (app `8a0e9d0`), and More situations offers three.
+
+**Custom Playground stories (2026-12-04).** Restored by owner request. The story picker
+shows **Write your own story** above the chapters and points to it in the tour. Two examples
+show graders how to write an idea. The grader's own AI formats it and the Playground
+validates it before starting the simulated order. Hosted release pending.
 
 **Scripted driver turn in the playground (2026-12-03).** App `95f1a3c`: in A late parcel,
 **Simulate driver reply** sends the rehearsed driver update once while the case waits on the
