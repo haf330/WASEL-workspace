@@ -22,6 +22,12 @@ Beirut working hours. This is a record check. The case instructions require a ma
 in the same turn when the watched delay is unchanged, the current holder has no workable step,
 and no routine attempt is due. A new holder or new progress is assessed from the latest record.
 
+**Playground agent timeline (2026-12-04).** Beside the chats, the Playground shows the
+newest case's agent steps and problems from the same saved trace as the case page: wakes,
+manager reports, watches, timers, notes, handoffs and the close; blocked actions, step-limit
+stops and failed wakes as problems. No message text. It refreshes with the page's poll, so
+steps appear while a wake runs. Suggested replies ("reply ideas", "Try a twist") are gone.
+
 **Playground clocks (2026-12-04).** Each grader's assigned synthetic shop starts at
 10:00 Beirut on sign-in or Start fresh. Shop time drives order and case work. Burst collection
 and retries use elapsed time. The simulator keeps the shop offset in its existing metadata.

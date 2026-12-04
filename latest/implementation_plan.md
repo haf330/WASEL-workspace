@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground agent timeline, no suggestions (2026-12-04).** The Playground no longer offers
+reply ideas or "Try a twist". "What WASEL is doing" beside the chats shows the newest case's
+agent steps and problems live from the saved trace, without message text. Offline tests and a
+browser check with a scripted case model; no paid calls. Hosted release pending.
+
 **Case agent action rules (2026-12-04).** Owner approved B1–B5 of
 `case_action_rules_design_2026-12-04.md`. They are implemented in app `fee62c8` with offline
 tests (3,811 passed). App `acc4725` makes repeat reads with nothing new free (3,812 passed). The 13 live evaluation cases E1–E13 and the replay of the tuning set

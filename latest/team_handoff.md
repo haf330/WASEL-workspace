@@ -1,5 +1,16 @@
 # Team handoff
 
+## Playground: live agent timeline, no reply ideas (2026-12-04, haf330)
+
+App `3d56303`. The Playground no longer offers reply ideas, challenges or "Try a twist"; own
+stories no longer ask for ideas (an old block's ideas are ignored). Under Your move, **What
+WASEL is doing** lists the newest case's agent steps (wakes, manager reports, watches, next
+checks, timers, notes, handoffs, close) and problems in red (blocked actions with the rule,
+second-reader stops, step limit, failed wakes), read from the case trace by
+`case_views.agent_steps`. No message text. 3,816 tests pass. Checked in the browser with a
+scripted case model, no paid calls. Not yet on the hosted app; Moustafa's release and browser
+checks were not touched.
+
 ## Owner verdict on the self-played stories; fewer thanks (2026-12-04, haf330)
 
 Owner: the three self-played stories are very good and need no change, including the plan

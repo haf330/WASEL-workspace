@@ -16,6 +16,12 @@ refused tools or step cap; no message text). Reuse the case page's trace source.
 Moustafa's release, browser-check and grader-key files. No paid model runs.
 Bases: app `6c8630e`, workspace `824cedf8`, both on `main`.
 
+Result. App `3d56303`: reply ideas, challenges and "Try a twist" are gone (the owner added the
+twist mid-task); "What WASEL is doing" shows the newest case's agent steps and problems live
+from the saved trace, without message text. 3,816 tests pass. Browser-checked with a scripted
+case model (no paid calls): working state, a blocked close shown as a problem, closed on
+delivery. Hosted release pending.
+
 ## Run the release browser and load checks independently (2026-12-04, Moustafa)
 
 Owner approved extracting the browser and load job into a reusable workflow with a manual

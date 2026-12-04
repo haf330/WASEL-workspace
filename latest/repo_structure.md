@@ -11,6 +11,11 @@ Case checkpoints and stalled delays (2026-12-04). The shared case-agent
 `instructions/charter.md` gives the manager-report rule. The boundary tests run the
 watch tool and verify the saved checkpoint with vague and explicit times.
 
+Playground agent timeline (2026-12-04): `case_views.agent_steps` turns a case's saved trace
+into short steps and problems (no message text); `playground.py` sends them with the live case
+and `playground_page.py` shows them as "What WASEL is doing". Reply ideas and "Try a twist"
+were removed from `playground_page.py` and `playground_stories.py`.
+
 Playground clocks and delivery (2026-12-04): `simulator/state.py` stores shop clocks.
 `service.py` applies them to hosted work, and `playground.py` calls the existing order-change
 wake after recording delivery. `test_sign_in.py` checks independent sessions and after-hours
@@ -75,8 +80,8 @@ page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
 `playground-company.json`;
 `tests/integration/test_sign_in.py`.
 The local course demo uses `examples/demo.toml` with `serve --coordination-design case-agent`.
-`recorded_runs.py` and `recorded_runs.json` serve two read-only recorded tuning runs linked from the playground (2026-12-03). `playground_page.py` offers one scripted driver reply in A late parcel and shows the latest blocked action and the case outcome with links to the case timeline (2026-12-03), matches reply ideas to the role and current question and clears the turn
-for a recorded delivery. `test_sign_in.py` checks the driver reply, the simulated Delivered
+`recorded_runs.py` and `recorded_runs.json` serve two read-only recorded tuning runs linked from the playground (2026-12-03). `playground_page.py` offers one scripted driver reply in A late parcel and shows the latest blocked action and the case outcome with links to the case timeline (2026-12-03) and clears the turn
+for a recorded delivery. Its reply ideas and "Try a twist" were removed on 2026-12-04. `test_sign_in.py` checks the driver reply, the simulated Delivered
 step while the case still awaits a reply, and closure at the scheduled check.
 The staff case view is in `wasel_runtime/case_views.py` and `case_pages.py`.
 
