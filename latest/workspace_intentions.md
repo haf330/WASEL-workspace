@@ -30,7 +30,8 @@ real help; no gate or code change. Bases: app `8a0e9d0`, workspace `b4a4e390`.
 
 Result. App `a5c988a` (merged with Moustafa's release work as `6c8630e`): the charter now says
 not to open messages with thanks and to thank only, rarely, for real effort. Charter and
-case-agent tests pass (242). Not yet checked in a live play.
+case-agent tests pass (242). One live play (about USD 0.01): four WASEL messages, no thanks
+in any; the story closed on delivery with no refusals.
 
 ## Verify grader key fallback in a browser (2026-12-04, Moustafa)
 
