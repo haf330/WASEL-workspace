@@ -10,6 +10,11 @@ hours (closed plays across the four weeks before), keep the next check ahead of 
 and make the agent never act on the recorded shop (no wakes, no new checks). No model calls,
 no deployment. Bases: app `138ebb8`, workspace `88032b69`.
 
+**Result:** app `d734c82`. Open recorded cases now show their next check and recent times
+(locally: 6 open, 4 needs you, 0 overdue, 3 under 4 hours); the agent never acts on the recorded
+shop. Affected tests, Ruff and a local browser check of the grader view passed; full suite
+3,866 passed, 3 skipped. Hosted after the next release.
+
 ## Coordination-agent limits for the presentation (2026-12-04, haf330)
 
 Owner asked for recurring limits and design tradeoffs, including conflicting evidence, rather than

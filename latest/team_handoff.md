@@ -1,5 +1,16 @@
 # Team handoff
 
+## Grader recorded history is a frozen, natural snapshot (2026-12-04, haf330)
+
+Owner direction. The grader's 6 open recorded cases all showed "Needs you", 1-25 days old,
+because their pending checks were dropped. Now the history reloads hourly as a snapshot frozen at
+now: 49 finished plays across the four weeks before the last 12 hours, the 6 unfinished ones open
+with their last step in the last hours and their recorded next check still ahead (4 handed to
+staff, 2 waiting on the manager; 0 overdue). **Moustafa:** `controls.agent_allowed` now answers
+no for `playground-history`, and the delay-watch sweep skips merchants the agent may not act on,
+so a recorded case never wakes or gets a new check. Playground cases add to it, as before.
+App `d734c82`; no model calls; hosted after the next release.
+
 ## Recurring coordination limits for the December 5 defense (2026-12-04, haf330)
 
 Report §11 and the stopping diagnosis show repeated questions after no useful answer, routine

@@ -34,7 +34,8 @@ role notes and expected result stay in the Playground's story card.
 **Grader view scope and recorded history (2026-12-04).** With the pretend company on, every
 operations page reads through temporary SQLite views chosen per request (`viewer_scope.py`, set
 through `database.READ_VIEWS`). A grader sees the recorded history shop (55 tuning plays,
-reloaded daily into the last 28 days, no pending timers) and their own shop's cases since their
+reloaded hourly as a snapshot frozen at now: finished plays across the 4 weeks before, the 6
+unfinished ones open with their next check ahead; the agent never acts on that shop) and their own shop's cases since their
 session began; staff see real merchants only. Starting a story, a new shop, sign-out and an
 expired session close the shop's open cases ("Playground: …" reason). Each grader shop has its
 own manager and staff (a per-shop branch id `<branch>--<shop>`). Not yet hosted.

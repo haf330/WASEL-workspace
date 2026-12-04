@@ -9,7 +9,9 @@ as accepted. Add new entries as short sections under this one.
 **Grader playground: one order at a time (2026-12-04).** Graders handle only the order at hand
 (other open cases of their shop close with a "Playground: …" reason), have their own manager and
 staff, and see 55 recorded test plays plus their own cases on the dashboards, reset when the
-session ends. Staff see only real data. Offline tests and a local browser check; no paid calls.
+session ends. The recorded plays are a frozen snapshot reloaded hourly: 49 finished, 6 still open
+with a next check ahead (4 handed to staff, 2 waiting on the manager); the agent never acts on
+them. Staff see only real data. Offline tests and a local browser check; no paid calls.
 Hosted release pending.
 
 **Page tours (2026-12-04).** Overview, the case page, Outcomes, Agent quality and Testing and
