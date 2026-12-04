@@ -1,5 +1,20 @@
 # Workspace intentions
 
+## Grader playground: one order at a time, own dashboards with history (2026-12-04, haf330)
+
+Owner: in the hosted playground each grader handles only the order at hand; no other order may
+be open or interfere. Grader dashboards show a recorded history (so they are not empty) plus the
+cases that grader played, reset when the session ends. Staff sign-ins see only real data: no
+playground or history cases. Plan: (1) starting a story closes the shop's other open cases and
+their timers ("set aside", left out of the metrics); (2) each grader shop gets its own branch
+manager and staff; (3) a viewer scope on the dashboard and case pages: staff = real merchants,
+grader = history shop + their shop since the lease; (4) a history shop loaded from saved
+real-model tuning plays (no sealed story), times shifted into the last 30 days, labelled
+"Recorded test plays"; (5) when a session ends its cases are hidden and any still open are set
+aside (kept, not deleted). Offline tests and a local browser check; no paid runs; reaches the
+hosted app only through a release.
+Bases: app `46e2b34`, workspace `1a7b5e0e`.
+
 ## How this file is kept — 2026-11-15
 
 Completed entries up to 2026-11-15 were moved unchanged to
