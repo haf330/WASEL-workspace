@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Run browser and load checks on relevant changes (2026-12-04, Moustafa)
+
+Owner approved automatic browser and load checks for changes affecting the grader
+experience or its test harness. Add path-filtered main push and pull request triggers to
+the existing workflow, retain manual and Release invocation, and verify the automatic
+run in GitHub Actions. Fix clear regressions exposed by the check within this scope.
+Bases: app `6f2590c`, workspace `32f99f5c`, both on `main`.
+
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
 Owner saw two problems in a local play. The second reader blocked "Can you reach the customer..."
