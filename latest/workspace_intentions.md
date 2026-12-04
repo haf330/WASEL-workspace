@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Presentation preparation and Stack Diagram (2026-12-04, haf330)
+
+Assess Stack Diagram for the December 5 presentation and install it locally for Codex and
+Claude Code if useful. Review the committed product and presentation evidence, including the
+hosted release, to ground a decision walkthrough. No product changes, releases, paid model
+runs or gallery posts. Bases: app `f76880b`, workspace `900af735`.
+
 ## Message rating: pass and fault cannot contradict (2026-12-04, Moustafa)
 
 Moustafa asked: on the case page's "Rate this message", Pass hides and clears the fault list;
