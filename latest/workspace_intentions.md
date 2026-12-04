@@ -16,6 +16,14 @@ release-gate results, honest limitations, and a 60-second spoken walkthrough. Pr
 was held back while another local session had active edits; merged `origin/main` and committed
 here. Workspace docs only; no app edits, README push, paid calls, or deployment.
 
+## Accept a yes to "approve X, or give another instruction" (2026-12-04, haf330)
+
+Owner approved the fix and one more live replay of play B. The approval check reads any "or"
+in the report's question as a choice between plans, so "approved" was refused. Treat an open
+alternative ("or give another instruction", "or tell me something else") as a yes/no
+question; real choices between named plans stay unclear. Offline tests, then one live replay
+of play B. Bases: app `acc4725`, workspace `95b6b5ef`.
+
 ## Live replay of the two diagnostic plays (2026-12-04, haf330)
 
 Owner approved one live replay of each play (stalled delay; driver going during a second
