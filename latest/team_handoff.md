@@ -1,5 +1,15 @@
 # Team handoff
 
+## Playground shop clocks and immediate delivery wake (2026-12-04, haf330)
+
+App `5edacd7` starts each signed-in grader shop at 10:00 Beirut on sign-in or Start fresh.
+Time jumps and Handle now respect the grader's shop or message queue. Mark delivered sends
+the existing order-change wake. Scheduled checks still follow the working-hours rules.
+Two concurrent grader sessions passed the clock and case-timer test. A local OpenRouter
+play confirmed and submitted an order and closed a case on delivery at 22:00. Full suite
+3,795 passed, with 3 browser tests skipped because Playwright is absent. A clean local
+rehearsal is available on port 8781 for 90 minutes. Hosted release pending.
+
 ## Overnight clock alarms wait for opening (2026-12-03, Moustafa)
 
 A Playground +1 day jump to 02:23 made the 72-hour no-action clock overdue on two orders.
@@ -7199,7 +7209,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Playground time and delivery wake | haf330's session | Isolate grader clocks and deliver the simulator order-change wake after Mark delivered. | Both `main`, app `98c40d0`, workspace `a723d847` | In progress |
+| Playground time and delivery wake | haf330's session | Isolate grader clocks and deliver the simulator order-change wake after Mark delivered. | Both `main`, app `98c40d0`, workspace `a723d847` | Verified locally at app `5edacd7`. Hosted release pending. |
 | Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | Verified locally (80 tests, Ruff clean) and pushed at app `a950a97`; Azure SSH ED25519 key confirmed |
 | Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |
 | Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |

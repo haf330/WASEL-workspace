@@ -6,6 +6,11 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Playground clocks and delivery (2026-12-04): `simulator/state.py` stores shop clocks.
+`service.py` applies them to hosted work, and `playground.py` calls the existing order-change
+wake after recording delivery. `test_sign_in.py` checks independent sessions and after-hours
+delivery.
+
 Hosted grader keys (2026-12-03): `wasel_runtime/grader_keys.py` owns in-memory credentials,
 `model_readiness.py` probes the server key, and the Playground and sign-in routes control use.
 `test_sign_in.py` exercises concurrent grader sessions, queued turns, sign-out and readiness.

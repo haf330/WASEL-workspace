@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Playground clock and delivery (2026-12-04).** Two signed-in sessions start at 10:00
+Beirut and can advance independently. A local live-model play submitted a confirmed order on
+simulated time and closed a late-parcel case immediately after Mark delivered at 22:00.
+Release to the hosted app remains pending.
+
 **Hosted model access (2026-12-03).** Graders can paste an OpenRouter key in the Playground
 and remove it or sign out. The service separately probes its default key and reports Down
 when the probe fails. The hosted release and live handoff check remain pending.

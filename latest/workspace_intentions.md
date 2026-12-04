@@ -14,6 +14,11 @@ and independent clock controls. Keep scheduled after-hours rules in force. Make 
 model a company order-change event so the case can act immediately. Verify concurrent sessions,
 timer behavior and a live case. Both `main`; app `98c40d0`, workspace `a723d847`. No deployment.
 
+Result. App `5edacd7` gives each signed-in grader shop its own clock and uses the live
+order-change wake when the Playground records delivery. The two-grader test verified
+independent clocks and timers. A local OpenRouter play confirmed and submitted an order
+and closed on a company delivery step at 22:00 Beirut. Hosted release pending.
+
 ## Draft grader OpenRouter key instructions (2026-12-03, Moustafa)
 
 Check whether the hosted Playground can use the instructor's key after the team's key is
