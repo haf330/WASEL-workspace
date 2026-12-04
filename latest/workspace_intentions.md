@@ -9,6 +9,11 @@ include examples for a delay and a refused cancellation. Scope excludes the conc
 agent status/timeline change, benchmark stories and deployment. Verify valid and invalid
 input, the simulated case path and the grader UI. Bases: app `bd8f20a`, workspace `63cc6c1c`.
 
+**Result:** app `2c22ac1` is on main. Restored the custom story route and put the form above
+the chapters and in the tour, with two example ideas. The 59 affected tests, Ruff and a
+Chromium check at desktop and 375 px passed. Full suite: 3,863 passed across two runs,
+3 skipped. Hosted release pending.
+
 ## Playground "What WASEL is doing": true status and a readable timeline (2026-12-04, Moustafa)
 
 Moustafa asked why the panel always says "Idle", and approved six display fixes: (A) status

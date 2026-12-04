@@ -1,10 +1,14 @@
 # Team handoff
 
-## Active: restore the grader’s own story (2026-12-04, haf330)
+## Custom Playground stories restored (2026-12-04, haf330)
 
-Both `main`, app base `bd8f20a`, workspace base `63cc6c1c`. Restore the grader’s
-story form and add visible examples. The Playground edits are confined to the picker,
-story setup and validation. Moustafa owns the separate agent status/timeline change.
+App `2c22ac1`. **Write your own story** is above the chapters and in the tour, with
+examples for a late parcel and a refused cancellation. The grader uses their own AI
+and pastes its response. Code checks the story before creating the simulated order.
+Invalid input leaves the current case open. 59 affected tests pass. Chromium verified
+discovery, the tour, prompt copy, error feedback, story start and reload at desktop
+and 375 px using the scripted model. The full suite passed across two runs (3,863
+passed, 3 skipped): 53 tests needed a rerun with loopback access. Hosted release pending.
 
 ## Reply shortcut ignores failed sends (2026-12-04, Moustafa)
 

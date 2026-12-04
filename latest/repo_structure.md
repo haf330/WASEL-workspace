@@ -15,6 +15,10 @@ Page tours (2026-12-04): `wasel_runtime/tours.py` holds the steps for Overview, 
 page, Outcomes, Agent quality and Testing and releases; `static/tour.js` (served as an asset)
 draws them; `case_pages.nav` adds them; the styles are in `page_style.py`.
 
+Custom Playground stories (2026-12-04): `playground_page.py` shows the examples, prompt
+and paste field above the chapters. `playground_stories.py` validates the returned story.
+`http.py` routes a validated start through `playground.scenario`, like a built-in situation.
+
 Playground agent timeline (2026-12-04): `case_views.agent_steps` turns a case's saved trace
 into short steps and problems (no message text); `playground.py` sends them with the live case
 and `playground_page.py` shows them as "What WASEL is doing". Reply ideas and "Try a twist"
