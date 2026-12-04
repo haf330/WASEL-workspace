@@ -16,6 +16,13 @@ another/a different/new instruction(s)" only, so the guard is never looser than 
 `45871cc`; keep haf330's two tests and add one for the two-plan case. Code only, no paid runs.
 Draft a note to haf330 (his commit, his guard). Bases: app `f3decfa`, workspace `85cc28b5`.
 
+Result: dropped, nothing committed in the app. The narrowing passed 119 tests, but scored on
+the 18 distinct manager questions from recorded real plays (2026-12-03 hand-grading, 11-30
+run, course traces, play B), every question asked about one plan, so every refusal was wrong:
+7 before `45871cc`, 4 with it, 6 with the narrowing. It guarded only an unseen case. A note to
+haf330 proposes instead a plan-count flag in `report_plan` with a strong-word backstop
+(which/choose/pick/select; 0 of 18 refused), pending his agreement and paid plays.
+
 ## Run browser and load checks on relevant changes (2026-12-04, Moustafa)
 
 Owner approved automatic browser and load checks for changes affecting the grader
