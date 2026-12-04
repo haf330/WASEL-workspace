@@ -1,5 +1,12 @@
 # Team handoff
 
+## December 5 presentation preparation (2026-12-04, haf330)
+
+Checked the demo run of show against app `f76880b`, hosted `984e12c` and the frozen evaluation
+agent `3ddaefb`. Prepared a local decision map and installed Stack Diagram `1b37594` for Hassan's
+Codex and Claude Code. Installed files match the pinned copy and scripts parse. No product changes,
+deployment, live replay or diagram export.
+
 ## Grader playground: one order at a time, own dashboards (2026-12-04, haf330)
 
 Owner direction. On the hosted app a grader handles only the order at hand: starting a story,

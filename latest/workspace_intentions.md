@@ -7,6 +7,11 @@ Claude Code if useful. Review the committed product and presentation evidence, i
 hosted release, to ground a decision walkthrough. No product changes, releases, paid model
 runs or gallery posts. Bases: app `f76880b`, workspace `900af735`.
 
+**Result:** installed pinned Stack Diagram `1b37594` for local Codex and Claude Code. The installed
+trees match the downloaded skill and all four Python scripts parse. PNG rendering was outside
+the check. Prepared a local decision map from the report, current app and demo run of show.
+Hosted `984e12c` / `release-2026-12-03-3` and frozen case agent `3ddaefb` are separate evidence.
+
 ## Message rating: pass and fault cannot contradict (2026-12-04, Moustafa)
 
 Moustafa asked: on the case page's "Rate this message", Pass hides and clears the fault list;
