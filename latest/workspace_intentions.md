@@ -15,6 +15,12 @@ a standalone GitHub Actions run on development main. The standalone run uses the
 with no paid model calls, Azure access or deployment.
 Bases: app `2632bd0`, workspace `e9bc12eb`, both on `main`.
 
+Result. App `0248b57` extracts the existing job and keeps it required by Release.
+Actionlint and a structural comparison of both workflows passed.
+[GitHub run 47302039146](https://github.com/haf330/WASEL/actions/runs/47302039146)
+passed all nine Chromium checks and the 200-request load test. The highest p95 was
+700 ms and GitHub saved the browser screenshots. There were no paid calls or deployments.
+
 ## Verify grader key fallback in a browser (2026-12-04, Moustafa)
 
 Owner approved a Chromium release check for the Playground with the demo model key rejected.

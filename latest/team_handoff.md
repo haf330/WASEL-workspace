@@ -1,5 +1,15 @@
 # Team handoff
 
+## Standalone browser and load workflow passed on GitHub (2026-12-04, Moustafa)
+
+App `0248b57` runs the same browser and load job from Release and from the manually
+triggered **Browser and load checks** workflow. Release still requires the job before
+deployment. [Standalone run 47302039146](https://github.com/haf330/WASEL/actions/runs/47302039146)
+passed all nine Chromium checks and 200 load requests against the built Linux image.
+Operations had the highest p95 at 700 ms (limit 2 seconds). The run saved the
+`browser-screenshots` artifact. GitHub reported a Node.js 20 deprecation warning for
+existing actions. The standalone job made no paid calls and did not deploy.
+
 ## Chromium release check for grader key fallback (2026-12-04, Moustafa)
 
 App `2632bd0` adds an outage simulation to the release browser job. With the demo key
