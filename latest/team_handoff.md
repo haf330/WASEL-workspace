@@ -1,5 +1,13 @@
 # Team handoff
 
+## Case agent quotes the pin it asks about (2026-12-04, Moustafa)
+
+App `c5331a4`. The agent asked a merchant to confirm a map pin it never showed. **haf330:** two
+instruction lines (`charter.md` "How to write", `skills/address_and_pin.md`): quote a pin or
+address being asked about, with who sent it. One local replay shows the link reaching the
+merchant. 133 affected tests pass. Open: in that replay the driver was told "The driver says
+they tried..." about themself.
+
 ## Report when a question cannot change the plan; Playground company record (2026-12-04, haf330)
 
 Owner direction after a local rejected-cancel play stalled (asked staff whether a new driver was

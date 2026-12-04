@@ -9,6 +9,12 @@ guide never says to quote the pin when asking about it. Plan: two instruction li
 `charter.md`, `skills/address_and_pin.md`), affected tests, one local Playground replay of the
 same situation (live model, under USD 0.10). Bases: app `8a711a0`, workspace `a21ee1a6`.
 
+**Result:** app `c5331a4` (rebased on haf330's `d5daf57`). 133 affected tests pass. One local
+Playground replay: the merchant now got "The driver says the customer sent this location ...:
+https://maps.app.goo.gl/J81bt17Grgtm6FRB9. Can you confirm whether this is the delivery address?"
+Seen in the same replay, not fixed: the driver was told "The driver says they tried the customer
+again". Hosted after the next release.
+
 ## Report when questions cannot change the plan; Playground shows company steps (2026-12-04, haf330)
 
 Owner direction after a local rejected-cancel play stalled: the agent asked staff whether a new
