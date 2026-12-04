@@ -26,7 +26,8 @@ hand-started run on the commit: start both by hand before a release. The owner i
 app repo public (free Actions minutes). 3,844 tests pass.
 Done 2026-12-04: `haf330/WASEL` is public (owner's yes). A hand-started security scan right
 after was still not started by GitHub ("recent account payments have failed or your spending
-limit needs to be increased"): the owner must clear it in GitHub Billing before checks run.
+limit needs to be increased"). A few minutes later a hand-started security scan ran and
+passed on `f3decfa` (whole history, no secrets); no billing change was needed.
 
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
