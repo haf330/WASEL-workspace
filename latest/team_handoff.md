@@ -1,5 +1,48 @@
 # Team handoff
 
+## Case agent action rules implemented (2026-12-04, haf330)
+
+App `fee62c8` on `main` implements the approved design (B1–B5; owner note: "nothing usable"
+also means "idk", "ma khassak", refusals or cursing, not only silence). Changes: a wake's last
+step only settles the case, and a step-capped wake keeps news it saw. Timers carry
+`waits_for` and `ended`, and ended waits are replaced. An approved plan can be amended as
+changed. `plan_in_force` refuses a second report. `nothing_usable` per person and `blocked`
+in the case file refuse questions to the unhelpful and plain waits. `depends_on_customer`
+watches get one check per delay. The charter is at 2,799 of 2,800 words. App `acc4725` then
+makes a repeat read with nothing new return "unchanged" at no step cost (up to 3 a wake). Full suite: 3,811
+passed, 3 browser tests skipped (no Playwright). No live play yet. Hosted release pending.
+
+## Case agent action rules design (2026-12-04, haf330)
+
+Proposal only, in `latest/case_action_rules_design_2026-12-04.md`. It diagnoses two Playground
+plays from their saved records. In one, the case kept waiting after the driver had no step.
+In the other, the driver's "going now" was lost when a wake hit the step limit, leaving the old
+"waiting for manager" timer. It proposes five case postures, rules R1–R8 for each action and
+timer, a 14-case evaluation set, and five owner decisions (B1–B5). No code, paid run or
+deployment. App unchanged at `ffd3e54`.
+
+## Shared case checkpoints and stalled delays (2026-12-04, haf330)
+
+App `9729e2a` gives a date-only promise a company record check around the source reply's
+time on the named day, within Beirut working hours. The owner chose a same-turn manager
+report once a watched delay has no workable step from the current holder and no routine
+attempt coming. In a live check, Friday 13:06 became Saturday 13:06. The agent reported
+after the blocked reply and proposed a branch-arranged attempt conditional on reaching the
+customer. A separate live run watched a new agreed 17:00 delivery. App `ffd3e54` keeps
+the rule within the existing charter length limit. Full suite 3,799 passed, with 3 browser
+tests skipped because Playwright is absent. The fresh local rehearsal on port 8782 passed
+readiness and grader sign-in. Hosted release pending.
+
+## Playground shop clocks and immediate delivery wake (2026-12-04, haf330)
+
+App `5edacd7` starts each signed-in grader shop at 10:00 Beirut on sign-in or Start fresh.
+Time jumps and Handle now respect the grader's shop or message queue. Mark delivered sends
+the existing order-change wake. Scheduled checks still follow the working-hours rules.
+Two concurrent grader sessions passed the clock and case-timer test. A local OpenRouter
+play confirmed and submitted an order and closed a case on delivery at 22:00. Full suite
+3,795 passed, with 3 browser tests skipped because Playwright is absent. A clean local
+rehearsal is available on port 8781 for 90 minutes. Hosted release pending.
+
 ## Overnight clock alarms wait for opening (2026-12-03, Moustafa)
 
 A Playground +1 day jump to 02:23 made the 72-hour no-action clock overdue on two orders.
@@ -7199,6 +7242,8 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Vague next-day case checkpoints | haf330 session | Shared case-agent timing and design for ending repeated waits. | Both `main`, app `5edacd7`, workspace `00175758` | Verified locally through app `ffd3e54`. Hosted release pending. |
+| Playground time and delivery wake | haf330's session | Isolate grader clocks and deliver the simulator order-change wake after Mark delivered. | Both `main`, app `98c40d0`, workspace `a723d847` | Verified locally at app `5edacd7`. Hosted release pending. |
 | Windows CRLF release hashes & SSH key check | Moustafa's session | Normalize `\r\n` to `\n` in `release.judge_identity` and `release_path.stories_fingerprint` + unit tests, and confirm the Azure VM ED25519 host key fingerprint. No prompt/story/correction changes, paid calls, or deploy. | Both `main`, app `ce9090e`, workspace `484651b6` | Verified locally (80 tests, Ruff clean) and pushed at app `a950a97`; Azure SSH ED25519 key confirmed |
 | Hosted grader OpenRouter key and health | haf330's session | Paste-only grader credentials, ephemeral isolation, and hosted health for the default key. | Both `main`, app `71e6e39`, workspace `5830b210` | App `df0b3f0` verified live locally and pushed. Hosted release pending. |
 | Playground short order replies | haf330's session | Shared reply attribution for simulator order labels and targeted replay. No release or benchmark work. | Both `main`, app `ff35f69`, workspace `4ff61924` | Verified locally with live models and pushed at app `18e00cb` |

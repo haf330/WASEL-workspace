@@ -7,6 +7,25 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Case agent action rules (2026-12-04).** App `fee62c8` separates three kinds of waiting in
+code. A timer records what it waits for (a reply, the manager's decision, a promise, a check).
+The case file shows when that has ended, and a wake replaces an ended wait. Each person carries
+"nothing usable" (silence past a reminder, "idk", a brush-off, cursing, no step). A delay where
+the driver and the merchant both have nothing usable is shown as blocked. More questions to
+them and plain waits are then refused, so the agent reports. A later manager instruction
+amends an approved plan. A second report needs evidence that the decided step failed. Design:
+`case_action_rules_design_2026-12-04.md`.
+
+**Case checkpoints and stalled delays (2026-12-04).** The shared case agent checks a
+date-only future promise around the time of its source reply on the named day, within
+Beirut working hours. This is a record check. The case instructions require a manager report
+in the same turn when the watched delay is unchanged, the current holder has no workable step,
+and no routine attempt is due. A new holder or new progress is assessed from the latest record.
+
+**Playground clocks (2026-12-04).** Each grader's assigned synthetic shop starts at
+10:00 Beirut on sign-in or Start fresh. Shop time drives order and case work. Burst collection
+and retries use elapsed time. The simulator keeps the shop offset in its existing metadata.
+
 **Grader OpenRouter keys (2026-12-03).** The hosted Playground checks and keeps pasted keys
 in process memory. Queued turns and cases reference their owning lease without storing a key.
 The default server key drives HTTP and Operations readiness independently of grader keys.
@@ -79,8 +98,8 @@ agent, its gates and model calls are unchanged.
 **Playground delivery reply (2026-12-02).** The driver can say they delivered and will mark it
 in the app. A hint points to the existing Mark delivered action after that reply. The chat
 and simulator actions remain separate, so the case agent closes on the recorded company step.
-The playground clears the chat turn when the chapter's case shows a recorded delivery, even
-while the case agent is still waiting for its next check.
+Mark delivered now sends the existing order-change wake as soon as the simulator records
+delivery, including after hours (2026-12-04). Scheduled checks still wait for opening.
 
 **Handling instructions in order reads (2026-12-02).** App `1ea0a1c`: `OrderDetails` carries
 optional `special_instructions` (excluded when empty); the simulator's submitted-order projection

@@ -7,6 +7,84 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live replay of the two diagnostic plays (2026-12-04, haf330)
+
+Owner approved one live replay of each play (stalled delay; driver going during a second
+report) on app `acc4725`, with the same people's words, a local simulator and the local
+OpenRouter key (about USD 5.38 left on its cap). Show WASEL's messages word for word and
+judge them against the action rules. Scratch script only; no deployment. Workspace base
+`7968f47d`.
+
+## Repeat reads in one wake cost no step (2026-12-04, haf330)
+
+Owner asked for the fix. In play B about 8 of 12 steps re-read an unchanged order or
+conversation. A repeat read with nothing new since the last one in the same wake returns
+"unchanged" and a turn of only such reads does not use a step (a small cap prevents loops).
+Offline tests; no paid run. Bases: app `fee62c8`, workspace `240f727b`.
+
+Result. App `acc4725`: a repeat read with nothing new returns "unchanged" and a step of only
+such reads is free, up to 3 a wake. Full suite 3,812 passed. No live play yet.
+
+## Implement approved case-agent action rules (2026-12-04, haf330)
+
+Owner approved B1–B5 of `case_action_rules_design_2026-12-04.md`. Note on B5: unhelpful
+replies ("idk", "ma khassak", refusals, cursing) count as nothing usable at once, from anyone.
+Implement section 9 in the shared case agent: step-limit fixes, typed timers that clear on
+their event, amending an approved plan and refusing a second report while it stands, a code
+Blocked signal that refuses more questions and plain waits, one conditional checkpoint per
+delay step, and the charter. Code tests first; ask before any paid live play. No deployment.
+Bases: app `ffd3e54`, workspace `b292d94a`.
+
+Result. App `fee62c8` implements section 9 steps 1–5 with offline tests (full suite 3,811
+passed). Not done: reads repeated within one wake still use steps, and no live plays (E1–E13
+and the tuning replay need the owner's paid-run approval).
+
+## Design case-agent action rules (2026-12-04, haf330)
+
+Owner asked for analysis and design only: how the shared case agent defines ask, wait,
+watch an attempt, report, update the manager, hand off to staff and close; what evidence
+each needs; which timer each sets; what interrupts it; and what code versus the model
+should decide. Diagnose two Playground plays (a stalled delay that kept waiting, and a
+conditional driver attempt that turned real during a second report and left a stale timer).
+Deliver a diagnosis, proposed rules, a small evaluation set and the business decisions to
+settle. No product code change, paid run or deployment. Bases: app `ffd3e54`, workspace
+`078cbe97`.
+
+Result. Design written in `latest/case_action_rules_design_2026-12-04.md` from the code and
+both plays' saved records. Main findings: one undifferentiated timer kind that code never
+clears; a step-capped wake marks unhandled news as seen; an approved plan cannot take a later
+manager instruction; a stall has no code signal. Five owner decisions listed. No code change.
+
+## Check vague next-day promises on the intended day (2026-12-04, haf330)
+
+Owner requested shared agent behavior that matches the Playground and a way to stop the
+late-parcel case from waiting again after no workable next step. Bases: app `5edacd7`,
+workspace `00175758`. Move day-only future promise checks to the time of the source reply
+on the named day, within working hours. Preserve explicit times, routine progress and
+delivery evidence. Confirm the escalation boundary separately. Verify with targeted
+regressions and a local live model. No deployment or sealed story changes.
+
+Owner, 4 Dec. When a watched order remains delayed, the current holder has no workable
+step and no routine attempt is due, send the manager report in that turn.
+
+Result. App `9729e2a` checks day-only future promises around the source reply time on
+the named day. A local live replay reported immediately and proposed a branch-arranged
+attempt conditional on reaching the customer. A second replay watched a real later
+commitment with no manager report. App `ffd3e54` fits the rule into the existing charter
+budget and keeps both outcomes in live checks. Hosted release pending.
+
+## Isolate Playground time and wake on recorded delivery (2026-12-04, haf330)
+
+Owner approved both fixes. Give each grader session a simulated Beirut working-day start
+and independent clock controls. Keep scheduled after-hours rules in force. Make Mark delivered
+model a company order-change event so the case can act immediately. Verify concurrent sessions,
+timer behavior and a live case. Both `main`; app `98c40d0`, workspace `a723d847`. No deployment.
+
+Result. App `5edacd7` gives each signed-in grader shop its own clock and uses the live
+order-change wake when the Playground records delivery. The two-grader test verified
+independent clocks and timers. A local OpenRouter play confirmed and submitted an order
+and closed on a company delivery step at 22:00 Beirut. Hosted release pending.
+
 ## Strengthen the README pitch and engineering story (2026-12-03, Moustafa)
 
 Open the course README draft with an anonymized September delivery and its stakes. Show
