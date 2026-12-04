@@ -126,6 +126,13 @@ earlier designs and the failures that changed them, using report and Git evidenc
 two-hour route and key instructions. README draft only in the app, with no push, deployment,
 or paid calls. Bases: app `a950a97`, workspace `810c961a`.
 
+**Result:** the local draft opens with the coordination problem after a failed delivery and
+the divergent outcomes of 567 September orders with the same status sequence. It shows the
+investigator redesign, scorecard correction, and settled-order timer replay. Owner approved
+publishing on 2026-12-04. App `59afce2` on `main` retains the two-hour schedule, all 13 rubric
+links, and the personal-key instructions. Verified 54 local links and anchors and 11 examples.
+No deployment. The hosted app still needs the personal-key feature released and checked.
+
 ## Draft grader OpenRouter key instructions (2026-12-03, Moustafa)
 
 Check whether the hosted Playground can use the instructor's key after the team's key is

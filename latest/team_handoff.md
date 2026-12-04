@@ -1,5 +1,13 @@
 # Team handoff
 
+## Course README opens with the coordination problem (2026-12-04, Moustafa)
+
+App `59afce2` on `main` opens with the different outcomes of 567 orders with the same two
+recorded statuses. It adds the engineering history and step-by-step personal OpenRouter key
+setup. The professor's two-hour route and all 13 rubric links are intact. Verified 54 local
+links and anchors and 11 documentation examples. No deployment. The personal-key panel still
+needs to reach the hosted Playground and be checked with the default key unavailable.
+
 ## Live replay of the two diagnostic plays (2026-12-04, haf330)
 
 App `acc4725`, local simulator, live model, about USD 0.03. Play A (stalled delay) now reports
