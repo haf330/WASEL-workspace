@@ -12,6 +12,18 @@ automatic job once GitHub can start a runner to verify the Linux load result.
 Haf330's follow-up reservation in `workspace_intentions.md` records the owner's
 decision to switch checks to pull requests and manual runs. No paid model calls or deployment.
 
+## Quiet Playground timeline; reader question line; promise check timing (2026-12-04, haf330)
+
+From the owner's chapter 3 play. App `eb120ad`: the Playground's agent timeline and Your move
+notice no longer show drafts the second reader stopped (the case page keeps them). App
+`33a5ffd`: the reader is told a question naming a time is not a promise unless it presents the
+step as agreed, and that asking for a different step than the one just declined fits the reply.
+App `94c05de`: a quick promised step (a call) whose answer decides the next attempt is watched
+about an hour after its time, not at the end of the day (a call "after 5" had its check at 08:00
+next day). Word caps in the instruction test raised slightly. 3,844 tests pass. Reader check set
+in `experiments/case-reader-check/` (old vs new prompt); not run yet, needs the owner's yes.
+No tuning replay (owner).
+
 ## Reply routing to the last-asked order; checks only on PRs and by hand (2026-12-04, haf330)
 
 App `5a08abe`: owner said asking "which order?" at each driver message makes no sense. A plain
