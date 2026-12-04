@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Reply shortcut: a failed send is not the last question (2026-12-04, Moustafa)
+
+Moustafa reported: the "order last asked about" shortcut (`5a08abe`, main only) counts failed
+sends. A merchant asked about order A, then a send about B failed; "Tomorrow after six" went to
+B. Plan: the shortcut reads only messages that may have reached the person (failed ones are
+skipped); if the latest is not confirmed sent it does not decide (falls back, asks which order).
+Regression tests for the two-order case and the unknown case. No paid runs. Bases: app
+`f76880b`, workspace `6faf737c`.
+
 ## Presentation preparation and Stack Diagram (2026-12-04, haf330)
 
 Assess Stack Diagram for the December 5 presentation and install it locally for Codex and
