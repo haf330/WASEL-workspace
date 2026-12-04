@@ -28,6 +28,17 @@ numbers (WASEL stories/tries/safety, cost per success, median run, hosted versio
 release" until filled in the script's RELEASE block. Notes time to about 9:05 of 9:40. Checked
 with the file validator and a local renderer; not yet opened in PowerPoint itself.
 
+**Second round (owner feedback, same day):** hosted app colours (Cream, Pine, Coral from
+`page_style.py`) and the coral route logo; opening slide (AUB logo slot, names, instructor,
+course) and closing slide; short delivery intro before the stuck parcel; a fuller agent diagram
+(triggers, loop, case-file memory, checks, tools, people) and a before/now slide; "How can we
+trust WASEL?"; "What exists today" now shows the case view and staff controls; "illustration",
+the staff-minutes line, the replay tag and the 5-of-6 line removed from slides. Release numbers
+filled from the 4 Dec release check on the 10 sealed stories (8/10, 21/30, 0 safety failures,
+about US$0.04 per passing try, 18 s median run); notes say that release was blocked and is not
+live, and the baselines are from Evaluation 2. 41 slides; about 7:50 of speech in a 9:45 plan.
+AUB logo file still needed at `latest/presentation/assets/aub_logo.png`.
+
 ## Grader key first and New baseline release option (2026-12-04, haf330)
 
 Recorded after the work (owner asked mid-release; no separate pre-work entry). Owner: make the
