@@ -1,5 +1,13 @@
 # Team handoff
 
+## Quote check ignores punctuation at the ends (2026-12-04, haf330)
+
+Owner approved after a local grader play went to staff: the case agent quoted "she just told me
+today morning" with a full stop added, and three `quote_not_found` refusals in a row handed the
+case over. App `8a711a0`: the case agent's quote check ignores punctuation at a quote's ends; every
+word must still match. Unit test with the play's message; full suite 3,867 passed, 3 skipped.
+Changes agent rules, so the next release runs the full sealed-story check. No paid runs.
+
 ## Grader recorded history is a frozen, natural snapshot (2026-12-04, haf330)
 
 Owner direction. The grader's 6 open recorded cases all showed "Needs you", 1-25 days old,

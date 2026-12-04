@@ -8,6 +8,9 @@ staff. Change the case agent's quote check so leading and trailing punctuation d
 every word must still match. Add a test with the play's messages. No paid runs; the change goes
 through the full release check. Bases: app `d734c82`, workspace `c48b5315`.
 
+**Result:** app `8a711a0` on main. Unit test with the play's message; full suite 3,867 passed,
+3 skipped. Hosted after the next release (full sealed-story check).
+
 ## Grader recorded history: a natural, frozen mix (2026-12-04, haf330)
 
 Owner: graders should see data frozen from the 55 recorded plays that looks good, a mix with
