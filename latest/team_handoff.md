@@ -1,5 +1,12 @@
 # Team handoff
 
+## Minimum sufficient disclosure (2026-12-04, Moustafa)
+
+Local app `0860be5` builds on the pin fix. The current recipient's authority and task govern
+what to include. The writer and reader both passed the call and custody checks. Earlier live
+reader runs varied, so keep both positive and negative controls. See
+`docs/threat-model.md` in the app for the deferred send and trace safeguards. Local only.
+
 ## Case agent quotes the pin it asks about (2026-12-04, Moustafa)
 
 App `c5331a4`. The agent asked a merchant to confirm a map pin it never showed. **haf330:** two
