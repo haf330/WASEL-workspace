@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft EECE 503P course poster (2026-12-04, Moustafa)
+
+Bases: app `98c40d0` (`docs/report.md` unchanged through `acc4725`), workspace `9a40f2be`.
+Created `latest/course_poster_draft_2026-12-03.md` covering the September 2026 Talabetak branch
+workflow, authority boundary and traced attack proof, Evaluation 2 vs. Baselines A/B and live
+release-gate results, honest limitations, and a 60-second spoken walkthrough. Pre-work commit
+was held back while another local session had active edits; merged `origin/main` and committed
+here. Workspace docs only; no app edits, README push, paid calls, or deployment.
+
 ## Live replay of the two diagnostic plays (2026-12-04, haf330)
 
 Owner approved one live replay of each play (stalled delay; driver going during a second
@@ -93,6 +102,13 @@ Result. App `5edacd7` gives each signed-in grader shop its own clock and uses th
 order-change wake when the Playground records delivery. The two-grader test verified
 independent clocks and timers. A local OpenRouter play confirmed and submitted an order
 and closed on a company delivery step at 22:00 Beirut. Hosted release pending.
+
+## Strengthen the README pitch and engineering story (2026-12-03, Moustafa)
+
+Open the course README draft with an anonymized September delivery and its stakes. Show
+earlier designs and the failures that changed them, using report and Git evidence. Keep the
+two-hour route and key instructions. README draft only in the app, with no push, deployment,
+or paid calls. Bases: app `a950a97`, workspace `810c961a`.
 
 ## Draft grader OpenRouter key instructions (2026-12-03, Moustafa)
 
