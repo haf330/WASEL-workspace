@@ -7,10 +7,26 @@ authorization and operational need. Preserve exact values when needed. Add paire
 and withholding checks. Document future send and trace safeguards only. Bases: application
 `c5331a4`, workspace `8d84f9b9`.
 
-**Result:** local application `0860be5`. Six focused live checks passed with synthetic data.
+**Result:** application `0860be5`. Six focused live checks passed with synthetic data.
 Earlier reader drafts missed an omitted number or rejected a usable relay. The final tests
 check writer and reader decisions separately. Runtime enforcement and trace privacy are
-documented proposals. Automated approval review declined publishing to shared main.
+documented proposals. The owner subsequently approved publication to shared main.
+
+## 10-minute pitch deck on the coordination agent (2026-12-04, haf330)
+
+Owner: build a presenter-controlled, offline, animated HTML deck (nine scenes, 9:40 plus 20 s
+buffer) with speaker notes for Hassan (scenes 1-5) and Moustafa (6-9). Claims checked against
+`WASEL/docs/report.md`, `workflow-evidence.md`, `tools-state-interface.md`, `cost.md`,
+`evaluation-evidence.md` and `latest/stopping_and_decisions_diagnosis_2026-12-02.md`. Plan: one
+self-contained file under `latest/presentation/`, no network assets; time the notes and check
+each scene fits at projector size. No app change. Base: workspace `5814c595`.
+
+## Grader key first and New baseline release option (2026-12-04, haf330)
+
+Recorded after the work (owner asked mid-release; no separate pre-work entry). Owner: make the
+grader's OpenRouter key impossible to miss, and make the next release the new baseline whatever
+its scores. **Result:** app `4147da7` and `cfd61da`; full suite 3,867 passed, 3 skipped; release
+not started (owner: "do not release yet").
 
 ## Show the pin when asking someone to confirm it (2026-12-04, Moustafa)
 
