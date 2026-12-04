@@ -31,6 +31,10 @@ App `94c05de`: a quick promised step (a call) whose answer decides the next atte
 about an hour after its time, not at the end of the day (a call "after 5" had its check at 08:00
 next day). Word caps in the instruction test raised slightly. 3,844 tests pass. Reader check set
 in `experiments/case-reader-check/` (old vs new prompt); not run yet, needs the owner's yes.
+Reader check run (owner's yes): old reader rules 32 of 33 right, new 26 of 33, including a
+declined step let through 2 of 3 times. The reader line is undone (app `dd7dbf5`); the old rules
+passed the two live false alarms 3 of 3, so those were one-off reads. Details in the experiment
+README.
 Follow-up: the reader's matching "Blocked · Message" refusal row is hidden too, and a watched
 promise names the person by role ("Driver") instead of an internal id. Checked in the browser.
 No tuning replay (owner).

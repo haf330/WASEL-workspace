@@ -16,6 +16,10 @@ another/a different/new instruction(s)" only, so the guard is never looser than 
 `45871cc`; keep haf330's two tests and add one for the two-plan case. Code only, no paid runs.
 Draft a note to haf330 (his commit, his guard). Bases: app `f3decfa`, workspace `85cc28b5`.
 
+Result. App `eb120ad`, `057798e` (quiet Playground timeline, role names), `94c05de` (promise
+timing line). Reader line `33a5ffd` undone in `dd7dbf5` after the paid check (old 32/33, new
+26/33). 3,844 tests pass.
+
 Result: dropped, nothing committed in the app. The narrowing passed 119 tests, but on the 53
 distinct case-agent decision lines from saved real-model plays none offered a choice, so every
 refusal was wrong: 10 before `45871cc`, 7 with it, 9 with the narrowing. Evidence, limits and
