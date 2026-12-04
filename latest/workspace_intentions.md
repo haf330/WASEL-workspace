@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Run the release browser and load checks independently (2026-12-04, Moustafa)
+
+Owner approved extracting the browser and load job into a reusable workflow with a manual
+trigger. Keep the same required job in Release and verify both Chromium modes and load from
+a standalone GitHub Actions run on development main. The standalone run uses the simulator,
+with no paid model calls, Azure access or deployment.
+Bases: app `2632bd0`, workspace `e9bc12eb`, both on `main`.
+
+Result. App `0248b57` extracts the existing job and keeps it required by Release.
+Actionlint and a structural comparison of both workflows passed.
+[GitHub run 47302039146](https://github.com/haf330/WASEL/actions/runs/47302039146)
+passed all nine Chromium checks and the 200-request load test. The highest p95 was
+700 ms and GitHub saved the browser screenshots. There were no paid calls or deployments.
+
 ## Verify grader key fallback in a browser (2026-12-04, Moustafa)
 
 Owner approved a Chromium release check for the Playground with the demo model key rejected.
@@ -14,6 +28,13 @@ Use a simulated provider and a throwaway personal key to complete a grader turn,
 that a second grader session cannot use it. Keep the scope to the browser/release test harness
 and its documentation, with no paid calls, benchmark changes or deployment.
 Bases: app `59afce2`, workspace `141da9fa`, both on `main`.
+
+Result. App `2632bd0` adds a grader-key fallback run to the existing release workflow.
+Two outage checks and seven standard checks passed in local Chromium, alongside 82
+focused Python tests, the 200-request load test, Ruff, shell syntax and workflow YAML
+parsing. The local run
+started the simulator directly because Docker was unavailable. No paid calls or
+deployment. Hosted verification remains open.
 
 ## Draft EECE 503P course poster (2026-12-04, Moustafa)
 

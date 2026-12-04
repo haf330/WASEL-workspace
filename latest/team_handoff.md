@@ -16,6 +16,26 @@ reader should not refuse an answer only because it cannot satisfy the asker. Min
 told a driver his own news back, and told staff "it should go back to the merchant". The
 simulator has no company feed, so "Delivered" was seen at the next check, not at once.
 
+## Standalone browser and load workflow passed on GitHub (2026-12-04, Moustafa)
+
+App `0248b57` runs the same browser and load job from Release and from the manually
+triggered **Browser and load checks** workflow. Release still requires the job before
+deployment. [Standalone run 47302039146](https://github.com/haf330/WASEL/actions/runs/47302039146)
+passed all nine Chromium checks and 200 load requests against the built Linux image.
+Operations had the highest p95 at 700 ms (limit 2 seconds). The run saved the
+`browser-screenshots` artifact. GitHub reported a Node.js 20 deprecation warning for
+existing actions. The standalone job made no paid calls and did not deploy.
+
+## Chromium release check for grader key fallback (2026-12-04, Moustafa)
+
+App `2632bd0` adds an outage simulation to the release browser job. With the demo key
+rejected, a grader pasted a synthetic personal key and received a reply in order chat.
+Health continued to report the rejected demo key, and a separate grader's turn failed
+with the rejected key. Verified locally in Chromium with the simulator run directly:
+both new checks and all seven standard browser checks passed, along with 82 focused
+Python tests and the 200-request load test. The GitHub container job and hosted
+Playground remain unverified.
+
 ## Course README opens with the coordination problem (2026-12-04, Moustafa)
 
 App `59afce2` on `main` opens with the different outcomes of 567 orders with the same two
