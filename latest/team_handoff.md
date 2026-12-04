@@ -1,5 +1,15 @@
 # Team handoff
 
+## EECE 503P course poster draft added (2026-12-04, Moustafa)
+
+Added `latest/course_poster_draft_2026-12-03.md` (A1 landscape 4-panel copy, diagram/chart specs,
+60-second pitch, and grounded instructor Q&As) sourced from `WASEL/docs/report.md`,
+`latest/course-submission-checklist.md`, and `latest/course_rubric_2026-11-30.md` (keeping
+frozen Evaluation 2 `3ddaefb` results distinct from live `production` `984e12c` /
+`release-2026-12-03-3`). Still open: assign poster owner and live demo presenter, pin final
+submission SHA, and render to printable A1 PDF/HTML once copy is reviewed. Workspace docs only;
+no app change, paid calls, or deployment.
+
 ## Case agent action rules implemented (2026-12-04, haf330)
 
 App `fee62c8` on `main` implements the approved design (B1–B5; owner note: "nothing usable"
