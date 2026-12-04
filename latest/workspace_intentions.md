@@ -18,6 +18,11 @@ Deliver a diagnosis, proposed rules, a small evaluation set and the business dec
 settle. No product code change, paid run or deployment. Bases: app `ffd3e54`, workspace
 `078cbe97`.
 
+Result. Design written in `latest/case_action_rules_design_2026-12-04.md` from the code and
+both plays' saved records. Main findings: one undifferentiated timer kind that code never
+clears; a step-capped wake marks unhandled news as seen; an approved plan cannot take a later
+manager instruction; a stall has no code signal. Five owner decisions listed. No code change.
+
 ## Check vague next-day promises on the intended day (2026-12-04, haf330)
 
 Owner requested shared agent behavior that matches the Playground and a way to stop the

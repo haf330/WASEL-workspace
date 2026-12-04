@@ -1,5 +1,14 @@
 # Team handoff
 
+## Case agent action rules design (2026-12-04, haf330)
+
+Proposal only, in `latest/case_action_rules_design_2026-12-04.md`. It diagnoses two Playground
+plays from their saved records. In one, the case kept waiting after the driver had no step.
+In the other, the driver's "going now" was lost when a wake hit the step limit, leaving the old
+"waiting for manager" timer. It proposes five case postures, rules R1–R8 for each action and
+timer, a 14-case evaluation set, and five owner decisions (B1–B5). No code, paid run or
+deployment. App unchanged at `ffd3e54`.
+
 ## Shared case checkpoints and stalled delays (2026-12-04, haf330)
 
 App `9729e2a` gives a date-only promise a company record check around the source reply's
