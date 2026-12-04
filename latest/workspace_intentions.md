@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Grader recorded history: a natural, frozen mix (2026-12-04, haf330)
+
+Owner: graders should see data frozen from the 55 recorded plays that looks good, a mix with
+some cases still open, never interfering with the Playground; their own cases add to it. Today
+all 6 unfinished plays show as "Needs you", 1-25 days old, because their pending checks were
+dropped. Plan: keep the recorded cases' pending checks, place the unfinished plays in the last
+hours (closed plays across the four weeks before), keep the next check ahead of the next reload,
+and make the agent never act on the recorded shop (no wakes, no new checks). No model calls,
+no deployment. Bases: app `138ebb8`, workspace `88032b69`.
+
 ## Coordination-agent limits for the presentation (2026-12-04, haf330)
 
 Owner asked for recurring limits and design tradeoffs, including conflicting evidence, rather than
