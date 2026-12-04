@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Narrow the "or give another instruction" approval rule (2026-12-04, Moustafa)
+
+App `45871cc` lets a bare "yes" approve when the plan question ends "or give/send/suggest...
+another/other/different...". That also passes a real two-plan question such as "Deliver
+Friday, or send it to another branch instead?". Narrow the rule to "or give/send/tell (me)
+another/a different/new instruction(s)" only, so the guard is never looser than before
+`45871cc`; keep haf330's two tests and add one for the two-plan case. Code only, no paid runs.
+Draft a note to haf330 (his commit, his guard). Bases: app `f3decfa`, workspace `85cc28b5`.
+
 ## Run browser and load checks on relevant changes (2026-12-04, Moustafa)
 
 Owner approved automatic browser and load checks for changes affecting the grader
