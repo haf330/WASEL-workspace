@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Playground "What WASEL is doing": true status and a readable timeline (2026-12-04, Moustafa)
+
+Moustafa asked why the panel always says "Idle", and approved six display fixes: (A) status
+reads "Working" while any wake runs, else "Waiting for the driver · next check …", "Closed";
+(B) messages the agent sent appear ("Asked the driver · Earlier delivery time", no message
+text); (C) a refusal in a wake that still did that action shows as "Caught by a rule" (amber),
+not a red problem; (D) no "Wrote a note" rows, the next check folds into "Wake done"; (E) role
+words (Driver, not parcel holder); (F) one time format. Playground only: the case page keeps
+every row. The manager's repeated "which order?" is left for haf330/owner. Offline tests and a
+local browser check on saved cases; no paid runs. Bases: app `bd8f20a`, workspace `a93c3939`.
+
 ## Reply shortcut: a failed send is not the last question (2026-12-04, Moustafa)
 
 Moustafa reported: the "order last asked about" shortcut (`5a08abe`, main only) counts failed
