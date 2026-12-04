@@ -24,6 +24,16 @@ release-gate results, honest limitations, and a 60-second spoken walkthrough. Pr
 was held back while another local session had active edits; merged `origin/main` and committed
 here. Workspace docs only; no app edits, README push, paid calls, or deployment.
 
+## Conditional replies, staff instructions, and three self-played live stories (2026-12-04, haf330)
+
+Owner approved two fixes and three live plays. The first fix clarifies the no-help flag for
+replies like "only if the customer answers". A code backstop treats such a reply as no help
+once its watched check has passed with nothing new. The second fix refuses instructions to
+branch staff; questions and information stay allowed. Then Claude plays the characters
+against WASEL with its own words: one story with reliable people, plus play A and play B
+shapes with challenges. WASEL's messages are shown word for word. Local simulator and live
+model, paid runs approved. Bases: app `45871cc`, workspace `c753af48`.
+
 ## Accept a yes to "approve X, or give another instruction" (2026-12-04, haf330)
 
 Owner approved the fix and one more live replay of play B. The approval check reads any "or"
