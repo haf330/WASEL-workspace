@@ -25,6 +25,13 @@ words (Driver, not parcel holder); (F) one time format. Playground only: the cas
 every row. The manager's repeated "which order?" is left for haf330/owner. Offline tests and a
 local browser check on saved cases; no paid runs. Bases: app `bd8f20a`, workspace `a93c3939`.
 
+Result: app `b54e26d`. All six done. Moustafa's follow-up (2026-12-04): fix E names a person
+by who they are (the shop's cast role when the person is one of them), so only the shop's own
+driver reads "Driver"; any other parcel holder (office account, warehouse) stays "Parcel
+holder". Display only: roles, routing and saved records unchanged. 85 affected tests pass on
+top of haf330's `2c22ac1`; checked on the saved #000009 play in a local browser. A parallel
+session's uncommitted test edits were kept out of the commit and left in place. Not deployed.
+
 ## Reply shortcut: a failed send is not the last question (2026-12-04, Moustafa)
 
 Moustafa reported: the "order last asked about" shortcut (`5a08abe`, main only) counts failed

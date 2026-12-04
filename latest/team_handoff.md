@@ -1,5 +1,14 @@
 # Team handoff
 
+## Playground agent panel says what WASEL is doing (2026-12-04, Moustafa)
+
+App `b54e26d`. The chip said "Idle" mid-wake and while waiting on someone; it now says Working…,
+"Waiting for the driver · next check …" or Closed. The Playground timeline shows messages sent
+(no text), a rule that stopped an action the agent still did as amber "Caught by a rule", no
+note rows, the next check on "Wake done", one time format. Only the shop's own driver is named
+"Driver"; any other parcel holder stays "Parcel holder" (display only). The case page keeps
+every row. Open: the manager's repeated "which order?" (left out by design in `5a08abe`).
+
 ## Playground optional replies (2026-12-04, Moustafa)
 
 App 6aed405. The saved office-address instruction expected no reply. Your move now uses
