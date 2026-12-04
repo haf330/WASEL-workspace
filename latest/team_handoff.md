@@ -24,6 +24,9 @@ App `f3decfa`, **Moustafa please read**: GitHub Actions minutes ran out (each pu
 and by hand; browser and load checks no longer run on pushes. The release gate now accepts a
 hand-started run on the commit: start both by hand before a release. The owner is making the
 app repo public (free Actions minutes). 3,844 tests pass.
+Done 2026-12-04: `haf330/WASEL` is public (owner's yes). A hand-started security scan right
+after was still not started by GitHub ("recent account payments have failed or your spending
+limit needs to be increased"): the owner must clear it in GitHub Billing before checks run.
 
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
