@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Run the release browser and load checks independently (2026-12-04, Moustafa)
+
+Owner approved extracting the browser and load job into a reusable workflow with a manual
+trigger. Keep the same required job in Release and verify both Chromium modes and load from
+a standalone GitHub Actions run on development main. The standalone run uses the simulator,
+with no paid model calls, Azure access or deployment.
+Bases: app `2632bd0`, workspace `e9bc12eb`, both on `main`.
+
 ## Verify grader key fallback in a browser (2026-12-04, Moustafa)
 
 Owner approved a Chromium release check for the Playground with the demo model key rejected.
