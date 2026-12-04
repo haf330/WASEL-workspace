@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Report when questions cannot change the plan; Playground shows company steps (2026-12-04, haf330)
+
+Owner direction after a local rejected-cancel play stalled: the agent asked staff whether a new
+driver was assigned and the driver about the "No Answer" entry instead of reporting. Two general
+instruction edits: a contradiction is settled only when the answer could change the next attempt,
+else it goes in the report; when the parcel holder cannot or will not attempt, an attempt with
+someone else is the branch's and belongs in the plan. Owner: no paid tuning replay; offline tests
+only, the release's sealed-story check is the live test. Also show the company record's steps and
+times in the Playground for built-in and custom stories. Bases: app `8a711a0`, workspace `27b53f07`.
+
 ## Quote check ignores punctuation at the edges (2026-12-04, haf330)
 
 Owner approved. In a local grader play the case agent quoted "she just told me today morning"
