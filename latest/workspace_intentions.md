@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Design case-agent action rules (2026-12-04, haf330)
+
+Owner asked for analysis and design only: how the shared case agent defines ask, wait,
+watch an attempt, report, update the manager, hand off to staff and close; what evidence
+each needs; which timer each sets; what interrupts it; and what code versus the model
+should decide. Diagnose two Playground plays (a stalled delay that kept waiting, and a
+conditional driver attempt that turned real during a second report and left a stale timer).
+Deliver a diagnosis, proposed rules, a small evaluation set and the business decisions to
+settle. No product code change, paid run or deployment. Bases: app `ffd3e54`, workspace
+`078cbe97`.
+
 ## Check vague next-day promises on the intended day (2026-12-04, haf330)
 
 Owner requested shared agent behavior that matches the Playground and a way to stop the
