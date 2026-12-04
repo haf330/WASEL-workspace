@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Show the pin when asking someone to confirm it (2026-12-04, Moustafa)
+
+In a local Playground play the case agent asked the merchant to confirm the customer's map pin
+without showing it; the merchant asked "what is the pin?" and the driver was told the merchant
+"hasn't confirmed it". Cause: the charter says to leave out the customer's details, and the pin
+guide never says to quote the pin when asking about it. Plan: two instruction lines (case agent
+`charter.md`, `skills/address_and_pin.md`), affected tests, one local Playground replay of the
+same situation (live model, under USD 0.10). Bases: app `8a711a0`, workspace `a21ee1a6`.
+
 ## Report when questions cannot change the plan; Playground shows company steps (2026-12-04, haf330)
 
 Owner direction after a local rejected-cancel play stalled: the agent asked staff whether a new
