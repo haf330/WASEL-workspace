@@ -1,5 +1,19 @@
 # Team handoff
 
+## Grader key first, New baseline release option, local Grafana leak (2026-12-04, haf330)
+
+Owner direction before the release. App `4147da7`: the Playground's **Step 1 · Add your
+OpenRouter key** is open and outlined until the grader's own key is in use; stories (built-in and
+custom) do not start without it; the page no longer offers or names a demo key ("Remove my key"
+replaces "Use demo key"). The owner plans the server's default key to be unavailable to graders;
+do not say so on the page. App `cfd61da`: the Release workflow has a **New baseline** box (owner:
+"whatever the result, this is the new baseline"): a blocked gate is recorded
+(`"new_baseline": true`) and released; could-not-score, browser/load and live health still stop
+it. **Release on hold (owner: "do not release yet").** Grafana alerts the owner received came from
+a local grader copy started with `WASEL/.env`, which carries the Grafana keys, and hosted
+settings (alerts on); the local launch entries now blank Grafana and Langfuse keys. Full suite
+3,867 passed, 3 skipped; Chromium checked the key box and the blocked start.
+
 ## Case agent quotes the pin it asks about (2026-12-04, Moustafa)
 
 App `c5331a4`. The agent asked a merchant to confirm a map pin it never showed. **haf330:** two

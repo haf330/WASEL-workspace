@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Grader key first and New baseline release option (2026-12-04, haf330)
+
+Recorded after the work (owner asked mid-release; no separate pre-work entry). Owner: make the
+grader's OpenRouter key impossible to miss, and make the next release the new baseline whatever
+its scores. **Result:** app `4147da7` and `cfd61da`; full suite 3,867 passed, 3 skipped; release
+not started (owner: "do not release yet").
+
 ## Show the pin when asking someone to confirm it (2026-12-04, Moustafa)
 
 In a local Playground play the case agent asked the merchant to confirm the customer's map pin
