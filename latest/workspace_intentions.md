@@ -14,6 +14,9 @@ conversation. A repeat read with nothing new since the last one in the same wake
 "unchanged" and a turn of only such reads does not use a step (a small cap prevents loops).
 Offline tests; no paid run. Bases: app `fee62c8`, workspace `240f727b`.
 
+Result. App `acc4725`: a repeat read with nothing new returns "unchanged" and a step of only
+such reads is free, up to 3 a wake. Full suite 3,812 passed. No live play yet.
+
 ## Implement approved case-agent action rules (2026-12-04, haf330)
 
 Owner approved B1–B5 of `case_action_rules_design_2026-12-04.md`. Note on B5: unhelpful

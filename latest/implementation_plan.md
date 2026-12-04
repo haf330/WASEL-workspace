@@ -8,7 +8,7 @@ as accepted. Add new entries as short sections under this one.
 
 **Case agent action rules (2026-12-04).** Owner approved B1–B5 of
 `case_action_rules_design_2026-12-04.md`. They are implemented in app `fee62c8` with offline
-tests (3,811 passed). The 13 live evaluation cases E1–E13 and the replay of the tuning set
+tests (3,811 passed). App `acc4725` makes repeat reads with nothing new free (3,812 passed). The 13 live evaluation cases E1–E13 and the replay of the tuning set
 await the owner's approval for paid runs. Hosted release pending.
 
 **Case checkpoints and stalled delays (2026-12-04).** The shared case agent checks a
