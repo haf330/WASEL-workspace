@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Coordination-agent limits for the presentation (2026-12-04, haf330)
+
+Owner asked for recurring limits and design tradeoffs, including conflicting evidence, rather than
+a list of failed stories. Compare published tuning summaries, saved diagnostics, and current code.
+Use recorded runs only, with no sealed story conversations, product changes, or paid calls.
+Bases: app `138ebb8`, workspace `a874d862`.
+
 ## Restore the grader’s own story (2026-12-04, haf330)
 
 Owner asked to bring back Write your own story, make it easy to find, and show how to
