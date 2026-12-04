@@ -11,7 +11,7 @@ every row. Open: the manager's repeated "which order?" (left out by design in `5
 
 ## Playground optional replies (2026-12-04, Moustafa)
 
-App 6aed405. The saved office-address instruction expected no reply. Your move now uses
+App 138ebb8. The saved office-address instruction expected no reply. Your move now uses
 that per-message record even when a scheduled check still names the driver. A question or
 confirmation prompts the participant. An update leaves chat available for an optional reply.
 The driver regression passed on the merged development branch.

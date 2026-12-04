@@ -10249,5 +10249,5 @@ At workspace 8af86dc7 and app bd8f20a, check the reported driver instruction and
 outbound message's saved reply expectation to guide Your move. Keep optional chat replies
 available and verify the change with the Playground script regression.
 
-Completed in app 6aed405. The saved local instruction expected no reply. The regression
+Completed in app 138ebb8. The saved local instruction expected no reply. The regression
 covers the scheduled driver check, optional reply, genuine question and manager approval.
