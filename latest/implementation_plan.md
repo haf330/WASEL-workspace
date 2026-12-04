@@ -80,7 +80,9 @@ customer's window and the request in a local play. Offline tests only; not yet i
 
 **Recorded runs in the playground (2026-12-03).** App `7b97d5e`: **Inspect a recorded run**
 opens two saved case-agent tuning plays (one passed, one failed) read-only, with links to the
-decisive messages and final records. No model call and no case.
+decisive messages and final records. No model call and no case. Owner, 2026-12-04: they now hold
+the three praised self-played stories (app `8a0e9d0`); the grader's own story was removed and
+More situations offers three.
 
 **Scripted driver turn in the playground (2026-12-03).** App `95f1a3c`: in A late parcel,
 **Simulate driver reply** sends the rehearsed driver update once while the case waits on the

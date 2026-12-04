@@ -90,7 +90,8 @@ reservation once. Unknown costs and historical ledger totals retain their upper 
 **Recorded runs (2026-12-03).** App `7b97d5e`: `wasel_runtime/recorded_runs.py` serves
 `/operations/playground/recorded/<key>` (any signed-in viewer) from the packaged
 `recorded_runs.json`: messages by role, the case and the company record. No database, model or
-case access.
+case access. Since 2026-12-04 the file holds the owner's three praised self-played stories,
+made by the workspace's `experiments/playground-records/export_praised_plays.py`.
 
 **Scripted driver turn (2026-12-03).** App `95f1a3c`: the playground sends one scripted driver
 message through the normal test-chat event with message id `pg-sim-driver-<case id>`; the

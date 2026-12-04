@@ -63,6 +63,9 @@ approved); and make the recorded runs the three self-played plays the owner prai
 invented data, no paid runs. Recorded runs are Moustafa's feature: replace their content by
 owner direction and tell him in the handoff.
 Bases: app `dd7dbf5`, workspace `93bdf8ec`.
+Result: done. The own-story button and its checks are gone (`own_check` and `name: "own"` answer
+422); More situations offers the three; the recorded runs are the three praised plays, made by
+`experiments/playground-records/export_praised_plays.py`. App `46e2b34`; 3,843 tests pass; checked in the browser.
 
 ## Reader questions line, promise check timing, quiet Playground timeline (2026-12-04, haf330)
 

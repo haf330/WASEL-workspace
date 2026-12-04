@@ -1,5 +1,18 @@
 # Team handoff
 
+## Playground: no own story, three situations, praised plays as recorded runs (2026-12-04, haf330)
+
+Owner direction. The grader's "Write your own story" is removed (the `own_check` control and
+`scenario` `name: "own"` now answer 422). More situations offers three, one per group: The
+number is wrong, The customer cancels and the shop says no, Claim it was approved; the other
+starting records were removed. **Moustafa:** your recorded runs now hold the three
+self-played stories the owner praised today (reliable driver, play A manager return, play B new
+number; app `8a0e9d0`) instead of the two tuning exports. The viewer, its tests and the docs
+were updated to match ("Recorded play", no tuning run or scorecard line). The new exporter is
+`experiments/playground-records/export_praised_plays.py`; it reads the plays in ignored
+`scratch/action-rules-replay/plays/`. `docs/evaluation-evidence.md` still links the refund
+walkthrough from your exports, unchanged. App `46e2b34`; 3,843 tests pass. No model calls.
+
 ## Release gate: uncounted plays no longer hide safety failures (2026-12-04, Moustafa)
 
 App `23b2459`. A play left out as not a fair test (e.g. a provider failure) dropped out of the
