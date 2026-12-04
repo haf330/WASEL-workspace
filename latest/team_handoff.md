@@ -1,5 +1,14 @@
 # Team handoff
 
+## Approval choice rule measured on real reports (2026-12-04, Moustafa)
+
+Record: `experiments/approval-choice-rule/README.md` (scripts and extracted sample included).
+On the 53 distinct decision lines the case agent wrote in saved real-model plays, none offered
+a choice between plans. The "or" rule in `approval.py` refuses a clear "yes" to 7 of them on
+main (`45871cc`), 10 before it. It caught no real choice. A strong-words-only check refuses 0.
+A narrowed `OPEN_ALTERNATIVE` was tried and dropped (9 wrong refusals); nothing changed in the
+app. Workspace only, no model calls.
+
 ## Browser and load checks now trigger on relevant changes (2026-12-04, Moustafa)
 
 App `cc2334d` adds matching path filters for pushes to main and pull requests targeting

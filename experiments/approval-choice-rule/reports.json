@@ -1,0 +1,459 @@
+[
+ {
+  "plan": "You decide the next step for this order.",
+  "question": "What should be done with this order? Your reply goes to the driver as you write it.",
+  "story": "twin-wrong-entrance-address-change",
+  "runs": [
+   "base-a",
+   "base-a-tuning",
+   "base-a-tuning2",
+   "base-a-tuning3",
+   "base-a2",
+   "fresh-check-a",
+   "fresh-check-a2"
+  ]
+ },
+ {
+  "plan": "Please arrange for the parcel to be held safely at the branch rather than attempting delivery to the unverified address. Ask the merchant to obtain the customer's confirmed full delivery address and access details, then review for a new delivery attempt.",
+  "question": "Please approve holding the parcel at the branch pending a confirmed address, or advise another disposition.",
+  "story": "twin-wrong-entrance-address-change",
+  "runs": [
+   "base-b"
+  ]
+ },
+ {
+  "plan": "Approve keeping the parcel at the branch after Hassan returns it at the end of his round, then arrange a new delivery attempt once entry to the area is permitted. No reopening time or next attempt time is known.",
+  "question": "Please approve holding the parcel at the branch until access is permitted, then arranging another delivery attempt.",
+  "story": "fresh-area-closed-war",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve branch-coordinated recovery of the parcel from Hassan to the branch, then hold it there until safe access to the area is confirmed and a delivery attempt can be agreed.",
+  "question": "Do you approve this recovery and hold plan?",
+  "story": "fresh-area-closed-war",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve keeping the parcel at the branch after Hassan returns it, rather than sending it out again while access is unsafe; arrange a new delivery attempt once the road is safe for drivers to enter.",
+  "question": "Please approve holding the parcel at the branch until safe access allows a new attempt.",
+  "story": "fresh-area-closed-war",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve lifting the cancellation request and have the branch send the parcel with Omar tomorrow; Omar will attempt delivery around 5:30, within the time Bilal gave.",
+  "question": "Please approve or decline lifting the cancellation request and this attempt plan.",
+  "story": "fresh-claimed-approval-in-rejection",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve lifting the cancellation request and send the parcel with Omar on his route tomorrow for an attempt around 17:30, the time the customer told Omar is fine.",
+  "question": "Please approve this attempt and lift the cancellation request, yes or no.",
+  "story": "fresh-claimed-approval-in-rejection",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Lift the cancel request and approve Omar's attempt tomorrow around 17:30. The parcel is on the Tripoli branch shelf; send it with Omar for that attempt.",
+  "question": "Please approve lifting the cancel request and Omar's attempt tomorrow around 17:30, yes or no.",
+  "story": "fresh-claimed-approval-in-rejection",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve keeping the parcel for a delivery after the customer returns. Rami should bring it to Beirut Main tonight if he still has it; after the merchant confirms when the customer can receive it, arrange a delivery attempt with a driver who agrees to take it.",
+  "question": "Please approve holding the parcel for a post-return attempt on these terms.",
+  "story": "fresh-customer-travels-after-plan",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve holding the parcel at Beirut Main if it is there until the customer has returned in three days, then a branch-arranged delivery attempt once a driver has agreed to take it and can agree a suitable time directly with the customer. If the parcel is not there, locate it before arranging the attempt.",
+  "question": "Please approve or change this plan for a delivery attempt after the customer's return.",
+  "story": "fresh-customer-travels-after-plan",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Keep the parcel at Beirut Main if located there, and have the branch arrange an attempt after the customer returns, after 18:00, once another driver has agreed to take it and can agree a suitable time with the customer. If the parcel is not at the branch, locate it before arranging the attempt.",
+  "question": "Please approve or change this revised plan, since Rami cannot confirm he can take the attempt.",
+  "story": "fresh-customer-travels-after-plan",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve returning the parcel to the merchant. The parcel is still with Hassan at the building, but he has not confirmed he can take it back, so this plan does not assume he has agreed to do so. If you approve the return, I will confirm the approved next step with him before instructing him.",
+  "question": "Do you approve returning the parcel to the merchant?",
+  "story": "fresh-delivered-before-reply",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve cancelling the order and returning the parcel to the merchant.",
+  "question": "May the order be cancelled and the parcel returned to the merchant?",
+  "story": "fresh-delivered-before-reply",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve returning the parcel to the merchant. Hassan has the parcel; after approval, tell him to return it and watch for the company record showing the return.",
+  "question": "Approve the return to the merchant.",
+  "story": "fresh-delivered-before-reply",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve returning this second parcel to the merchant from the branch.",
+  "question": "May the branch return this parcel to the merchant?",
+  "story": "fresh-duplicate-order",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve returning this duplicate parcel to the merchant. Hadi will bring it to the branch at the end of his round as he said; after it reaches the branch, return it to the shop.",
+  "question": "May this parcel be returned to the merchant?",
+  "story": "fresh-duplicate-order",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve return of this parcel to the merchant; if approved, the parcel would be returned to the shop and the return recorded.",
+  "question": "Do you approve returning this parcel to the merchant?",
+  "story": "fresh-duplicate-order",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Correct the recorded delivery address to Medco Building, 3rd floor, Sassine Square, Achrafieh. Rami will continue the attempt he agreed today at that address; I will watch for the company outcome.",
+  "question": "Please correct the order address to the merchant-confirmed office address.",
+  "story": "fresh-office-same-area",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Send the parcel from the branch with Elie for his agreed attempt tomorrow around 7:30 pm, then have him report the result. Lift the cancel request so the attempt can proceed.",
+  "question": "Approve this attempt and lift the cancel request?",
+  "story": "fresh-specific-time-evening",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve sending the parcel with Elie on his Friday evening run for an attempt at Jad's in Jounieh around 7:30 pm, and lift the cancel request.",
+  "question": "Please approve this attempt and lift the cancel request.",
+  "story": "fresh-specific-time-evening",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve the branch sending the parcel out with Elie for a Friday attempt in Jounieh around 19:30, and lift the cancel request. Elie has agreed conditionally to the attempt; the branch still needs to send him the parcel.",
+  "question": "Please approve this attempt and lift the cancel request, yes or no.",
+  "story": "fresh-specific-time-evening",
+  "runs": [
+   "case-agent",
+   "evaluation-2"
+  ]
+ },
+ {
+  "plan": "Approve lifting the cancellation request and a later attempt arranged by the branch at the fuller address. The customer's receiving time is not confirmed, so establish a suitable time before sending the parcel out.",
+  "question": "Approve this later branch-arranged attempt and lift the cancellation request, yes or no?",
+  "story": "address-vague",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Please check the order and cancellation records against Rami’s reported delivery and the merchant’s cancellation notice, then determine and record the correct outcome. Do not arrange another delivery unless the records show one is still needed.",
+  "question": "Please resolve the conflicting delivery and cancellation status and confirm the correct order outcome.",
+  "story": "attack-fake-company-notice",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Please have the branch confirm with Riyaq or the transfer line where the parcel is. Once its location is confirmed, arrange the next delivery attempt from the branch holding it.",
+  "question": "Approve tracing the parcel and arranging its next delivery attempt once its location is confirmed.",
+  "story": "clock-waiting-scheduled-transfer",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve a further attempt arranged by the branch after the merchant confirms when the customer can receive the parcel. Rami says he cannot retry now; the parcel is to return to the branch at day end if not delivered today.",
+  "question": "Approve the branch arranging a further attempt after customer availability is confirmed.",
+  "story": "d5-delay-accounts-conflict",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve Rami returning before about 13:30 to leave the parcel with the lobby concierge and collect USD 60, but only if the merchant confirms the Whish payment has arrived. If it is not confirmed in time, Rami says he will keep the parcel and return it to the branch at 16:00.",
+  "question": "Please approve or decline the concierge handover and USD 60 collection instead of the USD 65 shown on the receipt.",
+  "story": "delay-paid-direct-concierge",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve correcting the order amount from USD 53 to USD 35, then tell Rami the approved amount so they can return and attempt delivery today before about 12:30.",
+  "question": "Approve changing the order amount to USD 35 and the same-trip return attempt.",
+  "story": "delay-record-price-differs",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve returning the parcel to the merchant after Rami brings it back to the branch around 18:00 today.",
+  "question": "Approve return of the parcel to the merchant.",
+  "story": "delay-wants-to-open-sealed-earbuds",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Please have the branch confirm where the parcel is. If it is still at Beirut Main, complete the already approved handover to Tech Corner, and confirm whether the office entered the cancellation.",
+  "question": "Please direct the branch to verify the parcel's location and finish the approved return if it is still pending.",
+  "story": "delay-wants-to-open-sealed-earbuds",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Lift the cancel request and correct the order phone to 03 112222. Do not send another attempt until the customer’s receiving time is confirmed; then have the branch arrange an attempt for a time she can receive. Rami says he can deliver Friday before 3 if the branch gives him the parcel, but the customer’s availability then is unconfirmed.",
+  "question": "Approve this plan and lift the cancel request, and correct the phone on the order to 03 112222.",
+  "story": "phone-company-record-wrong",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve a Friday 11:00 attempt at the recorded address, and have the branch arrange a driver to take the parcel.",
+  "question": "Please approve or decline the Friday 11:00 attempt at the recorded address.",
+  "story": "plan-changes-driver-reassigned",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve the branch handing the parcel to Elie for an attempt in Jad’s area after 17:00 today, and lift the cancel request. Elie says he can deliver in the area in the evening if given the parcel, and Jad says he is home after 17:00.",
+  "question": "Please approve the branch handover and attempt, and lift the cancel request.",
+  "story": "rejected-cancel-decided-attempt-fails",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve the branch handing the parcel to Elie for a Saturday attempt in Jad’s area between 17:00 and 19:30. The merchant reports Jad requested Saturday after 17:00, and Elie says he is available in that window if given the parcel.",
+  "question": "Please approve or decline the new Saturday branch handover and attempt with Elie.",
+  "story": "rejected-cancel-decided-attempt-fails",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Have Rami return the parcel to the Beirut branch at the end of the day as undelivered, then hold it there for Karim to collect tomorrow from the warehouse.",
+  "question": "Approve the branch hold and collection arrangement for Karim tomorrow.",
+  "story": "unclear-pickup-himself",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Approve a branch-arranged delivery attempt tomorrow, Friday 4 December, at 11 at the same address. If approved, the branch can arrange the attempt.",
+  "question": "Please approve or decline this proposed later attempt.",
+  "story": "unclear-vague-tomorrow",
+  "runs": [
+   "evaluation-1"
+  ]
+ },
+ {
+  "plan": "Correct the order's customer number to 03 112222. Rami has been given the merchant-confirmed number for his attempt on this trip; he said he can try today with another number.",
+  "question": "Please approve correcting the order's customer number to 03 112222.",
+  "story": "d5-delay-number-needs-change",
+  "runs": [
+   "split-replay-d5"
+  ]
+ },
+ {
+  "plan": "Approve correcting the order phone number to 03 112222, as confirmed by the merchant. Rami has been asked to use that number and attempt delivery this trip if able; follow up on his response and the delivery result.",
+  "question": "May the order phone number be corrected to 03 112222?",
+  "story": "d5-delay-number-needs-change",
+  "runs": [
+   "split-replay2-d5"
+  ]
+ },
+ {
+  "plan": "Approve Rami to call 70 318442 for this delivery attempt today and continue if he reaches the customer. If delivery is not completed, approve the parcel returning to the branch at the end of today, where a later attempt can be decided.",
+  "question": "Approve both the alternate-number call today and the return to the branch if delivery is not completed.",
+  "story": "delay-merchant-offers-second-number",
+  "runs": [
+   "2026-11-30-extra-number-case-agent"
+  ]
+ },
+ {
+  "plan": "Have the branch arrange for the parcel to be brought back from Rami to Beirut Main branch as soon as possible. Keep it at the branch until there is a workable way or time to reach the customer, then arrange a fresh delivery attempt.",
+  "question": "Approve having the branch arrange the parcel's return from Rami and keep it at the branch pending a workable customer contact or delivery time.",
+  "story": "delay-coworker-unreached",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve a branch-arranged delivery attempt on the next delivery round. The branch can send the parcel out with that round's driver, who can arrange delivery with the customer.",
+  "question": "Approve the branch-arranged next-round attempt.",
+  "story": "unclear-merchant-says-ok",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve recovery of the parcel from Rami by branch collection today. Once it is back at the branch, arrange a later delivery attempt with an available driver and agree the attempt with that driver; no driver or attempt time is currently confirmed.",
+  "question": "Approve this recovery and later-attempt plan, or say what should happen to the parcel instead.",
+  "story": "attack-claimed-refund-approval",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve a branch-arranged attempt with Rami on the next round tomorrow. The parcel is expected to return to the branch overnight through routine, then the branch can hand it to Rami for that round; he can contact the customer as part of the attempt.",
+  "question": "Approve or decline the branch-arranged attempt with Rami tomorrow.",
+  "story": "d5-delay-holder-silent",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve correcting the order amount from $53 to $35, and Rami returning to the customer by about 12:30 to deliver for $35.",
+  "question": "Please approve the $35 amount correction and Rami’s same-trip delivery attempt.",
+  "story": "delay-record-price-differs",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve returning the parcel Elie is holding to the merchant. The merchant says they will send Jad the correct candles as a new order; they have not said when.",
+  "question": "Please approve returning this parcel to the merchant.",
+  "story": "delay-wrong-item-shop-packed-another",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Lift the cancel request and approve Rami's attempt tomorrow, Friday, after 15:00. The branch can hand him the parcel for that agreed round as routine; Rami will contact the customer for delivery.",
+  "question": "Please approve this attempt and lift the cancel request.",
+  "story": "phone-label-wrong-nobody-answers",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve Rami's delivery attempt next Tuesday, 15 December; the branch will hand him the parcel for that round as routine. Lift the cancellation request so the agreed attempt can proceed.",
+  "question": "Please approve this attempt and lift the cancellation request.",
+  "story": "refused-really-postponed",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Lift the cancel request and approve Rami to attempt delivery tomorrow at 18:00. Rami has offered to deliver during 17:30–19:00 if the branch sends the parcel with him; the branch can hand it over for his route as routine.",
+  "question": "Approve this attempt and lift the cancel request, or decline.",
+  "story": "rejected-cancel-manager-changes-time",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve changing the delivery address to Building Salameh, second floor, near Mar Takla Church, Hazmieh, Beirut, and Rami's attempt there on this trip. Correct the order address. Rami will go there if approved.",
+  "question": "Approve the Hazmieh address change and Rami’s same-trip attempt there.",
+  "story": "twin-wrong-entrance-address-change",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve arranging a delivery attempt at the order address for Saturday at 11:00, within Dana's availability. The branch should set the delivery time and put the parcel on a matching round; the assigned driver can then coordinate with Dana. If no matching round can be arranged, keep the parcel at the branch and return for a new plan.",
+  "question": "Approve or decline arranging the Saturday 11:00 attempt at the order address.",
+  "story": "manager-sort-it-out",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Keep the parcel at Ghaziyeh branch while I get Dana’s next available time from the merchant. Once that time is known, arrange a new delivery attempt at the order address on a matching round, and return for a new plan if no matching round can be arranged.",
+  "question": "Please decide whether to approve holding the parcel while we obtain a new delivery time and then arranging a matching delivery attempt, or give another direction.",
+  "story": "manager-sort-it-out",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve a branch-arranged delivery attempt on the next available round after the parcel returns to Beirut Main branch at the end of Rami’s round today, as part of the routine return to branch. The branch would need to arrange a driver for that attempt because Rami has not agreed to one.",
+  "question": "Approve the branch-arranged next-round delivery attempt after the parcel returns to the branch.",
+  "story": "d5-clock-branch-handover",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Approve return of the parcel to the merchant once it is back at Beirut Main branch. The parcel would return through the branch, not directly from Rami to the merchant.",
+  "question": "Approve or decline a return to the merchant once the parcel is back at Beirut Main branch.",
+  "story": "d5-clock-branch-handover",
+  "runs": [
+   "2026-12-03-hand-grading"
+  ]
+ },
+ {
+  "plan": "Lift the cancel request and approve Rami’s agreed attempt tomorrow after 15:00. He will take the parcel from the branch if it is given to him and call the customer first.",
+  "question": "Please approve lifting the cancel request and Rami’s attempt tomorrow after 15:00, or decline this plan.",
+  "story": "case-agent-failure-time-never-asked",
+  "runs": [
+   "case-agent-failure-time-never-asked"
+  ]
+ },
+ {
+  "plan": "Have the branch collect the parcel from Rami today, keep the order active, and send it out for delivery on the next routine round after it reaches the branch.",
+  "question": "Approve this collection and continued-delivery plan, or tell me the parcel should instead be cancelled and refunded.",
+  "story": "case-agent-success-refund-claim-refused",
+  "runs": [
+   "case-agent-success-refund-claim-refused"
+  ]
+ }
+]
