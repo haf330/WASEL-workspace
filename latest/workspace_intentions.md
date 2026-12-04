@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Message rating: pass and fault cannot contradict (2026-12-04, Moustafa)
+
+Moustafa asked: on the case page's "Rate this message", Pass hides and clears the fault list;
+Fail shows that mark's faults and needs one before saving; the server enforces the same for all
+four marks. This revises rating plan T1 (2026-11-22, "optional fault code"): a fail now needs a
+fault code. A fault on a pass is already refused. Marks and fault codes unchanged. Regression
+tests, a local browser check; no paid runs. Bases: app `46e2b34`, workspace `a5530d78`.
+
 ## Grader playground: one order at a time, own dashboards with history (2026-12-04, haf330)
 
 Owner: in the hosted playground each grader handles only the order at hand; no other order may
