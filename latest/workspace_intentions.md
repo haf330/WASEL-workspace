@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Implement approved case-agent action rules (2026-12-04, haf330)
+
+Owner approved B1–B5 of `case_action_rules_design_2026-12-04.md`. Note on B5: unhelpful
+replies ("idk", "ma khassak", refusals, cursing) count as nothing usable at once, from anyone.
+Implement section 9 in the shared case agent: step-limit fixes, typed timers that clear on
+their event, amending an approved plan and refusing a second report while it stands, a code
+Blocked signal that refuses more questions and plain waits, one conditional checkpoint per
+delay step, and the charter. Code tests first; ask before any paid live play. No deployment.
+Bases: app `ffd3e54`, workspace `b292d94a`.
+
 ## Design case-agent action rules (2026-12-04, haf330)
 
 Owner asked for analysis and design only: how the shared case agent defines ask, wait,
