@@ -1,5 +1,14 @@
 # Team handoff
 
+## Recurring coordination limits for the December 5 defense (2026-12-04, haf330)
+
+Report §11 and the stopping diagnosis show repeated questions after no useful answer, routine
+work escalated to a manager, and interruptions to watched work. Use unresolved accounts to explain
+when handing off is correct. The saved approval audit reproduced 7 wrong refusals in 53 decision
+lines on the newer rule, with zero real choices in the sample. Main `fee62c8`/`8a0e9d0` add stop
+and watch rules; the newer small live sample does not establish full-suite reliability. No new
+plays or changes to the application.
+
 ## Playground agent panel says what WASEL is doing (2026-12-04, Moustafa)
 
 App `b54e26d`. The chip said "Idle" mid-wake and while waiting on someone; it now says Working…,

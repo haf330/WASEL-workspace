@@ -7,6 +7,12 @@ a list of failed stories. Compare published tuning summaries, saved diagnostics,
 Use recorded runs only, with no sealed story conversations, product changes, or paid calls.
 Bases: app `138ebb8`, workspace `a874d862`.
 
+**Result:** identified repeat questioning, routine escalation, and lost follow-through as recurring
+failure patterns. Unresolvable accounts and ambiguous approvals are authority and evidence limits;
+the outbound reader trades protection for additional refusals. Recomputed approval results from
+the saved sample. Compared the frozen evaluation, hosted release and newer action rules. No new
+plays, product changes or deployment.
+
 ## Restore the grader’s own story (2026-12-04, haf330)
 
 Owner asked to bring back Write your own story, make it easy to find, and show how to
