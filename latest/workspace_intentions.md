@@ -33,6 +33,10 @@ on pull requests and manual starts (touches Moustafa's workflow area by owner di
 Scan the app history for secrets before the visibility change.
 Bases: app `6f2590c`, workspace `32f99f5c`.
 
+Result. App `5a08abe` (routing) and `f3decfa` (checks on PRs and by hand; release accepts a
+hand-started run). 3,844 tests pass. Last completed history secret scan passed; the newest scan
+was not started by GitHub (spending limit). Visibility change pending the owner's final yes.
+
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
 Owner saw two problems in a local play. The second reader blocked "Can you reach the customer..."

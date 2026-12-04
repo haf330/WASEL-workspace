@@ -12,6 +12,19 @@ automatic job once GitHub can start a runner to verify the Linux load result.
 Haf330's follow-up reservation in `workspace_intentions.md` records the owner's
 decision to switch checks to pull requests and manual runs. No paid model calls or deployment.
 
+## Reply routing to the last-asked order; checks only on PRs and by hand (2026-12-04, haf330)
+
+App `5a08abe`: owner said asking "which order?" at each driver message makes no sense. A plain
+reply now goes to the order WASEL last wrote to that person about (within 24 h, no other order's
+message in the 2 minutes before, not a bare order number, names no other order). Not for the
+Branch Manager: a "yes" approves a plan. "Which order?" questions no longer make every case look
+like it waits on the person. Code only; no tuning replay (owner).
+App `f3decfa`, **Moustafa please read**: GitHub Actions minutes ran out (each push cost about
+20 minutes). By owner decision, Stage 0 checks and the security scan run only on pull requests
+and by hand; browser and load checks no longer run on pushes. The release gate now accepts a
+hand-started run on the commit: start both by hand before a release. The owner is making the
+app repo public (free Actions minutes). 3,844 tests pass.
+
 ## Second reader: merchants may ask the customer; short order numbers on case pages (2026-12-04, haf330)
 
 App `c9472c6`. The second reader blocked "Can you reach the customer..." to a merchant as
