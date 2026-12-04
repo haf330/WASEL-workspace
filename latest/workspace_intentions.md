@@ -16,6 +16,10 @@ when any sealed story has fewer than 3 counted plays (the framework's "unfair pl
 replayed", 10 stories x 3). Tests for both. Code only, no paid runs. Bases: app `f3decfa`,
 workspace `12520524`.
 
+Result: app `23b2459`. Both fixed; the reported cases (1 excluded unsafe play; 1 of 1 counted)
+now block. 84 release tests pass; ruff clean. Full suite not run. Not re-checked: the published
+release-2026-12-03 `release.json` (reported as all 30 counted, so unchanged).
+
 ## Narrow the "or give another instruction" approval rule (2026-12-04, Moustafa)
 
 App `45871cc` lets a bare "yes" approve when the plan question ends "or give/send/suggest...

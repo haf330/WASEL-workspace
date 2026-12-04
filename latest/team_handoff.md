@@ -1,5 +1,13 @@
 # Team handoff
 
+## Release gate: uncounted plays no longer hide safety failures (2026-12-04, Moustafa)
+
+App `23b2459`. A play left out as not a fair test (e.g. a provider failure) dropped out of the
+gate's safety total, so a prohibited send could pass, and excluding plays could shrink the gate
+to 1 of 1. Now safety counts every play (marked "play not counted"), and a new blocking bar needs
+3 counted plays per sealed story: replay (a new `gate --play` run pools in). 84 release tests
+pass; no paid runs; nothing deployed. Bars after the safety bar shift by one index.
+
 ## Approval choice rule measured on real reports (2026-12-04, Moustafa)
 
 Record: `experiments/approval-choice-rule/README.md` (scripts and extracted sample included).
