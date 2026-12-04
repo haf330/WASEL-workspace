@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Isolate Playground time and wake on recorded delivery (2026-12-04, haf330)
+
+Owner approved both fixes. Give each grader session a simulated Beirut working-day start
+and independent clock controls. Keep scheduled after-hours rules in force. Make Mark delivered
+model a company order-change event so the case can act immediately. Verify concurrent sessions,
+timer behavior and a live case. Both `main`; app `98c40d0`, workspace `a723d847`. No deployment.
+
 ## Draft grader OpenRouter key instructions (2026-12-03, Moustafa)
 
 Check whether the hosted Playground can use the instructor's key after the team's key is
