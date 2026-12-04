@@ -31,6 +31,17 @@ passed. The current and earlier `0248b57` revisions both missed the Operations p
 target under the Windows simulator. Linux verification awaits GitHub Actions.
 The follow-up reservation below records the owner's revised trigger policy.
 
+## Reader questions line, promise check timing, quiet Playground timeline (2026-12-04, haf330)
+
+From the owner's chapter 3 play (#000016): the second reader blocked two fine drafts ("Can you
+try ... after 5 today?" read as a promise; "call after 5" read as "deliver after 5"), and a
+promise to call after 5 got its fallback check at 08:00 next day, too late for a morning attempt.
+Owner: add a narrow reader line (asking whether someone can do something is not a promise)
+without weakening its real catches; add a general check-timing line; and do not show reader
+blocks as red problems in the Playground's agent timeline (case page keeps the full record).
+Recheck the reader on past blocks only with the owner's yes for paid calls. No tuning replay.
+Bases: app `f3decfa`, workspace `85cc28b5`.
+
 ## Reply routing to the last-asked order; checks only on PRs and by hand; public app repo (2026-12-04, haf330)
 
 Owner: asking "which order?" at each driver message makes no sense. Approved rule: a reply goes
