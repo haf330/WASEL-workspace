@@ -21,6 +21,13 @@ Actionlint and a structural comparison of both workflows passed.
 passed all nine Chromium checks and the 200-request load test. The highest p95 was
 700 ms and GitHub saved the browser screenshots. There were no paid calls or deployments.
 
+## Thank less in case-agent messages (2026-12-04, haf330)
+
+Owner reviewed the three self-played stories: they are good and need no change (the circular
+plans and the strict reader found in play A are accepted as they are). One request: WASEL
+thanks people too often. Change the charter's writing rule so thanks are rare and only for
+real help; no gate or code change. Bases: app `8a0e9d0`, workspace `b4a4e390`.
+
 ## Verify grader key fallback in a browser (2026-12-04, Moustafa)
 
 Owner approved a Chromium release check for the Playground with the demo model key rejected.
