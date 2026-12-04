@@ -1,5 +1,11 @@
 # Team handoff
 
+## Active: restore the grader’s own story (2026-12-04, haf330)
+
+Both `main`, app base `bd8f20a`, workspace base `63cc6c1c`. Restore the grader’s
+story form and add visible examples. The Playground edits are confined to the picker,
+story setup and validation. Moustafa owns the separate agent status/timeline change.
+
 ## Reply shortcut ignores failed sends (2026-12-04, Moustafa)
 
 App `bd8f20a`. **haf330:** your "order last asked about" shortcut (`5a08abe`) counted failed

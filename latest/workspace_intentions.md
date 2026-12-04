@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Restore the grader’s own story (2026-12-04, haf330)
+
+Owner asked to bring back Write your own story, make it easy to find, and show how to
+write the idea. This supersedes the removal in app `46e2b34`. Restore the existing
+copy/paste and code validation flow, give it a distinct entry beside the chapters, and
+include examples for a delay and a refused cancellation. Scope excludes the concurrent
+agent status/timeline change, benchmark stories and deployment. Verify valid and invalid
+input, the simulated case path and the grader UI. Bases: app `bd8f20a`, workspace `63cc6c1c`.
+
 ## Playground "What WASEL is doing": true status and a readable timeline (2026-12-04, Moustafa)
 
 Moustafa asked why the panel always says "Idle", and approved six display fixes: (A) status
