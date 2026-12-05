@@ -11,6 +11,9 @@ invented.
 
 ## Case agent exports
 
+The two case-agent folders are copied unchanged into the app's `evaluation/traces/` (app
+`38bf049`, 2026-12-05), which is what graders see.
+
 The playground's **Inspect a recorded run** pages (app `7b97d5e`, 2026-12-03) show these two
 case-agent exports. `export_playground_records.py WASEL` rebuilds the app's
 `src/wasel_runtime/recorded_runs.json` from each folder's `final-state.json` only (people as role

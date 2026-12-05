@@ -1,5 +1,16 @@
 # Team handoff
 
+## All rubric evidence now in the public app repo (2026-12-05, haf330)
+
+App `38bf049`: both saved evaluation runs (`evaluation/replay/`, checksums unchanged) and the two
+case-agent trace exports (`evaluation/traces/`) are in `haf330/WASEL`; README, report, replay
+guide, threat model, tool contracts and evaluation evidence point there. No private bundle is
+needed any more. Rescored from the repo copies: 9 of 18 at `af4d988`, 24 of 30 (8 of 10
+stories) at `6f08aea`. **Owner decision (revises the report's "keep held-out run files out of
+the app repo"):** Evaluation 2's sealed-story conversations go in the public repo; owner: "i
+will not tune on it". Do not read them while tuning; later sealed-story gate results carry this
+caveat (noted in report §13).
+
 ## Release 2026-12-04 live as the new baseline (2026-12-04, haf330)
 
 Owner: "Yes, release main" and "this is the new baseline". `production` is app `72d8dbd`, tag

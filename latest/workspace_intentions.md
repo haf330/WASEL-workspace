@@ -12,6 +12,11 @@ report and evaluation evidence. All files checked: invented people only, no keys
 the repo instead of a release asset so an agent needs no download and the Testing page's
 release list is untouched. Bases: application `3d35acc`, workspace `37af6bbf`.
 
+**Result:** application `38bf049`. Owner changed scope mid-task: "evaluation 2 should go into our
+repo, i will not tune on it", so both saved runs are in the app and no bundle is needed. Rescored
+from the repo copies at the guide's revisions: 9 of 18 and 24 of 30 (8 of 10 stories). Doc links
+all resolve; README examples pass. The team-workspace link stays (marked private).
+
 ## Minimum sufficient customer disclosure (2026-12-04, Moustafa)
 
 Align the case writer, relevant guides and second reader on recipient responsibility,
