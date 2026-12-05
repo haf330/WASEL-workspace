@@ -22,6 +22,13 @@ calls) after two stops: the pool needed the 4 Dec declared files again (`control
 (server key off) and rolled back cleanly; `bafdaf1` makes both live checks accept it when the
 worker runs and sign-in answers. Left: Moustafa's VM line, the live reviewer sign-in check.
 
+## Local grader-documentation review (2026-12-05, Moustafa)
+
+Prepare local corrections to the course report and replay guide from the two independent reviews.
+Document the scored-play source, the submitted result distribution, the offline replay and hash
+checks, and the CI triggers. Verify the examples without model calls. Keep the review local, with
+no pushes or deployment. Bases: application `51934ef`, workspace `639500f9`.
+
 ## Final grader preparation, part 1 (2026-12-05, haf330)
 
 Owner approved items 1-4 and 6 of the grader gap list, and asked to stop unjustified paid release
