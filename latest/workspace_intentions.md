@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Final grader preparation, part 1 (2026-12-05, haf330)
+
+Owner approved items 1-4 and 6 of the grader gap list, and asked to stop unjustified paid release
+runs. Plan: (1) README note that `/health` reports the server's own model key, which is off by
+design while graders bring their own; (2) turn the report's private workspace citations into links
+(owner will make `haf330/WASEL-workspace` public); (3) final report header, drop the open
+"how graders get workspace files" note; (4) the judge `grade` and fairness `check` commands stop
+requiring a Google key they never use; (6) the demo run of show uses the 4 Dec agent; plus the
+release path treats `evaluation/replay/` and `evaluation/traces/` (saved evidence, read by no
+code) as offline, so evidence-only changes no longer demand a paid USD 3 replay. CI checks on the
+final commit after everything is done. Bases: application `0a322a4`, workspace `638778e4`.
+
 ## Make release 2026-12-04 the submitted agent in every document (2026-12-05, haf330)
 
 Owner: "the submitted agent should be the latest release", "accross everything", with a normal
