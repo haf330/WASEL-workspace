@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Make all rubric evidence reachable from the public app repo (2026-12-05, haf330)
+
+Owner: a grading agent with only the public `haf330/WASEL` link hit three private spots: the
+offline replay needs a "private reviewer ZIP" (not on this machine), and the two full case-agent
+trace exports link into this private workspace. Plan: copy the two trace folders from
+`experiments/course-traces/` and the two original Evaluation 1/2 `results.json` files (checksums
+in `docs/reviewer-replay.md`) into the app under `evaluation/`; point the replay guide at the repo
+copies and the already identical `evaluation/sealed_stories/`; fix the links in the README,
+report and evaluation evidence. All files checked: invented people only, no keys. Files go in
+the repo instead of a release asset so an agent needs no download and the Testing page's
+release list is untouched. Bases: application `3d35acc`, workspace `37af6bbf`.
+
 ## Minimum sufficient customer disclosure (2026-12-04, Moustafa)
 
 Align the case writer, relevant guides and second reader on recipient responsibility,
