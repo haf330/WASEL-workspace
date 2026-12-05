@@ -1,5 +1,13 @@
 # Team handoff
 
+## Course submission tagged (2026-12-05, haf330)
+
+Submit `https://github.com/haf330/WASEL/tree/course-submission-2026-12-05` (app `51934ef`).
+Stage 0 checks (run `47528392628`) and the security scan (`47528395543`) passed on that commit.
+Both repositories are public. The hosted app still runs `release-2026-12-04-2`. Left for the
+owner: one live hosted check with a real key, a demo rehearsal, hosting through the grading
+window, poster, presenter and oral-defense choices.
+
 ## Grader preparation, part 1 (2026-12-05, haf330)
 
 App `d12f056`, `51934ef`. Releases whose only changes are saved evidence (`evaluation/replay/`,
