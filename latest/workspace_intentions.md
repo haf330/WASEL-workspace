@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Make release 2026-12-04 the submitted agent in every document (2026-12-05, haf330)
+
+Owner: "the submitted agent should be the latest release", "accross everything", with a normal
+tuning story (no "downgrade" wording) and the failures explained, noting which are not critical.
+Owner's judgement, to be written as such: the score drop comes from sealed stories written before
+the 4 Dec reporting rules and not updated for lack of time. Plan: README, report (header, summary,
+§2–§5, §7, §8, §10–§13, limitations, team), cost, evaluation evidence, replay guide, tool and
+threat pages; add the 4 Dec release scores (no conversations) under `evaluation/replay/`; failure
+explanation from check names, abilities and judge question numbers only (no sealed transcripts or
+story contents). Evaluation 2 stays as the earlier evaluation and the only baseline comparison.
+Never call 4 Dec the best-scoring release. Bases: application `38bf049`, workspace `f346ca7a`.
+
 ## Make all rubric evidence reachable from the public app repo (2026-12-05, haf330)
 
 Owner: a grading agent with only the public `haf330/WASEL` link hit three private spots: the
