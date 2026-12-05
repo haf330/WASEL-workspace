@@ -20,6 +20,13 @@ Both repositories are public. The hosted app still runs `release-2026-12-04-2`. 
 owner: one live hosted check with a real key, a demo rehearsal, hosting through the grading
 window, poster, presenter and oral-defense choices.
 
+## Local grader-documentation review (2026-12-05, Moustafa)
+
+Local app commit `3f1c710` records the scored-play source, corrects the rerun counts and CI
+triggers, and documents the offline archive replay and Windows-safe hash checks. The recount,
+both hashes, and both offline recovery variants passed. Both repositories kept the review local.
+Hosted model-backed verification remains open pending a working OpenRouter key.
+
 ## Grader preparation, part 1 (2026-12-05, haf330)
 
 App `d12f056`, `51934ef`. Releases whose only changes are saved evidence (`evaluation/replay/`,

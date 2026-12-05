@@ -29,6 +29,11 @@ Document the scored-play source, the submitted result distribution, the offline 
 checks, and the CI triggers. Verify the examples without model calls. Keep the review local, with
 no pushes or deployment. Bases: application `51934ef`, workspace `639500f9`.
 
+**Result:** Local application commit `3f1c710` updates the report and replay guide. The published
+score recount, both Git-blob hashes, the source commit, and the CI triggers were verified. Both
+offline recovery variants passed. Hosted model-backed verification remains open pending a
+working OpenRouter key. The review commits stayed local.
+
 ## Final grader preparation, part 1 (2026-12-05, haf330)
 
 Owner approved items 1-4 and 6 of the grader gap list, and asked to stop unjustified paid release
