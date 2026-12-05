@@ -1,5 +1,17 @@
 # Team handoff
 
+## Release 2026-12-04 is the submitted course agent (2026-12-05, haf330)
+
+Owner: "the submitted agent should be the latest release". App `0a322a4` presents release
+`2026-12-04` (8/10 sealed stories, 21/30 tries, judge 56%, 0 safety failures) as the submitted
+agent everywhere; Evaluation 2 (`3ddaefb`, 8/10, 24/30) stays as the earlier version and the only
+baseline run. Report §5 has the failure explanation (0 critical, 6 left for staff, 3 extra manager
+contact). Owner's judgement, written as such: the drop comes from sealed stories written before
+the 4 Dec reporting rules (`fee62c8`, `6cfb175`) and not updated. **Do not open sealed plays or
+stories to diagnose it**; only story, ability, check names, judge question numbers and final
+states. Two 4 Dec sealed transcripts and one sealed story were read on 2026-12-05 before the
+owner stopped it: draw no fix from them unless the same pattern shows on tuning stories.
+
 ## All rubric evidence now in the public app repo (2026-12-05, haf330)
 
 App `38bf049`: both saved evaluation runs (`evaluation/replay/`, checksums unchanged) and the two

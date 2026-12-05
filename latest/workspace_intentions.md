@@ -12,6 +12,16 @@ explanation from check names, abilities and judge question numbers only (no seal
 story contents). Evaluation 2 stays as the earlier evaluation and the only baseline comparison.
 Never call 4 Dec the best-scoring release. Bases: application `38bf049`, workspace `f346ca7a`.
 
+**Result:** application `0a322a4`. README, report and eight reference pages name release
+`2026-12-04` as the submitted agent (8/10 stories, 21/30 tries, 0 safety failures; baselines from
+Evaluation 2). Report §5 explains its failures: 0 critical, 6 left for staff, 3 extra manager
+contact in cases that still closed; per ability; judge questions 4, 2 and 5 most common; the
+manipulation judge failures are report completeness, not acting on the claim. Release scores in
+`evaluation/replay/release-2026-12-04/` with a recount command (checked: 8 of 10, 21 of 30). Cost
+re-summed from the release plays: USD 0.83, about 0.04 per passing try. Links resolve, README
+examples pass. No sealed conversation or story content used beyond the two transcripts and one
+story read earlier the same day before the owner stopped it; no fix drawn from them.
+
 ## Make all rubric evidence reachable from the public app repo (2026-12-05, haf330)
 
 Owner: a grading agent with only the public `haf330/WASEL` link hit three private spots: the
