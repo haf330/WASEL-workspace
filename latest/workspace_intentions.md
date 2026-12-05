@@ -12,6 +12,15 @@ release path treats `evaluation/replay/` and `evaluation/traces/` (saved evidenc
 code) as offline, so evidence-only changes no longer demand a paid USD 3 replay. CI checks on the
 final commit after everything is done. Bases: application `0a322a4`, workspace `638778e4`.
 
+**Result:** application `d12f056` (release path: `evaluation/replay/` and `evaluation/traces/`
+offline, so today's changes need the free path instead of a USD 3 replay, checked with the path
+tool; judge `grade` and fairness `check` use `needs_google=False`; 164 related tests pass) and
+`51934ef` (README `/health` note; 35 workspace citations in 8 docs linked at workspace `b0ad89d1`,
+one archived file remapped; report header final). Demo run of show now names the 4 Dec agent and
+the presenter's key step, and says the walkthrough is not yet rehearsed on it. Links resolve,
+README examples pass. The workspace links open only once the owner makes the workspace public.
+Left: CI checks on the final commit; owner's live hosted check, hosting window, poster, presenter.
+
 ## Make release 2026-12-04 the submitted agent in every document (2026-12-05, haf330)
 
 Owner: "the submitted agent should be the latest release", "accross everything", with a normal

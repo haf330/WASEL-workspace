@@ -1,14 +1,15 @@
 # Course demo run of show
 
-**Scenario:** A late parcel. Show the frozen case agent taking a manager's changed decision,
+**Scenario:** A late parcel. Show the submitted case agent (release `2026-12-04`) taking a manager's changed decision,
 giving the driver the updated instruction, and closing on a company record.
 
 ## Before the demo
 
 - Pin the demo checkout to the submission revision. Use the hosted case-agent playground at
-  `https://wasel-demo.denmarkeast.cloudapp.azure.com/operations/playground` (currently running
-  `production` `984e12c` / `release-2026-12-03-3`, with the later tuned case agent, not the frozen
-  evaluated `3ddaefb`; shared `grader` credentials are in `WASEL/README.md`). It includes
+  `https://wasel-demo.denmarkeast.cloudapp.azure.com/operations/playground` (running `production`
+  `release-2026-12-04-2`, app `3d35acc`: the submitted agent; shared `grader` credentials are in
+  `WASEL/README.md`). The server's own model key is off, so paste the presenter's OpenRouter key
+  in **Step 1 · Add your OpenRouter key** before starting a chapter. It includes
   **Simulate driver reply** and **Inspect a recorded run**; newer changes on `main` reach Azure
   only through the Release workflow. For the local fallback, start the command below from the
   application repository after setting up the README's `.env`.
@@ -37,8 +38,10 @@ If replies stall or the flow diverges, state what happened and use the recorded 
 ## Recorded fallback
 
 The [instructor review rehearsal](team_handoff.md#instructor-review-of-the-frozen-case-agent-2026-12-02-moustafa)
-ran the same late-parcel change on the frozen case agent. The driver got the 7 pm instruction,
-the case stayed open on the driver's delivery claim alone, and simulator step 3 closed it.
+ran the same late-parcel change on the Evaluation 2 version of the agent (2 December). The driver
+got the 7 pm instruction, the case stayed open on the driver's delivery claim alone, and simulator
+step 3 closed it. This walkthrough has not yet been rehearsed on the submitted agent: rehearse it
+once on the hosted app before the demo.
 For a replayable evidence discussion, open the [case-agent success trace and final company state](../experiments/course-traces/README.md)
 (and on `main` since `7b97d5e`, **Inspect a recorded run** in the playground opens both saved
 case-agent tuning plays read-only with zero model calls). That tuning case shows a different decision boundary: a merchant's claimed refund approval

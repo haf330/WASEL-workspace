@@ -1,5 +1,13 @@
 # Team handoff
 
+## Grader preparation, part 1 (2026-12-05, haf330)
+
+App `d12f056`, `51934ef`. Releases whose only changes are saved evidence (`evaluation/replay/`,
+`evaluation/traces/`) now take the free offline path. Docs link every cited workspace file at
+workspace `b0ad89d1` (owner is making the workspace public). README explains the hosted `/health`
+503 (server key off by design). Demo run of show uses the 4 Dec agent; **rehearse it once on the
+hosted app with your own key before the demo.** CI checks on the final commit come last.
+
 ## Release 2026-12-04 is the submitted course agent (2026-12-05, haf330)
 
 Owner: "the submitted agent should be the latest release". App `0a322a4` presents release
