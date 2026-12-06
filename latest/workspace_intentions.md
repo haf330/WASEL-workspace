@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Private reviewer account for Dr. Ammar (2026-12-06, haf330)
+
+Dr. Ammar asked for a separate restricted grader account for the submitted version, access
+details sent through our usual channel (not email), and will use his own review key. Due Monday
+2026-12-07 21:10 Beirut. Owner: change nothing that affects grading; Moustafa agrees to deploy.
+Plan: extra grader-role accounts whose password hashes come only from the server environment
+(like staff accounts), behaving exactly like `grader` (own shop, key step, no staff controls).
+No change to agent, prompts, stories, evidence or scoring. Release with **Not agent changes**
+(free path, no paid run). Moustafa adds the account line on the VM. Bases: application `3f1c710`,
+workspace `7ce51f37`.
+
 ## Final grader preparation, part 1 (2026-12-05, haf330)
 
 Owner approved items 1-4 and 6 of the grader gap list, and asked to stop unjustified paid release
