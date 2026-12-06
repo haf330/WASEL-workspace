@@ -9,8 +9,14 @@ gives grader-role accounts with unpublished passwords. App `7dc91fd`: owner-decl
 the free path. Live as `release-2026-12-06` (app `bafdaf1`). App `bafdaf1` also fixes the deploy
 and live checks, which failed on the by-design `/health` 503 (server key off). Each release must
 repeat the declared files (`controls.py`, `metrics.py`, `space_pages.py` from 4 Dec, plus
-`access.py`, `judge.py`, `fairness.py`) or the gate finds no plays to rescore. **Moustafa:** add
-the line haf330 sends privately to `~/wasel/.env` and restart compose. Agent, prompts, stories, evidence and scoring unchanged.
+`access.py`, `judge.py`, `fairness.py`) or the gate finds no plays to rescore. Agent, prompts,
+stories, evidence and scoring unchanged.
+
+**VM setup done (2026-12-06, Moustafa).** `WASEL_GRADER_ACCOUNTS` (account `ammar-review`) added to
+`~/wasel/.env`, single-quoted so compose keeps the hash's `$` signs; `compose up -d` recreated
+only the app container (still `bafdaf1`). Checked: the container holds the exact value, `/sign-in`
+200, playground 401 when signed out, `/health` 503 with `key_rejected` (expected: server key off).
+Backup: `~/wasel/.env.bak-2026-12-06-grader`. Left: haf330's live reviewer sign-in test.
 
 ## Course submission tagged (2026-12-05, haf330)
 
