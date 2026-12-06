@@ -6,8 +6,11 @@ He asked for his own restricted grader account and will use his own review key; 
 2026-12-07 21:10. App `24c9ed3`: `WASEL_GRADER_ACCOUNTS` (`name=<hash>` on the VM's `.env`)
 gives grader-role accounts with unpublished passwords. App `7dc91fd`: owner-declared files in
 **Not agent changes** may now be judge or check files too (owner accepted), so this release takes
-the free path. **Moustafa:** after the release, add the line haf330 sends privately to
-`~/wasel/.env` and restart compose. Agent, prompts, stories, evidence and scoring unchanged.
+the free path. Live as `release-2026-12-06` (app `bafdaf1`). App `bafdaf1` also fixes the deploy
+and live checks, which failed on the by-design `/health` 503 (server key off). Each release must
+repeat the declared files (`controls.py`, `metrics.py`, `space_pages.py` from 4 Dec, plus
+`access.py`, `judge.py`, `fairness.py`) or the gate finds no plays to rescore. **Moustafa:** add
+the line haf330 sends privately to `~/wasel/.env` and restart compose. Agent, prompts, stories, evidence and scoring unchanged.
 
 ## Course submission tagged (2026-12-05, haf330)
 

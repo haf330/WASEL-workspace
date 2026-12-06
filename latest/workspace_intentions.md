@@ -16,7 +16,11 @@ hash only on the VM; tests cover sign-in, separate shop, no controls, removal, n
 staff or `grader`). App `7dc91fd` (owner accepted): a file named in **Not agent changes** may also
 be a judge or check file that cannot alter a grade, so it skips the paid re-grade; needed because
 `main` carries `d12f056`'s one-line judge start-up check. Path preview: free rescore. Full suite
-3,873 passed. Release, VM line (Moustafa) and the live sign-in check follow.
+3,873 passed. Released free as `release-2026-12-06` (app `bafdaf1`, rescore path, no model
+calls) after two stops: the pool needed the 4 Dec declared files again (`controls.py`,
+`metrics.py`, `space_pages.py`), and the deploy's `/health` wait failed on the by-design 503
+(server key off) and rolled back cleanly; `bafdaf1` makes both live checks accept it when the
+worker runs and sign-in answers. Left: Moustafa's VM line, the live reviewer sign-in check.
 
 ## Final grader preparation, part 1 (2026-12-05, haf330)
 
