@@ -1,5 +1,14 @@
 # Team handoff
 
+## Private reviewer account for Dr. Ammar (2026-12-06, haf330)
+
+He asked for his own restricted grader account and will use his own review key; due Monday
+2026-12-07 21:10. App `24c9ed3`: `WASEL_GRADER_ACCOUNTS` (`name=<hash>` on the VM's `.env`)
+gives grader-role accounts with unpublished passwords. App `7dc91fd`: owner-declared files in
+**Not agent changes** may now be judge or check files too (owner accepted), so this release takes
+the free path. **Moustafa:** after the release, add the line haf330 sends privately to
+`~/wasel/.env` and restart compose. Agent, prompts, stories, evidence and scoring unchanged.
+
 ## Course submission tagged (2026-12-05, haf330)
 
 Submit `https://github.com/haf330/WASEL/tree/course-submission-2026-12-05` (app `51934ef`).

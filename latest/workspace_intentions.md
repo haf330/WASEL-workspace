@@ -11,6 +11,13 @@ No change to agent, prompts, stories, evidence or scoring. Release with **Not ag
 (free path, no paid run). Moustafa adds the account line on the VM. Bases: application `3f1c710`,
 workspace `7ce51f37`.
 
+**Result:** app `24c9ed3` adds `WASEL_GRADER_ACCOUNTS` (grader role, own shop, key step, password
+hash only on the VM; tests cover sign-in, separate shop, no controls, removal, no takeover of
+staff or `grader`). App `7dc91fd` (owner accepted): a file named in **Not agent changes** may also
+be a judge or check file that cannot alter a grade, so it skips the paid re-grade; needed because
+`main` carries `d12f056`'s one-line judge start-up check. Path preview: free rescore. Full suite
+3,873 passed. Release, VM line (Moustafa) and the live sign-in check follow.
+
 ## Final grader preparation, part 1 (2026-12-05, haf330)
 
 Owner approved items 1-4 and 6 of the grader gap list, and asked to stop unjustified paid release
